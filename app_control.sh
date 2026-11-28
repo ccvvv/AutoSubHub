@@ -190,6 +190,32 @@ if not running and data.get("status") in ("running", "preparing", "paused"):
         os.replace(tmp, path)
     except Exception:
         pass
+
+# Local upload flags are only a cache. When a receipt was uploaded, reconcile
+# its SHA against the live pending file or durable processed record on GitHub.
+if data.get("upload_status") == "uploaded" and os.path.isfile("receipt.json"):
+    try:
+        remote = subprocess.run(
+            ["python", "scripts/receipt_status.py", "--input", "receipt.json"],
+            capture_output=True, text=True, timeout=30
+        )
+        remote_data = json.loads(remote.stdout) if remote.stdout.strip() else {}
+        remote_status = remote_data.get("status", "unverified")
+        data["remote_receipt_status"] = remote_status
+        if remote_status == "processed" and remote_data.get("verified") is True:
+            data["status"] = "processed"
+            data["stage"] = "GitHub 已确认该回执处理完成"
+        elif remote_status == "uploaded_pending" and remote_data.get("verified") is True:
+            data["status"] = "uploaded"
+            data["stage"] = "GitHub 已确认回执存在，等待云端处理"
+        else:
+            data["status"] = "uploaded_unverified"
+            data["stage"] = "GitHub 暂时无法确认回执状态；保留本地回执，不推进队列"
+    except Exception as exc:
+        data["status"] = "uploaded_unverified"
+        data["remote_receipt_status"] = "unverified"
+        data["stage"] = "远端回执状态待验证：" + str(exc)
+
 print(json.dumps(data, ensure_ascii=False))
 PY
     ;;
