@@ -153,7 +153,10 @@ def verify_remote_bundle(work: Path, branch: str, receipt_path: str,
                 f"Remote receipt bundle verification failed for {path}; "
                 "local queue cursor was not advanced."
             )
-    return git("rev-parse", f"origin/{branch}", cwd=work).stdout.strip()
+    return git(
+        "log", "-1", "--format=%H", f"origin/{branch}", "--", receipt_path,
+        cwd=work,
+    ).stdout.strip()
 
 
 def mark_progress_uploaded(progress_path: Path, receipt_commit: str,
