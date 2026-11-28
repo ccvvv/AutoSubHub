@@ -136,7 +136,28 @@ def github_ssh_remote(repo: str) -> str:
     return f"ssh://git@ssh.github.com:443/{owner}/{name}.git"
 
 
-def mark_progress_uploaded(progress_path: Path, receipt_commit: str) -> bool:
+def verify_remote_bundle(work: Path, branch: str, receipt_path: str,
+                         receipt_bytes: bytes, candidate_bytes: bytes,
+                         manifest_bytes: bytes) -> str:
+    """Re-fetch GitHub and verify exact remote bytes before advancing local state."""
+    git("fetch", "--quiet", "origin", branch, cwd=work)
+    expected = {
+        receipt_path: receipt_bytes,
+        "receipts/candidate.yaml": candidate_bytes,
+        "receipts/manifest.json": manifest_bytes,
+    }
+    for path, content in expected.items():
+        remote = git("show", f"origin/{branch}:{path}", cwd=work).stdout.encode("utf-8")
+        if hashlib.sha256(remote).digest() != hashlib.sha256(content).digest():
+            raise RuntimeError(
+                f"Remote receipt bundle verification failed for {path}; "
+                "local queue cursor was not advanced."
+            )
+    return git("rev-parse", f"origin/{branch}", cwd=work).stdout.strip()
+
+
+def mark_progress_uploaded(progress_path: Path, receipt_commit: str,
+                           receipt_sha256: str) -> bool:
     """Persist successful receipt upload locally and expose it to Android for safe reset."""
     if not progress_path.is_file():
         return False
@@ -154,6 +175,8 @@ def mark_progress_uploaded(progress_path: Path, receipt_commit: str) -> bool:
         "upload_status": "uploaded",
         "receipt_uploaded_at": uploaded_at,
         "receipt_commit": receipt_commit,
+        "receipt_sha256": receipt_sha256,
+        "remote_receipt_status": "uploaded_pending",
         "process_running": False,
     })
     temporary = progress_path.with_name(progress_path.name + ".tmp")
@@ -167,13 +190,14 @@ def mark_progress_uploaded(progress_path: Path, receipt_commit: str) -> bool:
     return True
 
 
-def save_queue_cursor(commits: list[str], receipt_commit: str) -> None:
+def save_queue_cursor(commits: list[str], receipt_commit: str, receipt_sha256: str) -> None:
     """Advance the local batch cursor after the receipt bundle is present on GitHub."""
     from datetime import datetime, timezone
     state_path = Path.home() / ".autosubhub_probe_state.json"
     state = {
         "last_uploaded_candidate_commit": commits[-1],
         "last_receipt_commit": receipt_commit,
+        "last_receipt_sha256": receipt_sha256,
         "updated_at": datetime.now(timezone.utc).isoformat(),
     }
     state_path.parent.mkdir(parents=True, exist_ok=True)
@@ -267,9 +291,12 @@ def main() -> int:
                 "receipts/manifest.json", cwd=work)
             changed = git("diff", "--cached", "--quiet", cwd=work, check=False)
             if changed.returncode == 0:
-                existing_commit = git("rev-parse", "HEAD", cwd=work).stdout.strip()
-                save_queue_cursor(commits, existing_commit)
-                mark_progress_uploaded(progress_path, existing_commit)
+                existing_commit = verify_remote_bundle(
+                    work, args.branch, str(repo_path), raw, candidate_bytes, manifest_bytes
+                )
+                receipt_sha = hashlib.sha256(raw).hexdigest()
+                save_queue_cursor(commits, existing_commit, receipt_sha)
+                mark_progress_uploaded(progress_path, existing_commit, receipt_sha)
                 print(f"Already uploaded: {args.repo}/{args.path}")
                 print("Local candidate queue cursor synchronized.")
                 print("Local status updated: receipt uploaded; ready for the next candidate batch.")
@@ -295,11 +322,16 @@ def main() -> int:
                     raise RuntimeError("Concurrent update conflicts with the receipt bundle; no force-push was attempted. Keep the local receipt and retry after inspecting the remote branch.")
             if not pushed:
                 raise RuntimeError("Could not push receipt after 3 fast-forward retries; local receipt was kept.")
-            commit = git("rev-parse", "HEAD", cwd=work).stdout.strip()
+            # A successful push response is not enough: read the branch back
+            # and compare the exact receipt, candidate, and manifest bytes.
+            commit = verify_remote_bundle(
+                work, args.branch, str(repo_path), raw, candidate_bytes, manifest_bytes
+            )
 
-        # Advance only after the complete receipt bundle has been accepted by GitHub.
-        save_queue_cursor(commits, commit)
-        mark_progress_uploaded(progress_path, commit)
+        # Advance only after GitHub read-back confirms the complete bundle.
+        receipt_sha = hashlib.sha256(raw).hexdigest()
+        save_queue_cursor(commits, commit, receipt_sha)
+        mark_progress_uploaded(progress_path, commit, receipt_sha)
 
         print(f"Upload successful: {args.repo}/{args.path}")
         print("Local status updated: receipt uploaded; ready for the next candidate batch.")
