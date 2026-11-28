@@ -110,7 +110,7 @@ class UploadProgressStateTests(unittest.TestCase):
                 "status": "completed", "done": 250, "total": 250,
                 "passed": 31, "failed": 219, "stage": "测速完成",
             }))
-            changed = upload_receipt.mark_progress_uploaded(progress, "a" * 40)
+            changed = upload_receipt.mark_progress_uploaded(progress, "a" * 40, "b" * 64)
             self.assertTrue(changed)
             data = json.loads(progress.read_text())
             self.assertEqual(data["status"], "uploaded")
@@ -118,6 +118,7 @@ class UploadProgressStateTests(unittest.TestCase):
             self.assertEqual(data["done"], 250)
             self.assertEqual(data["passed"], 31)
             self.assertEqual(data["receipt_commit"], "a" * 40)
+            self.assertEqual(data["receipt_sha256"], "b" * 64)
             self.assertEqual(data["stage"], "回执已成功上传至 GitHub")
 
 
