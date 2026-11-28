@@ -193,9 +193,9 @@ if not running and data.get("status") in ("running", "preparing", "paused"):
 
 # Local upload flags are only a cache. When a receipt was uploaded, reconcile
 # its SHA against the live pending file or durable processed record on GitHub.
-if os.path.isfile("receipt.json") and (
+if not running and os.path.isfile("receipt.json") and (
     data.get("upload_status") == "uploaded"
-    or data.get("status") in ("completed", "uploaded", "uploaded_unverified", "processed")
+    or data.get("status") in ("idle", "completed", "uploaded", "uploaded_unverified", "processed")
 ):
     try:
         remote = subprocess.run(
