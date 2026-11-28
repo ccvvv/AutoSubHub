@@ -70,12 +70,57 @@ def inspect_receipt(receipt_path: Path, repo: str, branch: str) -> dict:
                     "receipt_sha256": digest,
                     "candidate_commit": local.get("candidate_commit", ""),
                 }
+
+        # Migration for receipts consumed before the durable ledger was added:
+        # prove processing from the GitHub commit that removed latest.json and
+        # compare the exact parent-commit bytes with this local receipt.
+        api_url = (
+            f"https://api.github.com/repos/{repo}/commits"
+            f"?sha={branch}&path=receipts/latest.json&per_page=100"
+        )
+        history_response = session.get(api_url, timeout=20)
+        history_response.raise_for_status()
+        history = history_response.json()
+        if not isinstance(history, list):
+            raise ValueError("GitHub receipt history response is malformed")
+        for item in history:
+            if not isinstance(item, dict):
+                continue
+            message = item.get("commit", {}).get("message", "")
+            parents = item.get("parents", [])
+            if ("Consume successfully processed phone receipt" not in message
+                    or not isinstance(parents, list) or not parents):
+                continue
+            parent_sha = parents[0].get("sha") if isinstance(parents[0], dict) else None
+            if not isinstance(parent_sha, str):
+                continue
+            old_url = (
+                f"https://raw.githubusercontent.com/{repo}/{parent_sha}/receipts/latest.json"
+            )
+            old_response = session.get(old_url, timeout=20)
+            if old_response.status_code == 404:
+                continue
+            old_response.raise_for_status()
+            if hashlib.sha256(old_response.content).hexdigest() != digest:
+                continue
+            old_data = json.loads(old_response.content.decode("utf-8"))
+            if old_data.get("candidate_commit") != local.get("candidate_commit"):
+                raise ValueError("Legacy consumed receipt candidate commit mismatch")
+            return {
+                "status": "processed",
+                "verified": True,
+                "receipt_sha256": digest,
+                "candidate_commit": old_data.get("candidate_commit", ""),
+                "receipt_commit": parent_sha,
+                "legacy_history_verified": True,
+            }
+
         return {
             "status": "unverified",
             "verified": False,
             "receipt_sha256": digest,
             "candidate_commit": local.get("candidate_commit", ""),
-            "reason": "No matching pending receipt or durable processed record exists on GitHub",
+            "reason": "No matching pending receipt or processed record exists in GitHub history",
         }
 
 
