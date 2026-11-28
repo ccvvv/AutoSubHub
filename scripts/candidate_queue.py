@@ -155,6 +155,36 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
 
     remote_cursor = min(remote_cursors, key=history.index) if remote_cursors else ""
 
+    if not remote_cursor:
+        # One-time migration: before durable records existed, the cloud workflow
+        # deleted the receipt in a commit whose parent still contains the exact
+        # successfully processed receipt. Recover that cursor from remote Git history.
+        consumed = subprocess.run(
+            ["git", "log", "--grep=Consume successfully processed phone receipt",
+             "-1", "--format=%H", "FETCH_HEAD"],
+            check=True, capture_output=True, text=True, timeout=30,
+        ).stdout.strip()
+        if consumed:
+            parent = subprocess.run(
+                ["git", "rev-parse", f"{consumed}^"],
+                check=True, capture_output=True, text=True, timeout=10,
+            ).stdout.strip()
+            old_receipt = subprocess.run(
+                ["git", "show", f"{parent}:receipts/latest.json"],
+                check=True, capture_output=True, text=True, timeout=10,
+            ).stdout
+            try:
+                old_data = json.loads(old_receipt)
+            except (TypeError, ValueError) as exc:
+                raise RuntimeError("Legacy consumed receipt in remote Git history is invalid") from exc
+            legacy_commit = old_data.get("candidate_commit") if isinstance(old_data, dict) else None
+            if not isinstance(legacy_commit, str) or legacy_commit not in history:
+                raise RuntimeError(
+                    "Legacy remote receipt cursor is not present in published history; "
+                    "refusing to skip candidate batches."
+                )
+            remote_cursor = legacy_commit
+
     if remote_cursor:
         # The GitHub receipt/processing record is the only cursor authority.
         # Local state is a cache and must never skip batches on its own.
