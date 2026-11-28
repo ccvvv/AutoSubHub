@@ -193,7 +193,10 @@ if not running and data.get("status") in ("running", "preparing", "paused"):
 
 # Local upload flags are only a cache. When a receipt was uploaded, reconcile
 # its SHA against the live pending file or durable processed record on GitHub.
-if data.get("upload_status") == "uploaded" and os.path.isfile("receipt.json"):
+if os.path.isfile("receipt.json") and (
+    data.get("upload_status") == "uploaded"
+    or data.get("status") in ("completed", "uploaded", "uploaded_unverified", "processed")
+):
     try:
         remote = subprocess.run(
             ["python", "scripts/receipt_status.py", "--input", "receipt.json"],
@@ -209,7 +212,10 @@ if data.get("upload_status") == "uploaded" and os.path.isfile("receipt.json"):
             data["status"] = "uploaded"
             data["stage"] = "GitHub 已确认回执存在，等待云端处理"
         else:
-            data["status"] = "uploaded_unverified"
+            if data.get("upload_status") == "uploaded" or data.get("status") in ("uploaded", "uploaded_unverified", "processed"):
+                data["status"] = "uploaded_unverified"
+            # If a completed receipt was never locally marked uploaded, keep
+            # the upload action available while explicitly exposing uncertainty.
             data["stage"] = "GitHub 暂时无法确认回执状态；保留本地回执，不推进队列"
     except Exception as exc:
         data["status"] = "uploaded_unverified"
