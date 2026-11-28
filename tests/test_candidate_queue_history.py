@@ -215,6 +215,11 @@ class CandidateQueueHistoryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             state_path = Path(tmp) / "queue.json"
             state_path.write_text(json.dumps({"last_uploaded_candidate_commit": C}))
+            session = FakeSession(snapshots)
+            session.processed_data = {
+                "schema_version": 1, "status": "processed",
+                "receipt_sha256": "f" * 64, "candidate_commit": C,
+            }
             git_results = [
                 type("Result", (), {"stdout": "false"})(),
                 type("Result", (), {"stdout": ""})(),
@@ -224,7 +229,7 @@ class CandidateQueueHistoryTests(unittest.TestCase):
                 candidate, manifest, commits, tip = collect_pending_candidate_batches(
                     "https://github.com/ccvvv/AutoSubHub.git",
                     "ccvvv/AutoSubHub", "published-subscriptions",
-                    FakeSession(snapshots), state_path,
+                    session, state_path,
                 )
         self.assertEqual(commits, [B, A])
         self.assertEqual(tip, A)
@@ -243,11 +248,16 @@ class CandidateQueueHistoryTests(unittest.TestCase):
                 type("Result", (), {"stdout": ""})(),
                 type("Result", (), {"stdout": f"{A}" + chr(10) + f"{C}" + chr(10)})(),
             ]
+            session = FakeSession({A: (raw, manifest)})
+            session.processed_data = {
+                "schema_version": 1, "status": "processed",
+                "receipt_sha256": "f" * 64, "candidate_commit": C,
+            }
             with patch("scripts.candidate_queue.subprocess.run", side_effect=git_results):
                 candidate_result, manifest_result, commits, tip = collect_pending_candidate_batches(
                     "https://github.com/ccvvv/AutoSubHub.git",
                     "ccvvv/AutoSubHub", "published-subscriptions",
-                    FakeSession({A: (raw, manifest)}), state_path,
+                    session, state_path,
                 )
         self.assertEqual(commits, [A])
         self.assertEqual(tip, A)
