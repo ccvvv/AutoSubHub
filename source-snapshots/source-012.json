@@ -1,89 +1,66 @@
 {
-  "checked_at": "2026-11-28T10:28:51.935479+00:00",
-  "etag": "W/\"0d2a31ffccfee0ff6806914837c4e15e2c60e2756b724baf41f702b8b0d9fa35\"",
-  "fetched_at": "2026-11-28T08:27:59.504099+00:00",
+  "checked_at": "2026-11-28T14:13:49.816430+00:00",
+  "etag": "W/\"06943a6157af272ec552f468a402b1fbdd6b8d940e604e047c870cc35bc9c023\"",
+  "fetched_at": "2026-11-28T14:13:49.816430+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
-      "encryption": "mlkem768x25519plus.native.0rtt.7cEi3EYubZPwXl754zAXJkMQRhE95FMPVVhP8613QEA",
-      "name": "🇩🇪DE_1|1.1MB/s",
-      "network": "ws",
-      "port": 2052,
-      "server": "quirivoo.ir",
-      "tls": false,
-      "type": "vless",
-      "udp": true,
-      "uuid": "dc780059-8b89-42d1-94eb-1c1d1bbbdd2f",
-      "ws-opts": {
-        "headers": {
-          "Host": "quirivoo.ir"
-        },
-        "path": "/"
-      }
+      "name": "🇻🇳VN_1|1.0MB/s",
+      "password": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "port": 1665,
+      "server": "u2xak.mjanyt.com",
+      "skip-cert-verify": true,
+      "sni": "any.mjanyt.com",
+      "type": "anytls",
+      "udp": true
     },
     {
-      "alpn": [
-        "h3"
-      ],
-      "auth": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
-      "name": "🇩🇪DE_2|1.9MB/s",
-      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
-      "port": 13337,
-      "server": "uk-tube-01.stre4m.net",
+      "name": "🇰🇷KR_1|1.9MB/s",
+      "port": 1080,
+      "server": "59.11.209.162",
       "skip-cert-verify": true,
-      "sni": "mother-earth.fyi",
-      "type": "hysteria2"
+      "type": "socks5"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "🇺🇸US_1|4.1MB/s",
+      "name": "🇸🇬SG_1|4.9MB/s",
       "network": "ws",
-      "port": 16648,
+      "port": 16618,
       "server": "fctwi.xiaoyan.io",
-      "skip-cert-verify": true,
+      "skip-cert-verify": false,
       "tls": false,
       "type": "vmess",
+      "udp": true,
       "uuid": "967fbc94-fccd-46c2-9241-be92d4906186",
       "ws-opts": {
         "headers": {
           "Host": "86714acc4cc5924e812db1c117db832f.mobgslb.tbcache.com"
         },
         "path": "/"
-      }
+      },
+      "xudp": true
     },
     {
-      "name": "🇩🇪DE_3|2.6MB/s",
-      "port": 443,
-      "server": "172.64.69.89",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http",
-      "udp": true
-    },
-    {
-      "name": "🇰🇷KR_1|2.2MB/s",
-      "password": "",
-      "port": 1080,
-      "server": "59.11.209.162",
-      "skip-cert-verify": true,
-      "type": "socks5",
-      "username": ""
-    },
-    {
-      "down": "",
-      "fingerprint": "",
-      "name": "🇩🇪DE_4|1.5MB/s",
-      "obfs": "",
-      "obfs-password": "",
-      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
-      "port": 13337,
-      "server": "uk-tube-01.stre4m.net",
-      "skip-cert-verify": true,
-      "sni": "127.0.0.1",
-      "type": "hysteria2",
-      "up": ""
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇹🇼TW_1|4.6MB/s",
+      "network": "ws",
+      "port": 16616,
+      "server": "fx9sc.xiaoyan.io",
+      "skip-cert-verify": false,
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "ws-opts": {
+        "headers": {
+          "Host": "86714acc4cc5924e812db1c117db832f.mobgslb.tbcache.com"
+        },
+        "path": "/"
+      },
+      "xudp": true
     }
   ],
   "schema_version": 1,
