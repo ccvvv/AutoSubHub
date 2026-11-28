@@ -37,6 +37,18 @@ class FakeSession:
 
     def get(self, url, timeout):
         self.requested.append(url)
+        if url.endswith("/published-subscriptions/receipts/processed/latest.json"):
+            if getattr(self, "processed_data", None) is not None:
+                return FakeResponse(data=self.processed_data)
+            missing = FakeResponse(data={})
+            missing.status_code = 404
+            return missing
+        if "/published-subscriptions/receipts/processed/" in url:
+            if getattr(self, "processed_data", None) is not None:
+                return FakeResponse(data=self.processed_data)
+            missing = FakeResponse(data={})
+            missing.status_code = 404
+            return missing
         if url.endswith("/published-subscriptions/receipts/latest.json"):
             if self.receipt_data is not None:
                 return FakeResponse(data=self.receipt_data)
