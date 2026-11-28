@@ -3,17 +3,9 @@ name: Finalize phone-tested subscription
 on:
   push:
     branches: [published-subscriptions]
-    paths:
-      - "receipts/latest.json"
-      - "receipts/candidate.yaml"
-      - "receipts/manifest.json"
-      - ".github/workflows/finalize-phone-receipt.yml"
-      - "scripts/finalize_phone_receipt.py"
-      - "scripts/prune_candidate_pool.py"
-      - "scripts/build_incremental_candidates.py"
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
