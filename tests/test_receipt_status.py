@@ -80,11 +80,31 @@ class ReceiptStatusTests(unittest.TestCase):
 
     def test_missing_remote_receipt_is_unverified_not_processed(self):
         missing = Response(status=404)
+        history = Response(json.dumps([]).encode())
         with patch("scripts.receipt_status.requests.Session",
-                   return_value=Session({".json": missing})):
+                   return_value=Session({
+                       ".json": missing,
+                       "per_page=100": history,
+                   })):
             result = inspect_receipt(self.path, "ccvvv/AutoSubHub", "published-subscriptions")
         self.assertEqual(result["status"], "unverified")
         self.assertFalse(result["verified"])
+
+    def test_legacy_processed_receipt_is_verified_from_consumption_commit_history(self):
+        parent = "c" * 40
+        history = [{
+            "commit": {"message": "[skip ci] Consume successfully processed phone receipt"},
+            "parents": [{"sha": parent}],
+        }]
+        session = Session({
+            "per_page=100": Response(json.dumps(history).encode()),
+            f"/{parent}/receipts/latest.json": Response(self.raw),
+        })
+        with patch("scripts.receipt_status.requests.Session", return_value=session):
+            result = inspect_receipt(self.path, "ccvvv/AutoSubHub", "published-subscriptions")
+        self.assertEqual(result["status"], "processed")
+        self.assertTrue(result["verified"])
+        self.assertTrue(result["legacy_history_verified"])
 
     def test_network_failure_does_not_claim_success(self):
         class BrokenSession(Session):
