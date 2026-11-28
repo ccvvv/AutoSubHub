@@ -111,27 +111,55 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
             "refusing to skip candidate batches. Keep the state file and investigate."
         )
 
-    # Always reconcile local state with the remote receipt. If GitHub accepted
-    # an upload but Android stopped before saving its local cursor, the remote
-    # receipt is authoritative and prevents the already-tested batches replaying.
+    # Remote GitHub state is authoritative. Prefer the durable processed ledger,
+    # because receipts/latest.json is intentionally deleted after processing.
+    # Network/HTTP/JSON errors must fail closed; never silently trust a stale cursor.
     remote_cursor = ""
-    receipt_url = (
-        f"https://raw.githubusercontent.com/{repo}/published-subscriptions/receipts/latest.json"
-    )
-    try:
+    root = f"https://raw.githubusercontent.com/{repo}/{branch}/receipts"
+    processed_url = f"{root}/processed/latest.json"
+    processed_response = session.get(processed_url, timeout=20)
+    if processed_response.status_code == 200:
+        processed_data = processed_response.json()
+        if (not isinstance(processed_data, dict)
+                or processed_data.get("schema_version") != 1
+                or processed_data.get("status") != "processed"):
+            raise RuntimeError("Remote processed receipt ledger is malformed; refusing to advance queue")
+        receipt_sha = processed_data.get("receipt_sha256")
+        if not isinstance(receipt_sha, str) or len(receipt_sha) != 64:
+            raise RuntimeError("Remote processed receipt SHA is invalid; refusing to advance queue")
+        immutable_response = session.get(
+            f"{root}/processed/{receipt_sha}.json", timeout=20
+        )
+        immutable_response.raise_for_status()
+        immutable_data = immutable_response.json()
+        if immutable_data != processed_data:
+            raise RuntimeError("Remote latest/immutable processing records differ; refusing to advance queue")
+        previous_commit = processed_data.get("candidate_commit")
+        if not isinstance(previous_commit, str) or previous_commit not in history:
+            raise RuntimeError(
+                "Remote processed receipt cursor is not present in published history; "
+                "refusing to skip candidate batches."
+            )
+        remote_cursor = previous_commit
+    elif processed_response.status_code == 404:
+        # Backward compatibility: a receipt uploaded before the ledger feature
+        # may still be pending in the transient latest.json location.
+        receipt_url = f"{root}/latest.json"
         previous_receipt = session.get(receipt_url, timeout=20)
         if previous_receipt.status_code == 200:
             previous_data = previous_receipt.json()
-            previous_commit = previous_data.get("candidate_commit")
+            previous_commit = previous_data.get("candidate_commit") if isinstance(previous_data, dict) else None
             if isinstance(previous_commit, str) and previous_commit:
                 if previous_commit not in history:
                     raise RuntimeError(
-                        "Remote receipt cursor is not present in published history; "
+                        "Remote pending receipt cursor is not present in published history; "
                         "refusing to skip candidate batches."
                     )
                 remote_cursor = previous_commit
-    except (requests.RequestException, ValueError, json.JSONDecodeError):
-        pass
+        elif previous_receipt.status_code != 404:
+            previous_receipt.raise_for_status()
+    else:
+        processed_response.raise_for_status()
 
     cursors = [item for item in (local_cursor, remote_cursor) if item]
     if cursors:
