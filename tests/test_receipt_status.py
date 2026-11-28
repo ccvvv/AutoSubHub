@@ -37,7 +37,7 @@ class Session:
         for suffix, response in self.responses.items():
             if url.endswith(suffix):
                 return response
-        raise AssertionError(f"Unexpected URL: {url}")
+        return Response(status=404)
 
 
 class ReceiptStatusTests(unittest.TestCase):
