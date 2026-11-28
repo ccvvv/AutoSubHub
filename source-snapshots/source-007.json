@@ -1,13 +1,21 @@
 {
-  "checked_at": "2026-11-28T15:29:08.527499+00:00",
-  "etag": "W/\"a7d5d6495b6a9c33caa67b94a1dccf47466daaabb19c7e975fea5d4e85b8e712\"",
-  "fetched_at": "2026-11-28T08:09:23.658432+00:00",
+  "checked_at": "2026-11-28T21:08:21.277905+00:00",
+  "etag": "W/\"0418a6284c645a0b6e778d1b2a3a1457824f051c869e00ffe079d7ed358e49c9\"",
+  "fetched_at": "2026-11-28T21:08:21.277905+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
+      "name": "[256.2ms +/-0ms] http-172.64.69.89",
+      "port": 443,
+      "server": "172.64.69.89",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
       "client-fingerprint": "chrome",
-      "name": "🇺🇸 [233.9ms +/-1ms] vless-1835128666",
+      "name": "🇺🇸 [288.9ms +/-0ms] vless-1835128666",
       "network": "ws",
       "port": 443,
       "reality-opts": {
@@ -30,37 +38,7 @@
       }
     },
     {
-      "name": "[214.6ms +/-1ms] http-172.64.69.89",
-      "port": 443,
-      "server": "172.64.69.89",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "[206.2ms +/-2ms] 4Jadi-c3ba29d362",
-      "network": "ws",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "YS1T3hKkZSWZBej5I1O2s3QQ-jf5JOAY24EZbp9faX8",
-        "short-id": "60e39a7e",
-        "support-x25519mlkem768": true
-      },
-      "server": "172.235.53.103",
-      "servername": "itunes.apple.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "38ae2bc6-577c-4e0a-b49c-81c44a0b4383",
-      "ws-opts": {
-        "headers": {},
-        "path": "/ws"
-      }
-    },
-    {
-      "name": "[465.9ms +/-15ms] http-usgp1-cdn-route.couldf(…)",
+      "name": "[375.2ms +/-6ms] http-usgp1-cdn-route.couldfl(…)",
       "password": "exaxgqkKkd0TAMrCxeonWg==",
       "port": 443,
       "server": "usgp1-cdn-route.couldflare-cdn.com",
@@ -71,25 +49,7 @@
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [583.5ms +/-1ms] shadowsocks-1875023048",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.72",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [587.3ms +/-2ms] shadowsocks-1875023019",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.63",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [591.7ms +/-1ms] shadowsocks-1875023009",
+      "name": "🇮🇹 [556.8ms +/-3ms] shadowsocks-1875023009",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.27",
@@ -97,17 +57,32 @@
       "udp": true
     },
     {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [592.1ms +/-0ms] shadowsocks-1875022946",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.54",
-      "type": "ss",
-      "udp": true
+      "client-fingerprint": "chrome",
+      "name": "[337.7ms +/-0ms] 4FreeIran-484be4c6dd",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA",
+        "short-id": "ac184496",
+        "support-x25519mlkem768": true
+      },
+      "server": "172.235.32.253",
+      "servername": "itunes.apple.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "62fe4c8e-2620-478c-9c39-3d4e12848ff4",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [595.7ms +/-0ms] shadowsocks-1875022929",
+      "name": "🇮🇹 [542.8ms +/-5ms] shadowsocks-1875022929",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.90",
@@ -115,8 +90,205 @@
       "udp": true
     },
     {
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 [544.8ms +/-1ms] shadowsocks-1875023019",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.63",
+      "type": "ss",
+      "udp": true
+    },
+    {
       "client-fingerprint": "chrome",
-      "name": "[394.4ms +/-2ms] 🇯🇵25@exclavevpn",
+      "name": "[364.0ms +/-0ms] 4Kian-01db735cba",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "ZtWVf2gAix3etGziWVZ9apsWfWb5UOepCWQqVyIGxHI",
+        "short-id": "4d3f31a1",
+        "support-x25519mlkem768": true
+      },
+      "server": "172.233.139.98",
+      "servername": "itunes.apple.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "62b5a30a-89de-4da7-b1c0-08abfad0cd1d",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "[350.5ms +/-1ms] 4Nika-56f5e99d69",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "SJAHlQal4h4gy7BFInw13ute3ZM49kXMWCkJj3F4tW0",
+        "short-id": "357a37e1",
+        "support-x25519mlkem768": true
+      },
+      "server": "172.236.239.126",
+      "servername": "itunes.apple.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "6b4861de-7316-4a5a-bc45-0cbd8bf97eab",
+      "ws-opts": {
+        "headers": {},
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "[396.1ms +/-2ms] 4Sarina-7fed7cf63d",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "Md-qJgtcKVbuLuwCX8r-VZnfKq3z_3CtyPt3CRcqdQE",
+        "short-id": "270d474c",
+        "support-x25519mlkem768": true
+      },
+      "server": "172.235.49.52",
+      "servername": "itunes.apple.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "ff5fc681-8548-4621-87d1-6b123db48f64",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "name": "[586.6ms +/-2ms] http-149.36.50.1",
+      "port": 443,
+      "server": "149.36.50.1",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[605.7ms +/-1ms] http-212.102.63.31",
+      "port": 443,
+      "server": "212.102.63.31",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[601.1ms +/-1ms] http-34.249.214.108",
+      "port": 443,
+      "server": "34.249.214.108",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[573.7ms +/-4ms] http-84.17.47.149",
+      "port": 9002,
+      "server": "84.17.47.149",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[577.3ms +/-1ms] http-84.17.47.124",
+      "port": 9002,
+      "server": "84.17.47.124",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[610.1ms +/-1ms] http-18.200.158.139",
+      "port": 443,
+      "server": "18.200.158.139",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[573.4ms +/-5ms] http-84.17.47.123",
+      "port": 9002,
+      "server": "84.17.47.123",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[582.1ms +/-10ms] http-84.17.47.125",
+      "password": "null",
+      "port": 9002,
+      "server": "84.17.47.125",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http",
+      "username": "null"
+    },
+    {
+      "name": "[614.2ms +/-2ms] http-149.36.51.129",
+      "port": 443,
+      "server": "149.36.51.129",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[586.4ms +/-1ms] http-158.173.154.4",
+      "port": 9002,
+      "server": "158.173.154.4",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[587.6ms +/-14ms] http-84.17.47.147",
+      "password": "null",
+      "port": 9002,
+      "server": "84.17.47.147",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http",
+      "username": "null"
+    },
+    {
+      "name": "[604.1ms +/-0ms] http-158.173.154.5",
+      "port": 9002,
+      "server": "158.173.154.5",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[614.3ms +/-2ms] http-84.17.47.148",
+      "password": "null",
+      "port": 9002,
+      "server": "84.17.47.148",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http",
+      "username": "null"
+    },
+    {
+      "name": "[604.0ms +/-6ms] http-158.173.154.1",
+      "port": 9002,
+      "server": "158.173.154.1",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "[474.5ms +/-0ms] 🇯🇵25@exclavevpn",
       "network": "ws",
       "port": 443,
       "reality-opts": {
@@ -139,223 +311,7 @@
       }
     },
     {
-      "name": "[625.3ms +/-1ms] http-18.200.158.139",
-      "port": 443,
-      "server": "18.200.158.139",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[634.0ms +/-0ms] http-34.249.214.108",
-      "port": 443,
-      "server": "34.249.214.108",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[651.6ms +/-0ms] http-84.17.47.123",
-      "port": 9002,
-      "server": "84.17.47.123",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[654.5ms +/-1ms] http-84.17.47.148",
-      "password": "null",
-      "port": 9002,
-      "server": "84.17.47.148",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http",
-      "username": "null"
-    },
-    {
-      "name": "[647.7ms +/-6ms] http-84.17.47.124",
-      "port": 9002,
-      "server": "84.17.47.124",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "[416.4ms +/-2ms] 4Jadi-0ba43d49b4",
-      "network": "ws",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "ujYDprigWFLxcj4BtitDNa-hoPjIbpSzrnEcqp3cgjk",
-        "short-id": "c8559ca1",
-        "support-x25519mlkem768": true
-      },
-      "server": "172.104.86.181",
-      "servername": "itunes.apple.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "010431f3-04f6-4404-a801-b93bf2e3c2b2",
-      "ws-opts": {
-        "headers": {
-          "Host": "itunes.apple.com"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "name": "[656.2ms +/-6ms] http-84.17.47.149",
-      "port": 9002,
-      "server": "84.17.47.149",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[660.9ms +/-9ms] http-84.17.47.147",
-      "password": "null",
-      "port": 9002,
-      "server": "84.17.47.147",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http",
-      "username": "null"
-    },
-    {
-      "name": "[684.7ms +/-13ms] http-149.36.50.1",
-      "port": 443,
-      "server": "149.36.50.1",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[708.3ms +/-1ms] http-185.183.105.130",
-      "port": 443,
-      "server": "185.183.105.130",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[671.4ms +/-3ms] http-212.102.63.31",
-      "port": 443,
-      "server": "212.102.63.31",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[723.7ms +/-2ms] http-152.233.16.174",
-      "port": 9443,
-      "server": "152.233.16.174",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[742.5ms +/-3ms] http-84.17.47.125",
-      "password": "null",
-      "port": 9002,
-      "server": "84.17.47.125",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http",
-      "username": "null"
-    },
-    {
-      "name": "[752.1ms +/-2ms] http-158.173.154.4",
-      "port": 9002,
-      "server": "158.173.154.4",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[769.5ms +/-3ms] http-158.173.154.5",
-      "port": 9002,
-      "server": "158.173.154.5",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "[436.7ms +/-1ms] 4Kian-1c5ea13c57",
-      "network": "ws",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "UPeN2wAl3WQKsj-IchFF-81OnbhP1FQJ0EtcBFQn0Ak",
-        "short-id": "6093f81a",
-        "support-x25519mlkem768": true
-      },
-      "server": "172.237.14.142",
-      "servername": "itunes.apple.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "323aa578-bddb-47ed-bdb6-5650ade5825c",
-      "ws-opts": {
-        "headers": {
-          "Host": "itunes.apple.com"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "name": "[814.4ms +/-4ms] http-149.36.51.129",
-      "port": 443,
-      "server": "149.36.51.129",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[791.2ms +/-3ms] http-87.98.174.157",
-      "port": 6103,
-      "server": "87.98.174.157",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[818.7ms +/-1ms] http-158.173.154.1",
-      "port": 9002,
-      "server": "158.173.154.1",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "name": "[809.4ms +/-4ms] http-193.176.84.24",
-      "port": 9002,
-      "server": "193.176.84.24",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "http"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "🇭🇰 [454.0ms +/-3ms] @ConfigV2RayNG",
-      "port": 11106,
-      "reality-opts": {
-        "public-key": "-13uTSuqk44pCU0x6yvldaskzyRIlO2ihmDvM0FsBns",
-        "short-id": "da12e31124830d42",
-        "support-x25519mlkem768": true
-      },
-      "server": "116.213.43.43",
-      "servername": "www.apple.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2e7bd251-52be-4ffa-b79e-108e1fe07185"
-    },
-    {
-      "name": "[850.9ms +/-12ms] http-146.70.123.98",
+      "name": "[724.0ms +/-1ms] http-146.70.123.98",
       "port": 443,
       "server": "146.70.123.98",
       "skip-cert-verify": true,
@@ -363,22 +319,39 @@
       "type": "http"
     },
     {
+      "name": "🇺🇸 [510.9ms +/-2ms] 🇺🇸",
+      "password": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
+      "port": 443,
+      "server": "135.126.21.107",
+      "skip-cert-verify": true,
+      "sni": "de2-balance.rezproffx.ru",
+      "type": "hysteria2"
+    },
+    {
+      "name": "[793.2ms +/-2ms] http-152.233.16.174",
+      "port": 9443,
+      "server": "152.233.16.174",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
       "client-fingerprint": "chrome",
-      "name": "[394.3ms +/-1ms] 4Jadi-c149fcb54d",
+      "name": "[493.6ms +/-0ms] 4Nika-2461405981",
       "network": "ws",
       "port": 443,
       "reality-opts": {
-        "public-key": "1nrvR1CH9bMLgc_6gpj4JL1TFfkSLoIlXhRAB-CjeTo",
-        "short-id": "59a39fe8",
+        "public-key": "dllB1KTn7oiEqa6OlmZl-j2kF5GN9bAQeoBinYV2cUQ",
+        "short-id": "da26e5a2",
         "support-x25519mlkem768": true
       },
-      "server": "45.32.31.89",
+      "server": "172.237.14.205",
       "servername": "itunes.apple.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "37c2e62d-4ca3-4cff-88ad-02af03727775",
+      "uuid": "4796e022-f377-4a97-bc03-fbf525d7913c",
       "ws-opts": {
         "headers": {
           "Host": "itunes.apple.com"
@@ -387,26 +360,16 @@
       }
     },
     {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [580.1ms +/-0ms] 🇮🇹",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.99",
-      "type": "ss",
-      "udp": true
+      "name": "[818.7ms +/-4ms] http-87.98.174.157",
+      "port": 6103,
+      "server": "87.98.174.157",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [582.2ms +/-1ms] ⚜️𝗝𝗼𝗶𝗻",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.18",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [581.9ms +/-3ms] 🇮🇹",
+      "name": "🇮🇹 [561.1ms +/-0ms] @sora1co",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.36",
@@ -415,7 +378,7 @@
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [586.9ms +/-25ms] 🇮🇹",
+      "name": "🇮🇹 [561.8ms +/-2ms] ᴛᴇʟᴇɢʀᴀᴍ",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.81",
@@ -424,7 +387,16 @@
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇮🇹 [582.5ms +/-0ms] 🇮🇹",
+      "name": "🇮🇹 [543.7ms +/-1ms] ⚜️𝗝𝗼𝗶𝗻",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.18",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 [563.6ms +/-0ms] @Shh_Proxy-New¹⁰",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.45",
@@ -432,138 +404,271 @@
       "udp": true
     },
     {
-      "cipher": "2022-blake3-chacha20-poly1305",
-      "name": "🇬🇧 [499.2ms +/-3ms] 13587@proxy_online_net",
-      "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=",
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 [549.9ms +/-60ms] @VPsave",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.99",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "[892.0ms +/-35ms] http-193.176.84.24",
+      "port": 9002,
+      "server": "193.176.84.24",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "[681.1ms +/-1ms] 4Jadi-ea9c300f1e",
+      "network": "ws",
       "port": 443,
-      "server": "18.135.5.220",
+      "reality-opts": {
+        "public-key": "plfXwkb-ewI6iibJBTRmPnf8eqPId1BfdArMIm3_mB4",
+        "short-id": "2f6f6f87",
+        "support-x25519mlkem768": true
+      },
+      "server": "139.180.221.53",
+      "servername": "itunes.apple.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "2b30d0df-6ebe-4aed-9bad-b7c554e35e1d",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "grpc-opts": {
+        "grpc-service-name": "7acacc2cc9d3"
+      },
+      "name": "[604.6ms +/-5ms] 13631@proxy_online_net",
+      "network": "grpc",
+      "port": 25812,
+      "reality-opts": {
+        "public-key": "3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU",
+        "short-id": "8643513c64b7f35e",
+        "support-x25519mlkem768": true
+      },
+      "server": "103.200.28.8",
+      "servername": "cz2.jetstoreapp.ru",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "893fdb90-b1a1-4235-8f0d-56aac1cfde9e"
+    },
+    {
+      "cipher": "2022-blake3-chacha20-poly1305",
+      "name": "🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "port": 443,
+      "server": "47.254.143.169",
       "type": "ss",
       "udp": true
     },
     {
       "client-fingerprint": "chrome",
-      "name": "[575.9ms +/-1ms] 🔷97@oneclickvpnkeys",
-      "port": 119,
-      "server": "172.236.145.200",
-      "servername": "whatsapp.net",
+      "flow": "xtls-rprx-vision",
+      "name": "[685.1ms +/-0ms] @VPsave",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "G_fY9pA9N6QmXPUMVPjnxzAqvpyvVRqbPZwOaC7iin0",
+        "short-id": "aace430d",
+        "support-x25519mlkem768": true
+      },
+      "server": "5.181.156.92",
+      "servername": "it.nvidia.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "e084837e-c738-4ce5-b691-cf4637356cd6"
+      "uuid": "9f97497b-d882-4187-b33f-16d2b3e3789c"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "grpc-opts": {
+        "grpc-service-name": "livestreamcontent"
+      },
+      "name": "[706.6ms +/-1ms] @ConfigV2RayNG",
+      "network": "grpc",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "PVlnR_I9tZ8hKhOHW6ySpSofhsaShcBQ_JV2-0TePVA",
+        "short-id": "b8abb26d3cfadcfb",
+        "support-x25519mlkem768": true
+      },
+      "server": "195.58.46.231",
+      "servername": "node43.lmdscdn.ru",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bbb945a6-7d16-4099-b802-d3a7ccebd3ca"
     },
     {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
-      "name": "[698.8ms +/-1ms] @filembad",
-      "port": 443,
+      "name": "[757.5ms +/-9ms] ᴛᴇʟᴇɢʀᴀᴍ",
+      "port": 8443,
       "reality-opts": {
-        "public-key": "4hAezOnHPiz2LUH0NBpS7KmGVd7-AyOODfHWwyQ50kM",
-        "short-id": "fdea6c48da968d75",
+        "public-key": "G_fY9pA9N6QmXPUMVPjnxzAqvpyvVRqbPZwOaC7iin0",
+        "short-id": "aace430d",
         "support-x25519mlkem768": true
       },
-      "server": "2.29.62.181",
-      "servername": "api.steampowered.com",
+      "server": "135.126.12.14",
+      "servername": "it.nvidia.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "b63bc3fe-8852-4ead-8d25-8d8d5bae79ae"
+      "uuid": "9f97497b-d882-4187-b33f-16d2b3e3789c"
     },
     {
-      "name": "[633.6ms +/-2ms] 4Mohsen-1e4a02a9ea",
+      "client-fingerprint": "chrome",
+      "name": "[806.5ms +/-0ms] 🇳🇱",
       "network": "ws",
-      "password": "70756c73-0000-4000-8000-650000000000",
       "port": 443,
-      "server": "199.181.197.99",
+      "server": "5.23.53.44",
+      "servername": "baza221.wba-pn.ru",
       "skip-cert-verify": true,
-      "sni": "parsa-panel-u48we.wotic15356.workers.dev",
-      "type": "trojan",
+      "tls": true,
+      "type": "vless",
       "udp": true,
+      "uuid": "62713f49-9138-410b-b249-7a53c843c5d2",
       "ws-opts": {
-        "headers": {
-          "Host": "parsa-panel-u48we.wotic15356.workers.dev"
-        },
-        "path": "/pulse"
+        "headers": {},
+        "path": "/"
       }
     },
     {
+      "cipher": "2022-blake3-chacha20-poly1305",
+      "name": "🇩🇪 [782.1ms +/-11ms] 13644@proxy_online_net",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "port": 443,
+      "server": "18.193.102.118",
+      "type": "ss",
+      "udp": true
+    },
+    {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
-      "name": "[666.6ms +/-53ms] @meliproxyy",
-      "port": 443,
+      "name": "[768.2ms +/-5ms] 4Jadi-3b36d47d8c",
+      "port": 6789,
       "reality-opts": {
-        "public-key": "K5KIrQJZH83V1G9MUOYlNy24_4Ntg8U_ngt5p7_EMFc",
-        "short-id": "29b55f87",
+        "public-key": "45XSrBkQt7S1y2XaD51M3dmF4MjBfIrg5vF-56EeeEw",
         "support-x25519mlkem768": true
       },
-      "server": "95.216.182.174",
-      "servername": "www.cloudflare.com",
+      "server": "217.60.14.70",
+      "servername": "orvexe.app",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "dc8e0f03-beda-4101-84b4-1b6c84f6dbec"
+      "uuid": "4748fc40-2026-4d6a-a64d-5dba4f7f6ef8"
     },
     {
       "client-fingerprint": "chrome",
-      "name": "[983.6ms +/-31ms] @NOFILTERING2",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "4YuPm6_B_Aa9Um70LtKFnVfA_F8uiwwmXChE_pyXjX8",
-        "short-id": "ec77cd113fc57140",
-        "support-x25519mlkem768": true
-      },
-      "server": "109.176.202.177",
-      "servername": "delivery.mp.microsoft.com",
+      "name": "🇻🇳 [828.9ms +/-3ms] 🇻🇳",
+      "network": "ws",
+      "port": 8444,
+      "server": "221.133.21.135",
+      "servername": "www.bing.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "b92fa8ab-5a4b-4202-8e2d-af8e8b332193"
-    },
-    {
-      "name": "[1320.9ms +/-4ms] 4Nika-3de3c60dfb",
-      "network": "ws",
-      "password": "963A4918-A630-29DA-A873-093CDF8AD784",
-      "port": 443,
-      "server": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
-      "skip-cert-verify": true,
-      "sni": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
-      "type": "trojan",
-      "udp": true,
+      "uuid": "2144e802-a64f-4261-af53-41309fee1d99",
       "ws-opts": {
         "headers": {
-          "Host": "dry-snowflake-b29f.vpnetwork3567.workers.dev"
+          "Host": "221.133.21.135"
+        },
+        "path": "/tk"
+      }
+    },
+    {
+      "name": "[854.0ms +/-1ms] 🇩🇪233156",
+      "port": 443,
+      "server": "89.167.80.209",
+      "servername": "edge-test-01.arrowinout.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "87bd811a-09d0-4eb8-a391-2d3b739ab4c3"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "grpc-opts": {
+        "grpc-service-name": "99f2107b03f8"
+      },
+      "name": "🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa",
+      "network": "grpc",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk",
+        "short-id": "bd8f712209a9c283",
+        "support-x25519mlkem768": true
+      },
+      "server": "162.35.101.177",
+      "servername": "0592efg.us8.h1clayd.click",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
+    },
+    {
+      "cipher": "2022-blake3-chacha20-poly1305",
+      "name": "[884.1ms +/-9ms] 4Mohsen-54ee754315",
+      "password": "8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=",
+      "port": 443,
+      "server": "47.254.171.1",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "[1906.6ms +/-7ms] @meliproxyy",
+      "port": 8443,
+      "server": "196.198.111.166",
+      "servername": "usr-6b09ce88-api-v3.alcors.net",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f121ffc8-f6dc-4728-a871-a05e3f9cf8c5"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "[1451.2ms +/-1ms] 🇫🇷",
+      "network": "ws",
+      "port": 443,
+      "server": "108.158.198.2",
+      "servername": "dkfsoyk9ju2as.cloudfront.net",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7a42d986-f0b8-46e7-82cf-9516e168a613",
+      "ws-opts": {
+        "headers": {
+          "Host": "dkfsoyk9ju2as.cloudfront.net"
         },
         "path": "/"
       }
     },
     {
-      "name": "[613.9ms +/-199ms] 🇭🇰 香港 | HKG 3",
-      "password": "0324fbc29561",
-      "port": 443,
-      "server": "5641sdds.df6h451rh.xin",
-      "skip-cert-verify": true,
-      "sni": "images.ctfassets.net",
-      "type": "anytls"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "[1246.1ms +/-148ms] @GozargahAzad|🇷🇺",
-      "port": 443,
-      "server": "85.8.201.186",
-      "servername": "cdn.mornismp.ru",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "7aa77858-f235-000c-9434-7ab060848b17"
-    },
-    {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "[766.3ms +/-857ms] 4FreeIran-a225e25265",
+      "name": "🇭🇰 [587.5ms +/-587ms] 🇭🇰",
       "password": "abc62f00-95a8-4c2e-a85d-36a2cdc977da",
       "port": 28014,
       "server": "143.20.71.68",
@@ -571,13 +676,82 @@
       "udp": true
     },
     {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "[1541.4ms +/-54ms] 🇩🇪232872 | ⚡️Telegram = t.(…)",
-      "password": "xlipBmmLMbSvuDMhHlG7BAv9hgBi_ttx",
-      "port": 8443,
-      "server": "es-ss.pasar2.avqu.ir",
+      "name": "[1061.5ms +/-3ms] 4Sarina-4bbc6dc2be",
+      "network": "ws",
+      "port": 2052,
+      "server": "172.64.150.43",
+      "type": "vless",
+      "udp": true,
+      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
+      "ws-opts": {
+        "headers": {
+          "Host": "eu02.123450908.xyz"
+        },
+        "path": "/rain1226"
+      }
+    },
+    {
+      "name": "[1618.6ms +/-1ms] 4Mohsen-8a8fcb2b99",
+      "network": "ws",
+      "port": 2052,
+      "server": "104.26.0.1",
+      "type": "vless",
+      "udp": true,
+      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
+      "ws-opts": {
+        "headers": {
+          "Host": "eu02.123450908.xyz"
+        },
+        "path": "/rain1226"
+      }
+    },
+    {
+      "name": "[1625.8ms +/-8ms] 4Jadi-d1a32a8177",
+      "network": "ws",
+      "port": 2052,
+      "server": "104.18.0.181",
+      "type": "vless",
+      "udp": true,
+      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
+      "ws-opts": {
+        "headers": {
+          "Host": "eu02.123450908.xyz"
+        },
+        "path": "/rain1226"
+      }
+    },
+    {
+      "cipher": "2022-blake3-chacha20-poly1305",
+      "name": "[964.0ms +/-3ms] 🇬🇧233377 | ⚡️Telegram = t.me(…)",
+      "password": "Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=",
+      "port": 443,
+      "server": "18.170.98.232",
       "type": "ss",
       "udp": true
+    },
+    {
+      "name": "[1433.2ms +/-45ms] 4Jadi-4417f257ed",
+      "network": "ws",
+      "port": 2052,
+      "server": "104.21.63.142",
+      "type": "vless",
+      "udp": true,
+      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
+      "ws-opts": {
+        "headers": {
+          "Host": "eu02.123450908.xyz"
+        },
+        "path": "/rain1226"
+      }
+    },
+    {
+      "name": "[1195.6ms +/-23ms] 🇺🇸 美国 | USA 2",
+      "password": "e747a3a6-1759-4211-a759-75e0ef2ea52b",
+      "port": 443,
+      "server": "signal.lovehk.xyz",
+      "skip-cert-verify": true,
+      "sni": "signal.lovehk.xyz",
+      "type": "anytls"
     }
   ],
   "schema_version": 1,

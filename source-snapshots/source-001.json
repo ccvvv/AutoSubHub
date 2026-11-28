@@ -1,81 +1,75 @@
 {
-  "checked_at": "2026-11-28T15:29:08.492990+00:00",
-  "etag": "W/\"61b25886fdfddc5cc2dda873439c0f97b0cdde758d7df8c8c6b80ef7c7375c40\"",
-  "fetched_at": "2026-11-28T14:13:49.964408+00:00",
+  "checked_at": "2026-11-28T21:08:21.532802+00:00",
+  "etag": "W/\"0f3dd8a9942ccfa6117b0532288fa81dd1e67a9cdd9132a32333761912382490\"",
+  "fetched_at": "2026-11-28T21:08:21.532802+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 001 | 🇦🇹 Austria， Vienna (Liesing) | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "ancient-haze-d203.vpnetwork3567.workers.dev",
-      "servername": "ancient-haze-d203.vpnetwork3567.workers.dev",
+      "client-fingerprint": "qq",
+      "grpc-opts": {
+        "grpc-service-name": "grpc-tunnel"
+      },
+      "name": "Igareck Node 001 | 🇦🇹 Austria， Vienna | [BL]",
+      "network": "grpc",
+      "port": 9831,
+      "reality-opts": {
+        "public-key": "bnRIb3Er1i-K6NGGByCO9UbGfOvu43ZoiK7ulPd1SzU",
+        "short-id": "aa"
+      },
+      "server": "168.113.252.102",
+      "servername": "dl.google.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "963A4918-A630-29DA-A873-093CDF8AD784",
-      "ws-opts": {
-        "headers": {
-          "Host": "ancient-haze-d203.vpnetwork3567.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "Igareck Node 002 | 🇧🇬 Bulgaria， Sofia | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "still-bar-5702.vpnetwork3567.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "963A4918-A630-29DA-A873-093CDF8AD784",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 003 | 🇧🇬 Bulgaria， Sofia | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "still-bar-5702.vpnetwork3567.workers.dev",
-      "servername": "still-bar-5702.vpnetwork3567.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "963A4918-A630-29DA-A873-093CDF8AD784",
-      "ws-opts": {
-        "headers": {
-          "Host": "still-bar-5702.vpnetwork3567.workers.dev"
-        },
-        "path": "/"
-      }
+      "uuid": "e460e7b2-a146-4468-87ed-52510b2caae6"
     },
     {
       "client-fingerprint": "firefox",
-      "grpc-opts": {
-        "grpc-service-name": "7acacc2cc9d3"
-      },
-      "name": "Igareck Node 004 | 🇨🇿 Czechia， Prague | [BL]",
-      "network": "grpc",
-      "port": 25812,
-      "reality-opts": {
-        "public-key": "3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU",
-        "short-id": "8643513c64b7f35e"
-      },
-      "server": "103.200.28.8",
-      "servername": "cz2.jetstoreapp.ru",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 002 | 🇦🇹 Austria， Vienna (Floridsdorf) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "50.7.184.28",
+      "servername": "hb.sdvgamma.top",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "893fdb90-b1a1-4235-8f0d-56aac1cfde9e"
+      "uuid": "a7810e85-0ce5-41b8-9868-c9435618b85e"
+    },
+    {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 003 | 🇦🇹 Austria， Vienna (Floridsdorf) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "50.7.184.28",
+      "servername": "hb.sdvgamma.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a7810e85-0ce5-41b8-9868-c9435618b85e"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 004 | 🇨🇦 Canada， Toronto | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "chatgpt.com",
+      "servername": "sinavm2.soft10.ir",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "55b3fd10-3658-40a2-8951-ec90932d1d30",
+      "ws-opts": {
+        "headers": {
+          "Host": "sinavm2.soft10.ir"
+        },
+        "path": "/SiNAVM-SiNAVM-SiNAVM-SiNAVM"
+      }
     },
     {
       "client-fingerprint": "firefox",
@@ -85,10 +79,10 @@
       "port": 443,
       "reality-opts": {
         "public-key": "lqtZwWjlEE8Sx1ayGSlEZETEAC33mxHWbf-Py8mgrEc",
-        "short-id": "7c8023f1b5a367b8"
+        "short-id": "b4146cf5c1af7f90"
       },
-      "server": "164.5.224.214",
-      "servername": "ee-b1.prosetupvideo.shop",
+      "server": "ee.prosetupvideo.shop",
+      "servername": "ee.prosetupvideo.shop",
       "tls": true,
       "type": "vless",
       "udp": true,
@@ -112,6 +106,7 @@
       "uuid": "f8d52ece-fad4-478d-875d-df6eed3befa7"
     },
     {
+      "client-fingerprint": "edge",
       "flow": "xtls-rprx-vision",
       "name": "Igareck Node 007 | 🇫🇮 Finland， Helsinki | [BL]",
       "network": "tcp",
@@ -135,6 +130,27 @@
       "name": "Igareck Node 008 | 🇫🇷 France | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
+      "server": "108.158.198.2",
+      "servername": "dkfsoyk9ju2as.cloudfront.net",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7a42d986-f0b8-46e7-82cf-9516e168a613",
+      "ws-opts": {
+        "headers": {
+          "Host": "dkfsoyk9ju2as.cloudfront.net"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 009 | 🇫🇷 France | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
       "server": "108.159.247.2",
       "servername": "d1aedflfr97jes.cloudfront.net",
       "tls": true,
@@ -153,7 +169,7 @@
         "http/1.1"
       ],
       "client-fingerprint": "firefox",
-      "name": "Igareck Node 009 | 🇫🇷 France | 🌐 | [BL]",
+      "name": "Igareck Node 010 | 🇫🇷 France | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "108.159.247.2",
@@ -167,24 +183,6 @@
           "Host": "d1aedflfr97jes.cloudfront.net"
         },
         "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 010 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "104.21.33.176",
-      "servername": "cdn.memetic.ir",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cbfdab46-e183-4cc3-bab9-df954c8c601e",
-      "ws-opts": {
-        "headers": {
-          "Host": "cdn.memetic.ir"
-        },
-        "path": "/vless-ws"
       }
     },
     {
@@ -224,8 +222,346 @@
       }
     },
     {
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 013 | 🇩🇪 Germany， Frankfurt am Main (Innenstadt I) | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.97.6",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 014 | 🇩🇪 Germany， Frankfurt am Main (Innenstadt I) | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.97.6",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 015 | 🇩🇪 Germany， Frankfurt am Main (Innenstadt I) | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.97.6",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "client-fingerprint": "safari",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 016 | 🇯🇵 Japan， Inzai (Otsuka) | [BL]",
+      "network": "tcp",
+      "port": 23169,
+      "server": "djj.zjlo.top",
+      "servername": "djj.zjlo.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "3eb053cb-d6f8-4b31-8180-222e1cc6f8ff"
+    },
+    {
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 013 | 🇳🇱 The Netherlands， Amsterdam | 🌐 | [BL]",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 017 | 🇯🇵 Japan， Inzai (Otsuka) | [BL]",
+      "network": "tcp",
+      "port": 23169,
+      "server": "djj.zjlo.top",
+      "servername": "djj.zjlo.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7318caa1-93d1-4a9d-c481-504599902700"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 018 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "name": "Igareck Node 019 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "name": "Igareck Node 020 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 021 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "client-fingerprint": "safari",
+      "name": "Igareck Node 022 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "name": "Igareck Node 023 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 024 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "servername": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 025 | 🇯🇵 Japan， Koto-ku (Toyosu) | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "kuruish.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581"
+    },
+    {
+      "client-fingerprint": "qq",
+      "grpc-opts": {
+        "grpc-service-name": "grpc-tunnel"
+      },
+      "name": "Igareck Node 026 | 🇵🇱 Poland， Warsaw | [BL]",
+      "network": "grpc",
+      "port": 9892,
+      "reality-opts": {
+        "public-key": "bnRIb3Er1i-K6NGGByCO9UbGfOvu43ZoiK7ulPd1SzU",
+        "short-id": "aabb"
+      },
+      "server": "45.132.178.222",
+      "servername": "dl.google.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e460e7b2-a146-4468-87ed-52510b2caae6"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 027 | 🇸🇬 Singapore， Singapore | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "141.193.213.20",
+      "servername": "sg16.gigaray.store",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "131e581e-42c2-474d-a22f-91d19f5b4652",
+      "ws-opts": {
+        "headers": {
+          "Host": "sg16.gigaray.store"
+        },
+        "path": "/gigaray"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 028 | 🇸🇬 Singapore， Singapore (Outram) | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "141.193.213.20",
+      "servername": "matrix.learnpodedu.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "4d8d9640-7cc7-4c55-ba54-6ce0d1709541",
+      "ws-opts": {
+        "headers": {
+          "Host": "matrix.learnpodedu.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 029 | 🇸🇬 Singapore， Singapore (Outram) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "104.17.70.206",
+      "servername": "highspeed.sahanwickramasinghe.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "1acec266-04ee-4769-b96b-402358531dcb",
+      "ws-opts": {
+        "headers": {
+          "Host": "highspeed.sahanwickramasinghe.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 030 | 🇸🇬 Singapore， Singapore (Outram) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "141.193.213.21",
+      "servername": "matrix.learnpodedu.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "4d8d9640-7cc7-4c55-ba54-6ce0d1709541",
+      "ws-opts": {
+        "headers": {
+          "Host": "matrix.learnpodedu.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 031 | 🇸🇬 Singapore， Singapore (Outram) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "news.zoom.us",
+      "servername": "matrix.learnpodedu.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "4d8d9640-7cc7-4c55-ba54-6ce0d1709541",
+      "ws-opts": {
+        "headers": {
+          "Host": "matrix.learnpodedu.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 032 | 🇸🇬 Singapore， Singapore (Outram) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "news.zoom.us",
+      "servername": "matrix.learnpodedu.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "4d8d9640-7cc7-4c55-ba54-6ce0d1709541",
+      "ws-opts": {
+        "headers": {
+          "Host": "matrix.learnpodedu.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 033 | 🇸🇬 Singapore， Singapore (Somapah) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "141.193.213.20",
+      "servername": "speed.dulacloud.store",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7967bf59-57e3-4cde-9898-527b0fe60022",
+      "ws-opts": {
+        "headers": {
+          "Host": "speed.dulacloud.store"
+        },
+        "path": "/dula"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 034 | 🇳🇱 The Netherlands， Amsterdam | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "xinnusvpn.duckdns.org",
+      "servername": "xinnusvpn.duckdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "c90395e6-2140-47ad-a54d-9b166729d3ef",
+      "ws-opts": {
+        "headers": {
+          "Host": "xinnusvpn.duckdns.org"
+        },
+        "path": "/wsnl"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 035 | 🇳🇱 The Netherlands， Amsterdam | 🌐 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "141.193.213.21",
@@ -243,7 +579,7 @@
     },
     {
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 014 | 🇳🇱 The Netherlands， Amsterdam | 🌐 | [BL]",
+      "name": "Igareck Node 036 | 🇳🇱 The Netherlands， Amsterdam | 🌐 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "ev.zoom.us",
@@ -260,7 +596,59 @@
       }
     },
     {
-      "name": "Igareck Node 015 | 🇺🇸 United States | 🌐 | [BL]",
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 037 | 🇳🇱 The Netherlands， Halfweg | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "server": "50.7.210.83",
+      "servername": "nl-ded1-2.gamma-kvn.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a7810e85-0ce5-41b8-9868-c9435618b85e"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 038 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "8.47.69.0",
+      "servername": "institutes-creativity-cards-affairs.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53580685-9d8b-42ca-9b84-c93765d9b952",
+      "ws-opts": {
+        "headers": {
+          "Host": "institutes-creativity-cards-affairs.trycloudflare.com"
+        },
+        "path": "/vl-53580685"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 039 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.877774.xyz",
+      "servername": "institutes-creativity-cards-affairs.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53580685-9d8b-42ca-9b84-c93765d9b952",
+      "ws-opts": {
+        "headers": {
+          "Host": "institutes-creativity-cards-affairs.trycloudflare.com"
+        },
+        "path": "/vl-53580685"
+      }
+    },
+    {
+      "name": "Igareck Node 040 | 🇺🇸 United States | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "cf.cnno.de",
@@ -277,90 +665,67 @@
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 016 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 041 | 🇺🇸 United States， Columbus | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.18.20.69",
-      "servername": "freeceshi6.frii.site",
+      "server": "cf.090227.xyz",
+      "servername": "tiffany-capability-very-apartments.trycloudflare.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "uuid": "419032d7-2247-49c9-85c8-cc454b7c11d6",
       "ws-opts": {
         "headers": {
-          "Host": "freeceshi6.frii.site"
+          "Host": "tiffany-capability-very-apartments.trycloudflare.com"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "/vl-419032d7"
+      }
+    },
+    {
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 042 | 🇺🇸 United States， Newark (Central Business District) | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "eEFdwr8aYs2rk6zKvJH1rZgA7ovy42WSH-iFa9K6cTU",
+        "short-id": "c8b4a5719bd797b8"
+      },
+      "server": "ggssstreaming.ru",
+      "servername": "ggssstreaming.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9a9f167d-b461-466f-be50-f0ffd598a6f8",
+      "xhttp-opts": {
+        "host": "ggssstreaming.ru",
+        "mode": "auto",
+        "path": "/9079121e08fa/0882e6d3"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 043 | 🇺🇸 United States， Newark (Central Business District) | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "eEFdwr8aYs2rk6zKvJH1rZgA7ovy42WSH-iFa9K6cTU",
+        "short-id": "c8b4a5719bd797b8"
+      },
+      "server": "ggssstreaming.ru",
+      "servername": "ggssstreaming.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9a9f167d-b461-466f-be50-f0ffd598a6f8",
+      "xhttp-opts": {
+        "path": "/9079121e08fa/0882e6d3"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 017 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.18.21.69",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 018 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.20.5.134",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 019 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.20.6.134",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 020 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 044 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.24.196.20",
@@ -373,14 +738,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 021 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 045 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.24.197.20",
@@ -393,14 +758,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 022 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 046 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.26.12.31",
@@ -420,7 +785,7 @@
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 023 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 047 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.26.12.54",
@@ -440,87 +805,7 @@
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 024 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.26.13.31",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 025 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.26.13.54",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 026 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.66.177",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 027 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.68.157",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 028 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 048 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.67.75.172",
@@ -533,14 +818,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 029 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "name": "Igareck Node 049 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.96.6",
@@ -553,161 +838,12 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 030 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.99.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 031 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.4",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 032 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.86",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 033 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.20.0.89",
-      "servername": "farsnewsir.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
-      "ws-opts": {
-        "headers": {
-          "Host": "farsnewsir.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 034 | 🌐 Anycast-IP | 🇨🇦 🇫🇮 🇯🇵 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "172.66.47.74",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net"
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "client-fingerprint": "ios",
-      "name": "Igareck Node 035 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM—MARAMBASHI—MARAMBASHI—MARAMBASHI—MARAMBASHI?ed=512"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 036 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
-      }
-    },
-    {
-      "name": "Igareck Node 037 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 038 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 050 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "172.64.154.113",
@@ -724,8 +860,8 @@
       }
     },
     {
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 039 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 051 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "172.64.154.113",
@@ -738,50 +874,15 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip"
-      }
-    },
-    {
-      "name": "Igareck Node 040 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 041 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/"
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
       }
     },
     {
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 042 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 052 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 | [BL]",
       "network": "ws",
       "port": 8443,
-      "server": "leviko-us6278.shopingggg.ir",
+      "server": "172.64.154.113",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -791,17 +892,17 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/"
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed#Telegram---SAFEWEBSBOT"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 043 | 🌐 Anycast-IP | 🇨🇦 🇯🇵 🇸🇪 | [BL]",
+      "name": "Igareck Node 053 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.18.37.228",
+      "server": "104.18.32.47",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -815,11 +916,13 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 044 | 🌐 Anycast-IP | 🇨🇦 🇯🇵 🇸🇪 🇺🇸 | [BL]",
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 054 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
+      "port": 443,
+      "server": "104.18.41.190",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -829,11 +932,11 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
-      "name": "Igareck Node 045 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "name": "Igareck Node 055 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "172.64.154.113",
@@ -850,26 +953,8 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 046 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
-      }
-    },
-    {
       "client-fingerprint": "qq",
-      "name": "Igareck Node 047 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "name": "Igareck Node 056 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "172.64.154.113",
@@ -882,18 +967,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "edge",
-      "name": "Igareck Node 048 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "name": "Igareck Node 057 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
+      "port": 8443,
+      "server": "172.64.154.113",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -903,56 +984,15 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome?ed#Telegram---mehrosaboran"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 049 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 058 | 🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip?ed"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 050 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "client-fingerprint": "edge",
-      "name": "Igareck Node 051 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
+      "port": 8443,
+      "server": "172.64.154.113",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -966,8 +1006,7 @@
       }
     },
     {
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 052 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "name": "Igareck Node 059 | 🌐 Anycast-IP | 🇨🇦 🇯🇵 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -980,34 +1019,18 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
-      }
-    },
-    {
-      "name": "Igareck Node 053 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 054 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 060 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "188.114.98.0",
+      "server": "162.159.254.201",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -1021,10 +1044,13 @@
       }
     },
     {
-      "name": "Igareck Node 055 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 061 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "leviko-us4350.shopingggg.ir",
+      "server": "172.64.150.28",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -1034,17 +1060,15 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 056 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 062 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
       "network": "ws",
-      "port": 443,
-      "server": "leviko-us4350.shopingggg.ir",
+      "port": 8443,
+      "server": "172.64.154.113",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -1054,14 +1078,157 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip"
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 057 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 063 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 064 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 065 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "safari",
+      "name": "Igareck Node 066 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 067 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 068 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 069 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 070 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.16.148.244",
@@ -1081,7 +1248,7 @@
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 058 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 071 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.16.149.244",
@@ -1098,227 +1265,13 @@
       }
     },
     {
-      "name": "Igareck Node 059 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "162.159.254.201",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
-      }
-    },
-    {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 060 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 072 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "162.159.254.201",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 061 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "162.159.254.201",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 062 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 063 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 064 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "Igareck Node 065 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
-      }
-    },
-    {
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 066 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---Safewebsbot"
-      }
-    },
-    {
-      "client-fingerprint": "qq",
-      "name": "Igareck Node 067 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
-      }
-    },
-    {
-      "name": "Igareck Node 068 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome?ed#Telegram---mehrosaboran"
-      }
-    },
-    {
-      "name": "Igareck Node 069 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "client-fingerprint": "edge",
-      "name": "Igareck Node 070 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip"
-      }
-    },
-    {
-      "name": "Igareck Node 071 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
+      "server": "104.18.33.45",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -1332,10 +1285,11 @@
       }
     },
     {
-      "name": "Igareck Node 072 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 073 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
+      "port": 443,
+      "server": "162.159.254.201",
       "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
@@ -1345,12 +1299,69 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
       }
     },
     {
-      "client-fingerprint": "android",
-      "name": "Igareck Node 073 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 074 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "162.159.254.201",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 075 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "162.159.254.201",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 076 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.64.150.28",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 077 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 8443,
       "server": "172.64.154.113",
@@ -1367,10 +1378,166 @@
       }
     },
     {
+      "name": "Igareck Node 078 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net"
+      }
+    },
+    {
+      "name": "Igareck Node 079 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
+      }
+    },
+    {
+      "name": "Igareck Node 080 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 081 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "name": "Igareck Node 082 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "name": "Igareck Node 083 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome?ed#Telegram---@bored_vpn"
+      }
+    },
+    {
+      "name": "Igareck Node 084 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 085 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 086 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM—MARAMBASHI—MARAMBASHI—MARAMBASHI—MARAMBASHI?ed=512"
+      }
+    },
+    {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 074 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 087 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.64.154.211",
@@ -1390,271 +1557,7 @@
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 075 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.155.209",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
       "client-fingerprint": "edge",
-      "name": "Igareck Node 076 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 077 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 078 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 079 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 080 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "edge",
-      "name": "Igareck Node 081 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 082 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 083 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 084 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 085 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "edge",
-      "name": "Igareck Node 086 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "name": "Igareck Node 087 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
-      }
-    },
-    {
       "name": "Igareck Node 088 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1668,10 +1571,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "ios",
       "name": "Igareck Node 089 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1689,7 +1596,10 @@
       }
     },
     {
-      "client-fingerprint": "firefox",
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "safari",
       "name": "Igareck Node 090 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1707,6 +1617,10 @@
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
       "name": "Igareck Node 091 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1720,10 +1634,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
+        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "firefox",
       "name": "Igareck Node 092 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1737,13 +1655,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome"
+        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
+      "client-fingerprint": "firefox",
       "name": "Igareck Node 093 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1757,11 +1676,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
-      "client-fingerprint": "chrome",
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "ios",
       "name": "Igareck Node 094 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1775,7 +1697,7 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
@@ -1795,13 +1717,10 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048"
+        "path": "/proxyip?ed"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
       "name": "Igareck Node 096 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
@@ -1815,14 +1734,99 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/proxyip"
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
       "name": "Igareck Node 097 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
+      }
+    },
+    {
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 098 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 099 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 100 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "name": "Igareck Node 101 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
+      }
+    },
+    {
+      "name": "Igareck Node 102 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -1839,10 +1843,7 @@
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 098 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 103 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -1859,282 +1860,10 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 099 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "leviko-us4350.shopingggg.ir",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip"
-      }
-    },
-    {
       "alpn": [
         "http/1.1"
       ],
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 100 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "leviko-us4350.shopingggg.ir",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip"
-      }
-    },
-    {
-      "name": "Igareck Node 101 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "www.shopify.com",
-      "servername": "v2-eh2.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
-      "ws-opts": {
-        "headers": {
-          "Host": "v2-eh2.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 102 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "alpn": [
-        "h2"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 103 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "mode": "auto",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "alpn": [
-        "h2"
-      ],
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 104 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "mode": "auto",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 105 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "mode": "auto",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "client-fingerprint": "ios",
-      "name": "Igareck Node 106 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "mode": "auto",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 107 | 🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "xhttp",
-      "port": 443,
-      "server": "109.172.87.68",
-      "servername": "rusamicro67.richhoodfoc.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
-      "xhttp-opts": {
-        "host": "rusamicro67.richhoodfoc.com",
-        "mode": "auto",
-        "path": "/api/v2/telemetry/c3a474d77a"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "safari",
-      "name": "Igareck Node 108 | 🌐 Anycast-IP | 🇩🇪 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "web-app-nr6wpa.app-tp57xz.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "50414e45-4c5f-5a45-5553-52108a2d5224",
-      "ws-opts": {
-        "headers": {
-          "Host": "web-app-nr6wpa.app-tp57xz.workers.dev"
-        },
-        "path": "/api/ws"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 109 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
-      }
-    },
-    {
-      "name": "Igareck Node 110 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 111 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 112 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.net?ed#Telegram---SAFEWEBSBOT"
-      }
-    },
-    {
-      "name": "Igareck Node 113 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.64.154.113",
-      "servername": "freeceshi6.frii.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
-      "ws-opts": {
-        "headers": {
-          "Host": "freeceshi6.frii.site"
-        },
-        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome?ed#Telegram---@bored_vpn"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "Igareck Node 114 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 104 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -2147,14 +1876,14 @@
         "headers": {
           "Host": "freeceshi6.frii.site"
         },
-        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI"
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
       }
     },
     {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 115 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 105 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -2174,7 +1903,27 @@
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 116 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 106 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM---MARAMBASHI---MARAMBASHI---MARAMBASHI---MARAMBASHI"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 107 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -2194,8 +1943,88 @@
       "alpn": [
         "http/1.1"
       ],
+      "name": "Igareck Node 108 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2048"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 109 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 110 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.net"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 111 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip=ProxyIP.JP.CMLiussss.netfp=chrome"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 117 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "name": "Igareck Node 112 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -2212,50 +2041,298 @@
       }
     },
     {
-      "client-fingerprint": "firefox",
-      "name": "Igareck Node 118 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
-      "network": "xhttp",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 113 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
       "port": 443,
-      "reality-opts": {
-        "public-key": "eEFdwr8aYs2rk6zKvJH1rZgA7ovy42WSH-iFa9K6cTU",
-        "short-id": "c8b4a5719bd797b8"
-      },
-      "server": "ggssstreaming.ru",
-      "servername": "ggssstreaming.ru",
+      "server": "leviko-us4350.shopingggg.ir",
+      "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "9a9f167d-b461-466f-be50-f0ffd598a6f8",
-      "xhttp-opts": {
-        "host": "ggssstreaming.ru",
-        "mode": "auto",
-        "path": "/9079121e08fa/0882e6d3"
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 119 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
-      "network": "xhttp",
+      "name": "Igareck Node 114 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
       "port": 443,
-      "reality-opts": {
-        "public-key": "eEFdwr8aYs2rk6zKvJH1rZgA7ovy42WSH-iFa9K6cTU",
-        "short-id": "c8b4a5719bd797b8"
-      },
-      "server": "ggssstreaming.ru",
-      "servername": "ggssstreaming.ru",
+      "server": "leviko-us4350.shopingggg.ir",
+      "servername": "freeceshi6.frii.site",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "9a9f167d-b461-466f-be50-f0ffd598a6f8",
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 115 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "leviko-us4350.shopingggg.ir",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 116 | 🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "leviko-us4350.shopingggg.ir",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 117 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
       "xhttp-opts": {
-        "host": "ggssstreaming.ru",
+        "host": "crm.dpdns.org",
         "mode": "auto",
-        "path": "/9079121e08fa/0882e6d3"
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 118 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 119 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
       }
     },
     {
       "client-fingerprint": "unsafe",
-      "name": "Igareck Node 120 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
+      "name": "Igareck Node 120 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "name": "Igareck Node 121 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 122 | 🌐 Anycast-IP | 🇩🇪 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310",
+      "xhttp-opts": {
+        "host": "crm.dpdns.org",
+        "mode": "auto",
+        "path": "/api/v1/stream"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 123 | 🌐 Anycast-IP | 🇬🇧 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 8443,
+      "server": "172.64.154.113",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=512"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "name": "Igareck Node 124 | 🌐 Anycast-IP | 🇬🇧 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.64.154.211",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "safari",
+      "name": "Igareck Node 125 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/proxyip?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 126 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
+      }
+    },
+    {
+      "name": "Igareck Node 127 | 🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "freeceshi6.frii.site",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53bbdad4-2f4e-45db-8df4-fa491a6a7227",
+      "ws-opts": {
+        "headers": {
+          "Host": "freeceshi6.frii.site"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      }
+    },
+    {
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 128 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
       "network": "xhttp",
       "port": 443,
       "server": "188.114.98.0",
@@ -2272,7 +2349,27 @@
       "alpn": [
         "h2"
       ],
-      "name": "Igareck Node 121 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 129 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "fortuna.masynbazar.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a5b1d16b-719b-4bd6-9d7b-fe6d84607da9",
+      "xhttp-opts": {
+        "host": "fortuna.masynbazar.ru",
+        "mode": "packet-up",
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "h2"
+      ],
+      "name": "Igareck Node 130 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
       "network": "xhttp",
       "port": 443,
       "server": "188.114.98.0",
@@ -2286,8 +2383,44 @@
       }
     },
     {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "unsafe",
+      "name": "Igareck Node 131 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "fortuna.masynbazar.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a5b1d16b-719b-4bd6-9d7b-fe6d84607da9",
+      "xhttp-opts": {
+        "host": "fortuna.masynbazar.ru"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 132 | 🌐 Anycast-IP | 🇺🇸 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "x.m-90.xyz",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "eee8ae65-bc48-438f-a606-a96f10bfb3b8",
+      "ws-opts": {
+        "headers": {
+          "Host": "x.m-90.xyz"
+        },
+        "path": "t.me/TEAMNETGRATISCOL"
+      }
+    },
+    {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 122 | 🇧🇪 Belgium， Zaventem | [BL]",
+      "name": "Igareck Node 133 | 🇧🇪 Belgium， Zaventem | [BL]",
       "password": "c40d60d1c847e63098058c7524680f349c9042f932d8e79c",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
@@ -2305,41 +2438,7 @@
     },
     {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 123 | 🇧🇪 Belgium， Zaventem | [BL]",
-      "password": "c40d60d1c847e63098058c7524680f349c9042f932d8e79c",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "belgium.astroapps.io",
-        "mode": "websocket",
-        "obfs": "websocket",
-        "obfs-host": "belgium.astroapps.io",
-        "path": "/7a0f74508333399db96164d7",
-        "tls": true
-      },
-      "port": 443,
-      "server": "belgium.astroapps.io",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 124 | 🇧🇪 Belgium， Zaventem | [BL]",
-      "password": "c40d60d1c847e63098058c7524680f349c9042f932d8e79c",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "belgium.astroapps.io",
-        "mode": "websocket",
-        "path": "/7a0f74508333399db96164d7",
-        "tls": true
-      },
-      "port": 443,
-      "server": "belgium.astroapps.io",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 125 | 🇧🇬 Bulgaria， Sofia | [BL]",
+      "name": "Igareck Node 134 | 🇧🇬 Bulgaria， Sofia | [BL]",
       "password": "5acf789dd7c2bf40a670a342800eff57003c2b164c3c8f53",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
@@ -2357,23 +2456,7 @@
     },
     {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 126 | 🇧🇬 Bulgaria， Sofia | [BL]",
-      "password": "5acf789dd7c2bf40a670a342800eff57003c2b164c3c8f53",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "bulgaria.astroapps.io",
-        "mode": "websocket",
-        "path": "/6318c86175d20088b16c98a7",
-        "tls": true
-      },
-      "port": 443,
-      "server": "bulgaria.astroapps.io",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 127 | 🇩🇰 Denmark， Copenhagen | [BL]",
+      "name": "Igareck Node 135 | 🇩🇰 Denmark， Copenhagen | [BL]",
       "password": "c917b96e084ea67a0f21031f1284f9ee9e1d837321ce6362",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
@@ -2391,41 +2474,41 @@
     },
     {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 128 | 🇩🇰 Denmark， Copenhagen | [BL]",
+      "name": "Igareck Node 136 | 🇩🇰 Denmark， Copenhagen | [BL]",
       "password": "c917b96e084ea67a0f21031f1284f9ee9e1d837321ce6362",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
         "host": "denmark.astroapps.io",
+        "mode": "websocket",
+        "path": "/ad37249091fe1c6ac69e8c23",
+        "tls": true
+      },
+      "port": 443,
+      "server": "denmark.astroapps.io",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "Igareck Node 137 | 🇭🇰 Hong Kong， Hong Kong | [BL]",
+      "password": "f8256fdf607a8015a02b46df1563c2f35ebaff0d56f2923a",
+      "plugin": "v2ray-plugin",
+      "plugin-opts": {
+        "host": "hongkong.astroapps.io",
         "mode": "websocket",
         "obfs": "websocket",
-        "obfs-host": "denmark.astroapps.io",
-        "path": "/ad37249091fe1c6ac69e8c23",
+        "obfs-host": "hongkong.astroapps.io",
+        "path": "/ba91191d41f96668df6fe14b",
         "tls": true
       },
       "port": 443,
-      "server": "denmark.astroapps.io",
+      "server": "hongkong.astroapps.io",
       "type": "ss",
       "udp": true
     },
     {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 129 | 🇩🇰 Denmark， Copenhagen | [BL]",
-      "password": "c917b96e084ea67a0f21031f1284f9ee9e1d837321ce6362",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "denmark.astroapps.io",
-        "mode": "websocket",
-        "path": "/ad37249091fe1c6ac69e8c23",
-        "tls": true
-      },
-      "port": 443,
-      "server": "denmark.astroapps.io",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 130 | 🇮🇹 Italy， Milan | [BL]",
+      "name": "Igareck Node 138 | 🇮🇹 Italy， Milan | [BL]",
       "password": "034b5d9404b79a2df62fcb77a49cf748306765448d8b5e93",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
@@ -2443,7 +2526,7 @@
     },
     {
       "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 131 | 🇮🇹 Italy， Milan | [BL]",
+      "name": "Igareck Node 139 | 🇮🇹 Italy， Milan | [BL]",
       "password": "034b5d9404b79a2df62fcb77a49cf748306765448d8b5e93",
       "plugin": "v2ray-plugin",
       "plugin-opts": {
@@ -2458,122 +2541,48 @@
       "udp": true
     },
     {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "Igareck Node 132 | 🇮🇹 Italy， Milan | [BL]",
-      "password": "034b5d9404b79a2df62fcb77a49cf748306765448d8b5e93",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "italy.astroapps.io",
-        "mode": "websocket",
-        "obfs": "websocket",
-        "obfs-host": "italy.astroapps.io",
-        "path": "/b5cba947dfef6a5494b25d76",
-        "tls": true
-      },
-      "port": 443,
-      "server": "italy.astroapps.io",
-      "type": "ss",
-      "udp": true
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 140",
+      "port": 10086,
+      "server": "195.133.135.238",
+      "type": "vmess",
+      "udp": true,
+      "uuid": "b831381d-6324-4d53-ad4f-8cda48b30811"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 133",
+      "name": "Igareck Node 141",
+      "port": 10086,
+      "server": "195.133.135.238",
+      "type": "vmess",
+      "udp": true,
+      "uuid": "b831381d-6324-4d53-ad4f-8cda48b30811"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 142 | 🇭🇰 Hong Kong， Hong Kong | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.66.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
+      "server": "47.86.90.31",
+      "servername": "bywxdhirqkjj8xaz.v.3dns.vip",
       "tls": true,
       "type": "vmess",
       "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "uuid": "234a8041-2b4d-44a3-a8d8-523cbfd58dc4",
       "ws-opts": {
         "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
+          "Host": "bywxdhirqkjj8xaz.v.3dns.vip"
         },
-        "path": "/ws"
+        "path": "/ws-vmess"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 134 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 135 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alpn": [
-        "null"
-      ],
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 136 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 137 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.203.67",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 138 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 143 | 🇺🇸 United States， Chicago | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.21.7.133",
@@ -2590,20 +2599,77 @@
       }
     },
     {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 144 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.27.0.1",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 145 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.17.136.198",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
       "alpn": [
         "http/1.1"
       ],
-      "name": "Igareck Node 139 | 🇧🇪 Belgium， Zaventem | [BL]",
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 146 | 🇲🇩 Moldova， Chisinau | [BL]",
       "network": "ws",
       "password": "963A4918-A630-29DA-A873-093CDF8AD784",
       "port": 443,
-      "server": "muddy-frost-4e2d.vpnetwork3567.workers.dev",
-      "sni": "muddy-frost-4e2d.vpnetwork3567.workers.dev",
+      "server": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
+      "sni": "dry-snowflake-b29f.vpnetwork3567.workers.dev",
       "type": "trojan",
       "udp": true,
       "ws-opts": {
         "headers": {
-          "Host": "muddy-frost-4e2d.vpnetwork3567.workers.dev"
+          "Host": "dry-snowflake-b29f.vpnetwork3567.workers.dev"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 147 | 🇺🇦 Ukraine， Vinnytsia | [BL]",
+      "network": "ws",
+      "password": "963A4918-A630-29DA-A873-093CDF8AD784",
+      "port": 443,
+      "server": "bitter-math-4364.vpnetwork3567.workers.dev",
+      "type": "trojan",
+      "udp": true,
+      "ws-opts": {
+        "headers": {
+          "Host": "bitter-math-4364.vpnetwork3567.workers.dev"
         },
         "path": "/"
       }
