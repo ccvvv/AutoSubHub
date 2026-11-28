@@ -58,6 +58,8 @@ jobs:
           git -C published show "${RECEIPT_REF}:receipts/candidate.yaml" > incoming/subscription.yaml
           git -C published show "${RECEIPT_REF}:receipts/manifest.json" > incoming/manifest.json
           sha256sum incoming/receipt.json | cut -d' ' -f1 > incoming/receipt.sha256
+          RECEIPT_COMMIT="$(git -C published rev-list -n1 "${RECEIPT_REF}" -- receipts/latest.json)"
+          echo "receipt_commit=${RECEIPT_COMMIT}" >> "${GITHUB_OUTPUT}"
           echo "has_receipt=true" >> "${GITHUB_OUTPUT}"
 
       - name: Validate receipt and build final
@@ -110,6 +112,8 @@ jobs:
 
       - name: Consume only the receipt that was actually processed
         if: steps.receipt.outputs.has_receipt == 'true'
+        env:
+          RECEIPT_COMMIT: ${{ steps.receipt.outputs.receipt_commit }}
         run: |
           set -euo pipefail
           cd published
@@ -141,7 +145,31 @@ jobs:
             exit 0
           fi
           git rm -- "${files[@]}"
-          git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json
+          # Durable content-addressed receipt record; latest.json is transient.
+          receipt_sha="$(cat ../incoming/receipt.sha256)"
+          mkdir -p receipts/processed
+          python - "$receipt_sha" "$RECEIPT_COMMIT" ../incoming/receipt.json "receipts/processed/${receipt_sha}.json" <<'PYCODE'
+import json, sys
+from datetime import datetime, timezone
+receipt_sha, receipt_commit, receipt_path, output_path = sys.argv[1:]
+with open(receipt_path, encoding="utf-8") as f:
+    receipt = json.load(f)
+record = {
+    "schema_version": 1,
+    "status": "processed",
+    "receipt_sha256": receipt_sha,
+    "receipt_commit": receipt_commit,
+    "candidate_commit": receipt["candidate_commit"],
+    "candidate_commits": receipt["candidate_commits"],
+    "processed_at": datetime.now(timezone.utc).isoformat(),
+}
+encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+with open(output_path, "w", encoding="utf-8") as f:
+    f.write(encoded)
+with open("receipts/processed/latest.json", "w", encoding="utf-8") as f:
+    f.write(encoded)
+PYCODE
+          git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json receipts/processed
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "[skip ci] Consume successfully processed phone receipt"
