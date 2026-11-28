@@ -286,6 +286,40 @@ class CandidateQueueHistoryTests(unittest.TestCase):
                         session, state_path,
                     )
 
+    def test_legacy_consumed_receipt_recovers_cursor_from_remote_git_history(self):
+        candidate = {"proxies": [
+            {"name": "new-node", "type": "ss", "server": "new.example", "port": 443}
+        ]}
+        raw = yaml.safe_dump(candidate, allow_unicode=True, sort_keys=False).encode()
+        proxy = candidate["proxies"][0]
+        manifest = {
+            "candidate_sha256": hashlib.sha256(raw).hexdigest(),
+            "nodes": [{"name": proxy["name"], "node_id": node_fingerprint(proxy),
+                       "fingerprint": node_fingerprint(proxy)}],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "queue.json"
+            state_path.write_text(json.dumps({"last_uploaded_candidate_commit": C}))
+            consumed_sha = "d" * 40
+            parent_sha = "e" * 40
+            git_results = [
+                type("Result", (), {"stdout": "false"})(),
+                type("Result", (), {"stdout": ""})(),
+                type("Result", (), {"stdout": f"{A}" + chr(10) + f"{B}" + chr(10) + f"{C}" + chr(10)})(),
+                type("Result", (), {"stdout": consumed_sha})(),
+                type("Result", (), {"stdout": parent_sha})(),
+                type("Result", (), {"stdout": json.dumps({"candidate_commit": B})})(),
+            ]
+            with patch("scripts.candidate_queue.subprocess.run", side_effect=git_results):
+                result, result_manifest, commits, tip = collect_pending_candidate_batches(
+                    "https://github.com/ccvvv/AutoSubHub.git",
+                    "ccvvv/AutoSubHub", "published-subscriptions",
+                    FakeSession({A: (raw, manifest)}), state_path,
+                )
+        self.assertEqual(commits, [A])
+        self.assertEqual(tip, A)
+        self.assertEqual(len(result["proxies"]), 1)
+
     def test_remote_status_network_failure_does_not_fall_back_to_local_cursor(self):
         class OfflineSession(FakeSession):
             def get(self, url, timeout):
