@@ -105,12 +105,6 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
     except (OSError, ValueError, TypeError):
         local_cursor = ""
 
-    if local_cursor and local_cursor not in history:
-        raise RuntimeError(
-            "Saved phone queue cursor is not present in published history; "
-            "refusing to skip candidate batches. Keep the state file and investigate."
-        )
-
     # Remote GitHub state is authoritative. Prefer the durable processed ledger,
     # because receipts/latest.json is intentionally deleted after processing.
     # Network/HTTP/JSON errors must fail closed; never silently trust a stale cursor.
@@ -161,13 +155,13 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
     else:
         processed_response.raise_for_status()
 
-    cursors = [item for item in (local_cursor, remote_cursor) if item]
-    if cursors:
-        # Git history is newest-first: the smaller index is the more advanced cursor.
-        cursor = min(cursors, key=history.index)
-        pending = history[:history.index(cursor)]
+    if remote_cursor:
+        # The GitHub receipt/processing record is the only cursor authority.
+        # Local state is a cache and must never skip batches on its own.
+        pending = history[:history.index(remote_cursor)]
     else:
-        # No earlier phone receipt exists: backfill a bounded recent window.
+        # No verifiable remote receipt exists. Ignore any stale local cursor and
+        # backfill a bounded window rather than risk silently skipping batches.
         pending = history[:max(1, bootstrap_limit)]
     if not pending:
         raise RuntimeError("No new candidate batches since the last successful receipt upload")
