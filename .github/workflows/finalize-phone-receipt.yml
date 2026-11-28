@@ -149,26 +149,26 @@ jobs:
           receipt_sha="$(cat ../incoming/receipt.sha256)"
           mkdir -p receipts/processed
           python - "$receipt_sha" "$RECEIPT_COMMIT" ../incoming/receipt.json "receipts/processed/${receipt_sha}.json" <<'PYCODE'
-import json, sys
-from datetime import datetime, timezone
-receipt_sha, receipt_commit, receipt_path, output_path = sys.argv[1:]
-with open(receipt_path, encoding="utf-8") as f:
-    receipt = json.load(f)
-record = {
-    "schema_version": 1,
-    "status": "processed",
-    "receipt_sha256": receipt_sha,
-    "receipt_commit": receipt_commit,
-    "candidate_commit": receipt["candidate_commit"],
-    "candidate_commits": receipt["candidate_commits"],
-    "processed_at": datetime.now(timezone.utc).isoformat(),
-}
-encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
-with open(output_path, "w", encoding="utf-8") as f:
-    f.write(encoded)
-with open("receipts/processed/latest.json", "w", encoding="utf-8") as f:
-    f.write(encoded)
-PYCODE
+          import json, sys
+          from datetime import datetime, timezone
+          receipt_sha, receipt_commit, receipt_path, output_path = sys.argv[1:]
+          with open(receipt_path, encoding="utf-8") as f:
+              receipt = json.load(f)
+          record = {
+              "schema_version": 1,
+              "status": "processed",
+              "receipt_sha256": receipt_sha,
+              "receipt_commit": receipt_commit,
+              "candidate_commit": receipt["candidate_commit"],
+              "candidate_commits": receipt["candidate_commits"],
+              "processed_at": datetime.now(timezone.utc).isoformat(),
+          }
+          encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+          with open(output_path, "w", encoding="utf-8") as f:
+              f.write(encoded)
+          with open("receipts/processed/latest.json", "w", encoding="utf-8") as f:
+              f.write(encoded)
+          PYCODE
           git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json receipts/processed
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
