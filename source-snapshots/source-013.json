@@ -1,14 +1,14 @@
 {
-  "checked_at": "2026-11-28T14:14:44.041334+00:00",
-  "etag": "W/\"03b709fdf89dc6d1147f7c84e002c72c0d0331fd76d633530059abe3c45de639\"",
-  "fetched_at": "2026-11-28T10:28:53.482610+00:00",
+  "checked_at": "2026-11-28T14:25:18.378521+00:00",
+  "etag": "W/\"e09434034f014dd670fdb75da54bebb195b01e935c99c2c20a0d9b56a280d189\"",
+  "fetched_at": "2026-11-28T14:25:18.378521+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
-      "name": "🇨🇳 CN_60",
-      "password": "b179b8a4-9a98-44a0-a1f1-65b8e8cb20a9",
-      "port": 20123,
+      "name": "🇨🇳 CN_53",
+      "password": "40a8a71b-91d3-4b63-9907-5e12ad2259c1",
+      "port": 20101,
       "server": "sclass-01.catcat321.com",
       "skip-cert-verify": true,
       "sni": "hk.catxstar.com",
@@ -16,17 +16,14 @@
       "udp": true
     },
     {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
+      "auth": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
       "name": "🇩🇪 德国 | DEU",
-      "network": "tcp",
-      "port": 8443,
-      "server": "196.198.111.166",
-      "servername": "usr-6b09ce88-api-v3.alcors.net",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f121ffc8-f6dc-4728-a871-a05e3f9cf8c5"
+      "password": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
+      "port": 443,
+      "server": "135.126.21.107",
+      "skip-cert-verify": true,
+      "sni": "de2-balance.rezproffx.ru",
+      "type": "hysteria2"
     },
     {
       "alpn": [
@@ -51,69 +48,11 @@
     },
     {
       "alpn": [
+        "h2",
         "http/1.1"
       ],
       "client-fingerprint": "firefox",
       "name": "🇩🇪 德国 | DEU 3",
-      "network": "ws",
-      "port": 443,
-      "server": "bookend.filnex.baby",
-      "servername": "ferncrest.gerqix.online",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1",
-      "ws-opts": {
-        "headers": {
-          "Host": "bookend.filnex.baby"
-        },
-        "path": "/api/de1/stream"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇩🇪 德国 | DEU 4",
-      "network": "tcp",
-      "port": 16893,
-      "reality-opts": {
-        "public-key": "dpmXAfLC6-Sf6cPjkQKGx_NliRQRFZ_oUiiPA5ALW0I",
-        "short-id": "849711f2b99d1176"
-      },
-      "server": "91.107.185.86",
-      "servername": "play.google.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "80256d6f-7cd3-4a3a-8df6-2981e52551dc"
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "🇩🇪 德国 | DEU 5",
-      "network": "xhttp",
-      "port": 443,
-      "server": "pigment.merlano.monster",
-      "servername": "fieldmark.merlano.monster",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1",
-      "xhttp-opts": {
-        "host": "pigment.merlano.monster",
-        "mode": "auto",
-        "path": "/api/de2/sync"
-      }
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "🇩🇪 德国 | DEU 6",
       "network": "xhttp",
       "port": 443,
       "server": "prairie.moltex.click",
@@ -137,7 +76,7 @@
         "grpc-mode": "gun",
         "grpc-service-name": "glush.de5.v1"
       },
-      "name": "🇩🇪 德国 | DEU 7",
+      "name": "🇩🇪 德国 | DEU 4",
       "network": "grpc",
       "port": 443,
       "server": "cobblestone.merlano.monster",
@@ -148,40 +87,11 @@
       "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1"
     },
     {
-      "encryption": "mlkem768x25519plus.native.0rtt.7cEi3EYubZPwXl754zAXJkMQRhE95FMPVVhP8613QEA",
-      "name": "🇩🇪 德国 | DEU 8",
-      "network": "ws",
-      "port": 2052,
-      "server": "quirivoo.ir",
-      "tls": false,
-      "type": "vless",
-      "udp": true,
-      "uuid": "dc780059-8b89-42d1-94eb-1c1d1bbbdd2f",
-      "ws-opts": {
-        "headers": {
-          "Host": "quirivoo.ir"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "🇩🇪 德国 | DEU 9",
-      "port": 2080,
-      "server": "Ir.wbzo.ir",
-      "skip-cert-verify": true,
-      "tls": false,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "b7e3e8af-d1ca-45da-a95f-8b9ad77398b1"
-    },
-    {
       "alpn": [
         "http/1.1"
       ],
       "client-fingerprint": "firefox",
-      "name": "🇩🇪 德国 | DEU 10",
+      "name": "🇩🇪 德国 | DEU 5",
       "network": "ws",
       "port": 443,
       "server": "woodgrain.filnex.baby",
@@ -198,117 +108,40 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "🇩🇪 德国 | DEU 11",
-      "network": "tcp",
-      "port": 2082,
-      "server": "ci.cloudof1.ir",
-      "servername": "ci.cloudof1.ir",
-      "tls": false,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b1758b10-8da1-4791-a1b3-44a77deea1ed"
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
       "client-fingerprint": "firefox",
-      "name": "🇩🇪 德国 | DEU 12",
-      "network": "xhttp",
-      "port": 443,
-      "server": "copperplate.gerqix.online",
-      "servername": "copperplate.gerqix.online",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪 德国 | DEU 6",
+      "network": "tcp",
+      "port": 8443,
+      "server": "196.198.111.166",
+      "servername": "usr-6b09ce88-api-v3.alcors.net",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1",
-      "xhttp-opts": {
-        "host": "copperplate.gerqix.online",
-        "mode": "auto",
-        "path": "/api/de6/sync"
-      }
-    },
-    {
-      "auth": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
-      "name": "🇩🇪 德国 | DEU 13",
-      "password": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
-      "port": 443,
-      "server": "135.126.21.107",
-      "skip-cert-verify": true,
-      "sni": "de2-balance.rezproffx.ru",
-      "type": "hysteria2"
-    },
-    {
-      "auth": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
-      "name": "🇩🇪 德国 | DEU 14",
-      "password": "6ac6d17d-040c-4fab-940e-8f5d72c3fed6",
-      "port": 443,
-      "server": "135.126.21.106",
-      "skip-cert-verify": true,
-      "sni": "de1-balance.rezproffx.ru",
-      "type": "hysteria2"
+      "uuid": "f121ffc8-f6dc-4728-a871-a05e3f9cf8c5"
     },
     {
       "client-fingerprint": "chrome",
-      "name": "🇩🇪 德国 | DEU 15",
+      "name": "🇪🇪 爱沙尼亚 | EST",
       "network": "tcp",
-      "port": 443,
-      "server": "ns2.irts.lol",
-      "servername": "ns2.irts.lol",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "ff1906a5-a446-44e4-8e72-4e2d61775fa0"
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "🇩🇪 德国 | DEU 16",
-      "network": "ws",
-      "port": 443,
-      "server": "sienna.merlano.monster",
-      "servername": "sienna.merlano.monster",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1",
-      "ws-opts": {
-        "headers": {
-          "Host": "sienna.merlano.monster"
-        },
-        "path": "/api/de4/stream"
-      }
-    },
-    {
-      "client-fingerprint": "edge",
-      "grpc-opts": {
-        "grpc-mode": "gun",
-        "grpc-service-name": "livestreamcontent"
-      },
-      "name": "🇪🇸 西班牙 | ESP",
-      "network": "grpc",
-      "port": 443,
+      "port": 5269,
       "reality-opts": {
-        "public-key": "PVlnR_I9tZ8hKhOHW6ySpSofhsaShcBQ_JV2-0TePVA",
-        "short-id": "c5548af15927b698"
+        "public-key": "meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA",
+        "short-id": "4b198dc3bfffb7af"
       },
-      "server": "194.58.60.228",
-      "servername": "node43.lmdscdn.ru",
+      "server": "82.202.182.32",
+      "servername": "max.ru",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "bbbee51e-021e-4e65-ba03-bf7de175116f"
+      "uuid": "0d4807a7-260b-4d66-a71e-5e793c46c66e"
     },
     {
       "alpn": [
         "h2"
       ],
       "client-fingerprint": "chrome",
-      "name": "🇪🇸 西班牙 | ESP 2",
+      "name": "🇪🇸 西班牙 | ESP",
       "network": "xhttp",
       "port": 443,
       "server": "api.ferrin.uk",
@@ -324,31 +157,60 @@
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "client-fingerprint": "chrome",
-      "encryption": "mlkem768x25519plus.native.0rtt.rfdeGUDyczHSG0ad2TVH3js_RSHVJrdZl4S5aw8NpUY",
-      "flow": "xtls-rprx-vision",
       "name": "🇫🇷 法国 | FRA",
       "network": "ws",
-      "port": 1926,
-      "server": "logout.spacecdn.ir",
-      "servername": "login.zanjanphone.ir",
+      "port": 443,
+      "server": "108.158.198.2",
+      "servername": "dkfsoyk9ju2as.cloudfront.net",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "4fdf9cd1-b7cf-4989-9d3a-63e4efb2b4b3",
+      "uuid": "7a42d986-f0b8-46e7-82cf-9516e168a613",
       "ws-opts": {
         "headers": {
-          "Host": "login.zanjanphone.ir"
+          "Host": "dkfsoyk9ju2as.cloudfront.net"
         },
-        "path": "/user"
+        "path": "/"
       }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇫🇷 法国 | FRA 2",
+      "network": "xhttp",
+      "port": 443,
+      "server": "167.82.64.7",
+      "servername": "cdn.akamai.steamstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "XpnTeam-5",
+      "xhttp-opts": {
+        "host": "Wssmx.global.ssl.fastly.net",
+        "mode": "auto",
+        "path": "/",
+        "x-padding-bytes": "100-1000"
+      }
+    },
+    {
+      "auth": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "name": "🇬🇧 英国 | GBR",
+      "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
+      "port": 13337,
+      "server": "128.254.186.163",
+      "skip-cert-verify": true,
+      "sni": "mother-earth.fyi",
+      "type": "hysteria2"
     },
     {
       "alpn": [
         "h3"
       ],
       "auth": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
-      "name": "🇬🇧 英国 | GBR",
+      "name": "🇬🇧 英国 | GBR 2",
       "password": "900c8c92-1979-4c7c-8f2f-63e87d53d8fe",
       "port": 13337,
       "server": "uk-tube-01.stre4m.net",
@@ -357,49 +219,69 @@
       "type": "hysteria2"
     },
     {
-      "client-fingerprint": "qq",
-      "name": "🇬🇧 英国 | GBR 2",
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇬🇧 英国 | GBR 3",
+      "password": "abc62f00-95a8-4c2e-a85d-36a2cdc977da",
+      "port": 28014,
+      "server": "waic.pro.main.sys-metric-report.com",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "🇭🇰 香港 | HKG",
       "network": "tcp",
-      "port": 443,
-      "server": "136.148.83.70",
-      "servername": "aszbk-ru-78dc.my-fade.cloud",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "74P0QFvaK6B13rHsxR_t0lqRlg4YLuORD4VaHr5Jd38",
+        "short-id": "0bf55f64"
+      },
+      "server": "8.217.1.203",
+      "servername": "www.apple.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "00000000-0000-0001-0000-000000000000"
+      "uuid": "8b17beac-b143-447d-aa68-14cbb121a602"
     },
     {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "🇭🇰 香港 | HKG",
-      "network": "ws",
-      "port": 44867,
-      "server": "47.244.120.197",
-      "skip-cert-verify": true,
-      "tls": false,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "845e6b08-2919-4290-ade0-5dc7dcea59ca",
-      "ws-opts": {
-        "headers": {
-          "Host": "47.244.120.197"
-        },
-        "path": "/arki"
-      }
-    },
-    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
       "name": "🇭🇰 香港 | HKG 2",
-      "password": "0324fbc29561",
-      "port": 443,
-      "server": "5641sdds.df6h451rh.xin",
-      "skip-cert-verify": true,
-      "sni": "images.ctfassets.net",
-      "type": "anytls"
+      "network": "tcp",
+      "port": 12960,
+      "reality-opts": {
+        "public-key": "ePOhpMPbSyTZ2nrQHnvA9UEvOhX7Rm50jJ92Ldhe0gw",
+        "short-id": "f1d06fbb"
+      },
+      "server": "no.cloudbai.bond",
+      "servername": "www.microsoft.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5084f2b7-ebe1-4a8d-857a-559a9343fbb9"
+    },
+    {
+      "client-fingerprint": "ios",
+      "flow": "xtls-rprx-vision",
+      "name": "🇭🇰 香港 | HKG 3",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 54075,
+      "reality-opts": {
+        "public-key": "IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ",
+        "short-id": "fa514b83"
+      },
+      "server": "free.fugui.lol",
+      "servername": "swdist.apple.com",
+      "tls": true,
+      "type": "vless",
+      "uuid": "1a5f9e1c-8dd1-48e1-8df0-a652d4b590c9"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "🇭🇰 香港 | HKG 3",
+      "name": "🇭🇰 香港 | HKG 4",
       "network": "ws",
       "port": 443,
       "server": "47.86.90.31",
@@ -417,60 +299,18 @@
       }
     },
     {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇭🇰 香港 | HKG 4",
-      "password": "abc62f00-95a8-4c2e-a85d-36a2cdc977da",
-      "port": 28014,
-      "server": "143.20.71.68",
-      "type": "ss"
-    },
-    {
       "name": "🇭🇰 香港 | HKG 5",
-      "password": "2902c46c8493",
-      "port": 443,
-      "server": "ibsdsf.df6h451rh.xin",
+      "password": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "port": 1661,
+      "server": "u2xak.mjanyt.com",
       "skip-cert-verify": true,
-      "sni": "docs.microsoft.com",
+      "sni": "any.mjanyt.com",
       "type": "anytls",
-      "udp": true
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇮🇩 印尼 | IDN",
-      "network": "tcp",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc",
-        "short-id": "2da72ce6"
-      },
-      "server": "130.94.95.126",
-      "servername": "navi.bankrate.com",
-      "tls": true,
-      "type": "vless",
-      "uuid": "ed94398f-893f-40c6-b14c-bf02b5f6be16"
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇮🇷 伊朗 | IRN",
-      "password": "pmZmPZcbrauTSbfdc6-RLIaR_F7bW3H1",
-      "port": 2060,
-      "server": "Ir.wbzo.ir",
-      "type": "ss",
       "udp": true
     },
     {
       "cipher": "aes-256-gcm",
       "name": "🇮🇹 意大利 | ITA",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.72",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "🇮🇹 意大利 | ITA 2",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
       "server": "202.50.253.27",
@@ -479,10 +319,19 @@
     },
     {
       "cipher": "aes-256-gcm",
+      "name": "🇮🇹 意大利 | ITA 2",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.36",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
       "name": "🇮🇹 意大利 | ITA 3",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
-      "server": "202.50.253.90",
+      "server": "202.50.253.45",
       "type": "ss",
       "udp": true
     },
@@ -500,66 +349,82 @@
       "name": "🇮🇹 意大利 | ITA 5",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
+      "server": "202.50.253.63",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 意大利 | ITA 6",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.72",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 意大利 | ITA 7",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
       "server": "202.50.253.81",
       "type": "ss",
       "udp": true
     },
     {
-      "auth": "nDEKfD96Ue",
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 意大利 | ITA 8",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.90",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹 意大利 | ITA 9",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.99",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
       "name": "🇯🇵 日本 | JPN",
-      "password": "nDEKfD96Ue",
-      "port": 43812,
-      "server": "jp.777678.xyz",
-      "skip-cert-verify": true,
-      "sni": "jp.777678.xyz",
-      "type": "hysteria2"
+      "network": "tcp",
+      "port": 12962,
+      "reality-opts": {
+        "public-key": "ePOhpMPbSyTZ2nrQHnvA9UEvOhX7Rm50jJ92Ldhe0gw",
+        "short-id": "f1d06fbb"
+      },
+      "server": "no.cloudbai.bond",
+      "servername": "www.microsoft.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5084f2b7-ebe1-4a8d-857a-559a9343fbb9"
     },
     {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
       "name": "🇯🇵 日本 | JPN 2",
       "network": "tcp",
-      "port": 443,
+      "port": 12961,
       "reality-opts": {
-        "public-key": "KBPuCiAKJQQtlsodm5MIBFfYf-TGsrjCK5GGJzJJli4",
-        "short-id": "6a3c0a718181"
+        "public-key": "ePOhpMPbSyTZ2nrQHnvA9UEvOhX7Rm50jJ92Ldhe0gw",
+        "short-id": "f1d06fbb"
       },
-      "server": "jp2game.xyy123.win",
-      "servername": "stg.nvbugspro.nvidia.com",
+      "server": "no.cloudbai.bond",
+      "servername": "www.microsoft.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "330a570e-c0ba-4a9d-8e37-d20540cc8eaa"
+      "uuid": "5084f2b7-ebe1-4a8d-857a-559a9343fbb9"
     },
     {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
       "name": "🇯🇵 日本 | JPN 3",
-      "network": "tcp",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "KBPuCiAKJQQtlsodm5MIBFfYf-TGsrjCK5GGJzJJli4",
-        "short-id": "6a3c0a718181"
-      },
-      "server": "jp2music.xyy123.win",
-      "servername": "stg.nvbugspro.nvidia.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "330a570e-c0ba-4a9d-8e37-d20540cc8eaa"
-    },
-    {
-      "auth": "Yuike2026cat",
-      "name": "🇯🇵 日本 | JPN 4",
-      "password": "Yuike2026cat",
-      "port": 8443,
-      "server": "43.130.234.128",
-      "skip-cert-verify": true,
-      "sni": "43-130-234-128.sslip.io",
-      "type": "hysteria2"
-    },
-    {
-      "name": "🇯🇵 日本 | JPN 5",
       "password": "1fe082ef-9dce-4481-ae92-fbd53cf2f679",
       "port": 57180,
       "server": "media.gosthk.site",
@@ -574,7 +439,7 @@
       "name": "🇰🇷 韩国 | KOR",
       "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
       "port": 443,
-      "server": "54.180.146.22",
+      "server": "13.125.176.174",
       "skip-cert-verify": true,
       "sni": "www.bing.com",
       "type": "hysteria2"
@@ -584,25 +449,42 @@
       "name": "🇰🇷 韩国 | KOR 2",
       "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
       "port": 8443,
-      "server": "54.180.146.22",
+      "server": "13.125.176.174",
       "type": "ss",
       "udp": true
     },
     {
-      "client-fingerprint": "firefox",
+      "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
+      "name": "🇰🇷 韩国 | KOR 3",
+      "network": "tcp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE",
+        "short-id": "e04a526b0b09c765"
+      },
+      "server": "13.125.176.174",
+      "servername": "heimlab.kr",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7e68e32f-8015-4f37-9082-70e8b0b58043"
+    },
+    {
+      "client-fingerprint": "chrome",
       "name": "🇳🇱 荷兰 | NLD",
       "network": "tcp",
       "port": 443,
       "reality-opts": {
-        "public-key": "GiDgVRVYrTkv1mZJeFVWkr736Iey2kqLM6L0eUbffV8"
+        "public-key": "l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs",
+        "short-id": "361d0dd59c70516f"
       },
-      "server": "201.51.11.65",
-      "servername": "absolute-disaster.org",
+      "server": "13.141.36.10",
+      "servername": "5d0319t.nl7.h1clayd.click",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "Fluffy_VPN-zKZUa4Ie"
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
     },
     {
       "name": "🇳🇱 荷兰 | NLD 2",
@@ -649,38 +531,40 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
       "name": "🇳🇱 荷兰 | NLD 5",
       "network": "ws",
-      "port": 8443,
-      "server": "xinnusvpn.duckdns.org",
-      "servername": "xinnusvpn.duckdns.org",
+      "port": 443,
+      "server": "5.23.53.44",
+      "servername": "baza221.wba-pn.ru",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "c90395e6-2140-47ad-a54d-9b166729d3ef",
+      "uuid": "62713f49-9138-410b-b249-7a53c843c5d2",
       "ws-opts": {
-        "headers": {
-          "Host": "xinnusvpn.duckdns.org"
-        },
-        "path": "/wsnl"
+        "path": "/"
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
+      "client-fingerprint": "ios",
       "name": "🇳🇱 荷兰 | NLD 6",
-      "network": "tcp",
+      "network": "ws",
       "port": 443,
-      "reality-opts": {
-        "public-key": "GiDgVRVYrTkv1mZJeFVWkr736Iey2kqLM6L0eUbffV8"
-      },
-      "server": "201.51.11.65",
-      "servername": "absolute-disaster.org",
+      "server": "ipfast.kingmna.com",
+      "servername": "cdn.akamai.steamstatic.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "1e2b9c0c-4f9b-56f5-a062-1c4f2d2aa200"
+      "uuid": "8e626387-6fc8-4d3c-9877-dc1fbaf2bc68",
+      "ws-opts": {
+        "headers": {
+          "Host": "netherji.global.ssl.fastly.net."
+        },
+        "path": "/?Telegram---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP---@pirozi_ArGaP"
+      }
     },
     {
       "client-fingerprint": "firefox",
@@ -699,31 +583,12 @@
       "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e"
     },
     {
-      "alpn": [
-        "h2"
-      ],
       "client-fingerprint": "firefox",
       "grpc-opts": {
         "grpc-mode": "gun",
         "grpc-service-name": "mobile.api.Event"
       },
       "name": "🇷🇺 俄罗斯 | RUS 2",
-      "network": "grpc",
-      "port": 443,
-      "server": "leviko-ru0640.shopingggg.ir",
-      "servername": "vps3.nemnogogo.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "grpc-opts": {
-        "grpc-mode": "gun",
-        "grpc-service-name": "mobile.api.Event"
-      },
-      "name": "🇷🇺 俄罗斯 | RUS 3",
       "network": "grpc",
       "port": 443,
       "server": "201.51.12.98",
@@ -734,82 +599,162 @@
       "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e"
     },
     {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "grpc-opts": {
+        "grpc-mode": "gun",
+        "grpc-service-name": "glush.de6.v1"
+      },
+      "name": "🇷🇺 俄罗斯 | RUS 3",
+      "network": "grpc",
+      "port": 443,
+      "server": "sandstone.gerqix.online",
+      "servername": "sandstone.gerqix.online",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "749b1c56-e658-4bf5-94bd-5c3286a4aed1"
+    },
+    {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "grpc-opts": {
+        "grpc-mode": "gun",
+        "grpc-service-name": "mobile.api.Event"
+      },
+      "name": "🇷🇺 俄罗斯 | RUS 4",
+      "network": "grpc",
+      "port": 443,
+      "server": "vps3.nemnogogo.com",
+      "servername": "vps3.nemnogogo.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e"
+    },
+    {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "grpc-opts": {
+        "grpc-mode": "gun",
+        "grpc-service-name": "mobile.api.Event"
+      },
+      "name": "🇷🇺 俄罗斯 | RUS 5",
+      "network": "grpc",
+      "port": 443,
+      "server": "leviko-ru0640.shopingggg.ir",
+      "servername": "vps3.nemnogogo.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e"
+    },
+    {
+      "name": "🇸🇦 SA_46",
+      "network": "ws",
+      "port": 80,
+      "server": "platform128.golnamakcert.top",
+      "tls": false,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e13cf851-b4fd-413b-8d49-146e6eb8e5d4",
+      "ws-opts": {
+        "headers": {
+          "Host": "platform128.halalkhor.info"
+        },
+        "path": "/platform128"
+      }
+    },
+    {
+      "auth": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "fingerprint": "C1:FD:40:94:1F:91:9B:5C:78:96:24:40:97:F2:2D:9D:95:8E:62:5C:D9:58:B7:5F:34:CC:FA:42:18:1F:50:B2",
+      "name": "🇸🇬 新加坡 | SGP",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "port": 443,
+      "server": "47.131.229.91",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "type": "hysteria2"
+    },
+    {
+      "auth": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "name": "🇸🇬 新加坡 | SGP 2",
+      "password": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "port": 1443,
+      "server": "7sdhc.mjhy2.com",
+      "skip-cert-verify": true,
+      "sni": "sg.mjhy2.com",
+      "type": "hysteria2",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇸🇬 新加坡 | SGP 3",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "port": 8443,
+      "server": "47.131.229.91",
+      "type": "ss",
+      "udp": true
+    },
+    {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
-      "name": "🇸🇬 新加坡 | SGP",
+      "name": "🇸🇬 新加坡 | SGP 4",
       "network": "tcp",
       "port": 443,
       "reality-opts": {
         "public-key": "x8aCD8cJtkDvAjcRrcMG05MNiwh11LaKg70KIRvfN0g",
         "short-id": "819a87bf1651bf44"
       },
-      "server": "13.212.90.94",
-      "servername": "greenfieldsdairy.com",
+      "server": "47.131.229.91",
+      "servername": "clawfarm.ai.risk-vantagefx.com",
       "tls": true,
       "type": "vless",
       "udp": true,
       "uuid": "7e68e32f-8015-4f37-9082-70e8b0b58043"
     },
     {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇸🇬 新加坡 | SGP 2",
-      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
-      "port": 8443,
-      "server": "13.212.90.94",
-      "type": "ss",
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇬 新加坡 | SGP 5",
+      "network": "tcp",
+      "port": 12963,
+      "reality-opts": {
+        "public-key": "ePOhpMPbSyTZ2nrQHnvA9UEvOhX7Rm50jJ92Ldhe0gw",
+        "short-id": "f1d06fbb"
+      },
+      "server": "no.cloudbai.bond",
+      "servername": "www.microsoft.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5084f2b7-ebe1-4a8d-857a-559a9343fbb9"
+    },
+    {
+      "name": "🇸🇬 新加坡 | SGP 6",
+      "password": "967fbc94-fccd-46c2-9241-be92d4906186",
+      "port": 1662,
+      "server": "u2xak.mjanyt.com",
+      "skip-cert-verify": true,
+      "sni": "any.mjanyt.com",
+      "type": "anytls",
       "udp": true
     },
     {
-      "auth": "7e68e32f-8015-4f37-9082-70e8b0b58043",
-      "fingerprint": "C1:FD:40:94:1F:91:9B:5C:78:96:24:40:97:F2:2D:9D:95:8E:62:5C:D9:58:B7:5F:34:CC:FA:42:18:1F:50:B2",
-      "name": "🇸🇬 新加坡 | SGP 3",
-      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
-      "port": 443,
-      "server": "13.212.90.94",
-      "skip-cert-verify": true,
-      "sni": "www.bing.com",
-      "type": "hysteria2"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇹🇭 泰国 | THA",
-      "network": "tcp",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc",
-        "short-id": "2da72ce6"
-      },
-      "server": "130.94.25.12",
-      "servername": "navi.bankrate.com",
-      "tls": true,
-      "type": "vless",
-      "uuid": "ed94398f-893f-40c6-b14c-bf02b5f6be16"
-    },
-    {
-      "client-fingerprint": "chrome",
       "name": "🇹🇼 🇨🇳 台湾 | TWN",
-      "network": "tcp",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc",
-        "short-id": "2da72ce6"
-      },
-      "server": "166.0.198.22",
-      "servername": "navi.bankrate.com",
-      "tls": true,
-      "type": "vless",
-      "uuid": "ed94398f-893f-40c6-b14c-bf02b5f6be16"
-    },
-    {
-      "name": "🇹🇼 🇨🇳 台湾 | TWN 2",
       "password": "2902c46c8493",
       "port": 443,
-      "server": "er8u54dh.df6h451rh.xin",
+      "server": "rtifgjdr.df6h451rh.xin",
       "skip-cert-verify": true,
-      "sni": "px.ads.linkedin.com",
-      "type": "anytls"
+      "sni": "docs.microsoft.com",
+      "type": "anytls",
+      "udp": true
     },
     {
       "alpn": [
@@ -828,14 +773,24 @@
       "up": 100
     },
     {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "chrome",
       "name": "🇺🇸 美国 | USA 2",
-      "password": "e747a3a6-1759-4211-a759-75e0ef2ea52b",
+      "network": "xhttp",
       "port": 443,
-      "server": "signal.lovehk.xyz",
-      "skip-cert-verify": true,
-      "sni": "signal.lovehk.xyz",
-      "type": "anytls",
-      "udp": true
+      "server": "109.172.87.68",
+      "servername": "rusamicro67.richhoodfoc.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f4b08bf1-d9bd-4755-aa88-ba922282c608",
+      "xhttp-opts": {
+        "host": "rusamicro67.richhoodfoc.com",
+        "mode": "auto",
+        "path": "/api/v2/telemetry/c3a474d77a"
+      }
     },
     {
       "client-fingerprint": "edge",
@@ -857,15 +812,17 @@
       "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
     },
     {
-      "auth": "8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6",
       "name": "🇺🇸 美国 | USA 4",
-      "password": "8JyKbwVKjhMSF8b1WjuIpImoXKUCfn6",
-      "port": 443,
-      "server": "23.94.78.254",
-      "skip-cert-verify": true,
-      "sni": "dl2.yuanshicheng.com",
-      "type": "hysteria2",
-      "udp": true
+      "network": "ws",
+      "port": 15555,
+      "server": "176.122.176.214",
+      "tls": false,
+      "type": "vless",
+      "udp": true,
+      "uuid": "0fcced9f-7436-48e1-b268-f837be824506",
+      "ws-opts": {
+        "path": "/ws"
+      }
     },
     {
       "alterId": 0,
@@ -887,6 +844,16 @@
     },
     {
       "name": "🇺🇸 美国 | USA 6",
+      "password": "e747a3a6-1759-4211-a759-75e0ef2ea52b",
+      "port": 443,
+      "server": "signal.lovehk.xyz",
+      "skip-cert-verify": true,
+      "sni": "signal.lovehk.xyz",
+      "type": "anytls",
+      "udp": true
+    },
+    {
+      "name": "🇺🇸 美国 | USA 7",
       "password": "934f37d8-efdc-4bb2-9cd3-d55ae5de6213",
       "port": 443,
       "server": "signal.lovehk.xyz",
