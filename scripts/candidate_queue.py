@@ -105,13 +105,13 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
     except (OSError, ValueError, TypeError):
         local_cursor = ""
 
-    # Remote GitHub state is authoritative. Prefer the durable processed ledger,
-    # because receipts/latest.json is intentionally deleted after processing.
-    # Network/HTTP/JSON errors must fail closed; never silently trust a stale cursor.
-    remote_cursor = ""
+    # Both the durable processed ledger and a newer pending receipt are
+    # authoritative remote facts. Check both and choose the furthest cursor.
+    # Network/HTTP/JSON errors fail closed; never silently trust local cache.
+    remote_cursors = []
     root = f"https://raw.githubusercontent.com/{repo}/{branch}/receipts"
-    processed_url = f"{root}/processed/latest.json"
-    processed_response = session.get(processed_url, timeout=20)
+
+    processed_response = session.get(f"{root}/processed/latest.json", timeout=20)
     if processed_response.status_code == 200:
         processed_data = processed_response.json()
         if (not isinstance(processed_data, dict)
@@ -128,32 +128,32 @@ def collect_pending_candidate_batches(remote: str, repo: str, branch: str,
         immutable_data = immutable_response.json()
         if immutable_data != processed_data:
             raise RuntimeError("Remote latest/immutable processing records differ; refusing to advance queue")
-        previous_commit = processed_data.get("candidate_commit")
-        if not isinstance(previous_commit, str) or previous_commit not in history:
+        processed_commit = processed_data.get("candidate_commit")
+        if not isinstance(processed_commit, str) or processed_commit not in history:
             raise RuntimeError(
                 "Remote processed receipt cursor is not present in published history; "
                 "refusing to skip candidate batches."
             )
-        remote_cursor = previous_commit
-    elif processed_response.status_code == 404:
-        # Backward compatibility: a receipt uploaded before the ledger feature
-        # may still be pending in the transient latest.json location.
-        receipt_url = f"{root}/latest.json"
-        previous_receipt = session.get(receipt_url, timeout=20)
-        if previous_receipt.status_code == 200:
-            previous_data = previous_receipt.json()
-            previous_commit = previous_data.get("candidate_commit") if isinstance(previous_data, dict) else None
-            if isinstance(previous_commit, str) and previous_commit:
-                if previous_commit not in history:
-                    raise RuntimeError(
-                        "Remote pending receipt cursor is not present in published history; "
-                        "refusing to skip candidate batches."
-                    )
-                remote_cursor = previous_commit
-        elif previous_receipt.status_code != 404:
-            previous_receipt.raise_for_status()
-    else:
+        remote_cursors.append(processed_commit)
+    elif processed_response.status_code != 404:
         processed_response.raise_for_status()
+
+    # A pending receipt can be newer than the last processed ledger. It must
+    # also advance the queue so a second phone batch cannot retest its nodes.
+    pending_response = session.get(f"{root}/latest.json", timeout=20)
+    if pending_response.status_code == 200:
+        pending_data = pending_response.json()
+        pending_commit = pending_data.get("candidate_commit") if isinstance(pending_data, dict) else None
+        if not isinstance(pending_commit, str) or pending_commit not in history:
+            raise RuntimeError(
+                "Remote pending receipt cursor is invalid or absent from published history; "
+                "refusing to skip candidate batches."
+            )
+        remote_cursors.append(pending_commit)
+    elif pending_response.status_code != 404:
+        pending_response.raise_for_status()
+
+    remote_cursor = min(remote_cursors, key=history.index) if remote_cursors else ""
 
     if remote_cursor:
         # The GitHub receipt/processing record is the only cursor authority.
