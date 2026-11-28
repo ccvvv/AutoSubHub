@@ -263,5 +263,49 @@ class CandidateQueueHistoryTests(unittest.TestCase):
         self.assertEqual(tip, A)
         self.assertEqual(candidate_result, {"proxies": []})
 
+    def test_newer_pending_receipt_wins_over_older_processed_ledger(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "queue.json"
+            state_path.write_text(json.dumps({"last_uploaded_candidate_commit": C}))
+            session = FakeSession({})
+            session.processed_data = {
+                "schema_version": 1, "status": "processed",
+                "receipt_sha256": "1" * 64, "candidate_commit": C,
+            }
+            session.receipt_data = {"status": "completed", "candidate_commit": A}
+            git_results = [
+                type("Result", (), {"stdout": "false"})(),
+                type("Result", (), {"stdout": ""})(),
+                type("Result", (), {"stdout": f"{A}" + chr(10) + f"{B}" + chr(10) + f"{C}" + chr(10)})(),
+            ]
+            with patch("scripts.candidate_queue.subprocess.run", side_effect=git_results):
+                with self.assertRaisesRegex(RuntimeError, "No new candidate batches"):
+                    collect_pending_candidate_batches(
+                        "https://github.com/ccvvv/AutoSubHub.git",
+                        "ccvvv/AutoSubHub", "published-subscriptions",
+                        session, state_path,
+                    )
+
+    def test_remote_status_network_failure_does_not_fall_back_to_local_cursor(self):
+        class OfflineSession(FakeSession):
+            def get(self, url, timeout):
+                raise RuntimeError("offline")
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "queue.json"
+            state_path.write_text(json.dumps({"last_uploaded_candidate_commit": C}))
+            git_results = [
+                type("Result", (), {"stdout": "false"})(),
+                type("Result", (), {"stdout": ""})(),
+                type("Result", (), {"stdout": f"{A}" + chr(10) + f"{B}" + chr(10) + f"{C}" + chr(10)})(),
+            ]
+            with patch("scripts.candidate_queue.subprocess.run", side_effect=git_results):
+                with self.assertRaisesRegex(RuntimeError, "offline"):
+                    collect_pending_candidate_batches(
+                        "https://github.com/ccvvv/AutoSubHub.git",
+                        "ccvvv/AutoSubHub", "published-subscriptions",
+                        OfflineSession({}), state_path,
+                    )
+
+
 if __name__ == "__main__":
     unittest.main()
