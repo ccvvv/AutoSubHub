@@ -99,6 +99,27 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(len(queue2["nodes"]), 1)
         self.assertEqual(state2["nodes"][fp]["status"], "completed")
 
+    def test_removed_failed_node_state_is_cleared_but_shared_failure_is_kept(self):
+        node = proxy("a", "a.example")
+        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
+        b, _ = apply_source_response(None, "source-002", "https://feed.example/2", 200, [node])
+        _, queue, state = reconcile_sources({"source-001": a, "source-002": b})
+        fp = queue["nodes"][0]["fingerprint"]
+        failed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, {
+            "task_id": "failed-shared",
+            "results": [{"node_id": fp, "status": "failed"}],
+        })
+        # Removing it from one source must not clear the shared failure.
+        a2, _ = apply_source_response(a, "source-001", "https://feed.example/1", 200,
+                                     [proxy("other", "other.example")])
+        _, _, kept = reconcile_sources({"source-001": a2, "source-002": b}, failed)
+        self.assertEqual(kept["nodes"][fp]["status"], "failed")
+        # Once absent from every source, its stale failed record is retired.
+        b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 200,
+                                     [proxy("another", "another.example")])
+        _, _, cleaned = reconcile_sources({"source-001": a2, "source-002": b2}, kept)
+        self.assertNotIn(fp, cleaned["nodes"])
+
     def test_old_successful_node_is_retested_with_new_nodes(self):
         node = proxy("a", "a.example")
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
