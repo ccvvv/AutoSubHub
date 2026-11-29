@@ -38,6 +38,10 @@ AutoSubHub 提供候选节点和手机测速后的最终订阅。订阅使用者
 
 本仓库及订阅数据分支均为公开内容。任何人获得订阅链接后，都可能读取其中的服务器地址和节点凭据、使用或转发节点。**公开订阅凭据应视为已公开且具有一次性风险**：不要放入个人、专属或付费凭据；一旦误公开，应尽快撤销/轮换相关凭据。手机回执上传凭据不得提交到仓库或嵌入 APK。
 
+## 配套手机 App
+
+手机端候选测速与回执上传工具见 [AutoSubHub Android（NewApp）](https://github.com/ccvvv/AutoSubHub-Android)。App 的安装包与版本信息以其 [Releases 页面](https://github.com/ccvvv/AutoSubHub-Android/releases)为准；订阅数据及候选/最终说明仍以本仓库为准。
+
 ## 维护者
 
 维护者架构、回执处理原则和本地测试方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。Termux 探测细节仍单独保留在 [docs/TERMUX_PROBE.md](docs/TERMUX_PROBE.md)。
