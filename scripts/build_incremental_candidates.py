@@ -139,7 +139,6 @@ def main() -> None:
         cache = empty_cache()
 
     fetched: dict[str, dict] = {}
-    updated_sources: set[str] = set()
     source_status: dict[str, dict] = {}
     cache_changed = False
     failures = []
@@ -165,11 +164,6 @@ def main() -> None:
         if outcome == "ok":
             source_id, snapshot, parsed, status, headers, *tail = result
             fetched[source_id] = snapshot
-            if status == 200:
-                old_fingerprints = {node_fingerprint(item) for item in previous.get("nodes", [])} if isinstance(previous, dict) else set()
-                new_fingerprints = {node_fingerprint(item) for item in snapshot.get("nodes", [])}
-                if old_fingerprints != new_fingerprints:
-                    updated_sources.add(source_id)
             rejected = tail[0] if tail else 0
             source_status[source_id] = {
                 "status": status, "node_count": len(snapshot["nodes"]),
@@ -257,7 +251,7 @@ def main() -> None:
             "completed_at": now_iso(), "source": "legacy-final-migration",
         })
 
-    pool, queue, state = reconcile_sources(fetched, state, now_iso(), updated_sources)
+    pool, queue, state = reconcile_sources(fetched, state, now_iso())
     atomic_yaml(Path("candidate/pool.yaml"), {"proxies": pool["proxies"]})
     atomic_json(Path("candidate/pool-manifest.json"), {
         "schema_version": 1, "generated_at": pool["generated_at"], "nodes": pool["nodes"],
