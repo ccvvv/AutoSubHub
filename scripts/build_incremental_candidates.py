@@ -386,6 +386,16 @@ def main() -> None:
         output.write("has_source_updates=true\n")
         output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\n")
 
+    status_counts = {}
+    for record in state_nodes.values():
+        status = str(record.get("status", "unset"))
+        status_counts[status] = status_counts.get(status, 0) + 1
+    status_summary = ",".join(
+        f"{status}={count}" for status, count in sorted(status_counts.items())
+    ) or "none"
+    print(
+        f"Probe state distribution: {status_summary}"
+    )
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
