@@ -165,7 +165,7 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(next_queue["nodes"], [])
 
 
-    def test_failed_node_is_requeued_when_its_source_node_set_changes(self):
+    def test_source_update_queues_only_new_fingerprint_and_keeps_old_failure(self):
         node = proxy("a", "a.example")
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
         _, queue, state = reconcile_sources({"source-001": a})
@@ -174,9 +174,10 @@ class SourceSnapshotTests(unittest.TestCase):
         changed, is_changed = apply_source_response(a, "source-001", "https://feed.example/1", 200,
                                                    [node, proxy("b", "b.example")])
         self.assertTrue(is_changed)
-        _, next_queue, _ = reconcile_sources({"source-001": changed}, failed, updated_sources={"source-001"})
-        self.assertEqual({item["fingerprint"] for item in next_queue["nodes"]},
-                         {node_fingerprint(node), node_fingerprint(proxy("b", "b.example"))})
+        _, next_queue, next_state = reconcile_sources({"source-001": changed}, failed)
+        self.assertEqual([item["fingerprint"] for item in next_queue["nodes"]],
+                         [node_fingerprint(proxy("b", "b.example"))])
+        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "failed")
 
     def test_200_with_same_node_set_is_not_an_update(self):
         node = proxy("a", "a.example")
