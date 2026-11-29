@@ -210,7 +210,6 @@ def reconcile_sources(
     snapshots: dict[str, dict[str, Any]],
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
-    updated_sources: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Merge current source snapshots and enqueue only never-tested fingerprints.
 
@@ -240,7 +239,6 @@ def reconcile_sources(
     state_nodes = {key: dict(value) for key, value in state.get("nodes", {}).items()
                    if isinstance(value, dict)}
     current_ids = set(merged)
-    updated_sources = updated_sources or set()
 
     proxies: list[dict[str, Any]] = []
     manifest_nodes: list[dict[str, Any]] = []
@@ -249,12 +247,6 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # A real node-set change in any source containing this fingerprint resets
-        # its historical failure so it can be probed again. 304/unchanged sources
-        # never appear in updated_sources.
-        if record.get("status") == "failed" and set(entry["sources"]) & updated_sources:
-            record = {key: value for key, value in record.items()
-                      if key not in {"status", "result", "reason", "completed_at", "receipt_id"}}
         # Failed phone-test nodes are removed from the live pool and must not
         # re-enter merely because their source snapshot still contains them.
         if record.get("status") == "failed":
