@@ -4,6 +4,7 @@ on:
   push:
     branches: [published-subscriptions]
   workflow_dispatch:
+  workflow_call:
   schedule:
     - cron: "*/5 * * * *"
 
