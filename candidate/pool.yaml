@@ -2624,14 +2624,6 @@ proxies:
   tls: true
   type: anytls
   udp: true
-- name: 🇹🇼 台湾3|@ripaojiedian
-  password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
-  type: anytls
-  udp: true
 - cipher: 2022-blake3-chacha20-poly1305
   name: 🇩🇪DE_2|1008KB/s
   password: Cg2Dw4OhdBZhqbeO9ZTA3g/Gk/AvsrYZGhAJeGnQIx4=
@@ -2671,30 +2663,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇺🇸US_4|3.2MB/s
-  password: 'null'
-  port: 9002
-  server: 138.199.35.219
-  skip-cert-verify: true
-  sni: 138.199.35.219
-  tls: true
-  type: http
-  username: 'null'
-- name: 🇷🇴RO_1|3.9MB/s
-  port: 9002
-  server: 193.176.84.31
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-- name: 🇺🇸US_7|3.0MB/s
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - ip: 172.16.0.2/32
   ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
   mtu: 1280
@@ -2723,13 +2691,6 @@ proxies:
   server: 8.6.112.251
   type: wireguard
   udp: true
-- name: 🇷🇴RO_2|1.1MB/s
-  port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - client-fingerprint: chrome
   name: 🇩🇪DE_8|2.3MB/s
   network: ws
@@ -2747,12 +2708,6 @@ proxies:
         Gecko) Chrome/46.0.2490.80 Safari/537.36
     path: /vless-ws
   xudp: true
-- name: 🇺🇸US_8|3.6MB/s
-  port: 443
-  server: 23.133.176.14
-  skip-cert-verify: true
-  tls: true
-  type: http
 - name: '🇨🇳 CN_71 #1'
   password: 40a8a71b-91d3-4b63-9907-5e12ad2259c1
   port: 20018
@@ -3283,15 +3238,6 @@ proxies:
   servername: xship.top
   sni: xship.top
   skip-cert-verify: true
-- type: anytls
-  name: 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4
-  server: sdf65h46wr.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
 - name: 🇭🇰233150 | ⚡️Telegram = t.me/L...
   obfs: salamander
   obfs-password: fcfqz5o4znnjqtrp
@@ -3543,27 +3489,6 @@ proxies:
     host: assets.study.golangwikito.cfd
     mode: packet-up
     x-padding-bytes: 100-500
-  udp: true
-- name: 🇩🇪 德国 | DEU 19
-  server: 135.126.21.107
-  port: 443
-  type: hysteria2
-  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  sni: de2-balance.rezproffx.ru
-  skip-cert-verify: true
-- name: 🇪🇪 爱沙尼亚 | EST
-  server: 82.202.182.32
-  port: 5269
-  type: vless
-  uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
-  tls: true
-  reality-opts:
-    public-key: meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA
-    short-id: '4b198dc3bfffb7af'
-  servername: max.ru
-  client-fingerprint: chrome
-  network: tcp
   udp: true
 - name: 🇪🇪 爱沙尼亚 | EST 2
   server: 82.202.182.12
@@ -4197,16 +4122,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: kclx.eu.org
-- name: ❓Other_27|244KB/s|R002-260618
-  password: 'null'
-  port: 443
-  server: fan.596189.xyz
-  sni: fan.596189.xyz
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
 - encryption: none
   name: 🇻🇳VN_1|338KB/s|M003-260806
   network: tcp
@@ -10424,14 +10339,6 @@ proxies:
   type: socks5
   username: ''
   udp: true
-- name: 🇺🇸US_216|246KB/s|P002-260618
-  port: 8090
-  server: 173.42.49.102
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
 - alterId: 0
   cipher: auto
   name: 🇺🇸US_219|975KB/s|M002-260618
@@ -12252,23 +12159,6 @@ proxies:
     headers:
       Host: itunes.apple.com
     path: /ws
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: 7acacc2cc9d3
-  name: '[604.6ms +/-5ms] 13631@proxy_online_net'
-  network: grpc
-  port: 25812
-  reality-opts:
-    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
-    short-id: '8643513c64b7f35e'
-    support-x25519mlkem768: true
-  server: 103.200.28.8
-  servername: cz2.jetstoreapp.ru
-  skip-cert-verify: true
-  tls: true
-  type: vless
-  udp: true
-  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
 - cipher: 2022-blake3-chacha20-poly1305
   name: 🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -12294,20 +12184,6 @@ proxies:
   udp: true
   uuid: bbb945a6-7d16-4099-b802-d3a7ccebd3ca
 - client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: '[768.2ms +/-5ms] 4Jadi-3b36d47d8c'
-  port: 6789
-  reality-opts:
-    public-key: 45XSrBkQt7S1y2XaD51M3dmF4MjBfIrg5vF-56EeeEw
-    support-x25519mlkem768: true
-  server: 217.60.14.70
-  servername: orvexe.app
-  skip-cert-verify: true
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4748fc40-2026-4d6a-a64d-5dba4f7f6ef8
-- client-fingerprint: chrome
   grpc-opts:
     grpc-service-name: 99f2107b03f8
   name: 🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa
@@ -12324,13 +12200,6 @@ proxies:
   type: vless
   udp: true
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-- cipher: 2022-blake3-chacha20-poly1305
-  name: '[884.1ms +/-9ms] 4Mohsen-54ee754315'
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.171.1
-  type: ss
-  udp: true
 - name: hysteria2-1880873612
   password: 96ab5cd282733fd4c312a61f972f330a
   port: 443
@@ -20109,16 +19978,6 @@ proxies:
   type: vless
   udp: true
   uuid: e6552569-97ce-430c-a324-53ad1c546e05
-- name: 🇺🇸US_7|3.0MB/s [fa6667]
-  password: ''
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  x-toolall-mihomo: true
 - alpn:
   - h3
   auth_str: dongtaiwang.com
@@ -20164,14 +20023,6 @@ proxies:
   udp: true
   uuid: a49844f1-3e0e-46b9-a156-d2343a001ece
   xudp: true
-- name: 🇺🇸US_8|3.6MB/s [dc4875]
-  password: ''
-  port: 443
-  server: 23.133.176.14
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
 - name: 🇧🇬 保加利亚 | BGR
   server: 185.120.136.187
   port: 8443
@@ -31772,19 +31623,6 @@ proxies:
   type: vless
   udp: true
   uuid: 36edddde-95f7-4f30-966e-6c19c737ef55
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: 西班牙_D434A3
-  port: 443
-  reality-opts:
-    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
-    short-id: '42426c882c5fcd41'
-  server: 196.196.148.90
-  servername: 7aa271t.es9.h1clayd.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
 - cipher: 2022-blake3-chacha20-poly1305
   name: ❓未知丨yoyapai.com
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
@@ -43140,21 +42978,6 @@ proxies:
     path: /lMnsZUN4/
     headers:
       Host: v2ray1.dozapp.xyz
-- name: 🌐 Anycast-IP | 🇨🇱 🇭🇰 | [BL]
-  type: vmess
-  server: configuring-machine-notices-communicate.trycloudflare.com
-  port: 443
-  uuid: 2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: configuring-machine-notices-communicate.trycloudflare.com
-  network: ws
-  ws-opts:
-    path: /2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm
-    headers:
-      Host: configuring-machine-notices-communicate.trycloudflare.com
 - name: .𖥔 ݁ ˖ִ🛸༄˖°. | [BL] [a4cdc8]
   type: trojan
   server: 104.21.44.113
@@ -62427,17 +62250,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '91af08b1ce1f'
-- name: '[OpenRay] 🇫🇷FR-25'
-  type: vless
-  server: 185.16.110.62
-  port: 2052
-  uuid: 85432578-96fd-4613-a255-e235a81cc94b
-  udp: true
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: cd90.u8o.lol
 - name: '[OpenRay] 🇨🇭CH-6'
   type: vless
   server: 138.124.245.102
@@ -77357,16 +77169,6 @@ proxies:
     path: /vless/
     headers:
       Host: 38.107.232.36
-- name: '[OpenRay] 🇷🇺RU-116'
-  type: vless
-  server: 196.240.125.12
-  port: 8443
-  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: api-v2-6b09ce88.vmagnum.win
-  client-fingerprint: ios
 - name: '[OpenRay] 🌐XX-922'
   type: vless
   server: 717252g.nl8.h1clayd.click
@@ -87412,16 +87214,6 @@ proxies:
   server: 83.237.52.226
   port: 1080
   udp: true
-- name: '[OpenRay] 🇷🇺RU-187'
-  type: vless
-  server: 196.240.125.12
-  port: 8443
-  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: api-v2-6b09ce88.vmagnum.win
-  client-fingerprint: qq
 - name: '[OpenRay] 🇺🇸US-1325'
   type: socks5
   server: 45.74.31.41
