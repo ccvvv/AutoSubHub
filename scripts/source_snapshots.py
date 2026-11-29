@@ -297,12 +297,18 @@ def reconcile_sources(
             "sources": entry["sources"],
         })
 
-    # Pending entries that disappeared from every source are cancelled, not tested.
+    # Entries no longer present in any current source are retired. In particular,
+    # discard stale failed-node history only after the fingerprint disappears from
+    # every source; shared nodes and unchanged failed nodes remain untouched.
     for fingerprint, record in list(state_nodes.items()):
-        if fingerprint not in current_ids and record.get("status") == "pending":
+        if fingerprint in current_ids:
+            continue
+        if record.get("status") == "pending":
             record["status"] = "removed"
             record["removed_at"] = now
             state_nodes[fingerprint] = record
+        elif record.get("status") in {"failed", "precheck_failed"}:
+            del state_nodes[fingerprint]
 
     pool = {
         "schema_version": 1,
