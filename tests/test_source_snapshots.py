@@ -164,6 +164,26 @@ class SourceSnapshotTests(unittest.TestCase):
         _, next_queue, _ = reconcile_sources({"source-001": a}, failed_state)
         self.assertEqual(next_queue["nodes"], [])
 
+
+    def test_failed_node_is_requeued_when_its_source_node_set_changes(self):
+        node = proxy("a", "a.example")
+        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
+        _, queue, state = reconcile_sources({"source-001": a})
+        receipt = {"task_id": "receipt-update", "results": [{"node_id": queue["nodes"][0]["node_id"], "status": "failed"}]}
+        failed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
+        changed, is_changed = apply_source_response(a, "source-001", "https://feed.example/1", 200,
+                                                   [node, proxy("b", "b.example")])
+        self.assertTrue(is_changed)
+        _, next_queue, _ = reconcile_sources({"source-001": changed}, failed, updated_sources={"source-001"})
+        self.assertEqual({item["fingerprint"] for item in next_queue["nodes"]},
+                         {node_fingerprint(node), node_fingerprint(proxy("b", "b.example"))})
+
+    def test_200_with_same_node_set_is_not_an_update(self):
+        node = proxy("a", "a.example")
+        old, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
+        _, changed = apply_source_response(old, "source-001", "https://feed.example/1", 200, [node])
+        self.assertFalse(changed)
+
     def test_receipt_must_match_full_fingerprint_manifest_exactly(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example")])
