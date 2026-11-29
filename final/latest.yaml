@@ -4,134 +4,27 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇫🇷FR_44|5.1MB/s [高速]
-  password: 'null'
-  port: 443
-  server: 172.64.69.89
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  name: 🇫🇷FR_1|1.7MB/s [高速]
+  port: 24667
+  protocol: udp
+  server: 62.210.124.132
   skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_34|287KB/s|R002-260618 [a676be7daa09] [高速]
-  port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: '[214.6ms +/-1ms] http-172.64.69.89 [高速]'
-  port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: US_speednode_0027 [高速]
-  port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-- name: 🇫🇷FR_24|3.0MB/s|P002-260618 [高速]
-  password: None
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇫🇷FR_54|7.6MB/s [高速]
-  password: 'null'
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_509|754KB/s [高速]
-  password: 'null'
-  port: 9002
-  server: 138.199.35.204
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_199|512KB/s|R002-260618 [高速]
-  port: 443
-  server: 162.244.227.36
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: '[465.9ms +/-15ms] http-usgp1-cdn-route.couldf(…) [高速]'
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: usgp1-cdn-route.couldflare-cdn.com
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🇺🇸US_365|507KB/s|R002-260618 [高速]
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: usgp1-cdn-route.couldflare-cdn.com
-  sni: usgp1-cdn-route.couldflare-cdn.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: NN_speednode_0023 [高速]
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: usgp1-cdn-route.couldflare-cdn.com
-  tls: true
-  type: http
-  udp: true
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-- name: 🇺🇸US_174|791KB/s|R002-260618 [高速]
-  port: 443
-  server: 24.225.10.211
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_399|684KB/s|R002-260618 [高速]
-  password: exaxgqkKkd0TAMrCxeonWg==
-  port: 443
-  server: usgp1-cdn-route.couldflare-cdn.com
-  sni: usgp1-cdn-route.couldflare-cdn.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: mrwdfNTD8M79LCukCieldrqZWqs=
-  x-toolall-mihomo: true
-- name: 🇺🇸US_370|585KB/s|P002-260618 [高速]
-  port: 8090
-  server: 173.42.49.102
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  name: 🇩🇪 德国 | DEU 13 [高速]
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+- name: 🇺🇸 27@exclavevpn [高速]
   password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
   port: 443
-  server: 135.126.21.107
-  skip-cert-verify: true
-  sni: de2-balance.rezproffx.ru
+  server: 135.126.21.106
+  sni: de1-balance.rezproffx.ru
+  tls: false
   type: hysteria2
 - auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  name: '🇩🇪 德国 | DEU #13 [高速]'
+  name: '🇩🇪 德国 | DEU #1 [高速]'
   password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
   port: 443
   server: 135.126.21.107
@@ -139,431 +32,92 @@ proxies:
   sni: de2-balance.rezproffx.ru
   tls: false
   type: hysteria2
-- name: 🇳🇱NL_220|5.2MB/s|R002-260618 [高速]
+- client-fingerprint: chrome
+  name: 🇭🇰HK_1|2.7MB/s [高速]
+  password: 2902c46c8493
   port: 443
-  server: 5.255.97.222
+  server: ibsdsf.df6h451rh.xin
+  servername: docs.microsoft.com
   skip-cert-verify: true
-  sub_tag: R002-260618
+  sni: docs.microsoft.com
+  tls: true
+  type: anytls
+  udp: true
+- name: 🇹🇼 台湾3|@ripaojiedian [高速]
+  password: 2902c46c8493
+  port: 443
+  server: er8u54dh.df6h451rh.xin
+  skip-cert-verify: true
+  sni: px.ads.linkedin.com
+  type: anytls
+  udp: true
+- name: US_speednode_0027 [高速]
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
   tls: true
   type: http
   udp: true
-- name: 🇳🇱NL_246|5.7MB/s [高速]
-  password: 'null'
+- name: 🇷🇴RO_1|3.9MB/s [高速]
   port: 9002
-  server: 84.17.47.124
+  server: 193.176.84.31
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+- ip: 172.16.0.2/32
+  ipv6: 2606:4700:110:87d9:118e:a4cc:8d4d:f827/128
+  mtu: 1280
+  name: 🇨🇳CN_2|2.5MB/s [高速]
+  port: 1387
+  private-key: x54c2sqnoNG/zWZxtShcWQqc9qMbPrp0bZw1TehnbaY=
+  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+  reserved:
+  - 0
+  - 0
+  - 0
+  server: 8.6.112.251
+  type: wireguard
+  udp: true
+- name: 🇷🇴RO_2|1.1MB/s [高速]
+  port: 9002
+  server: 193.176.84.36
   skip-cert-verify: true
   tls: true
   type: http
   udp: true
-  username: 'null'
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: Igareck Node 008 | 🇫🇷 France | 🌐 | [BL] [高速]
+- name: '🇳🇱 荷兰 | NLD #2 [高速]'
   network: ws
-  port: 443
-  server: 108.159.247.2
-  servername: d1aedflfr97jes.cloudfront.net
-  tls: true
+  port: 2052
+  server: 185.16.110.62
+  tls: false
   type: vless
   udp: true
-  uuid: 7a42d986-f0b8-46e7-82cf-9516e168a613
+  uuid: 85432578-96fd-4613-a255-e235a81cc94b
   ws-opts:
     headers:
-      Host: d1aedflfr97jes.cloudfront.net
-    path: /
+      Host: cd90.u8o.lol
+    path: /?ed=2052
 - client-fingerprint: chrome
-  name: 🇪🇪 爱沙尼亚 | EST [高速]
-  network: tcp
-  port: 5269
-  reality-opts:
-    public-key: meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA
-    short-id: 4b198dc3bfffb7af
-  server: 82.202.182.32
-  servername: max.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
-- name: 🇩🇪DE_15|1.9MB/s|R002-260618 [高速]
-  port: 8443
-  server: 77.221.136.60
+  name: 🇹🇼_TW_台湾_IPV4 [高速]
+  password: 0324fbc29561
+  port: 443
+  server: a54ge.df6h451rh.xin
+  servername: docs.microsoft.com
   skip-cert-verify: true
-  sub_tag: R002-260618
+  sni: docs.microsoft.com
   tls: true
-  type: http
-  udp: true
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🇧🇷BR-197 [高速]'
-  network: grpc
-  port: 443
-  server: 201.51.12.98
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS [高速]
-  network: grpc
-  port: 443
-  server: 201.24.116.192
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🇧🇷BR-160 [高速]'
-  network: grpc
-  port: 443
-  server: 201.24.116.192
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: safari
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-81 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: safari
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-123 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-1932 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-1192 [高速]'
-  network: grpc
-  port: 443
-  server: leviko-ru0640.shopingggg.ir
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: edge
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-1842 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🇧🇷BR-120 [高速]'
-  network: grpc
-  port: 443
-  server: 201.51.12.98
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- cipher: chacha20-ietf-poly1305
-  name: '🇭🇰 香港 | HKG #3 [高速]'
-  password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
-  port: 28014
-  server: 143.20.71.68
-  type: ss
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🇧🇷BR-114 [高速]'
-  network: grpc
-  port: 443
-  server: 201.51.12.98
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: qq
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-412 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-834 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-552 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 3 [高速]
-  network: grpc
-  port: 443
-  server: 201.51.12.98
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪 德国 | DEU #6 [高速]'
-  network: xhttp
-  port: 443
-  server: prairie.moltex.click
-  servername: alderpond.moltex.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  xhttp-opts:
-    host: prairie.moltex.click
-    mode: auto
-    path: /api/de2/sync
-- client-fingerprint: ios
-  flow: xtls-rprx-vision
-  name: 🇭🇰 香港 | HKG 3 [高速]
-  network: tcp
-  packet-encoding: xudp
-  port: 54075
-  reality-opts:
-    public-key: IjWYbHNrZb3UCQxsTJyekEOA3tHq42L6Jw3O8MmLYVQ
-    short-id: fa514b83
-  server: free.fugui.lol
-  servername: swdist.apple.com
-  tls: true
-  type: vless
-  uuid: 1a5f9e1c-8dd1-48e1-8df0-a652d4b590c9
-- client-fingerprint: chrome
-  name: 🇮🇩 印尼 | IDN [高速]
-  network: tcp
-  packet-encoding: xudp
-  port: 443
-  reality-opts:
-    public-key: UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc
-    short-id: 2da72ce6
-  server: 130.94.95.126
-  servername: navi.bankrate.com
-  tls: true
-  type: vless
-  uuid: ed94398f-893f-40c6-b14c-bf02b5f6be16
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 2 [高速]
-  network: grpc
-  port: 443
-  server: leviko-ru0640.shopingggg.ir
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪 德国 | DEU #12 [高速]'
-  network: xhttp
-  port: 443
-  server: copperplate.gerqix.online
-  servername: copperplate.gerqix.online
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  xhttp-opts:
-    host: copperplate.gerqix.online
-    mode: auto
-    path: /api/de6/sync
-- name: 🇸🇬SG_60|779KB/s [高速]
-  password: ''
-  port: 8443
-  server: 66.42.49.247
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: mobile.api.Event
-  name: 🇷🇺 俄罗斯 | RUS 4 [高速]
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🌐XX-90 [高速]'
-  network: grpc
-  port: 443
-  server: vps3.nemnogogo.com
-  servername: vps3.nemnogogo.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
-- name: ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
-  skip-cert-verify: true
-  sni: px.ads.linkedin.com
   type: anytls
-- client-fingerprint: edge
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 99f2107b03f8
-  name: 🇺🇸 美国 | USA 3 [高速]
-  network: grpc
+- client-fingerprint: chrome
+  name: 🇭🇰_HK_香港_IPV4 [高速]
+  password: 0324fbc29561
   port: 443
-  reality-opts:
-    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
-    short-id: bd8f712209a9c283
-  server: 162.35.101.177
-  servername: 0592efg.us8.h1clayd.click
-  tls: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-- name: 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  password: 2902c46c8493
-  port: 443
-  server: er8u54dh.df6h451rh.xin
+  server: 5641sdds.df6h451rh.xin
+  servername: images.ctfassets.net
   skip-cert-verify: true
-  sni: px.ads.linkedin.com
+  sni: images.ctfassets.net
+  tls: true
   type: anytls
-  udp: true
-- name: 🇸🇬SG_28|647KB/s|K001-260618 [高速]
-  password: None
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- alpn:
-  - h2
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪 德国 | DEU #5 [高速]'
-  network: xhttp
-  port: 443
-  server: pigment.merlano.monster
-  servername: fieldmark.merlano.monster
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  xhttp-opts:
-    host: pigment.merlano.monster
-    mode: auto
-    path: /api/de2/sync
-- alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: glush.de6.v1
-  name: 🇷🇺 俄罗斯 | RUS 3 [badd5a] [高速]
-  network: grpc
-  port: 443
-  server: sandstone.gerqix.online
-  servername: sandstone.gerqix.online
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
 - name: 🇹🇼_TW_台湾_IPV4 (2) [高速]
   password: 2902c46c8493
   port: 443
@@ -574,138 +128,13 @@ proxies:
   tls: true
   type: anytls
 - alpn:
-  - h2
-  client-fingerprint: firefox
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: glush.de5.v1
-  name: 🇩🇪 德国 | DEU 7 [高速]
-  network: grpc
-  port: 443
-  server: cobblestone.merlano.monster
-  servername: cobblestone.merlano.monster
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: 🇫🇷 法国 | FRA [5351dc] [高速]
-  network: ws
-  port: 443
-  server: 108.158.198.2
-  servername: dkfsoyk9ju2as.cloudfront.net
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7a42d986-f0b8-46e7-82cf-9516e168a613
-  ws-opts:
-    headers:
-      Host: dkfsoyk9ju2as.cloudfront.net
-    path: /
-- alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪 德国 | DEU #10 [高速]'
-  network: ws
-  port: 443
-  server: woodgrain.filnex.baby
-  servername: larchbank.elvano.website
-  tls: true
-  type: vless
-  udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  ws-opts:
-    headers:
-      Host: woodgrain.filnex.baby
-    path: /api/de2/stream
-- name: 🇷🇺RU_2|1.5MB/s|K001-260618 [高速]
-  password: None
-  port: 1446
-  server: 46.29.166.134
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- name: 🇷🇺RU_1|1.3MB/s|R002-260618 [高速]
-  port: 1446
-  server: 46.29.166.134
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
-  password: 2902c46c8493
-  port: 443
-  server: rtifgjdr.df6h451rh.xin
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  type: anytls
-  udp: true
-- cipher: chacha20-ietf-poly1305
-  name: 🇭🇰HK_91|128KB/s|A001-260618 [高速]
-  password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
-  port: 28014
-  server: 143.20.71.68
-  sub_tag: A001-260618
-  type: ss
-  udp: true
-- client-fingerprint: edge
-  grpc-opts:
-    grpc-service-name: 99f2107b03f8
-  name: 美国_29690C [高速]
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
-    short-id: bd8f712209a9c283
-  server: 162.35.101.177
-  servername: 0592efg.us8.h1clayd.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-- client-fingerprint: edge
-  grpc-opts:
-    grpc-service-name: 99f2107b03f8
-  name: US美国(mibei77.com 米贝节点分享) (15) [高速]
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
-    short-id: bd8f712209a9c283
-  server: 162.35.101.177
-  servername: 0592efg.us8.h1clayd.click
-  skip-cert-verify: false
-  sni: 0592efg.us8.h1clayd.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: https://alvin9999.com [高速]
-  port: 24667
-  protocol: udp
-  server: 62.210.124.132
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
   - h3
   auth-str: dongtaiwang.com
   down: '55'
-  name: 🇫🇷_FR_法国_IPV4 [高速]
+  name: 🇺🇸_US_美国_IPV4 (3) [高速]
   password: dongtaiwang.com
-  port: 24667
-  server: 62.210.124.132
+  port: 11008
+  server: 38.6.222.132
   servername: bing.com
   skip-cert-verify: true
   sni: bing.com
@@ -721,251 +150,643 @@ proxies:
   sni: images.ctfassets.net
   tls: true
   type: anytls
-- cipher: chacha20-ietf-poly1305
-  name: '[766.3ms +/-857ms] 4FreeIran-a225e25265 [高速]'
-  password: abc62f00-95a8-4c2e-a85d-36a2cdc977da
-  port: 28014
-  server: 143.20.71.68
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 [高速]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.27
+  skip-cert-verify: false
+  tls: false
   type: ss
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 (2) [高速]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.36
+  skip-cert-verify: false
+  tls: false
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 (4) [高速]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.63
+  skip-cert-verify: false
+  tls: false
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 (5) [高速]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.18
+  skip-cert-verify: false
+  tls: false
+  type: ss
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 (6) [高速]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.54
+  skip-cert-verify: false
+  tls: false
+  type: ss
+- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  name: '🇩🇪 德国 | DEU #14 [高速]'
+  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  port: 443
+  server: 135.126.21.106
+  skip-cert-verify: true
+  sni: de1-balance.rezproffx.ru
+  tls: false
+  type: hysteria2
+- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  name: 🇩🇪 德国 | DEU 13 [高速]
+  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  port: 443
+  server: 135.126.21.107
+  skip-cert-verify: true
+  sni: de2-balance.rezproffx.ru
+  type: hysteria2
+- auth: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  name: 🇩🇪 德国 | DEU 14 [高速]
+  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  port: 443
+  server: 135.126.21.106
+  skip-cert-verify: true
+  sni: de1-balance.rezproffx.ru
+  type: hysteria2
+- client-fingerprint: chrome
+  name: 🇮🇩 印尼 | IDN [高速]
+  network: tcp
+  packet-encoding: xudp
+  port: 443
+  reality-opts:
+    public-key: UT9tFQOdy54SeW_tg-XQN3QkGYoWUpO_88XFXijkrXc
+    short-id: 2da72ce6
+  server: 130.94.95.126
+  servername: navi.bankrate.com
+  tls: true
+  type: vless
+  uuid: ed94398f-893f-40c6-b14c-bf02b5f6be16
+- name: 🇫🇷FR_11|2.7MB/s|R002-260618 [高速]
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇩🇪DE_14|1.7MB/s|R002-260618 [高速]
+  port: 8443
+  server: 77.221.136.60
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇷🇺RU_1|392KB/s|R002-260618 [高速]
+  port: 1446
+  server: 46.29.166.134
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇯🇵JP_5|448KB/s|P002-260618 [高速]
+  password: None
+  port: 343
+  server: 133.18.200.207
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇺🇸US_302|408KB/s|R002-260618 [高速]
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 443
+  server: usgp1-cdn-route.couldflare-cdn.com
+  sni: usgp1-cdn-route.couldflare-cdn.com
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+  x-toolall-mihomo: true
+- name: 🇫🇷FR_44|7.2MB/s|P002-260618 [高速]
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  sni: 172.64.68.89
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇳🇱NL_173|4.7MB/s|R002-260618 [高速]
+  port: 443
+  server: 5.255.97.222
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇸🇬SG_46|480KB/s [高速]
+  password: ''
+  port: 8443
+  server: 66.42.49.247
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- name: '[256.2ms +/-0ms] http-172.64.69.89 [高速]'
+  server: 172.64.69.89
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: 🇺🇸 [510.9ms +/-2ms] 🇺🇸 [高速]
+  server: 135.126.21.107
+  port: 443
+  type: hysteria2
+  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
+  sni: de2-balance.rezproffx.ru
+  skip-cert-verify: true
+- name: '[604.6ms +/-5ms] 13631@proxy_online_net [高速]'
+  server: 103.200.28.8
+  port: 25812
+  type: vless
+  uuid: 893fdb90-b1a1-4235-8f0d-56aac1cfde9e
+  udp: true
+  tls: true
+  servername: cz2.jetstoreapp.ru
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 3g6uVc70EKi_XPzCTcZj_p77XJPpVUZvFNUPew4s0iU
+    short-id: 8643513c64b7f35e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 7acacc2cc9d3
+- name: 🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net [高速]
+  server: 47.254.143.169
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  udp: true
+- name: '[768.2ms +/-5ms] 4Jadi-3b36d47d8c [高速]'
+  server: 217.60.14.70
+  port: 6789
+  type: vless
+  uuid: 4748fc40-2026-4d6a-a64d-5dba4f7f6ef8
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: orvexe.app
+  skip-cert-verify: true
+  reality-opts:
+    public-key: 45XSrBkQt7S1y2XaD51M3dmF4MjBfIrg5vF-56EeeEw
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+- name: 🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa [高速]
+  server: 162.35.101.177
+  port: 443
+  type: vless
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+  udp: true
+  tls: true
+  servername: 0592efg.us8.h1clayd.click
+  skip-cert-verify: true
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: grpc
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
+- name: '[884.1ms +/-9ms] 4Mohsen-54ee754315 [高速]'
+  server: 47.254.171.1
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   udp: true
 - client-fingerprint: chrome
-  name: 🇹🇼_TW_台湾_IPV4 [高速]
-  password: 0324fbc29561
-  port: 443
-  server: a54ge.df6h451rh.xin
-  servername: docs.microsoft.com
-  skip-cert-verify: true
-  sni: docs.microsoft.com
-  tls: true
-  type: anytls
-- name: 🇳🇱NL_102|3.6MB/s|R002-260618 [高速]
-  port: 443
-  server: 89.150.35.94
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_80|813KB/s|R002-260618 [普通]
-  port: 9002
-  server: 138.199.35.200
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_422|225KB/s|R002-260618 [普通]
-  port: 443
-  server: 38.28.193.188
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_420|129KB/s|R002-260618 [普通]
-  port: 8443
-  server: 162.191.87.112
-  skip-cert-verify: true
-  sni: 162.191.87.112
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_371|220KB/s|R002-260618 [普通]
-  port: 443
-  server: 207.5.30.9
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  name: '🇩🇪 德国 | DEU #16 [普通]'
-  network: ws
-  port: 443
-  server: sienna.merlano.monster
-  servername: sienna.merlano.monster
+  name: 🇪🇪EE_1|1.5MB/s [高速]
+  network: tcp
+  port: 5269
+  reality-opts:
+    public-key: meI7RA9FgxL1yjJsbJBehEKoB2Z1ra4hyYJso9qtmFA
+    short-id: 4b198dc3bfffb7af
+  server: 82.202.182.32
+  servername: max.ru
   tls: true
   type: vless
   udp: true
-  uuid: 749b1c56-e658-4bf5-94bd-5c3286a4aed1
-  ws-opts:
-    headers:
-      Host: sienna.merlano.monster
-    path: /api/de4/stream
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 5b79e8a94241
-  name: 西班牙(mibei77.com 米贝节点分享) (2) [普通]
-  network: grpc
+  uuid: 0d4807a7-260b-4d66-a71e-5e793c46c66e
+- name: 🇺🇸US_7|3.0MB/s [fa6667] [高速]
+  password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- alpn:
+  - h3
+  auth_str: dongtaiwang.com
+  down: '50'
+  name: 🇫🇷FR_2|1.4MB/s [高速]
+  obfs: ''
+  port: 24667
+  protocol: ''
+  server: 62.210.70.191
+  skip-cert-verify: true
+  sni: ''
+  type: hysteria
+  up: '10'
+- client-fingerprint: chrome
+  name: 🇳🇱 荷兰 | NLD [139d97] [高速]
+  network: tcp
   port: 443
   reality-opts:
-    public-key: zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE
-    short-id: 50a749f0eccb628c
-  server: 196.245.52.183
-  servername: 15b171g.nl7.h1clayd.click
-  skip-cert-verify: false
-  sni: 15b171g.nl7.h1clayd.click
+    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
+    short-id: 361d0dd59c70516f
+  server: 13.141.36.10
+  servername: 5d0319t.nl7.h1clayd.click
   tls: true
   type: vless
   udp: true
   uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+- name: 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
+  password: 2902c46c8493
+  port: 443
+  server: rtifgjdr.df6h451rh.xin
+  skip-cert-verify: true
+  sni: docs.microsoft.com
+  type: anytls
+  udp: true
+- client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
+  name: US美国(mibei77.com 米贝节点分享) (28) [高速]
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  server: 162.35.101.177
+  servername: 0592efg.us8.h1clayd.click
+  skip-cert-verify: false
+  sni: 0592efg.us8.h1clayd.click
+  tls: true
+  type: vless
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 204adda7e3da
+  name: DE德国(mibei77.com 米贝节点分享) [高速]
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU
+    short-id: d3bd772514c87d28
+  server: 153.56.231.73
+  servername: 717252g.nl8.h1clayd.click
+  skip-cert-verify: false
+  sni: 717252g.nl8.h1clayd.click
+  tls: true
+  type: vless
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+- cipher: 2022-blake3-chacha20-poly1305
+  name: DE德国(mibei77.com 米贝节点分享) (4) [高速]
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.167.157
+  skip-cert-verify: false
+  tls: false
+  type: ss
+  udp: true
+- name: 🇷🇺RU_1|1.4MB/s|P002-260618 [4f398a6473cd] [高速]
+  password: 'null'
+  port: 1446
+  server: 46.29.166.134
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+- name: 🇺🇸US_528|5.4MB/s [602eec94e97e] [高速]
+  password: 'null'
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: 'null'
+- name: 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
+  password: None
+  port: 1446
+  server: 46.29.166.134
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: 99f2107b03f8
+  name: 美国_948304 [高速]
+  network: grpc
+  port: 443
+  reality-opts:
+    public-key: cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk
+    short-id: bd8f712209a9c283
+  server: 162.35.101.177
+  servername: 0592efg.us8.h1clayd.click
+  tls: true
+  type: vless
+  udp: true
+  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
+- name: '[OpenRay] 🇫🇷FR-25 [高速]'
+  type: vless
+  server: 185.16.110.62
+  port: 2052
+  uuid: 85432578-96fd-4613-a255-e235a81cc94b
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: cd90.u8o.lol
+- name: 🇺🇸US_4|3.2MB/s [普通]
+  password: 'null'
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  username: 'null'
+- name: 🇺🇸US_7|3.0MB/s [普通]
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- name: 🇺🇸US_8|3.6MB/s [普通]
+  port: 443
+  server: 23.133.176.14
+  skip-cert-verify: true
+  tls: true
+  type: http
+- cipher: aes-256-gcm
+  name: 🇮🇹_IT_意大利_IPV4 (3) [普通]
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  skip-cert-verify: false
+  tls: false
+  type: ss
+- name: 🇺🇸US_154|299KB/s|R002-260618 [普通]
+  password: 'null'
+  port: 443
+  server: fan.596189.xyz
+  sni: fan.596189.xyz
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: '[854.0ms +/-1ms] 🇩🇪233156 [普通]'
+  server: 89.167.80.209
+  port: 443
+  type: vless
+  uuid: 87bd811a-09d0-4eb8-a391-2d3b739ab4c3
+  udp: true
+  tls: true
+  servername: edge-test-01.arrowinout.com
+  skip-cert-verify: true
+- name: 🇺🇸US_8|3.6MB/s [dc4875] [普通]
+  password: ''
+  port: 443
+  server: 23.133.176.14
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: ''
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: US美国(mibei77.com 米贝节点分享) (10) [普通]
+  port: 443
+  reality-opts:
+    public-key: VZS639V1i-35g7VXb9EoTYL-Srm7858sxcvFAunncmA
+    short-id: 8d0d0679f42ffd98
+  server: 196.196.148.76
+  servername: 8a2e72t.nl20.h1clayd.shop
+  skip-cert-verify: false
+  sni: 8a2e72t.nl20.h1clayd.shop
+  tls: true
+  type: vless
+  udp: true
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 尼日利亚(mibei77.com 米贝节点分享) [普通]
+  port: 443
+  reality-opts:
+    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
+    short-id: 42426c882c5fcd41
+  server: 196.196.148.90
+  servername: 7aa271t.es9.h1clayd.click
+  skip-cert-verify: false
+  sni: 7aa271t.es9.h1clayd.click
+  tls: true
+  type: vless
+  udp: true
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: 西班牙_A5824C [普通]
+  port: 443
+  reality-opts:
+    public-key: ZSmetD4e9QG5CiXhniHg5HJB68L4kwbgAkJmMHtVwEE
+    short-id: 42426c882c5fcd41
+  server: 196.196.148.90
+  servername: 7aa271t.es9.h1clayd.click
+  tls: true
+  type: vless
+  udp: true
+  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
+- name: '[OpenRay] 🇷🇺RU-135 [普通]'
+  type: vless
+  server: 196.240.125.12
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: api-v2-6b09ce88.vmagnum.win
+  client-fingerprint: ios
+- name: '[OpenRay] 🇷🇺RU-215 [普通]'
+  type: vless
+  server: 196.240.125.12
+  port: 8443
+  uuid: f121ffc8-f6dc-4728-a871-a05e3f9cf8c5
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: api-v2-6b09ce88.vmagnum.win
+  client-fingerprint: qq
 proxy-groups:
 - name: 高速节点
   type: select
   proxies:
-  - 🇫🇷FR_44|5.1MB/s [高速]
-  - 🇺🇸US_34|287KB/s|R002-260618 [a676be7daa09] [高速]
-  - '[214.6ms +/-1ms] http-172.64.69.89 [高速]'
+  - 🇫🇷FR_1|1.7MB/s [高速]
+  - 🇺🇸 27@exclavevpn [高速]
+  - '🇩🇪 德国 | DEU #1 [高速]'
+  - 🇭🇰HK_1|2.7MB/s [高速]
+  - 🇹🇼 台湾3|@ripaojiedian [高速]
   - US_speednode_0027 [高速]
-  - 🇫🇷FR_24|3.0MB/s|P002-260618 [高速]
-  - 🇫🇷FR_54|7.6MB/s [高速]
-  - 🇺🇸US_509|754KB/s [高速]
-  - 🇺🇸US_199|512KB/s|R002-260618 [高速]
-  - '[465.9ms +/-15ms] http-usgp1-cdn-route.couldf(…) [高速]'
-  - 🇺🇸US_365|507KB/s|R002-260618 [高速]
-  - NN_speednode_0023 [高速]
-  - 🇺🇸US_174|791KB/s|R002-260618 [高速]
-  - 🇺🇸US_399|684KB/s|R002-260618 [高速]
-  - 🇺🇸US_370|585KB/s|P002-260618 [高速]
-  - 🇩🇪 德国 | DEU 13 [高速]
-  - '🇩🇪 德国 | DEU #13 [高速]'
-  - 🇳🇱NL_220|5.2MB/s|R002-260618 [高速]
-  - 🇳🇱NL_246|5.7MB/s [高速]
-  - Igareck Node 008 | 🇫🇷 France | 🌐 | [BL] [高速]
-  - 🇪🇪 爱沙尼亚 | EST [高速]
-  - 🇩🇪DE_15|1.9MB/s|R002-260618 [高速]
-  - '[OpenRay] 🇧🇷BR-197 [高速]'
-  - 🇷🇺 俄罗斯 | RUS [高速]
-  - '[OpenRay] 🇧🇷BR-160 [高速]'
-  - '[OpenRay] 🌐XX-81 [高速]'
-  - '[OpenRay] 🌐XX-123 [高速]'
-  - '[OpenRay] 🌐XX-1932 [高速]'
-  - '[OpenRay] 🌐XX-1192 [高速]'
-  - '[OpenRay] 🌐XX-1842 [高速]'
-  - '[OpenRay] 🇧🇷BR-120 [高速]'
-  - '🇭🇰 香港 | HKG #3 [高速]'
-  - '[OpenRay] 🇧🇷BR-114 [高速]'
-  - '[OpenRay] 🌐XX-412 [高速]'
-  - '[OpenRay] 🌐XX-834 [高速]'
-  - '[OpenRay] 🌐XX-552 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [高速]
-  - '🇩🇪 德国 | DEU #6 [高速]'
-  - 🇭🇰 香港 | HKG 3 [高速]
-  - 🇮🇩 印尼 | IDN [高速]
-  - 🇷🇺 俄罗斯 | RUS 2 [高速]
-  - '🇩🇪 德国 | DEU #12 [高速]'
-  - 🇸🇬SG_60|779KB/s [高速]
-  - 🇷🇺 俄罗斯 | RUS 4 [高速]
-  - '[OpenRay] 🌐XX-90 [高速]'
-  - ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇺🇸 美国 | USA 3 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇸🇬SG_28|647KB/s|K001-260618 [高速]
-  - '🇩🇪 德国 | DEU #5 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [badd5a] [高速]
-  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
-  - 🇩🇪 德国 | DEU 7 [高速]
-  - 🇫🇷 法国 | FRA [5351dc] [高速]
-  - '🇩🇪 德国 | DEU #10 [高速]'
-  - 🇷🇺RU_2|1.5MB/s|K001-260618 [高速]
-  - 🇷🇺RU_1|1.3MB/s|R002-260618 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
-  - 🇭🇰HK_91|128KB/s|A001-260618 [高速]
-  - 美国_29690C [高速]
-  - US美国(mibei77.com 米贝节点分享) (15) [高速]
-  - https://alvin9999.com [高速]
-  - 🇫🇷_FR_法国_IPV4 [高速]
-  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
-  - '[766.3ms +/-857ms] 4FreeIran-a225e25265 [高速]'
+  - 🇷🇴RO_1|3.9MB/s [高速]
+  - 🇨🇳CN_2|2.5MB/s [高速]
+  - 🇷🇴RO_2|1.1MB/s [高速]
+  - '🇳🇱 荷兰 | NLD #2 [高速]'
   - 🇹🇼_TW_台湾_IPV4 [高速]
-  - 🇳🇱NL_102|3.6MB/s|R002-260618 [高速]
+  - 🇭🇰_HK_香港_IPV4 [高速]
+  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
+  - 🇺🇸_US_美国_IPV4 (3) [高速]
+  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 (2) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (4) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (5) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (6) [高速]
+  - '🇩🇪 德国 | DEU #14 [高速]'
+  - 🇩🇪 德国 | DEU 13 [高速]
+  - 🇩🇪 德国 | DEU 14 [高速]
+  - 🇮🇩 印尼 | IDN [高速]
+  - 🇫🇷FR_11|2.7MB/s|R002-260618 [高速]
+  - 🇩🇪DE_14|1.7MB/s|R002-260618 [高速]
+  - 🇷🇺RU_1|392KB/s|R002-260618 [高速]
+  - 🇯🇵JP_5|448KB/s|P002-260618 [高速]
+  - 🇺🇸US_302|408KB/s|R002-260618 [高速]
+  - 🇫🇷FR_44|7.2MB/s|P002-260618 [高速]
+  - 🇳🇱NL_173|4.7MB/s|R002-260618 [高速]
+  - 🇸🇬SG_46|480KB/s [高速]
+  - '[256.2ms +/-0ms] http-172.64.69.89 [高速]'
+  - 🇺🇸 [510.9ms +/-2ms] 🇺🇸 [高速]
+  - '[604.6ms +/-5ms] 13631@proxy_online_net [高速]'
+  - 🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net [高速]
+  - '[768.2ms +/-5ms] 4Jadi-3b36d47d8c [高速]'
+  - 🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa [高速]
+  - '[884.1ms +/-9ms] 4Mohsen-54ee754315 [高速]'
+  - 🇪🇪EE_1|1.5MB/s [高速]
+  - 🇺🇸US_7|3.0MB/s [fa6667] [高速]
+  - 🇫🇷FR_2|1.4MB/s [高速]
+  - 🇳🇱 荷兰 | NLD [139d97] [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
+  - US美国(mibei77.com 米贝节点分享) (28) [高速]
+  - DE德国(mibei77.com 米贝节点分享) [高速]
+  - DE德国(mibei77.com 米贝节点分享) (4) [高速]
+  - 🇷🇺RU_1|1.4MB/s|P002-260618 [4f398a6473cd] [高速]
+  - 🇺🇸US_528|5.4MB/s [602eec94e97e] [高速]
+  - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
+  - 美国_948304 [高速]
+  - '[OpenRay] 🇫🇷FR-25 [高速]'
 - name: 普通节点
   type: select
   proxies:
-  - 🇺🇸US_80|813KB/s|R002-260618 [普通]
-  - 🇺🇸US_422|225KB/s|R002-260618 [普通]
-  - 🇺🇸US_420|129KB/s|R002-260618 [普通]
-  - 🇺🇸US_371|220KB/s|R002-260618 [普通]
-  - '🇩🇪 德国 | DEU #16 [普通]'
-  - 西班牙(mibei77.com 米贝节点分享) (2) [普通]
+  - 🇺🇸US_4|3.2MB/s [普通]
+  - 🇺🇸US_7|3.0MB/s [普通]
+  - 🇺🇸US_8|3.6MB/s [普通]
+  - 🇮🇹_IT_意大利_IPV4 (3) [普通]
+  - 🇺🇸US_154|299KB/s|R002-260618 [普通]
+  - '[854.0ms +/-1ms] 🇩🇪233156 [普通]'
+  - 🇺🇸US_8|3.6MB/s [dc4875] [普通]
+  - US美国(mibei77.com 米贝节点分享) (10) [普通]
+  - 尼日利亚(mibei77.com 米贝节点分享) [普通]
+  - 西班牙_A5824C [普通]
+  - '[OpenRay] 🇷🇺RU-135 [普通]'
+  - '[OpenRay] 🇷🇺RU-215 [普通]'
 - name: AUTO
   type: url-test
   proxies:
-  - 🇫🇷FR_44|5.1MB/s [高速]
-  - 🇺🇸US_34|287KB/s|R002-260618 [a676be7daa09] [高速]
-  - '[214.6ms +/-1ms] http-172.64.69.89 [高速]'
+  - 🇫🇷FR_1|1.7MB/s [高速]
+  - 🇺🇸 27@exclavevpn [高速]
+  - '🇩🇪 德国 | DEU #1 [高速]'
+  - 🇭🇰HK_1|2.7MB/s [高速]
+  - 🇹🇼 台湾3|@ripaojiedian [高速]
   - US_speednode_0027 [高速]
-  - 🇫🇷FR_24|3.0MB/s|P002-260618 [高速]
-  - 🇫🇷FR_54|7.6MB/s [高速]
-  - 🇺🇸US_509|754KB/s [高速]
-  - 🇺🇸US_199|512KB/s|R002-260618 [高速]
-  - '[465.9ms +/-15ms] http-usgp1-cdn-route.couldf(…) [高速]'
-  - 🇺🇸US_365|507KB/s|R002-260618 [高速]
-  - NN_speednode_0023 [高速]
-  - 🇺🇸US_174|791KB/s|R002-260618 [高速]
-  - 🇺🇸US_399|684KB/s|R002-260618 [高速]
-  - 🇺🇸US_370|585KB/s|P002-260618 [高速]
-  - 🇩🇪 德国 | DEU 13 [高速]
-  - '🇩🇪 德国 | DEU #13 [高速]'
-  - 🇳🇱NL_220|5.2MB/s|R002-260618 [高速]
-  - 🇳🇱NL_246|5.7MB/s [高速]
-  - Igareck Node 008 | 🇫🇷 France | 🌐 | [BL] [高速]
-  - 🇪🇪 爱沙尼亚 | EST [高速]
-  - 🇩🇪DE_15|1.9MB/s|R002-260618 [高速]
-  - '[OpenRay] 🇧🇷BR-197 [高速]'
-  - 🇷🇺 俄罗斯 | RUS [高速]
-  - '[OpenRay] 🇧🇷BR-160 [高速]'
-  - '[OpenRay] 🌐XX-81 [高速]'
-  - '[OpenRay] 🌐XX-123 [高速]'
-  - '[OpenRay] 🌐XX-1932 [高速]'
-  - '[OpenRay] 🌐XX-1192 [高速]'
-  - '[OpenRay] 🌐XX-1842 [高速]'
-  - '[OpenRay] 🇧🇷BR-120 [高速]'
-  - '🇭🇰 香港 | HKG #3 [高速]'
-  - '[OpenRay] 🇧🇷BR-114 [高速]'
-  - '[OpenRay] 🌐XX-412 [高速]'
-  - '[OpenRay] 🌐XX-834 [高速]'
-  - '[OpenRay] 🌐XX-552 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [高速]
-  - '🇩🇪 德国 | DEU #6 [高速]'
-  - 🇭🇰 香港 | HKG 3 [高速]
-  - 🇮🇩 印尼 | IDN [高速]
-  - 🇷🇺 俄罗斯 | RUS 2 [高速]
-  - '🇩🇪 德国 | DEU #12 [高速]'
-  - 🇸🇬SG_60|779KB/s [高速]
-  - 🇷🇺 俄罗斯 | RUS 4 [高速]
-  - '[OpenRay] 🌐XX-90 [高速]'
-  - ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇺🇸 美国 | USA 3 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇸🇬SG_28|647KB/s|K001-260618 [高速]
-  - '🇩🇪 德国 | DEU #5 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [badd5a] [高速]
-  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
-  - 🇩🇪 德国 | DEU 7 [高速]
-  - 🇫🇷 法国 | FRA [5351dc] [高速]
-  - '🇩🇪 德国 | DEU #10 [高速]'
-  - 🇷🇺RU_2|1.5MB/s|K001-260618 [高速]
-  - 🇷🇺RU_1|1.3MB/s|R002-260618 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
-  - 🇭🇰HK_91|128KB/s|A001-260618 [高速]
-  - 美国_29690C [高速]
-  - US美国(mibei77.com 米贝节点分享) (15) [高速]
-  - https://alvin9999.com [高速]
-  - 🇫🇷_FR_法国_IPV4 [高速]
-  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
-  - '[766.3ms +/-857ms] 4FreeIran-a225e25265 [高速]'
+  - 🇷🇴RO_1|3.9MB/s [高速]
+  - 🇨🇳CN_2|2.5MB/s [高速]
+  - 🇷🇴RO_2|1.1MB/s [高速]
+  - '🇳🇱 荷兰 | NLD #2 [高速]'
   - 🇹🇼_TW_台湾_IPV4 [高速]
-  - 🇳🇱NL_102|3.6MB/s|R002-260618 [高速]
-  - 🇺🇸US_80|813KB/s|R002-260618 [普通]
-  - 🇺🇸US_422|225KB/s|R002-260618 [普通]
-  - 🇺🇸US_420|129KB/s|R002-260618 [普通]
-  - 🇺🇸US_371|220KB/s|R002-260618 [普通]
-  - '🇩🇪 德国 | DEU #16 [普通]'
-  - 西班牙(mibei77.com 米贝节点分享) (2) [普通]
+  - 🇭🇰_HK_香港_IPV4 [高速]
+  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
+  - 🇺🇸_US_美国_IPV4 (3) [高速]
+  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 (2) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (4) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (5) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (6) [高速]
+  - '🇩🇪 德国 | DEU #14 [高速]'
+  - 🇩🇪 德国 | DEU 13 [高速]
+  - 🇩🇪 德国 | DEU 14 [高速]
+  - 🇮🇩 印尼 | IDN [高速]
+  - 🇫🇷FR_11|2.7MB/s|R002-260618 [高速]
+  - 🇩🇪DE_14|1.7MB/s|R002-260618 [高速]
+  - 🇷🇺RU_1|392KB/s|R002-260618 [高速]
+  - 🇯🇵JP_5|448KB/s|P002-260618 [高速]
+  - 🇺🇸US_302|408KB/s|R002-260618 [高速]
+  - 🇫🇷FR_44|7.2MB/s|P002-260618 [高速]
+  - 🇳🇱NL_173|4.7MB/s|R002-260618 [高速]
+  - 🇸🇬SG_46|480KB/s [高速]
+  - '[256.2ms +/-0ms] http-172.64.69.89 [高速]'
+  - 🇺🇸 [510.9ms +/-2ms] 🇺🇸 [高速]
+  - '[604.6ms +/-5ms] 13631@proxy_online_net [高速]'
+  - 🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net [高速]
+  - '[768.2ms +/-5ms] 4Jadi-3b36d47d8c [高速]'
+  - 🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa [高速]
+  - '[884.1ms +/-9ms] 4Mohsen-54ee754315 [高速]'
+  - 🇪🇪EE_1|1.5MB/s [高速]
+  - 🇺🇸US_7|3.0MB/s [fa6667] [高速]
+  - 🇫🇷FR_2|1.4MB/s [高速]
+  - 🇳🇱 荷兰 | NLD [139d97] [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
+  - US美国(mibei77.com 米贝节点分享) (28) [高速]
+  - DE德国(mibei77.com 米贝节点分享) [高速]
+  - DE德国(mibei77.com 米贝节点分享) (4) [高速]
+  - 🇷🇺RU_1|1.4MB/s|P002-260618 [4f398a6473cd] [高速]
+  - 🇺🇸US_528|5.4MB/s [602eec94e97e] [高速]
+  - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
+  - 美国_948304 [高速]
+  - '[OpenRay] 🇫🇷FR-25 [高速]'
+  - 🇺🇸US_4|3.2MB/s [普通]
+  - 🇺🇸US_7|3.0MB/s [普通]
+  - 🇺🇸US_8|3.6MB/s [普通]
+  - 🇮🇹_IT_意大利_IPV4 (3) [普通]
+  - 🇺🇸US_154|299KB/s|R002-260618 [普通]
+  - '[854.0ms +/-1ms] 🇩🇪233156 [普通]'
+  - 🇺🇸US_8|3.6MB/s [dc4875] [普通]
+  - US美国(mibei77.com 米贝节点分享) (10) [普通]
+  - 尼日利亚(mibei77.com 米贝节点分享) [普通]
+  - 西班牙_A5824C [普通]
+  - '[OpenRay] 🇷🇺RU-135 [普通]'
+  - '[OpenRay] 🇷🇺RU-215 [普通]'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -975,77 +796,69 @@ proxy-groups:
   - AUTO
   - 高速节点
   - 普通节点
-  - 🇫🇷FR_44|5.1MB/s [高速]
-  - 🇺🇸US_34|287KB/s|R002-260618 [a676be7daa09] [高速]
-  - '[214.6ms +/-1ms] http-172.64.69.89 [高速]'
+  - 🇫🇷FR_1|1.7MB/s [高速]
+  - 🇺🇸 27@exclavevpn [高速]
+  - '🇩🇪 德国 | DEU #1 [高速]'
+  - 🇭🇰HK_1|2.7MB/s [高速]
+  - 🇹🇼 台湾3|@ripaojiedian [高速]
   - US_speednode_0027 [高速]
-  - 🇫🇷FR_24|3.0MB/s|P002-260618 [高速]
-  - 🇫🇷FR_54|7.6MB/s [高速]
-  - 🇺🇸US_509|754KB/s [高速]
-  - 🇺🇸US_199|512KB/s|R002-260618 [高速]
-  - '[465.9ms +/-15ms] http-usgp1-cdn-route.couldf(…) [高速]'
-  - 🇺🇸US_365|507KB/s|R002-260618 [高速]
-  - NN_speednode_0023 [高速]
-  - 🇺🇸US_174|791KB/s|R002-260618 [高速]
-  - 🇺🇸US_399|684KB/s|R002-260618 [高速]
-  - 🇺🇸US_370|585KB/s|P002-260618 [高速]
-  - 🇩🇪 德国 | DEU 13 [高速]
-  - '🇩🇪 德国 | DEU #13 [高速]'
-  - 🇳🇱NL_220|5.2MB/s|R002-260618 [高速]
-  - 🇳🇱NL_246|5.7MB/s [高速]
-  - Igareck Node 008 | 🇫🇷 France | 🌐 | [BL] [高速]
-  - 🇪🇪 爱沙尼亚 | EST [高速]
-  - 🇩🇪DE_15|1.9MB/s|R002-260618 [高速]
-  - '[OpenRay] 🇧🇷BR-197 [高速]'
-  - 🇷🇺 俄罗斯 | RUS [高速]
-  - '[OpenRay] 🇧🇷BR-160 [高速]'
-  - '[OpenRay] 🌐XX-81 [高速]'
-  - '[OpenRay] 🌐XX-123 [高速]'
-  - '[OpenRay] 🌐XX-1932 [高速]'
-  - '[OpenRay] 🌐XX-1192 [高速]'
-  - '[OpenRay] 🌐XX-1842 [高速]'
-  - '[OpenRay] 🇧🇷BR-120 [高速]'
-  - '🇭🇰 香港 | HKG #3 [高速]'
-  - '[OpenRay] 🇧🇷BR-114 [高速]'
-  - '[OpenRay] 🌐XX-412 [高速]'
-  - '[OpenRay] 🌐XX-834 [高速]'
-  - '[OpenRay] 🌐XX-552 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [高速]
-  - '🇩🇪 德国 | DEU #6 [高速]'
-  - 🇭🇰 香港 | HKG 3 [高速]
-  - 🇮🇩 印尼 | IDN [高速]
-  - 🇷🇺 俄罗斯 | RUS 2 [高速]
-  - '🇩🇪 德国 | DEU #12 [高速]'
-  - 🇸🇬SG_60|779KB/s [高速]
-  - 🇷🇺 俄罗斯 | RUS 4 [高速]
-  - '[OpenRay] 🌐XX-90 [高速]'
-  - ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇺🇸 美国 | USA 3 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
-  - 🇸🇬SG_28|647KB/s|K001-260618 [高速]
-  - '🇩🇪 德国 | DEU #5 [高速]'
-  - 🇷🇺 俄罗斯 | RUS 3 [badd5a] [高速]
-  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
-  - 🇩🇪 德国 | DEU 7 [高速]
-  - 🇫🇷 法国 | FRA [5351dc] [高速]
-  - '🇩🇪 德国 | DEU #10 [高速]'
-  - 🇷🇺RU_2|1.5MB/s|K001-260618 [高速]
-  - 🇷🇺RU_1|1.3MB/s|R002-260618 [高速]
-  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
-  - 🇭🇰HK_91|128KB/s|A001-260618 [高速]
-  - 美国_29690C [高速]
-  - US美国(mibei77.com 米贝节点分享) (15) [高速]
-  - https://alvin9999.com [高速]
-  - 🇫🇷_FR_法国_IPV4 [高速]
-  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
-  - '[766.3ms +/-857ms] 4FreeIran-a225e25265 [高速]'
+  - 🇷🇴RO_1|3.9MB/s [高速]
+  - 🇨🇳CN_2|2.5MB/s [高速]
+  - 🇷🇴RO_2|1.1MB/s [高速]
+  - '🇳🇱 荷兰 | NLD #2 [高速]'
   - 🇹🇼_TW_台湾_IPV4 [高速]
-  - 🇳🇱NL_102|3.6MB/s|R002-260618 [高速]
-  - 🇺🇸US_80|813KB/s|R002-260618 [普通]
-  - 🇺🇸US_422|225KB/s|R002-260618 [普通]
-  - 🇺🇸US_420|129KB/s|R002-260618 [普通]
-  - 🇺🇸US_371|220KB/s|R002-260618 [普通]
-  - '🇩🇪 德国 | DEU #16 [普通]'
-  - 西班牙(mibei77.com 米贝节点分享) (2) [普通]
+  - 🇭🇰_HK_香港_IPV4 [高速]
+  - 🇹🇼_TW_台湾_IPV4 (2) [高速]
+  - 🇺🇸_US_美国_IPV4 (3) [高速]
+  - 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 [高速]
+  - 🇮🇹_IT_意大利_IPV4 (2) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (4) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (5) [高速]
+  - 🇮🇹_IT_意大利_IPV4 (6) [高速]
+  - '🇩🇪 德国 | DEU #14 [高速]'
+  - 🇩🇪 德国 | DEU 13 [高速]
+  - 🇩🇪 德国 | DEU 14 [高速]
+  - 🇮🇩 印尼 | IDN [高速]
+  - 🇫🇷FR_11|2.7MB/s|R002-260618 [高速]
+  - 🇩🇪DE_14|1.7MB/s|R002-260618 [高速]
+  - 🇷🇺RU_1|392KB/s|R002-260618 [高速]
+  - 🇯🇵JP_5|448KB/s|P002-260618 [高速]
+  - 🇺🇸US_302|408KB/s|R002-260618 [高速]
+  - 🇫🇷FR_44|7.2MB/s|P002-260618 [高速]
+  - 🇳🇱NL_173|4.7MB/s|R002-260618 [高速]
+  - 🇸🇬SG_46|480KB/s [高速]
+  - '[256.2ms +/-0ms] http-172.64.69.89 [高速]'
+  - 🇺🇸 [510.9ms +/-2ms] 🇺🇸 [高速]
+  - '[604.6ms +/-5ms] 13631@proxy_online_net [高速]'
+  - 🇩🇪 [597.2ms +/-4ms] 13637@proxy_online_net [高速]
+  - '[768.2ms +/-5ms] 4Jadi-3b36d47d8c [高速]'
+  - 🇺🇸 [904.5ms +/-39ms] 4Sarina-593ca8eaaa [高速]
+  - '[884.1ms +/-9ms] 4Mohsen-54ee754315 [高速]'
+  - 🇪🇪EE_1|1.5MB/s [高速]
+  - 🇺🇸US_7|3.0MB/s [fa6667] [高速]
+  - 🇫🇷FR_2|1.4MB/s [高速]
+  - 🇳🇱 荷兰 | NLD [139d97] [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN [90ccb3] [高速]
+  - US美国(mibei77.com 米贝节点分享) (28) [高速]
+  - DE德国(mibei77.com 米贝节点分享) [高速]
+  - DE德国(mibei77.com 米贝节点分享) (4) [高速]
+  - 🇷🇺RU_1|1.4MB/s|P002-260618 [4f398a6473cd] [高速]
+  - 🇺🇸US_528|5.4MB/s [602eec94e97e] [高速]
+  - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
+  - 美国_948304 [高速]
+  - '[OpenRay] 🇫🇷FR-25 [高速]'
+  - 🇺🇸US_4|3.2MB/s [普通]
+  - 🇺🇸US_7|3.0MB/s [普通]
+  - 🇺🇸US_8|3.6MB/s [普通]
+  - 🇮🇹_IT_意大利_IPV4 (3) [普通]
+  - 🇺🇸US_154|299KB/s|R002-260618 [普通]
+  - '[854.0ms +/-1ms] 🇩🇪233156 [普通]'
+  - 🇺🇸US_8|3.6MB/s [dc4875] [普通]
+  - US美国(mibei77.com 米贝节点分享) (10) [普通]
+  - 尼日利亚(mibei77.com 米贝节点分享) [普通]
+  - 西班牙_A5824C [普通]
+  - '[OpenRay] 🇷🇺RU-135 [普通]'
+  - '[OpenRay] 🇷🇺RU-215 [普通]'
 rules:
 - MATCH,手动选择
