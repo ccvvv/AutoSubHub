@@ -1,43 +1,43 @@
 # AutoSubHub
 
-AutoSubHub publishes two independent public subscription links. Both are intentionally public, including node credentials contained in the YAML.
+AutoSubHub 提供候选节点和手机测速后的最终订阅。订阅使用者通常只需选择下列链接之一，并在客户端导入。
 
-## Public subscription links
+## 公开订阅链接
 
-- **Candidate subscription (phone pending test):** `https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/candidate/subscription.yaml`
-- **Final subscription (phone-tested nodes only, Clash/Mihomo):** `https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml`
-- **Final subscription (same phone-tested nodes, V2Ray share links / Base64):** `https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest-v2raytun.txt`
+- **候选订阅（尚待手机测速）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/candidate/subscription.yaml
+- **最终订阅（手机验收节点，Clash/Mihomo YAML）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml
+- **最终订阅（同一批最终节点，V2Ray 分享链接/Base64）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest-v2raytun.txt
 
-The candidate and final URLs are separate and must never be mixed. The final URLs are not populated by the candidate workflow; they are written only by the phone-receipt finalization workflow. The V2Ray share-link file is generated from exactly the same phone-tested final nodes; unsupported proxy protocols are skipped in that format only.
+候选订阅仅供待测使用；最终订阅只包含手机回执通过验收的节点。**候选和最终订阅不可混用，也不要把候选列表当作可用节点列表。** V2Ray 文件由同一份最终节点转换而来，不支持的协议可能只在该格式中被跳过。
 
-## Candidate pipeline
+## 使用说明
 
-GitHub Actions fetches configured source subscriptions, parses supported Clash YAML and URI formats, excludes pure HTTP proxy entries, removes duplicates, and generates candidates after GitHub-side TCP/UDP prefiltering, protocol handshake checks, Mihomo HTTP proxy tests, and HTTPS certificate validation against ChatGPT. Download throughput is deliberately not tested on GitHub; that stage belongs to the Android/Termux phone.
+- 在支持相应格式的客户端中导入对应订阅链接。
+- 候选订阅会随候选生成更新；最终订阅由手机测速回执完成验收后更新。
+- 手机测速、回执上传及故障排查说明见 [docs/TERMUX_PROBE.md](docs/TERMUX_PROBE.md)。
 
-The candidate workflow publishes only the pending-test YAML and credential-free manifest under `candidate/`. Candidate nodes are not included in lifecycle statistics. Lifecycle tracking runs only in the phone-receipt finalization workflow, after a non-empty phone-tested subscription has been built and copied to `final/latest.yaml`. It records only nodes present in that final published subscription. The fingerprint is based on the proxy configuration excluding the display name, so suffixes such as `[高速]` and `[普通]` do not reset a node's first-observed timestamp. Because tracking starts when deployed, `first_seen_at` means first observed in a final publication, not a reconstructed historical publication time.
+## 已验证
 
-## Download-first domestic phone testing
+- 手机 App 的测速回执上传及 GitHub 处理流程已实际运行验证；本仓库的最终发布流程以成功验收的手机回执为输入。
+- 验证日期：2026-11-29。
+- 已验证设备型号：请作者补充。
+- Android 版本：请作者补充。
+- Termux 版本/来源：请作者补充。
+- Mihomo 版本及 Android 架构：请作者补充。
 
-The Android control panel provides a separate **Download candidate list** action. Run it while the phone can reach GitHub or a configured mirror; it saves `candidate-cache/candidate-local.yaml`, `candidate-cache/candidate-local.manifest.json`, and `candidate-cache/candidate-local.meta.json` on the phone and verifies their SHA256 consistency. Then turn off the Android system VPN and use **Local list test**. The local mode reads these saved files and does not fetch candidate data from GitHub. Mihomo is still started locally to route each node's test traffic through that candidate node. The original online-fetch probe remains available for compatibility.
+上述版本与设备信息未完整记录前，不代表所有 Android 设备均已验证。
 
-## Phone probe and final pipeline
+## 已知限制
 
-Android/Termux reads the immutable history of the public candidate branch, collects every batch newer than the last successfully uploaded phone receipt (from the latest previously uploaded phone receipt on first use (or up to 20 recent batches if no earlier receipt exists)), merges them, and deduplicates nodes by proxy configuration rather than display name. It tests the combined unique set from the phone's network through isolated Mihomo listeners and writes a receipt plus the exact merged candidate/manifest snapshots. An initial `termux_probe.py` script and setup guide are available in `docs/TERMUX_PROBE.md`. Receipt upload uses a user-supplied repository token; the token must never be committed or embedded in an APK. The local queue cursor advances only after the receipt and its exact merged snapshots have been uploaded successfully. Interrupted or failed uploads therefore leave the same batches pending. The complete phone-to-GitHub flow has not yet been tested.
+- Android 厂商的后台限制、电池优化或系统清理可能中止测速/上传；建议按设备情况允许 Termux/App 后台运行并关闭相关电池限制。
+- 网络中断、GitHub 访问受限或认证失败会导致回执上传失败。上传失败时应保留本地回执及配套快照，恢复网络/认证后重试上传，不要因此重复测速。
+- 并发能力、Mihomo 二进制兼容性及后台稳定性因机型、Android 版本和网络环境而异；从较低并发开始逐步验证。
+- 测速结果受测试时段、运营商和目标服务可达性影响，不构成节点长期可用保证。
 
-The final publisher is designed to maintain three rolling files:
-- `final/latest.yaml`
-- `final/previous.yaml`
-- `final/older.yaml`
+## 安全与隐私
 
-Rotation should occur only after a non-empty final subscription is generated and structurally validated from a successful phone receipt. Failed or incomplete runs must leave all three previous versions untouched.
+本仓库及订阅数据分支均为公开内容。任何人获得订阅链接后，都可能读取其中的服务器地址和节点凭据、使用或转发节点。**公开订阅凭据应视为已公开且具有一次性风险**：不要放入个人、专属或付费凭据；一旦误公开，应尽快撤销/轮换相关凭据。手机回执上传凭据不得提交到仓库或嵌入 APK。
 
-## Security and privacy
+## 维护者
 
-The repository and the published data branch are public. Anyone who knows or discovers the subscription URLs can read node server addresses and credentials, use the proxies, and redistribute them. Do not place personal or paid credentials in these sources unless that exposure is intended. The phone receipt upload must be authenticated before the final publisher is enabled for routine use.
-
-## Development status
-
-- Candidate generation and public candidate publishing: implemented on `feature/termux-probe-v1`; the PR validation run succeeded, but the public publishing step was skipped because it was a pull-request run.
-- Termux probe engine and token-based receipt uploader: initial implementation committed; Android binary compatibility and end-to-end upload are not yet tested.
-- Phone-receipt validator and three-version final publisher: initial implementation exists on the development branch; end-to-end validation remains outstanding.
-- Legacy cloud-only final publishing is disabled to prevent it from publishing nodes that were not tested by the phone.
+维护者架构、回执处理原则和本地测试方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。Termux 探测细节仍单独保留在 [docs/TERMUX_PROBE.md](docs/TERMUX_PROBE.md)。
