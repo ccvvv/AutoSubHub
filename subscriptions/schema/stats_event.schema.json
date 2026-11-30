@@ -23,7 +23,7 @@
     "event_id": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$",
-      "description": "hash(receipt_id + batch_id + source_id + schema_version)，SHA-256 小写十六进制。"
+      "description": "计算 event_id：receipt_id、batch_id、source_id 分别先按 UTF-8 NFC 规范化并去除首尾空白；schema_version 转为十进制整数字符串。按 receipt_id、batch_id、source_id、schema_version 顺序，以单个换行符（\\n）分隔后拼接，计算 SHA-256，输出 64 位小写十六进制。"
     },
     "batch_id": { "type": "string", "minLength": 1 },
     "receipt_id": { "type": "string", "minLength": 1 },
