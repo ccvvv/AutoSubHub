@@ -1,0 +1,14 @@
+# 草案示例，不接生产，不代表正式来源清单。
+# 仅供 feature/source-config-readonly-adapter 的只读适配层验证。
+schema_version: 1
+sources:
+  - source_id: src_0123abcd
+    url: https://example.invalid/subscription-a
+    enabled: true
+    parser: default
+    content_limit: 1048576
+  - source_id: src_89abcdef
+    url: https://example.invalid/subscription-b
+    enabled: false
+    parser: clash
+    content_limit: 524288
