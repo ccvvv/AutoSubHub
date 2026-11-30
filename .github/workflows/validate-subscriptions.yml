@@ -1,0 +1,23 @@
+name: Validate subscription schema drafts
+
+on:
+  pull_request:
+    paths:
+      - "subscriptions/**"
+
+permissions:
+  contents: read
+
+jobs:
+  schema-self-check:
+    # Draft workflow: intentionally checks only JSON syntax and schema self-validity.
+    # Do not treat semantic validation as a merge gate in this phase.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: pip install jsonschema
+      - name: Validate JSON schemas
+        run: python scripts/validate_subscriptions.py --schemas-only
