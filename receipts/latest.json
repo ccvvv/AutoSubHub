@@ -1,0 +1,5244 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "task_id": "phone-6caf43ed-c2c2-41ac-b282-18c3643aa71c",
+  "created_at": "2026-11-30T04:38:45Z",
+  "completed_at": "2026-11-30T04:38:45Z",
+  "candidate_sha256": "746c4979e4257b4651d03e849ad804e1bdda87aa7868e4661bb4d3f0d6c87dc9",
+  "candidate_commit": "f424948b60860bf82f8619ef19b71d9ea1723ff7",
+  "candidate_commits": [
+    "f424948b60860bf82f8619ef19b71d9ea1723ff7"
+  ],
+  "candidate_batch_count": 1,
+  "queue_candidate_count": 91,
+  "receipt_candidate_count": 91,
+  "candidate_source": "published-subscriptions candidate snapshot",
+  "device": "android",
+  "workers": 50,
+  "min_speed_bps": 200000,
+  "high_speed_bps": 500000,
+  "service_timeout_seconds": 3,
+  "streaming_timeout_seconds": 8,
+  "delay_test_timeout_ms": 5000,
+  "delay_test_url": "https:\/\/www.gstatic.com\/generate_204",
+  "service_urls": {
+    "youtube": "https:\/\/www.youtube.com\/",
+    "telegram": "https:\/\/web.telegram.org\/",
+    "google": "https:\/\/www.google.com\/generate_204",
+    "chatgpt": "https:\/\/chatgpt.com\/",
+    "github": "https:\/\/github.com\/"
+  },
+  "download_url": "https:\/\/speed.cloudflare.com\/__down?bytes=5242880",
+  "max_download_bytes": 5242880,
+  "streaming_urls": {
+    "netflix": "https:\/\/www.netflix.com\/title\/80018499",
+    "youtube_premium": "https:\/\/www.youtube.com\/premium",
+    "disney_plus": "https:\/\/www.disneyplus.com\/",
+    "bilibili": "https:\/\/api.bilibili.com\/x\/web-interface\/nav",
+    "spotify": "https:\/\/open.spotify.com\/",
+    "tiktok": "https:\/\/www.tiktok.com\/"
+  },
+  "summary": {
+    "tested": 91,
+    "total": 91,
+    "passed": 23,
+    "failed": 68,
+    "high": 17,
+    "normal": 6
+  },
+  "results": [
+    {
+      "node_id": "cbb1e7fe3b64f40888d54174603ec5b51e03336047fa93ce855391963ce22661",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 2622
+      }
+    },
+    {
+      "node_id": "0bc72c6b15e94aa9bed63a69fd70103223a750ce4adff17411ba5d7d7435975c",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 29,
+        "delay_test_ms": 2497
+      }
+    },
+    {
+      "node_id": "4ba5d33c62d9ffbc4561858361b60cc0f665d201331631b66725cf93985df8f5",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 2645
+      }
+    },
+    {
+      "node_id": "878eabca7313004122d72a60a96c37d3ca921120f69da4f26f5e11a8a38916e0",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 2171
+      }
+    },
+    {
+      "node_id": "a157c8c8985b4f089b03cf6b051c84211e08a64c5706e423dd00b63e52425e59",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 683
+      }
+    },
+    {
+      "node_id": "bd23ab75828d236fdaa03ded4ed052793d550772aeb3944f9a16fa63a72ceb1d",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 28,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "b14ec0533f89be584873851987a15d9292be5538e41e3b2495b68c705e5c3d3e",
+      "status": "passed",
+      "download_speed_bps": 309144,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2684,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 5135
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2258
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2367
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 2432
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2817
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 16.959310306,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 2687,
+        "application_checks_ms": 15012,
+        "download_total_ms": 16959
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "4540ecf08328a6dd520955b3d4e35bb3d49d1016e02bd601b1ec9a9abf42fabc",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2971,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3016
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3018
+        },
+        "google": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3018
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 2501
+        },
+        "github": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3012
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 1,
+        "passed_services": [
+          "chatgpt"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 2976,
+        "application_checks_ms": 14566
+      }
+    },
+    {
+      "node_id": "fab5d4540ecb2d95ee6980f431a589380668689dca61cd9096b986beee220d8c",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "d1522abc336b021f9f2390fbd3326c339b59fe1eb1775b7941bcc49f25fdea84",
+      "status": "passed",
+      "download_speed_bps": 1886133,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1298,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1657
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 567
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 577
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 112,
+          "elapsed_ms": 1134
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2676
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 2.779696978,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 29,
+        "delay_test_ms": 1306,
+        "application_checks_ms": 6615,
+        "download_total_ms": 2779
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "20d737eb15ba18743ddba690f02f5f2dedf483c8863337b82e6d2fd83a06a868",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "41e72fb4749594eeda7f3a36ed0680444c420bf720e476526abb6657b324209e",
+      "status": "passed",
+      "download_speed_bps": 721631,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1728,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3909
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3005
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2418
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 1654
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1252
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 7.265310206,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 1733,
+        "application_checks_ms": 12241,
+        "download_total_ms": 7265
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "b092abf3905b659c978484cf15b36f3c23b8ac36cb775ce5eeb7abe6ad859e6e",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 18,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "2babe8615d15b3cf9c5c1eed5668a05e607057e86c5d26d7b5510cd3740584f9",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 284
+      }
+    },
+    {
+      "node_id": "73b6493c16c0bdff2562e30d680fed884b6b994b2ad941a81f415e43eeea940d",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 22,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "31f3a8f7383ab633c2c0a1ada0e193a3b9a714b329f02946f85f62506cb5b296",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 30,
+        "delay_test_ms": 448
+      }
+    },
+    {
+      "node_id": "1b059d66899bde8be0ba028df99a89a1ae00680397aa0f95dc829414d1fff6cb",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 5003
+      }
+    },
+    {
+      "node_id": "d8d78bbf6492f8c96bfd58c129a1fad0601395311a2ab81fc8c4b832788315e8",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 16,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "0cd0129615af23c49920897cebcc8421ff0472b7110e38abd7a2b320086f005e",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 39,
+        "delay_test_ms": 5000
+      }
+    },
+    {
+      "node_id": "3e295383bf6e174b8667bba9058e4875835efed8b8676b00717a47d069923f19",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 34,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "e7fa268c177a266e83df454673153e3d53553a44d0dd500548cdf9fddc9bb1ad",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 29,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "53f168939bbfe8e0e2548f85b2d4430171c0ba831fad167c700862ce44bc040a",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "27a1445c39616f9bd5af34538544c8d1d029c158f57527a8d77acf59f5c11671",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "60463617367b45eee1d2829ec14469796e945b3fe89bbe7428a5b1826a8485c0",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "8c83de7bb71f38a7e7778718428be121d26531add7e466f5fb64a4188a7f8987",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "7602012a7f140eae8dd4d83a388a26d1ad2a9f7d8b55925965a533ce1c72c6bc",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "bfa4b9a1949815b5fc6cdbf3c3f3117ce43516581b7802e0482985abe4b36d41",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "8c6907cecda0fec2ec36298fe6a63dac75ed9fe5a11b250781131f43980e0da1",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "51c7826f422fe636fca757ae6edb1a420749fa4abd6225fb958c075ecdaebb21",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 5004
+      }
+    },
+    {
+      "node_id": "5e655b0f16e02399f968277f220e96d3b38399e03c4d5bc9017a0987afae6ff1",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5001
+      }
+    },
+    {
+      "node_id": "ff3f5e3466525251252cf75f7b81716829775958c5b7f873a6715c0a4f3e3dd2",
+      "status": "passed",
+      "download_speed_bps": 1673307,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1992,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1735
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 623
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 621
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 107,
+          "elapsed_ms": 894
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2655
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 3.133243852,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 1994,
+        "application_checks_ms": 6531,
+        "download_total_ms": 3133
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "7c4e28899b3ffabe3137e0e8f129f2f81b5480659a62675fce820c638b03da17",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
+      "status": "passed",
+      "download_speed_bps": 1592318,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1090,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4041
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3004
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1102
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 1383
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1490
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 3.292607342,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 1091,
+        "application_checks_ms": 11023,
+        "download_total_ms": 3292
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "0b9bd1aa6233be929d76c33332be30d0c17f9e0eb587f38eea52d7799597efa9",
+      "status": "failed",
+      "download_speed_bps": 19195,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 4838,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3006
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3006
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2395
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 112,
+          "elapsed_ms": 2944
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1899
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 3,
+        "passed_services": [
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 273.131028333,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 18,
+        "delay_test_ms": 4842,
+        "application_checks_ms": 13251,
+        "download_total_ms": 273131
+      }
+    },
+    {
+      "node_id": "839a7b48aa2eeab82841d31734f3b9f4353a9be0512094e661fc9624a313a6b7",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1259,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 9811
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2383
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1321
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 1475
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3104
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 1262,
+        "application_checks_ms": 18097
+      }
+    },
+    {
+      "node_id": "bcb04c3320d16f696bef80ad0197ed9b6b1703ea7048aa92616c63dd964ffbe3",
+      "status": "failed",
+      "download_speed_bps": 136581,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1527,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 6294
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1539
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2554
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 121,
+          "elapsed_ms": 2481
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1980
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 38.386393579,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 28,
+        "delay_test_ms": 1530,
+        "application_checks_ms": 14850,
+        "download_total_ms": 38386
+      }
+    },
+    {
+      "node_id": "e919c8ce49520439deac43232de88d8a8b90c4b505e554e31c6010abbea3c3e6",
+      "status": "passed",
+      "download_speed_bps": 256848,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2636,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 5079
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2375
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1917
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 2898
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2844
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 20.412315722,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 2638,
+        "application_checks_ms": 15116,
+        "download_total_ms": 20412
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "7c73ef638a6cbc16943122243d10231b0a8f0b7d79355deda035b8cd92481416",
+      "status": "passed",
+      "download_speed_bps": 1005304,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1486,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4097
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3007
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1257
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 121,
+          "elapsed_ms": 2490
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1489
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 5.215215102,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 1491,
+        "application_checks_ms": 12343,
+        "download_total_ms": 5215
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "e629c50b886bbbd3a47ea47306afb8d834559192ed7d4ecaa20413c6bbe7e619",
+      "status": "passed",
+      "download_speed_bps": 1096914,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1317,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1643
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 577
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 571
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 840
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 676
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.779663123,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 1319,
+        "application_checks_ms": 4309,
+        "download_total_ms": 4779
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "32ede715734fdbf0212ef4ca3532346733e07861a499e8a6b7c460acb9d14166",
+      "status": "passed",
+      "download_speed_bps": 593099,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1537,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7489
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2039
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1695
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 110,
+          "elapsed_ms": 2403
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1767
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 8.839799111,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 26,
+        "delay_test_ms": 1540,
+        "application_checks_ms": 15396,
+        "download_total_ms": 8839
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "7f270337c085d2a2d4dbf0c04b10d3b17357acb4e056768e977e690e80de3f73",
+      "status": "passed",
+      "download_speed_bps": 793849,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2337,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5778
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1129
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1247
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 112,
+          "elapsed_ms": 2062
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3609
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 6.604378852,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 2340,
+        "application_checks_ms": 13827,
+        "download_total_ms": 6604
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "b9e2b0518fa4c32f9a85844e907a91ea479a0c45ef900354f4d13f9a4d85f2ff",
+      "status": "failed",
+      "download_speed_bps": 95856,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1632,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 6407
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2393
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2097
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 3114
+        },
+        "github": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3017
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 3,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 54.694942427,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 1637,
+        "application_checks_ms": 17030,
+        "download_total_ms": 54695
+      }
+    },
+    {
+      "node_id": "7e07899817ba9d06d7f541179e7faa9e2a87848e9e3aa30361a0374d73775bc9",
+      "status": "failed",
+      "download_speed_bps": 117329,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2694,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 4543
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3310
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 277
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 128,
+          "elapsed_ms": 1408
+        },
+        "github": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3010
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 3,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 44.685238107,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 27,
+        "delay_test_ms": 2695,
+        "application_checks_ms": 12550,
+        "download_total_ms": 44685
+      }
+    },
+    {
+      "node_id": "1f1ced289c49134bf226a551572540b5ddfe37a10911a27a78c59e744911cdd5",
+      "status": "passed",
+      "download_speed_bps": 285016,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3352,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 4261
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1853
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1162
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 110,
+          "elapsed_ms": 3685
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1412
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 18.395011295,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 22,
+        "delay_test_ms": 3354,
+        "application_checks_ms": 12375,
+        "download_total_ms": 18395
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "a4ff28adc025c4987bdc9e652f1bbe0480a76d942ff412d860738a66110f1355",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "aa2853056d79f016543ac6fff7539a7c6026068302ce3f124a1dd38536d8c367",
+      "status": "failed",
+      "download_speed_bps": 193273,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 4022,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3008
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3281
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3080
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 107,
+          "elapsed_ms": 2835
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2842
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 27.126761813,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 4025,
+        "application_checks_ms": 15049,
+        "download_total_ms": 27126
+      }
+    },
+    {
+      "node_id": "18c6b27f8218e43627cd5fc411a44425269f6df240afa8c062c6dc0854a7685d",
+      "status": "passed",
+      "download_speed_bps": 1310325,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1438,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3623
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3268
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1111
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 1396
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1272
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.001204478,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 22,
+        "delay_test_ms": 1443,
+        "application_checks_ms": 10672,
+        "download_total_ms": 4001
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "266849609edda4ffe6e10c4e82ea45b6cc6488b02cdb93b469804dc0cfe39a35",
+      "status": "passed",
+      "download_speed_bps": 1054349,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2198,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2925
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3270
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1630
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 95,
+          "elapsed_ms": 1705
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1588
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.972621196,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 27,
+        "delay_test_ms": 2200,
+        "application_checks_ms": 11120,
+        "download_total_ms": 4972
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "39873ef4d9966381237c06d4204de1b52093d57fff4863365b5c019a283745c3",
+      "status": "passed",
+      "download_speed_bps": 1293414,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3102,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7955
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1904
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2244
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 112,
+          "elapsed_ms": 1411
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3205
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.053518696,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 3105,
+        "application_checks_ms": 16722,
+        "download_total_ms": 4053
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "48eeca537cae79d9aefc16756d20cea14a3823773639c3783169b54d54efb0b0",
+      "status": "passed",
+      "download_speed_bps": 684081,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1656,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3876
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3163
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1344
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "IllegalStateException",
+          "elapsed_ms": 2525
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2899
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 7.664116352,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 1658,
+        "application_checks_ms": 13810,
+        "download_total_ms": 7664
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "no",
+          "confidence": "high",
+          "detail": "HTTP 403",
+          "http_status": 403
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "low",
+          "detail": "服务重定向，地区判断置信度较低",
+          "http_status": 302
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 4,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "4f398a6473cda0b20933e2c61f17fada893846cb961c0e16f58bfadea2118c4e",
+      "status": "passed",
+      "download_speed_bps": 1326640,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1468,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5675
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1578
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1521
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "IllegalStateException",
+          "elapsed_ms": 1535
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4297
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 3.951996509,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 13,
+        "delay_test_ms": 1471,
+        "application_checks_ms": 14608,
+        "download_total_ms": 3952
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "no",
+          "confidence": "high",
+          "detail": "HTTP 403",
+          "http_status": 403
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "low",
+          "detail": "服务重定向，地区判断置信度较低",
+          "http_status": 302
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 4,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "56445f611f5d3457757860ac99392dd6b10de2a59edf28d4b8b23828d28cad79",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1835,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4080
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1146
+        },
+        "google": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3004
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 1137
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 773
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SSLHandshakeException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 1838,
+        "application_checks_ms": 10142
+      }
+    },
+    {
+      "node_id": "602eec94e97ee16fab7b6b632c270e1ba45120eec346ea08937383205d1ee494",
+      "status": "passed",
+      "download_speed_bps": 846542,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1943,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 4705
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1735
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1097
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 128,
+          "elapsed_ms": 1672
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1435
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 6.193287185,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 17,
+        "delay_test_ms": 1946,
+        "application_checks_ms": 10646,
+        "download_total_ms": 6193
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "fc9e59fe3115ee6e15f9bb79a4922f05c9eded01993bfe5127ab6ea105f0cd25",
+      "status": "passed",
+      "download_speed_bps": 819223,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 2236,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5718
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1519
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1504
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "IllegalStateException",
+          "elapsed_ms": 3270
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2503
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 6.399814425,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 2239,
+        "application_checks_ms": 14515,
+        "download_total_ms": 6399
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "no",
+          "confidence": "high",
+          "detail": "HTTP 403",
+          "http_status": 403
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "low",
+          "detail": "服务重定向，地区判断置信度较低",
+          "http_status": 302
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 4,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "e5d2ec6f6e169239e211465aa077a75b220833ff6249798d3a8ae8f7b1dcb971",
+      "status": "passed",
+      "download_speed_bps": 726139,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1910,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 5013
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3444
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1859
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 3445
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2958
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 7.220208747,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 1912,
+        "application_checks_ms": 16720,
+        "download_total_ms": 7220
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "9d41e130c64f31a2ec6d93f7e3bc69364be17ef88f4ebae80bde74a907ed246b",
+      "status": "passed",
+      "download_speed_bps": 246158,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3888,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 6187
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1451
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3084
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 3760
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1632
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 21.298773378,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 11,
+        "delay_test_ms": 3892,
+        "application_checks_ms": 16116,
+        "download_total_ms": 21299
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "272d751379551d8108d9d3e33bbe7ca572fdb007761e82f009d0908dd103f3af",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 5005
+      }
+    },
+    {
+      "node_id": "cf8b52a0a5ae750aad5215ed962e6b1718be8f28ae7b2d71f5c2d0debbd8004d",
+      "status": "failed",
+      "download_speed_bps": 287758,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3458,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4543
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3011
+        },
+        "google": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3008
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 5668
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4006
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 2,
+        "passed_services": [
+          "youtube",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 18.219722076,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 28,
+        "delay_test_ms": 3462,
+        "application_checks_ms": 20239,
+        "download_total_ms": 18220
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SSLHandshakeException"
+        },
+        "youtube_premium": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SSLHandshakeException"
+        },
+        "disney_plus": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SocketTimeoutException"
+        },
+        "bilibili": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SocketTimeoutException"
+        },
+        "spotify": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SocketTimeoutException"
+        },
+        "tiktok": {
+          "status": "error",
+          "confidence": "low",
+          "detail": "SSLHandshakeException"
+        }
+      },
+      "streaming_verdict": "failed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 0,
+        "status": "failed"
+      },
+      "failure_stage": "streaming_checks"
+    },
+    {
+      "node_id": "28c13482da3b47b829ad4065f4d9cf1785cbf0cdb9c44721a1eada0991f027e5",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 11,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "3bd891be5b542d9f540e3e7e90ef0e52138b4ef10267932650fe96c62cb90222",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 39,
+        "delay_test_ms": 5004
+      }
+    },
+    {
+      "node_id": "2c9a0b3c20646ca4cc4e2357b3c0d6f56e101e34c63532a206a46836b233edfb",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 503,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"An error occurred in the delay test\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 11,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "555b091d9bdd1d4a39da15e101baee8f411459211ff6fe95b8ebf6f2bd4d99d1",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 5006
+      }
+    },
+    {
+      "node_id": "8c5d04b50a9d18b912082615cc6960cfd15b4e79f6b8d10e05336dbdfb5c8878",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 12,
+        "delay_test_ms": 5004
+      }
+    },
+    {
+      "node_id": "d8f523006d56be97575c610a8f2a3de6b45248a1c38d26fff82fef8e5e298bfa",
+      "status": "failed",
+      "download_speed_bps": 125050,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1370,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5130
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2548
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1400
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 1998
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1732
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 41.926165922,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 29,
+        "delay_test_ms": 1373,
+        "application_checks_ms": 12809,
+        "download_total_ms": 41926
+      }
+    },
+    {
+      "node_id": "5dc799db4682aac8035472b26d58e18c8660088a6c79cede92a8fc2833c24987",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3301,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7262
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1889
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1280
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 110,
+          "elapsed_ms": 1510
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3076
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 11,
+        "delay_test_ms": 3305,
+        "application_checks_ms": 15020
+      }
+    },
+    {
+      "node_id": "c51a83c4d5a384452a541039d74edf33b6c6eab740dd62edc49647064ca6ee22",
+      "status": "failed",
+      "download_speed_bps": 109206,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1401,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 5534
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1623
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1610
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 2000
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2809
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 48.00877467,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 24,
+        "delay_test_ms": 1404,
+        "application_checks_ms": 13578,
+        "download_total_ms": 48008
+      }
+    },
+    {
+      "node_id": "6d327b33177a62bf5f36aa489e830a816adee4c3bbcd1d999cdd792cba1e35a4",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 10,
+        "delay_test_ms": 5002
+      }
+    },
+    {
+      "node_id": "378ffffc1335d304c0385dad9d02631440221139b318893e463890e21046c2fd",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3061,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5087
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1646
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1788
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 3178
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1823
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 15,
+        "delay_test_ms": 3066,
+        "application_checks_ms": 13525
+      }
+    },
+    {
+      "node_id": "51a2a6d0b9ca319b2bab3f02167fe9a964962a03cef92385d939a8157e2d92dc",
+      "status": "passed",
+      "download_speed_bps": 248659,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3370,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2835
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1445
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1296
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 114,
+          "elapsed_ms": 1447
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1434
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 21.084612752,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 13,
+        "delay_test_ms": 3371,
+        "application_checks_ms": 8459,
+        "download_total_ms": 21084
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "fa9295827ef1a7c0240ef0bc107485bd5f84473b110d4ddc132d99106d9644e6",
+      "status": "failed",
+      "download_speed_bps": 137895,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3066,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4008
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2463
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1073
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 112,
+          "elapsed_ms": 1356
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2448
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 38.020758423,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 12,
+        "delay_test_ms": 3068,
+        "application_checks_ms": 11350,
+        "download_total_ms": 38020
+      }
+    },
+    {
+      "node_id": "cddd03dbb2ad96822bc49b3b9a40488fb3d656502ef50082ced7a4ddb15ff0cf",
+      "status": "failed",
+      "download_speed_bps": 79092,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3081,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2992
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1289
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1182
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 130,
+          "elapsed_ms": 1693
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1637
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 66.287753881,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 12,
+        "delay_test_ms": 3083,
+        "application_checks_ms": 8795,
+        "download_total_ms": 66287
+      }
+    },
+    {
+      "node_id": "764e13ff6a96c6ba2ee5f99a7c4a80472c5de04731460b3e63f1cf7288cbf1ea",
+      "status": "failed",
+      "download_speed_bps": 118895,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3097,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4111
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1573
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1406
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 1806
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2640
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 44.096516858,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 10,
+        "delay_test_ms": 3098,
+        "application_checks_ms": 11538,
+        "download_total_ms": 44096
+      }
+    },
+    {
+      "node_id": "12bc7f6941f88b3af27bf02b71e596a231a689347b957de641348bf97985c7d7",
+      "status": "failed",
+      "download_speed_bps": 87892,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3396,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4691
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2553
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1545
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 129,
+          "elapsed_ms": 2656
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2458
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 59.650847217,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 17,
+        "delay_test_ms": 3399,
+        "application_checks_ms": 13905,
+        "download_total_ms": 59651
+      }
+    },
+    {
+      "node_id": "bf9095dc5d77e1375ee7f9b216b44a146fdc23791d2f58e32cd7fe4cc208f171",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3017,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3075
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1321
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1857
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 1634
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1291
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 3022,
+        "application_checks_ms": 9180
+      }
+    },
+    {
+      "node_id": "30fa359ec8bd021f331f1d8f5c08e00abf21e45eead4cf1d1a66f649b7d876c8",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3307,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 4726
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1765
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2034
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 3169
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1384
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 17,
+        "delay_test_ms": 3310,
+        "application_checks_ms": 13080
+      }
+    },
+    {
+      "node_id": "b03f272c4a50ba3a063ce0905ae0bb46181915ce41433815b2b0baddc31ead84",
+      "status": "failed",
+      "download_speed_bps": 79910,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3359,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3974
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1311
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1105
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 111,
+          "elapsed_ms": 1485
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2350
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 65.609768308,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 16,
+        "delay_test_ms": 3362,
+        "application_checks_ms": 10227,
+        "download_total_ms": 65610
+      }
+    },
+    {
+      "node_id": "0ec685fbfaf71cb1bb084277ed11a4221fd97fa6310eb01f4ba5e6abbd7ec731",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5007
+      }
+    },
+    {
+      "node_id": "7220b5c990865bcb94d5c6207b43846d5866185663a5286fe53370b03954cd04",
+      "status": "failed",
+      "download_speed_bps": 195690,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3363,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4150
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1459
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1106
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 131,
+          "elapsed_ms": 1612
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1530
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 26.791663375,
+      "speed_category": "rejected",
+      "failure_stage": "download_threshold",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 18,
+        "delay_test_ms": 3366,
+        "application_checks_ms": 9859,
+        "download_total_ms": 26791
+      }
+    },
+    {
+      "node_id": "301e51d9876f8fa91213907a1ce253d1f1c4cf4641a60da86923bcd424f82fb0",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 15,
+        "delay_test_ms": 5006
+      }
+    },
+    {
+      "node_id": "81c8f88e5c34a6947e9a8b084117ae6dbf1b7009730104390b45539db0963680",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 3087,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3055
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1330
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2338
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 1261
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2015
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 11,
+        "delay_test_ms": 3090,
+        "application_checks_ms": 10002
+      }
+    },
+    {
+      "node_id": "98f12243df715de4c085eaf99dac1cdb38f0bc10e9e281f4715bd13c351df80d",
+      "status": "passed",
+      "download_speed_bps": 576329,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 1460,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4720
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1844
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3056
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 121,
+          "elapsed_ms": 1247
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1439
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 5,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 9.097021663,
+      "speed_category": "high",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 1463,
+        "application_checks_ms": 12309,
+        "download_total_ms": 9097
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "b6a92ae64618f256ecc695b80eb10af8457c64256e05d062842ec531036c5ab9",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 5003
+      }
+    },
+    {
+      "node_id": "0c85fa97e27eaf66afa0b916e4407293740df935bbe8daecfe6b92204a8e1ef5",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 19,
+        "delay_test_ms": 5005
+      }
+    },
+    {
+      "node_id": "30f3c03cfd6e3b387054051b314008849540102d280fdef0340288cab1209a82",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 33,
+        "delay_test_ms": 5008
+      }
+    },
+    {
+      "node_id": "bee651a6b4c3f0acf5358437acf531ae6c7c33fcc80957fd110cff7968641dc4",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 23,
+        "delay_test_ms": 5004
+      }
+    },
+    {
+      "node_id": "eb361fbb159c95bafc56d75350b39363291ebbeed0f7a1c8f85059d45702dd0f",
+      "status": "passed",
+      "download_speed_bps": 346401,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 4587,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3013
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2261
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2522
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 113,
+          "elapsed_ms": 844
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 661
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 4,
+        "passed_services": [
+          "telegram",
+          "google",
+          "chatgpt",
+          "github"
+        ],
+        "status": "passed"
+      },
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 15.135249004,
+      "speed_category": "normal",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 25,
+        "delay_test_ms": 4590,
+        "application_checks_ms": 9303,
+        "download_total_ms": 15135
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表所有内容可播放",
+          "http_status": 200
+        },
+        "youtube_premium": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Premium 页面包含标记",
+          "http_status": 200
+        },
+        "disney_plus": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "HTTP 200",
+          "http_status": 200
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "API 非零或无法解析",
+          "http_status": 200
+        },
+        "spotify": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        },
+        "tiktok": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "页面可访问，不代表实际播放",
+          "http_status": 200
+        }
+      },
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "passed_count": 5,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "e0a4287b36a2b8959ac89f47de677c7cb0238cf5d3b96e09b306dda61529370e",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 5003
+      }
+    },
+    {
+      "node_id": "b27a4307a8ed7adb9fa2c0252a2918678f5e001bfd36722b80218611fe322874",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 30,
+        "delay_test_ms": 5003
+      }
+    },
+    {
+      "node_id": "9614639305a58a520c8d1d337e842989efb6a8272f36bd42622dd970881dd49b",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 4835,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3006
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3008
+        },
+        "google": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3009
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3007
+        },
+        "github": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4373
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 1,
+        "passed_services": [
+          "github"
+        ],
+        "status": "passed"
+      },
+      "error": "SocketTimeoutException",
+      "failure_stage": "download",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 28,
+        "delay_test_ms": 4837,
+        "application_checks_ms": 16406
+      }
+    },
+    {
+      "node_id": "46cf96d8a68aef2026ce4f03dadaa834f6b380a54f2e7247cec876fa5c664332",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "passed",
+        "delay_ms": 4220,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204"
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3011
+        },
+        "telegram": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3011
+        },
+        "google": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3008
+        },
+        "chatgpt": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3005
+        },
+        "github": {
+          "status": "failed",
+          "error": "SocketTimeoutException",
+          "elapsed_ms": 3008
+        }
+      },
+      "application_gate": {
+        "required_passes": 1,
+        "passed_count": 0,
+        "passed_services": [],
+        "status": "failed"
+      },
+      "failure_stage": "application_checks",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 21,
+        "delay_test_ms": 4223,
+        "application_checks_ms": 15045
+      }
+    },
+    {
+      "node_id": "cab6b521f3c5943bcbde5e3fe788947c427e39d08a90cdf39a627d78dd2786ce",
+      "status": "failed",
+      "download_speed_bps": 0,
+      "delay_test": {
+        "status": "failed",
+        "error": "node_timeout_or_unreachable",
+        "http_status": 504,
+        "timeout_ms": 5000,
+        "test_url": "https:\/\/www.gstatic.com\/generate_204",
+        "detail": "{\"message\":\"Timeout\"}\n"
+      },
+      "failure_stage": "delay_test",
+      "stage_timings_ms": {
+        "mihomo_select_ms": 20,
+        "delay_test_ms": 5004
+      }
+    }
+  ]
+}
