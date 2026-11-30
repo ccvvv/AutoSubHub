@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autosubhub.local/schema/stats_event.schema.json",
+  "title": "AutoSubHub Stats Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "min_reader_version",
+    "event_type",
+    "event_id",
+    "batch_id",
+    "receipt_id",
+    "source_id",
+    "observed_at",
+    "received_at",
+    "written_at"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "min_reader_version": { "type": "integer", "minimum": 1 },
+    "event_type": { "const": "phone_probe_summary" },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "计算 event_id：receipt_id、batch_id、source_id 分别先按 UTF-8 NFC 规范化并去除首尾空白；schema_version 转为十进制整数字符串。按 receipt_id、batch_id、source_id、schema_version 顺序，以单个换行符（\\n）分隔后拼接，计算 SHA-256，输出 64 位小写十六进制。"
+    },
+    "batch_id": { "type": "string", "minLength": 1 },
+    "receipt_id": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string", "pattern": "^src_[0-9a-f]{8}$" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "received_at": { "type": "string", "format": "date-time" },
+    "written_at": { "type": "string", "format": "date-time" },
+    "source_attributed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attributed_node_count", "tested_node_count", "passed_node_count", "failed_node_count"],
+      "properties": {
+        "attributed_node_count": { "type": "integer", "minimum": 0 },
+        "tested_node_count": { "type": "integer", "minimum": 0 },
+        "passed_node_count": { "type": "integer", "minimum": 0 },
+        "failed_node_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "global_dedup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unique_tested_node_count", "passed_node_count", "failed_node_count"],
+      "properties": {
+        "unique_tested_node_count": { "type": "integer", "minimum": 0 },
+        "passed_node_count": { "type": "integer", "minimum": 0 },
+        "failed_node_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "failure_reasons": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "latency_timeout": { "type": "integer", "minimum": 0 },
+        "connect_timeout": { "type": "integer", "minimum": 0 },
+        "tls_error": { "type": "integer", "minimum": 0 },
+        "http_error": { "type": "integer", "minimum": 0 },
+        "media_check_failed": { "type": "integer", "minimum": 0 },
+        "parse_error": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "fetch": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fetch_status": { "type": "string", "enum": ["success", "not_modified", "failed", "blocked"] },
+        "http_status": { "type": ["integer", "null"], "minimum": 100, "maximum": 599 },
+        "content_changed": { "type": "boolean" },
+        "failure_reason": { "type": "string", "enum": ["latency_timeout", "connect_timeout", "tls_error", "http_error", "media_check_failed", "parse_error", "unknown"] }
+      }
+    },
+    "parse": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "parse_status": { "type": "string", "enum": ["success", "empty", "failed"] },
+        "node_count": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
