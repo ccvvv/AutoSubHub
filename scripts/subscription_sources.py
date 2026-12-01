@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 SOURCE_ID_RE = re.compile(r"^source-[a-zA-Z0-9][a-zA-Z0-9._-]{0,57}$")
 
@@ -39,6 +40,9 @@ def load_subscription_sources(path, resolve_url):
         resolved = resolve_url(url.strip())
         if not isinstance(resolved, str) or not resolved:
             raise ValueError(f"{source_id}: URL resolution returned an empty value")
+        parsed_url = urlsplit(resolved)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.netloc:
+            raise ValueError(f"{source_id}: url must be an absolute HTTP(S) URL")
         if resolved in seen_urls:
             raise ValueError(f"Duplicate subscription source URL: {source_id}")
         seen_urls.add(resolved)
