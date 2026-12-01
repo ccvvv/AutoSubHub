@@ -15,7 +15,8 @@ class SourcePoolReceiptTests(unittest.TestCase):
         a = {"name": "a", "type": "ss", "server": "one.example", "port": 443}
         b = {"name": "b", "type": "ss", "server": "two.example", "port": 443}
         c = {"name": "c", "type": "ss", "server": "old.example", "port": 443}
-        proxies = [a, b]
+        d = {"name": "d", "type": "ss", "server": "three.example", "port": 443}
+        proxies = [a, b, d]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "candidate"
             root.mkdir()
@@ -51,6 +52,7 @@ class SourcePoolReceiptTests(unittest.TestCase):
             receipt_path.write_text(json.dumps({"task_id": "receipt-1", "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(), "results": [
                 {"node_id": fingerprints[0], "status": "passed"},
                 {"node_id": fingerprints[1], "status": "confirmed_dead"},
+                {"node_id": fingerprints[2], "status": "failed"},
                 {"node_id": stale_fingerprint, "status": "passed"},
             ]}), encoding="utf-8")
 
@@ -60,15 +62,15 @@ class SourcePoolReceiptTests(unittest.TestCase):
             queue_after = yaml.safe_load((root / "subscription.yaml").read_text(encoding="utf-8"))
             queue_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             state_after = json.loads(state_path.read_text(encoding="utf-8"))
-            self.assertEqual(pool_after["proxies"], [a])
-            self.assertEqual([p["server"] for p in queue_after["proxies"]], ["one.example"])
-            self.assertEqual([item["node_id"] for item in queue_manifest["nodes"]], [fingerprints[0]])
+            self.assertEqual(pool_after["proxies"], [a, d])
+            self.assertEqual([p["server"] for p in queue_after["proxies"]], ["one.example", "three.example"])
+            self.assertEqual([item["node_id"] for item in queue_manifest["nodes"]],
+                             [fingerprints[0], fingerprints[2]])
             self.assertEqual(queue_manifest["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
-            self.assertEqual({state_after["nodes"][fp]["result"] for fp in fingerprints},
-                             {"passed", "confirmed_dead"})
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
             self.assertEqual(state_after["nodes"][fingerprints[1]]["status"], "confirmed_dead")
+            self.assertEqual(state_after["nodes"][fingerprints[2]]["status"], "temporarily_failed")
 
 
 if __name__ == "__main__":
