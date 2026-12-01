@@ -118,7 +118,9 @@ def build_queue_from_pool(
         # be retried rather than silently treated as confirmed dead.
         if record.get("status") == "failed":
             record["status"] = "temporarily_failed"
-            record.setdefault("result", "failed")
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
         if record.get("status") in {"confirmed_dead", "precheck_failed"}:
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
@@ -137,7 +139,9 @@ def build_queue_from_pool(
         })
         if record.get("status") == "failed":
             record["status"] = "temporarily_failed"
-            record.setdefault("result", "failed")
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
         if record.get("status") not in {
             "passed", "completed", "temporarily_failed", "service_restricted",
             "test_error", "insufficient_data",
@@ -274,7 +278,9 @@ def reconcile_sources(
         # retryable state so they remain eligible for phone re-testing.
         if record.get("status") == "failed":
             record["status"] = "temporarily_failed"
-            record.setdefault("result", "failed")
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
         if record.get("status") == "confirmed_dead":
             continue
 
