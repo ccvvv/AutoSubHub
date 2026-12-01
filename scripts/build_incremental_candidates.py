@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 import requests
 import yaml
+from scripts.subscription_sources import load_subscription_sources
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import build as builder
@@ -57,36 +58,11 @@ def atomic_yaml(path: Path, value: dict) -> bytes:
     return raw
 
 
-def configured_sources() -> list[str]:
-    configured = os.getenv("SUBSCRIPTION_URLS", "").strip()
-    if configured:
-        urls = [item.strip() for item in configured.splitlines() if item.strip()]
-        source_mode = "Actions secret"
-    else:
-        with open("subscriptions.txt", encoding="utf-8") as handle:
-            urls = [line.strip() for line in handle if line.strip() and not line.lstrip().startswith("#")]
-        source_mode = "subscriptions.txt"
-    extra_path = Path("extra-subscriptions.txt")
-    if extra_path.exists():
-        with extra_path.open(encoding="utf-8") as handle:
-            extra = [line.strip() for line in handle if line.strip() and not line.lstrip().startswith("#")]
-        known = set(urls)
-        for url in extra:
-            if url not in known:
-                urls.append(url)
-                known.add(url)
-        if extra:
-            source_mode += " + extra-subscriptions.txt"
-    resolved, seen = [], set()
-    for url in urls:
-        item = builder.resolve_source_url(url)
-        if item not in seen:
-            resolved.append(item)
-            seen.add(item)
-    if not resolved:
-        raise RuntimeError("No subscription sources configured")
-    print(f"Loaded {len(resolved)} sources from {source_mode}")
-    return resolved
+def configured_sources() -> list[dict[str, str]]:
+    config_path = os.getenv("SUBSCRIPTION_SOURCES_FILE", "source-config/sources.json")
+    sources = load_subscription_sources(config_path, builder.resolve_source_url)
+    print(f"Loaded {len(sources)} enabled sources from subscription-sources/sources.json")
+    return sources
 
 
 def load_snapshots(directory: Path) -> dict[str, dict]:
@@ -102,8 +78,7 @@ def load_snapshots(directory: Path) -> dict[str, dict]:
     return result
 
 
-def fetch_one(index: int, url: str, cache: dict, previous: dict | None):
-    source_id = f"source-{index:03d}"
+def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
     headers = {"User-Agent": USER_AGENT}
     # A validator is safe only when its matching full source snapshot exists.
     if can_retain_previous_snapshot(previous, url):
@@ -128,7 +103,7 @@ def fetch_one(index: int, url: str, cache: dict, previous: dict | None):
 
 
 def main() -> None:
-    urls = configured_sources()
+    sources = configured_sources()
     snapshot_dir = Path("source-snapshots")
     old_snapshots = load_snapshots(snapshot_dir)
     cache_path = os.getenv("SOURCE_CACHE_PATH", "source-cache.json")
@@ -143,24 +118,22 @@ def main() -> None:
     cache_changed = False
     failures = []
 
-    def fetch_job(item):
-        index, url = item
-        source_id = f"source-{index:03d}"
+    def fetch_job(source):
+        source_id, url = source["id"], source["url"]
         previous = old_snapshots.get(source_id)
         try:
-            return ("ok", index, url, previous, fetch_one(index, url, cache, previous), None)
+            return ("ok", source_id, url, previous, fetch_one(source_id, url, cache, previous), None)
         except Exception as exc:
-            return ("error", index, url, previous, None, exc)
+            return ("error", source_id, url, previous, None, exc)
 
     results = []
-    workers = max(1, min(int(os.getenv("SOURCE_WORKERS", "10") or "10"), len(urls)))
+    workers = max(1, min(int(os.getenv("SOURCE_WORKERS", "10") or "10"), len(sources)))
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        futures = [executor.submit(fetch_job, item) for item in enumerate(urls, 1)]
+        futures = [executor.submit(fetch_job, source) for source in sources]
         for future in as_completed(futures):
             results.append(future.result())
 
-    for outcome, index, url, previous, result, error in sorted(results, key=lambda row: row[1]):
-        source_id = f"source-{index:03d}"
+    for outcome, source_id, url, previous, result, error in sorted(results, key=lambda row: row[1]):
         if outcome == "ok":
             source_id, snapshot, parsed, status, headers, *tail = result
             fetched[source_id] = snapshot
@@ -217,19 +190,20 @@ def main() -> None:
         "updated_at": now_iso(),
         "sources": [
             {
-                "source_id": f"source-{index:03d}",
-                "source_url_sha256": fetched.get(f"source-{index:03d}", {}).get("source_url_sha256"),
-                "configured_url_sha256": source_status.get(f"source-{index:03d}", {}).get(
+                "source_id": source["id"],
+                "name": source["name"],
+                "source_url_sha256": fetched.get(source["id"], {}).get("source_url_sha256"),
+                "configured_url_sha256": source_status.get(source["id"], {}).get(
                     "configured_url_sha256",
-                    source_status.get(f"source-{index:03d}", {}).get("source_url_sha256"),
+                    source_status.get(source["id"], {}).get("source_url_sha256"),
                 ),
-                "fetched_at": fetched.get(f"source-{index:03d}", {}).get("fetched_at"),
-                "checked_at": fetched.get(f"source-{index:03d}", {}).get("checked_at"),
-                "last_status": source_status.get(f"source-{index:03d}", {}).get("status", "missing"),
-                "node_count": source_status.get(f"source-{index:03d}", {}).get("node_count", 0),
-                "error": source_status.get(f"source-{index:03d}", {}).get("error"),
+                "fetched_at": fetched.get(source["id"], {}).get("fetched_at"),
+                "checked_at": fetched.get(source["id"], {}).get("checked_at"),
+                "last_status": source_status.get(source["id"], {}).get("status", "missing"),
+                "node_count": source_status.get(source["id"], {}).get("node_count", 0),
+                "error": source_status.get(source["id"], {}).get("error"),
             }
-            for index in range(1, len(urls) + 1)
+            for source in sources
         ],
     }
     atomic_json(Path("source-manifest.json"), source_manifest)
