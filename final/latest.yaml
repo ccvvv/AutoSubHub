@@ -4,43 +4,13 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: Igareck Node 026 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  network: tcp
-  port: 8443
-  reality-opts:
-    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
-    short-id: c41e35299956dfb4
-  server: 217.60.57.76
-  servername: glyphs.larchstatic.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: Igareck Node 027 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  network: tcp
-  port: 8443
-  reality-opts:
-    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
-    short-id: c41e35299956dfb4
-  server: 217.60.57.76
-  servername: glyphs.larchstatic.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- name: 🇩🇪DE_4|1.6MB/s [高速]
-  password: 'null'
+- name: '[224.5ms +/-3ms] http-172.64.69.89 [高速]'
+  server: 172.64.69.89
   port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
   type: http
-  username: 'null'
-- name: 🇩🇪DE_5|1.3MB/s [高速]
+  tls: true
+  skip-cert-verify: true
+- name: 🇩🇪DE_3|3.2MB/s [高速]
   password: 'null'
   port: 443
   server: 172.64.69.89
@@ -48,149 +18,29 @@ proxies:
   tls: true
   type: http
   username: 'null'
-- encryption: mlkem768x25519plus.native.0rtt.YCimiGc6d5fr2nDJVCgxJ2VjXYK26qlsJ0OxuDe7LAI
-  name: 🇦🇪 阿联酋 | ARE [高速]
-  network: tcp
-  port: 5444
-  server: SUR.Deev-Guard.ir
-  tls: false
-  type: vless
-  udp: true
-  uuid: d1ec39e3-ad7b-4b65-9f65-813696f9a04e
-- name: ❓Other_31|242KB/s [高速]
+- name: 🇩🇪DE_2|1.8MB/s [高速]
   password: 'null'
   port: 443
   server: 172.64.68.89
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
   username: 'null'
-- name: '[289.0ms +/-2ms] http-172.64.69.89 [高速]'
-  port: 443
-  server: 172.64.69.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: hysteria2-2074279504 [高速]
-  password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
-  port: 443
-  server: n51.neproxy.net
+- down: ''
+  fingerprint: ''
+  name: 🇩🇪DE_4|4.6MB/s [高速]
+  obfs: salamander
+  obfs-password: ovhugc2itg9w5jyx
+  password: 71rv8razg7dylovi
+  port: 30000
+  server: 128.140.7.223
   skip-cert-verify: false
-  sni: n51.neproxy.net
+  sni: dash.mahdighofran.xyz
   type: hysteria2
-- name: hysteria2-2073536334 [高速]
-  password: 6ac6d17d-040c-4fab-940e-8f5d72c3fed6
-  port: 443
-  server: 135.126.21.107
-  skip-cert-verify: false
-  sni: de2-balance.rezproffx.ru
-  type: hysteria2
-- name: hysteria2-2074404233 [高速]
-  password: lvu_91e903b6c2218d583b288fadecef3df3_8cdf83566204d7af21171f575ab2820a:np2.1.YPKilUXn7wrTip51qu0PblEbA0CuaopMSEDrIGoMv2k
-  port: 443
-  server: n51.neproxy.net
-  skip-cert-verify: false
-  sni: ''
-  type: hysteria2
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: vless-2074028408 [高速]
-  network: tcp
-  port: 8443
-  reality-opts:
-    public-key: wnFfa53eVYfaa1v98XRqL69tON4bzHRjTN0lA0w50BM
-    short-id: 8c5d1aac44870976
-  server: 31.58.212.76
-  servername: frames.larchstatic.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- alterId: 0
-  cipher: auto
-  name: vmess-2074202418 [高速]
-  network: ws
-  port: 10086
-  server: 39.108.113.127
-  type: vmess
-  udp: true
-  uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
+  up: ''
 - client-fingerprint: firefox
   flow: xtls-rprx-vision
-  name: vless-2074060467 [高速]
-  network: tcp
-  port: 8443
-  reality-opts:
-    public-key: wnFfa53eVYfaa1v98XRqL69tON4bzHRjTN0lA0w50BM
-    short-id: 8c5d1aac44870976
-  server: 31.58.212.76
-  servername: frames.larchstatic.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- client-fingerprint: firefox
-  name: vless-2075683988 [高速]
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: 81aa48dc17a132ee
-  server: c12d96t.es7.h1clayd.click
-  servername: c12d96t.es7.h1clayd.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: 🇪🇪EE_2|2.9MB/s [高速]
-  port: 8443
-  reality-opts:
-    public-key: wnFfa53eVYfaa1v98XRqL69tON4bzHRjTN0lA0w50BM
-    short-id: 8c5d1aac44870976
-  server: 31.58.212.76
-  servername: frames.larchstatic.com
-  skip-cert-verify: true
-  sni: frames.larchstatic.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- name: 🇺🇸US_12|2.9MB/s [高速]
-  password: 'null'
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-- ip: 172.16.0.2/32
-  ipv6: 2606:4700:110:8e4e:939b:b987:39aa:c46c/128
-  mtu: 1280
-  name: 🇨🇳CN_3|2.1MB/s [高速]
-  port: 908
-  private-key: OEysS/3kryZt7O/RobQFlmPatDWuUl9bwef0IoMX/Uo=
-  public-key: bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
-  reserved:
-  - 0
-  - 0
-  - 0
-  server: 8.6.112.58
-  type: wireguard
-  udp: true
-- name: 🇺🇸US_15|1.5MB/s [高速]
-  password: 1b609740-eec2-11ef-8543-f23c93136cb3
-  port: 443
-  server: 9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com
-  sni: 9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com
-  tls: true
-  type: http
-  username: 1b609740-eec2-11ef-8543-f23c93136cb3
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: 🇮🇹IT_10|2.1MB/s [高速]
+  name: vless-2074057420 [高速]
   network: raw
   port: 8443
   reality-opts:
@@ -202,82 +52,31 @@ proxies:
   type: vless
   udp: true
   uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-  xudp: true
-- client-fingerprint: firefox
-  name: 🇪🇸ES_2|1.4MB/s [高速]
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: 9XQoqN7-WFqEQyy7qCfnduEISTbInIc3O-JOCB7PM2w
-    short-id: 81aa48dc17a132ee
-  server: c12d96t.es7.h1clayd.click
-  servername: c12d96t.es7.h1clayd.click
-  tls: true
+- name: Igareck Node 046 | 🇳🇱 The Netherlands， Amsterdam | [BL] [高速]
   type: vless
-  udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  xudp: true
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 7232d6f110bc
-  name: 🇪🇸ES_3|1.6MB/s [高速]
-  network: grpc
+  server: data3.inboxlv.app
   port: 443
-  reality-opts:
-    public-key: ud8BcJMtSIoB7zwrLP_hF2eXyNI5i3rSqt8aX58nPxY
-    short-id: 4861a62f39181e33
-  server: 4ad17eg.es17.h1clayd.shop
-  servername: 4ad17eg.es17.h1clayd.shop
-  tls: true
-  type: vless
+  uuid: e3b4183a-a631-4afa-ba34-e092ed662b6c
   udp: true
-  uuid: 7937f0f7-a291-4947-82fc-8b2a8e279667
-  xudp: true
-- name: 🇺🇸US_17|3.2MB/s [高速]
-  password: ''
-  port: 9002
-  server: 138.199.35.219
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-- name: 🇯🇵JP_5|2.5MB/s [高速]
-  password: ''
-  port: 343
-  server: 133.18.200.207
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: ''
-- name: 🇺🇸US_18|3.0MB/s [高速]
-  password: 6b7c1278-ff9d-11ee-84ca-f23c913c8d2b
-  port: 443
-  server: 2bf1e5af-tdsv40-tf8z9r-1pr35.se.oshuawei.com
-  sni: 2bf1e5af-tdsv40-tf8z9r-1pr35.se.oshuawei.com
-  tls: true
-  type: http
-  username: 6b7c1278-ff9d-11ee-84ca-f23c913c8d2b
-- cipher: 2022-blake3-chacha20-poly1305
-  name: 🇩🇪 德国 | DEU 3 [高速]
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.149.88
-  type: ss
-  udp: true
-- client-fingerprint: firefox
   flow: xtls-rprx-vision
-  name: 🇳🇱 荷兰 | NLD 5 [高速]
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: fNfokzklCF4l_c8k8PciOCjm5ecNoF_sNLjEtaO-xzI
-    short-id: db04ce8bdb8900f1
-  server: 185.134.203.106
-  servername: 1.3.3.7
   tls: true
+  servername: data3.inboxlv.app
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: 12UHjWCU_BNIkRmxt-6QKAuVuSIFzoS2jkN1BIMzGjM
+  network: tcp
+- name: 🇺🇸 United States, Orem | [BL] [62cca4] [高速]
   type: vless
+  server: 179.254.166.8
+  port: 443
+  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
   udp: true
-  uuid: cfa7fab8-9aef-4291-b4a2-9b0fd464457a
+  tls: true
+  servername: rankbackoff.cleanfoodshop.org
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
 - name: 🇳🇱NL_199|4.6MB/s|R002-260618 [18c6b27f8218] [高速]
   port: 443
   server: 5.255.97.222
@@ -286,22 +85,27 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [高速]
+- name: '[OpenRay] 🇺🇸US-1183 [高速]'
+  type: vless
+  server: 216.24.57.15
   port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
+  uuid: 2ee0d2aa-867e-a77e-9538-2edfc0b242aa
   udp: true
-- name: 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
-  port: 1446
-  server: 46.29.166.134
-  skip-cert-verify: true
-  sub_tag: R002-260618
   tls: true
-  type: http
-  udp: true
+  servername: four04-rd37.onrender.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws/2ee0d2aa-867e-a77e-9538-2edfc0b242aafp=firefoxfp=chromefp=chrome
+    headers:
+      Host: four04-rd37.onrender.com
+- name: hysteria2-2077964391 [高速]
+  password: b71c9fb5-fcdd-427e-816a-15dd2e511829
+  port: 443
+  server: 94.198.220.229
+  skip-cert-verify: false
+  sni: kz1.my-cdn.org
+  type: hysteria2
 - name: 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
   password: None
   port: 1446
@@ -312,49 +116,130 @@ proxies:
   type: http
   udp: true
   username: ''
-- alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  name: 🇺🇸 United States | 🌐 | [BL] [74faff] [高速]
+- name: 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  port: 1446
+  server: 46.29.166.134
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇺🇸US_7|1.1MB/s [高速]
+  password: 1b609740-eec2-11ef-8543-f23c93136cb3
+  port: 5443
+  server: 9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com
+  sni: 9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com
+  tls: true
+  type: http
+  username: 1b609740-eec2-11ef-8543-f23c93136cb3
+- name: 🇨🇳 China, Shenzhen | [BL] [高速]
+  type: vmess
+  server: 39.108.113.127
+  port: 10086
+  uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
+  alterId: 0
+  cipher: auto
+  udp: true
   network: ws
-  port: 443
-  server: grimness-backlogs.cdn-content.com
-  servername: grimness-backlogs.cdn-content.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: fa64d235-2e46-4aa9-b1ce-d135f9ce3afa
   ws-opts:
-    headers:
-      Host: grimness-backlogs.cdn-content.com
-    path: /ws
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: mobile.api.Event
-  name: '[OpenRay] 🇧🇪BE-7 [高速]'
-  network: grpc
-  port: 443
-  server: 77.90.161.15
-  servername: help-b8i3.saffronheath.org
-  tls: true
-  type: vless
+    path: /
+- name: 🇨🇳 China, Shenzhen | [BL] [a14e47] [高速]
+  type: vmess
+  server: 39.108.113.127
+  port: 10086
+  uuid: a625d148-e988-4008-b957-e9051a6371d2
+  alterId: 0
+  cipher: auto
   udp: true
-  uuid: 0bd8c571-79e9-413a-8d82-e59ee8654834
+  network: ws
+  ws-opts:
+    path: /
+- alterId: 0
+  cipher: auto
+  name: vmess-2076148208 [高速]
+  network: ws
+  port: 10086
+  server: 39.108.113.127
+  type: vmess
+  udp: true
+  uuid: ce4d0652-11f8-4531-9c59-98ceaef8fd86
+- name: 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
+  server: er8u54dh.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+- name: 🇰🇿 Kazakhstan, Karaganda | [BL] [高速]
+  type: vless
+  server: 185.99.96.81
+  port: 443
+  uuid: 3b97a1fb-c3c3-0002-82bf-0fb60af4f50e
+  udp: true
+  tls: true
+  servername: edgequote.comparecarprices.org
+  client-fingerprint: firefox
+  network: ws
+  ws-opts:
+    path: /media/ws/
 - alpn:
   - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: https://alvin9999.com [普通]
-  port: 24667
-  protocol: udp
-  server: 62.210.124.132
+  auth_str: dongtaiwang.com
+  down: '55'
+  name: 🇫🇷FR_1|1.1MB/s [高速]
+  obfs: ''
+  port: 36699
+  protocol: ''
+  server: 163.172.117.163
   skip-cert-verify: true
   sni: bing.com
   type: hysteria
-  up: 11 Mbps
-- client-fingerprint: firefox
+  up: '11'
+- alpn:
+  - h3
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  down: '55'
+  name: 🇺🇸US_1|1.0MB/s [高速]
+  obfs: ''
+  port: 22335
+  protocol: ''
+  server: 198.200.57.142
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: '11'
+- name: 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [普通]
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_1188f394 [普通]'
+  server: fan.226278.xyz
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+  tfo: false
+- name: Igareck Node 018 | 🇩🇪 Germany， Frankfurt am Main | [BL] [普通]
+  type: vless
+  server: 31.59.179.77
+  port: 443
+  uuid: 06e4106d-7ba1-4a09-8693-c9468da434ca
+  udp: true
   flow: xtls-rprx-vision
-  name: vless-2074057420 [普通]
+  tls: true
+  servername: gems.shhgang.top
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: amcla9l8pZHvIy2FDLKKgtMeoYxgdN138lhpzsFoUjk
+    short-id: 0dd4a4f4ce32914f
+  network: tcp
+- client-fingerprint: safari
+  flow: xtls-rprx-vision
+  name: vless-2078012485 [普通]
   network: raw
   port: 8443
   reality-opts:
@@ -366,9 +251,9 @@ proxies:
   type: vless
   udp: true
   uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- client-fingerprint: random
+- client-fingerprint: safari
   flow: xtls-rprx-vision
-  name: vless-2075660337 [普通]
+  name: vless-2078012507 [普通]
   network: tcp
   port: 8443
   reality-opts:
@@ -380,155 +265,148 @@ proxies:
   type: vless
   udp: true
   uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+- name: Igareck Node 029 | 🇮🇹 Italy， Castel Maggiore | [BL] [普通]
+  type: vless
+  server: 217.60.57.76
+  port: 8443
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+  udp: true
+  flow: xtls-rprx-vision
+  tls: true
+  servername: glyphs.larchstatic.com
+  client-fingerprint: random
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: c41e35299956dfb4
+  network: tcp
+- client-fingerprint: edge
+  flow: xtls-rprx-vision
+  name: vless-2078012648 [普通]
+  network: tcp
+  port: 8443
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: c41e35299956dfb4
+  server: 217.60.57.76
+  servername: glyphs.larchstatic.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+- client-fingerprint: ios
+  flow: xtls-rprx-vision
+  name: vless-2078012525 [普通]
+  network: tcp
+  port: 8443
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: c41e35299956dfb4
+  server: 217.60.57.76
+  servername: glyphs.larchstatic.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
+- client-fingerprint: edge
+  flow: xtls-rprx-vision
+  name: vless-2078012582 [普通]
+  network: raw
+  port: 8443
+  reality-opts:
+    public-key: 17-fqcIIoH1zjdxdokN-V7uOGx4aHzggiApZKyLXqQM
+    short-id: c41e35299956dfb4
+  server: 217.60.57.76
+  servername: glyphs.larchstatic.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
 - client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: vless-2074964665 [普通]
-  network: tcp
+  grpc-opts:
+    grpc-service-name: 76abc13840ec
+  name: 🇳🇱NL_2|1.6MB/s [普通]
+  network: grpc
   port: 443
   reality-opts:
-    public-key: KL_OXi6x4KXO7T4xJGhA83SJtXyWXIbskbuGpIcefWY
-    short-id: 6a9539c48b9dbf87
-  server: 13.141.36.43
-  servername: 31b300t.nl18.h1clayd.click
+    public-key: 2p1j0MkcII1A6YP0G_WBbebJLK19UByMc-1QwABiJlo
+    short-id: 2fb4dfb30416d611
+  server: f5c43cg.nl2.h1clayd.click
+  servername: f5c43cg.nl2.h1clayd.click
   tls: true
   type: vless
   udp: true
   uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
-- client-fingerprint: safari
-  flow: xtls-rprx-vision
-  name: vless-2074964578 [普通]
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: KL_OXi6x4KXO7T4xJGhA83SJtXyWXIbskbuGpIcefWY
-    short-id: 6a9539c48b9dbf87
-  server: 13.141.36.43
-  servername: 31b300t.nl18.h1clayd.click
-  tls: true
-  type: vless
-  udp: true
-  uuid: e894c08a-fecc-46f5-bf03-c95d0274c79d
-- name: 🇯🇵JP_2|3.5MB/s [普通]
-  password: ''
-  port: 443
-  server: fan.571589.xyz
-  skip-cert-verify: true
-  sni: fan.571589.xyz
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth_str: dongtaiwang.com
-  down: '50'
-  name: 🇫🇷FR_2|2.2MB/s [普通]
-  obfs: ''
-  port: 24667
-  protocol: ''
-  server: 62.210.70.191
-  skip-cert-verify: true
-  sni: ''
-  type: hysteria
-  up: '10'
-- name: '[HTTPS] D🔴🇯🇵hos[🤖💬🔮🧩]_dokng.com_0f4839b8 [普通]'
-  port: 443
-  server: fan.571589.xyz
-  skip-cert-verify: true
-  tfo: false
-  tls: true
-  type: http
+  xudp: true
 proxy-groups:
 - name: 高速节点
   type: select
   proxies:
-  - Igareck Node 026 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - Igareck Node 027 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - 🇩🇪DE_4|1.6MB/s [高速]
-  - 🇩🇪DE_5|1.3MB/s [高速]
-  - 🇦🇪 阿联酋 | ARE [高速]
-  - ❓Other_31|242KB/s [高速]
-  - '[289.0ms +/-2ms] http-172.64.69.89 [高速]'
-  - hysteria2-2074279504 [高速]
-  - hysteria2-2073536334 [高速]
-  - hysteria2-2074404233 [高速]
-  - vless-2074028408 [高速]
-  - vmess-2074202418 [高速]
-  - vless-2074060467 [高速]
-  - vless-2075683988 [高速]
-  - 🇪🇪EE_2|2.9MB/s [高速]
-  - 🇺🇸US_12|2.9MB/s [高速]
-  - 🇨🇳CN_3|2.1MB/s [高速]
-  - 🇺🇸US_15|1.5MB/s [高速]
-  - 🇮🇹IT_10|2.1MB/s [高速]
-  - 🇪🇸ES_2|1.4MB/s [高速]
-  - 🇪🇸ES_3|1.6MB/s [高速]
-  - 🇺🇸US_17|3.2MB/s [高速]
-  - 🇯🇵JP_5|2.5MB/s [高速]
-  - 🇺🇸US_18|3.0MB/s [高速]
-  - 🇩🇪 德国 | DEU 3 [高速]
-  - 🇳🇱 荷兰 | NLD 5 [高速]
+  - '[224.5ms +/-3ms] http-172.64.69.89 [高速]'
+  - 🇩🇪DE_3|3.2MB/s [高速]
+  - 🇩🇪DE_2|1.8MB/s [高速]
+  - 🇩🇪DE_4|4.6MB/s [高速]
+  - vless-2074057420 [高速]
+  - Igareck Node 046 | 🇳🇱 The Netherlands， Amsterdam | [BL] [高速]
+  - 🇺🇸 United States, Orem | [BL] [62cca4] [高速]
   - 🇳🇱NL_199|4.6MB/s|R002-260618 [18c6b27f8218] [高速]
-  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [高速]
-  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - '[OpenRay] 🇺🇸US-1183 [高速]'
+  - hysteria2-2077964391 [高速]
   - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
-  - 🇺🇸 United States | 🌐 | [BL] [74faff] [高速]
-  - '[OpenRay] 🇧🇪BE-7 [高速]'
+  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - 🇺🇸US_7|1.1MB/s [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [a14e47] [高速]
+  - vmess-2076148208 [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
+  - 🇰🇿 Kazakhstan, Karaganda | [BL] [高速]
+  - 🇫🇷FR_1|1.1MB/s [高速]
+  - 🇺🇸US_1|1.0MB/s [高速]
 - name: 普通节点
   type: select
   proxies:
-  - https://alvin9999.com [普通]
-  - vless-2074057420 [普通]
-  - vless-2075660337 [普通]
-  - vless-2074964665 [普通]
-  - vless-2074964578 [普通]
-  - 🇯🇵JP_2|3.5MB/s [普通]
-  - 🇫🇷FR_2|2.2MB/s [普通]
-  - '[HTTPS] D🔴🇯🇵hos[🤖💬🔮🧩]_dokng.com_0f4839b8 [普通]'
+  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [普通]
+  - '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_1188f394 [普通]'
+  - Igareck Node 018 | 🇩🇪 Germany， Frankfurt am Main | [BL] [普通]
+  - vless-2078012485 [普通]
+  - vless-2078012507 [普通]
+  - Igareck Node 029 | 🇮🇹 Italy， Castel Maggiore | [BL] [普通]
+  - vless-2078012648 [普通]
+  - vless-2078012525 [普通]
+  - vless-2078012582 [普通]
+  - 🇳🇱NL_2|1.6MB/s [普通]
 - name: AUTO
   type: url-test
   proxies:
-  - Igareck Node 026 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - Igareck Node 027 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - 🇩🇪DE_4|1.6MB/s [高速]
-  - 🇩🇪DE_5|1.3MB/s [高速]
-  - 🇦🇪 阿联酋 | ARE [高速]
-  - ❓Other_31|242KB/s [高速]
-  - '[289.0ms +/-2ms] http-172.64.69.89 [高速]'
-  - hysteria2-2074279504 [高速]
-  - hysteria2-2073536334 [高速]
-  - hysteria2-2074404233 [高速]
-  - vless-2074028408 [高速]
-  - vmess-2074202418 [高速]
-  - vless-2074060467 [高速]
-  - vless-2075683988 [高速]
-  - 🇪🇪EE_2|2.9MB/s [高速]
-  - 🇺🇸US_12|2.9MB/s [高速]
-  - 🇨🇳CN_3|2.1MB/s [高速]
-  - 🇺🇸US_15|1.5MB/s [高速]
-  - 🇮🇹IT_10|2.1MB/s [高速]
-  - 🇪🇸ES_2|1.4MB/s [高速]
-  - 🇪🇸ES_3|1.6MB/s [高速]
-  - 🇺🇸US_17|3.2MB/s [高速]
-  - 🇯🇵JP_5|2.5MB/s [高速]
-  - 🇺🇸US_18|3.0MB/s [高速]
-  - 🇩🇪 德国 | DEU 3 [高速]
-  - 🇳🇱 荷兰 | NLD 5 [高速]
+  - '[224.5ms +/-3ms] http-172.64.69.89 [高速]'
+  - 🇩🇪DE_3|3.2MB/s [高速]
+  - 🇩🇪DE_2|1.8MB/s [高速]
+  - 🇩🇪DE_4|4.6MB/s [高速]
+  - vless-2074057420 [高速]
+  - Igareck Node 046 | 🇳🇱 The Netherlands， Amsterdam | [BL] [高速]
+  - 🇺🇸 United States, Orem | [BL] [62cca4] [高速]
   - 🇳🇱NL_199|4.6MB/s|R002-260618 [18c6b27f8218] [高速]
-  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [高速]
-  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - '[OpenRay] 🇺🇸US-1183 [高速]'
+  - hysteria2-2077964391 [高速]
   - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
-  - 🇺🇸 United States | 🌐 | [BL] [74faff] [高速]
-  - '[OpenRay] 🇧🇪BE-7 [高速]'
-  - https://alvin9999.com [普通]
-  - vless-2074057420 [普通]
-  - vless-2075660337 [普通]
-  - vless-2074964665 [普通]
-  - vless-2074964578 [普通]
-  - 🇯🇵JP_2|3.5MB/s [普通]
-  - 🇫🇷FR_2|2.2MB/s [普通]
-  - '[HTTPS] D🔴🇯🇵hos[🤖💬🔮🧩]_dokng.com_0f4839b8 [普通]'
+  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - 🇺🇸US_7|1.1MB/s [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [a14e47] [高速]
+  - vmess-2076148208 [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
+  - 🇰🇿 Kazakhstan, Karaganda | [BL] [高速]
+  - 🇫🇷FR_1|1.1MB/s [高速]
+  - 🇺🇸US_1|1.0MB/s [高速]
+  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [普通]
+  - '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_1188f394 [普通]'
+  - Igareck Node 018 | 🇩🇪 Germany， Frankfurt am Main | [BL] [普通]
+  - vless-2078012485 [普通]
+  - vless-2078012507 [普通]
+  - Igareck Node 029 | 🇮🇹 Italy， Castel Maggiore | [BL] [普通]
+  - vless-2078012648 [普通]
+  - vless-2078012525 [普通]
+  - vless-2078012582 [普通]
+  - 🇳🇱NL_2|1.6MB/s [普通]
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -538,45 +416,35 @@ proxy-groups:
   - AUTO
   - 高速节点
   - 普通节点
-  - Igareck Node 026 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - Igareck Node 027 | 🇮🇹 Italy， Castel Maggiore | [BL] [高速]
-  - 🇩🇪DE_4|1.6MB/s [高速]
-  - 🇩🇪DE_5|1.3MB/s [高速]
-  - 🇦🇪 阿联酋 | ARE [高速]
-  - ❓Other_31|242KB/s [高速]
-  - '[289.0ms +/-2ms] http-172.64.69.89 [高速]'
-  - hysteria2-2074279504 [高速]
-  - hysteria2-2073536334 [高速]
-  - hysteria2-2074404233 [高速]
-  - vless-2074028408 [高速]
-  - vmess-2074202418 [高速]
-  - vless-2074060467 [高速]
-  - vless-2075683988 [高速]
-  - 🇪🇪EE_2|2.9MB/s [高速]
-  - 🇺🇸US_12|2.9MB/s [高速]
-  - 🇨🇳CN_3|2.1MB/s [高速]
-  - 🇺🇸US_15|1.5MB/s [高速]
-  - 🇮🇹IT_10|2.1MB/s [高速]
-  - 🇪🇸ES_2|1.4MB/s [高速]
-  - 🇪🇸ES_3|1.6MB/s [高速]
-  - 🇺🇸US_17|3.2MB/s [高速]
-  - 🇯🇵JP_5|2.5MB/s [高速]
-  - 🇺🇸US_18|3.0MB/s [高速]
-  - 🇩🇪 德国 | DEU 3 [高速]
-  - 🇳🇱 荷兰 | NLD 5 [高速]
+  - '[224.5ms +/-3ms] http-172.64.69.89 [高速]'
+  - 🇩🇪DE_3|3.2MB/s [高速]
+  - 🇩🇪DE_2|1.8MB/s [高速]
+  - 🇩🇪DE_4|4.6MB/s [高速]
+  - vless-2074057420 [高速]
+  - Igareck Node 046 | 🇳🇱 The Netherlands， Amsterdam | [BL] [高速]
+  - 🇺🇸 United States, Orem | [BL] [62cca4] [高速]
   - 🇳🇱NL_199|4.6MB/s|R002-260618 [18c6b27f8218] [高速]
-  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [高速]
-  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - '[OpenRay] 🇺🇸US-1183 [高速]'
+  - hysteria2-2077964391 [高速]
   - 🇷🇺RU_4|1.1MB/s|K001-260618 [fc9e59fe3115] [高速]
-  - 🇺🇸 United States | 🌐 | [BL] [74faff] [高速]
-  - '[OpenRay] 🇧🇪BE-7 [高速]'
-  - https://alvin9999.com [普通]
-  - vless-2074057420 [普通]
-  - vless-2075660337 [普通]
-  - vless-2074964665 [普通]
-  - vless-2074964578 [普通]
-  - 🇯🇵JP_2|3.5MB/s [普通]
-  - 🇫🇷FR_2|2.2MB/s [普通]
-  - '[HTTPS] D🔴🇯🇵hos[🤖💬🔮🧩]_dokng.com_0f4839b8 [普通]'
+  - 🇷🇺RU_2|1.3MB/s|R002-260618 [48eeca537cae] [高速]
+  - 🇺🇸US_7|1.1MB/s [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [高速]
+  - 🇨🇳 China, Shenzhen | [BL] [a14e47] [高速]
+  - vmess-2076148208 [高速]
+  - 🇹🇼 🇨🇳 台湾 | TWN 2 [高速]
+  - 🇰🇿 Kazakhstan, Karaganda | [BL] [高速]
+  - 🇫🇷FR_1|1.1MB/s [高速]
+  - 🇺🇸US_1|1.0MB/s [高速]
+  - 🇫🇷FR_3|6.0MB/s|R002-260618 [39873ef4d996] [普通]
+  - '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_1188f394 [普通]'
+  - Igareck Node 018 | 🇩🇪 Germany， Frankfurt am Main | [BL] [普通]
+  - vless-2078012485 [普通]
+  - vless-2078012507 [普通]
+  - Igareck Node 029 | 🇮🇹 Italy， Castel Maggiore | [BL] [普通]
+  - vless-2078012648 [普通]
+  - vless-2078012525 [普通]
+  - vless-2078012582 [普通]
+  - 🇳🇱NL_2|1.6MB/s [普通]
 rules:
 - MATCH,手动选择
