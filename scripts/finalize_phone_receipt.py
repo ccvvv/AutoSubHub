@@ -85,9 +85,7 @@ if receipt_count is not None and receipt_count != len(seen):
 
 final_nodes = [proxy_by_name[id_to_name[nid]] for nid in id_to_name if nid in included_ids]
 if not final_nodes:
-    # A complete all-failed receipt is still valuable lifecycle data. Emit a
-    # harmless placeholder so the workflow can consume the receipt and mark
-    # every tested fingerprint completed, but explicitly skip final publication.
+    # A fully confirmed-dead batch must clear the stale final subscription.
     with open(out_path, "w", encoding="utf-8") as handle:
         yaml.safe_dump({"proxies": [], "proxy-groups": [], "rules": []},
                        handle, allow_unicode=True, sort_keys=False)
@@ -98,7 +96,8 @@ if not final_nodes:
     if output_path:
         with open(output_path, "a", encoding="utf-8") as handle:
             handle.write("has_final_nodes=false\n")
-    print("No node passed the publication gates; final/latest.yaml is preserved, but the complete receipt can be consumed.")
+            handle.write("has_final_config=true\\n")
+    print("All candidate nodes are confirmed dead; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
 # Keep one subscription, with speed categories exposed as selectable proxy groups.
@@ -237,6 +236,7 @@ output_path = os.getenv("GITHUB_OUTPUT")
 if output_path:
     with open(output_path, "a", encoding="utf-8") as handle:
         handle.write("has_final_nodes=true\n")
+        handle.write("has_final_config=true\\n")
 
 if len(sys.argv) > 5:
     v2ray_path = sys.argv[5]
