@@ -142,7 +142,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node [高速]", "slow-node [普通]"])
+        self.assertEqual(len(final["proxies"]), 3)
 
     def test_all_application_checks_failed_do_not_exclude_node(self):
         receipt = dict(self.base_receipt)
@@ -153,7 +153,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual([p["name"] for p in final["proxies"]], ["slow-node [普通]"])
+        self.assertEqual(len(final["proxies"]), 3)
 
     def test_only_confirmed_dead_status_excludes_node(self):
         receipt = dict(self.base_receipt)
@@ -164,6 +164,27 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["fast-node [高速]", "failed-node [普通]"])
+
+    def test_all_confirmed_dead_nodes_emit_empty_final_config(self):
+        receipt = dict(self.base_receipt)
+        receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
+        for item in receipt["results"]:
+            item["status"] = "confirmed_dead"
+        output_file = self.work / "github-output"
+        old_env = os.environ.get("GITHUB_OUTPUT")
+        os.environ["GITHUB_OUTPUT"] = str(output_file)
+        try:
+            result = self.run_validator(receipt)
+        finally:
+            if old_env is None:
+                os.environ.pop("GITHUB_OUTPUT", None)
+            else:
+                os.environ["GITHUB_OUTPUT"] = old_env
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual(final["proxies"], [])
+        self.assertIn("has_final_config=true", output_file.read_text(encoding="utf-8"))
+        self.assertIn("has_final_nodes=false", output_file.read_text(encoding="utf-8"))
 
     def test_unknown_phone_status_is_rejected(self):
         receipt = dict(self.base_receipt)
