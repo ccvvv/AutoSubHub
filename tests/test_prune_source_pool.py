@@ -11,7 +11,7 @@ from scripts.source_snapshots import node_fingerprint
 
 
 class SourcePoolReceiptTests(unittest.TestCase):
-    def test_receipt_keeps_passed_node_and_removes_failed_node_from_live_pool(self):
+    def test_receipt_removes_only_explicitly_confirmed_dead_node_from_live_pool(self):
         a = {"name": "a", "type": "ss", "server": "one.example", "port": 443}
         b = {"name": "b", "type": "ss", "server": "two.example", "port": 443}
         c = {"name": "c", "type": "ss", "server": "old.example", "port": 443}
@@ -50,7 +50,7 @@ class SourcePoolReceiptTests(unittest.TestCase):
             manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
             receipt_path.write_text(json.dumps({"task_id": "receipt-1", "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(), "results": [
                 {"node_id": fingerprints[0], "status": "passed"},
-                {"node_id": fingerprints[1], "status": "failed"},
+                {"node_id": fingerprints[1], "status": "confirmed_dead"},
                 {"node_id": stale_fingerprint, "status": "passed"},
             ]}), encoding="utf-8")
 
@@ -66,9 +66,9 @@ class SourcePoolReceiptTests(unittest.TestCase):
             self.assertEqual(queue_manifest["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual({state_after["nodes"][fp]["result"] for fp in fingerprints},
-                             {"passed", "failed"})
+                             {"passed", "confirmed_dead"})
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
-            self.assertEqual(state_after["nodes"][fingerprints[1]]["status"], "failed")
+            self.assertEqual(state_after["nodes"][fingerprints[1]]["status"], "confirmed_dead")
 
 
 if __name__ == "__main__":
