@@ -52,6 +52,12 @@ class SubscriptionSourcesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Duplicate subscription source URL"):
                 load_subscription_sources(path, lambda _: "https://same.example/feed")
 
+    def test_rejects_non_http_source_url(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = self.write_config(tmp, [self.source(url="file:///tmp/feed.yaml")])
+            with self.assertRaisesRegex(ValueError, "absolute HTTP"):
+                load_subscription_sources(path, lambda x: x)
+
     def test_rejects_invalid_enabled_type(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.write_config(tmp, [self.source(enabled="true")])
