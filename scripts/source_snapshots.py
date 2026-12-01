@@ -164,7 +164,7 @@ def apply_completed_receipt(
     receipt: dict[str, Any],
     processed_at: str | None = None,
 ) -> dict[str, Any]:
-    """Mark every node in a fully matched receipt as completed, regardless of pass/fail."""
+    """Apply phone-owned node states from a fully matched receipt."""
     nodes = manifest.get("nodes")
     results = receipt.get("results")
     if not isinstance(nodes, list) or not isinstance(results, list):
@@ -214,6 +214,10 @@ def apply_completed_receipt(
     for node_id, fingerprint in by_id.items():
         item = result_by_id[node_id]
         record = state_nodes.get(fingerprint, {})
+        if record.get("status") == "failed" or record.get("result") == "failed":
+            record["status"] = "temporarily_failed"
+            record["result"] = "temporarily_failed"
+            record["reported_status"] = "failed"
         result_status = item["_normalized_status"]
         if record.get("receipt_id") == receipt_id and receipt_id:
             if record.get("result") and record.get("result") != result_status:
@@ -237,7 +241,7 @@ def reconcile_sources(
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Merge current source snapshots and enqueue only never-tested fingerprints.
+    """Merge source snapshots and queue every node not explicitly confirmed dead.
 
     A fingerprint is retained while it exists in at least one source. Completed
     results survive source removal so an identical node is not automatically retested
