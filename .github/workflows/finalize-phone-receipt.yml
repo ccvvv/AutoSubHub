@@ -59,14 +59,13 @@ jobs:
         id: finalize
         if: steps.receipt.outputs.has_receipt == 'true'
         env:
-          MIN_SPEED_BPS: "200000"
           HIGH_SPEED_BPS: "500000"
         run: |
           set -euo pipefail
           python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml incoming/final-v2raytun.txt
 
       - name: Publish final versions without overwriting concurrent data
-        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_nodes == 'true'
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
           set -euo pipefail
           cd published

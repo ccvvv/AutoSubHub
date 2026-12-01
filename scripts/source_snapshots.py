@@ -113,10 +113,15 @@ def build_queue_from_pool(
         fingerprint = meta["fingerprint"]
         proxy = dict(by_fingerprint[fingerprint])
         record = state_nodes.get(fingerprint, {})
-        # Successful nodes remain in the pool and are deliberately re-probed
-        # whenever the phone queue is rebuilt. Failed/precheck-failed nodes
-        # are not eligible for another probe.
-        if record.get("status") in {"failed", "precheck_failed"}:
+        # Only an explicit phone-confirmed death (or an Auto coarse-precheck
+        # failure) is excluded. Legacy "failed" records are ambiguous and must
+        # be retried rather than silently treated as confirmed dead.
+        if record.get("status") == "failed":
+            record["status"] = "temporarily_failed"
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
+        if record.get("status") in {"confirmed_dead", "precheck_failed"}:
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -132,7 +137,15 @@ def build_queue_from_pool(
             "name": name,
             "sources": list(meta.get("sources") or []),
         })
-        if record.get("status") not in {"passed", "completed"}:
+        if record.get("status") == "failed":
+            record["status"] = "temporarily_failed"
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
+        if record.get("status") not in {
+            "passed", "completed", "temporarily_failed", "service_restricted",
+            "test_error", "insufficient_data",
+        }:
             record["status"] = "pending"
         record["last_seen_at"] = now
         record.setdefault("first_seen_at", now)
@@ -151,7 +164,7 @@ def apply_completed_receipt(
     receipt: dict[str, Any],
     processed_at: str | None = None,
 ) -> dict[str, Any]:
-    """Mark every node in a fully matched receipt as completed, regardless of pass/fail."""
+    """Apply phone-owned node states from a fully matched receipt."""
     nodes = manifest.get("nodes")
     results = receipt.get("results")
     if not isinstance(nodes, list) or not isinstance(results, list):
@@ -176,10 +189,21 @@ def apply_completed_receipt(
         node_id = item.get("node_id")
         if not isinstance(node_id, str) or node_id not in by_id or node_id in seen:
             raise ValueError("Receipt contains an unknown or duplicate node ID")
-        if item.get("status") not in {"passed", "failed"}:
-            raise ValueError("Receipt contains a non-final node status")
+        reported_status = item.get("status")
+        if reported_status == "failed":
+            # Schema-v1 receipts used "failed" for every kind of failure. It
+            # does not prove node death, so retain it as a retryable failure.
+            normalized_status = "temporarily_failed"
+        elif reported_status in {
+            "passed", "temporarily_failed", "service_restricted",
+            "test_error", "insufficient_data", "confirmed_dead",
+        }:
+            normalized_status = reported_status
+        else:
+            raise ValueError("Receipt contains an unsupported node status")
         seen.add(node_id)
-        result_by_id[node_id] = item
+        result_by_id[node_id] = {**item, "_normalized_status": normalized_status,
+                                 "_reported_status": reported_status}
     if seen != set(by_id):
         raise ValueError("Receipt does not cover the exact candidate manifest")
     now = processed_at or datetime.now(timezone.utc).isoformat()
@@ -190,16 +214,22 @@ def apply_completed_receipt(
     for node_id, fingerprint in by_id.items():
         item = result_by_id[node_id]
         record = state_nodes.get(fingerprint, {})
-        if record.get("status") in {"passed", "failed"} and record.get("receipt_id") == receipt_id:
-            if record.get("result") and record.get("result") != item["status"]:
+        if record.get("status") == "failed" or record.get("result") == "failed":
+            record["status"] = "temporarily_failed"
+            record["result"] = "temporarily_failed"
+            record["reported_status"] = "failed"
+        result_status = item["_normalized_status"]
+        if record.get("receipt_id") == receipt_id and receipt_id:
+            if record.get("result") and record.get("result") != result_status:
                 raise ValueError("Duplicate receipt conflicts with the recorded node result")
-            # Replaying the same receipt is idempotent. A different receipt is
-            # a legitimate later probe of a successful node and may refresh its status.
-        result_status = item["status"]
+            # Replaying the same receipt is idempotent.
+            if record.get("result") == result_status:
+                continue
         record.update({
             "status": result_status,
             "result": result_status,
-            "completed_at": record.get("completed_at") or now,
+            "reported_status": item["_reported_status"],
+            "completed_at": now,
             "receipt_id": receipt_id or record.get("receipt_id"),
         })
         state_nodes[fingerprint] = record
@@ -211,7 +241,7 @@ def reconcile_sources(
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Merge current source snapshots and enqueue only never-tested fingerprints.
+    """Merge source snapshots and queue every node not explicitly confirmed dead.
 
     A fingerprint is retained while it exists in at least one source. Completed
     results survive source removal so an identical node is not automatically retested
@@ -247,9 +277,15 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Failed phone-test nodes are removed from the live pool and must not
-        # re-enter merely because their source snapshot still contains them.
+        # Only explicit confirmed_dead results from the phone may remove a
+        # node. Legacy failed records are ambiguous and are migrated to a
+        # retryable state so they remain eligible for phone re-testing.
         if record.get("status") == "failed":
+            record["status"] = "temporarily_failed"
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
+        if record.get("status") == "confirmed_dead":
             continue
 
         proxy = dict(entry["proxy"])
@@ -280,7 +316,10 @@ def reconcile_sources(
         # Every currently sourced, non-failed node is queued on each source
         # refresh: new nodes and previously passed nodes are tested together.
         # Failed nodes remain excluded until their configuration fingerprint changes.
-        if status not in {"completed", "passed"}:
+        if status not in {
+            "completed", "passed", "temporarily_failed", "service_restricted",
+            "test_error", "insufficient_data",
+        }:
             record = {
                 "status": "pending",
                 "first_seen_at": record.get("first_seen_at") or now,
@@ -307,7 +346,10 @@ def reconcile_sources(
             record["status"] = "removed"
             record["removed_at"] = now
             state_nodes[fingerprint] = record
-        elif record.get("status") in {"failed", "precheck_failed"}:
+        elif record.get("status") in {
+            "failed", "temporarily_failed", "service_restricted", "test_error",
+            "insufficient_data", "confirmed_dead", "precheck_failed",
+        }:
             del state_nodes[fingerprint]
 
     pool = {
