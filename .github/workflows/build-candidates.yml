@@ -140,7 +140,11 @@ jobs:
             exit 1
           fi
           git clone --depth 1 --branch published-subscriptions "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/published
-          mkdir -p /tmp/published/candidate /tmp/published/source-snapshots
+          mkdir -p /tmp/published/candidate
+          # Mirror the active snapshot set exactly. Disabled/deleted sources are
+          # removed from the workspace by the builder and must not linger on the data branch.
+          rm -rf /tmp/published/source-snapshots
+          mkdir -p /tmp/published/source-snapshots
           if [ -f "$GITHUB_WORKSPACE/source-cache.json" ]; then
             cp "$GITHUB_WORKSPACE/source-cache.json" /tmp/published/candidate/source-cache.json
           fi
