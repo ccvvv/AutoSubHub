@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate a phone probe receipt and build a phone-verified final subscription."""
+"""Validate a phone receipt and build the final subscription from phone-owned lifecycle statuses."""
 import base64, hashlib, json, os, sys, yaml
 from pathlib import Path
 from urllib.parse import parse_qs, quote, urlencode, urlparse
@@ -7,9 +7,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
 
-MIN_SPEED_BPS = int(os.getenv("MIN_SPEED_BPS", "200000"))
 HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
-REQUIRED_APPLICATIONS = ("youtube", "telegram", "google", "chatgpt", "github")
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
