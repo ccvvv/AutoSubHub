@@ -1,45 +1,69 @@
 {
-  "checked_at": "2026-12-01T09:03:33.885464+00:00",
-  "etag": "W/\"fa485023eaaf16f4022d0239e59fb0817d5db2df43a204b7a9cfceb0e13e3599\"",
-  "fetched_at": "2026-12-01T09:03:33.885464+00:00",
+  "checked_at": "2026-12-01T16:02:38.431505+00:00",
+  "etag": "W/\"f93d9b4ad06d597e02038fa1d43e75d939a9932b9568a61a02941108a8664048\"",
+  "fetched_at": "2026-12-01T16:02:38.431505+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
-      "cipher": "aes-256-gcm",
-      "name": "❓Other_1|290KB/s|B007-260618",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.18",
+      "name": "❓Other_1|129KB/s|R002-260618",
+      "port": 443,
+      "server": "24.225.10.211",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_1|243KB/s",
+      "port": 9002,
+      "server": "193.176.84.17",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_2|246KB/s",
+      "port": 9002,
+      "server": "193.176.84.30",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇺🇸US_1|566KB/s|R002-260618",
+      "port": 443,
+      "server": "purposebydesig.club",
+      "sni": "purposebydesig.club",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "encryption": "none",
+      "name": "🇧🇾BY_1|250KB/s|B007-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 10443,
+      "server": "178.172.227.124",
+      "servername": "178.172.227.124",
       "sub_tag": "B007-260618",
-      "type": "ss",
-      "udp": true
+      "type": "vless",
+      "udp": true,
+      "uuid": "1af36694-b548-4b18-89a0-bc076eab4ed7",
+      "xudp": true
     },
     {
-      "cipher": "rc4-md5",
-      "name": "🇺🇸US_1|140KB/s|A004-260618",
-      "password": "14fFPrbezE3HDZzsMOr6",
-      "port": 8080,
-      "server": "79.110.54.250",
-      "sub_tag": "A004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "❓Other_2|284KB/s|A003-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "82.38.31.217",
-      "sub_tag": "A003-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "name": "🇷🇴RO_1|213KB/s|P002-260618",
+      "name": "🇷🇴RO_3|636KB/s|P002-260618",
       "password": "None",
       "port": 9002,
-      "server": "193.176.84.20",
+      "server": "193.176.84.32",
       "skip-cert-verify": true,
       "sub_tag": "P002-260618",
       "tls": true,
@@ -48,42 +72,623 @@
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇺🇸US_2|69KB/s|M003-260806",
+      "name": "❓Other_2|1.1MB/s|M003-260806",
       "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
       "port": 19999,
-      "server": "38.91.107.188",
+      "server": "138.199.55.243",
       "sub_tag": "M003-260806",
       "type": "ss",
       "udp": true
     },
     {
       "cipher": "aes-256-gcm",
-      "name": "🇺🇸US_3|233KB/s|A004-260618",
-      "password": "pKEW8JPByTVTLtM",
-      "port": 443,
-      "server": "15.204.247.244",
+      "name": "🇫🇷FR_1|197KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "167.17.64.22",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇺🇸US_2|835KB/s|A004-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 18000,
+      "server": "38.91.107.49",
+      "servername": "38.91.107.49",
+      "skip-cert-verify": false,
+      "sub_tag": "A004-260618",
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+      "xudp": true
+    },
+    {
+      "cipher": "aes-256-cfb",
+      "name": "🇮🇹IT_1|131KB/s|A004-260618",
+      "password": "qYEN5HX4JKeVCdEC",
+      "port": 9039,
+      "server": "91.201.65.122",
       "sub_tag": "A004-260618",
       "type": "ss",
       "udp": true
     },
     {
-      "name": "🇺🇸US_4|921KB/s|A001-260618",
+      "cipher": "aes-256-cfb",
+      "name": "🇱🇻LV_1|281KB/s|X001-260618",
+      "password": "kSPmvwdFzGMMW5pY",
+      "port": 9007,
+      "server": "185.135.86.175",
+      "sub_tag": "X001-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇮🇪IE_1|996KB/s|P002-260618",
+      "password": "null",
+      "port": 443,
+      "server": "18.200.158.139",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "name": "🇲🇽MX_1|161KB/s|R002-260618",
+      "password": "lcFa8dTH",
+      "port": 62000,
+      "server": "94.194.165.96",
+      "sub_tag": "R002-260618",
+      "type": "socks5",
+      "udp": true,
+      "username": "QyVdo5ks"
+    },
+    {
+      "name": "🇺🇸US_3|299KB/s|R002-260618",
+      "port": 443,
+      "server": "137.175.22.52",
+      "skip-cert-verify": true,
+      "sni": "137.175.22.52",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "❓Other_3|288KB/s",
+      "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+      "port": 8080,
+      "server": "82.38.31.35",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇳🇱NL_2|110KB/s",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.192",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇳🇱NL_3|731KB/s|A004-260618",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.195",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇩🇪DE_1|211KB/s|R002-260618",
+      "password": "null",
+      "port": 443,
+      "server": "159.69.94.125",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "❓Other_6|492KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "198.244.201.129",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇱🇹LT_1|285KB/s|K001-260618",
+      "password": "None",
+      "port": 443,
+      "server": "89.124.11.9",
+      "skip-cert-verify": true,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": ""
+    },
+    {
+      "cipher": "aes-256-cfb",
+      "name": "🇪🇸ES_1|673KB/s|M003-260806",
+      "password": "BNmAXXxAHYpTRdzu",
+      "port": 9020,
+      "server": "5.188.181.201",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇷🇸RS_1|602KB/s|R002-260618",
+      "port": 443,
+      "server": "146.70.221.34",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "alpn": [
+        ""
+      ],
+      "alterId": "0",
+      "cipher": "auto",
+      "name": "🇺🇸US_5|320KB/s|M003-260806",
       "network": "tcp",
       "packet-encoding": "xudp",
-      "port": 10443,
-      "server": "45.138.100.248",
-      "servername": "45.138.100.248",
-      "sub_tag": "A001-260618",
-      "type": "vless",
+      "port": 18000,
+      "server": "84.17.41.2",
+      "servername": "server22.9966338.xyz",
+      "skip-cert-verify": false,
+      "sub_tag": "M003-260806",
+      "tls": false,
+      "type": "vmess",
       "udp": true,
-      "uuid": "ae908ff5-f749-402c-af25-e6e9aef4d6bb",
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
       "xudp": true
+    },
+    {
+      "name": "❓Other_7|254KB/s|R002-260618",
+      "port": 9002,
+      "server": "193.176.84.22",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇳🇱NL_4|549KB/s",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.208",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "❓Other_8|369KB/s|R002-260618",
+      "password": "None",
+      "port": 443,
+      "server": "206.223.183.21",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-cfb",
+      "name": "🇪🇸ES_2|262KB/s|M001-260618",
+      "password": "XPtzA9sCug3SPR4c",
+      "port": 9025,
+      "server": "5.188.181.201",
+      "sub_tag": "M001-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "❓Other_9|360KB/s|R002-260618",
+      "port": 443,
+      "server": "185.94.192.210",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇦🇹AT_1|64KB/s|R002-260618",
+      "port": 443,
+      "server": "146.70.244.18",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "❓Other_10|102KB/s|A003-260618",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.181",
+      "sub_tag": "A003-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇳🇱NL_5|218KB/s|A003-260618",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.216",
+      "sub_tag": "A003-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-128-gcm",
+      "name": "🇺🇸US_7|271KB/s",
+      "password": "shadowsocks",
+      "port": 443,
+      "server": "156.146.38.170",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇳🇱NL_6|432KB/s|R002-260618",
+      "port": 19362,
+      "server": "51.159.225.197",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇩🇪DE_2|666KB/s|R002-260618",
+      "port": 443,
+      "server": "149.36.50.1",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇺🇸US_8|94KB/s|R002-260618",
+      "port": 443,
+      "server": "fan.365747.xyz",
+      "skip-cert-verify": true,
+      "sni": "fan.365747.xyz",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇳🇱NL_7|252KB/s|A004-260618",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.178",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
     },
     {
       "alterId": "0",
       "cipher": "auto",
-      "name": "❓Other_3|200KB/s|C002-260622",
-      "network": "raw",
+      "name": "🇺🇸US_9|202KB/s|K001-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 1270,
+      "server": "38.91.100.69",
+      "servername": "xmfhlpy.com",
+      "skip-cert-verify": false,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "xudp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇺🇸US_10|390KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "84.20.27.183",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "❓Other_11|371KB/s|P002-260618",
+      "password": "None",
+      "port": 9002,
+      "server": "193.176.84.19",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_4|518KB/s|P002-260618",
+      "password": "None",
+      "port": 9002,
+      "server": "193.176.84.29",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇺🇸US_11|65KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "137.184.89.151",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_5|422KB/s",
+      "password": "null",
+      "port": 9002,
+      "server": "193.176.84.38",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "client-fingerprint": "chrome",
+      "name": "🇺🇸US_13|186KB/s|B007-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 1270,
+      "server": "172.111.38.246",
+      "servername": "xmfhlpy.com",
+      "sub_tag": "B007-260618",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "xudp": true
+    },
+    {
+      "name": "🇳🇱NL_9|366KB/s|P002-260618",
+      "password": "null",
+      "port": 443,
+      "server": "5.255.118.82",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "name": "🇷🇴RO_6|483KB/s|R002-260618",
+      "port": 9002,
+      "server": "193.176.84.37",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_7|524KB/s",
+      "port": 9002,
+      "server": "193.176.84.38",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "❓Other_13|74KB/s|R002-260618",
+      "port": 9443,
+      "server": "149.88.98.81",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇷🇴RO_8|164KB/s|R002-260618",
+      "password": "null",
+      "port": 9002,
+      "server": "193.176.84.37",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "name": "🇳🇱NL_10|242KB/s|P002-260618",
+      "password": "None",
+      "port": 9443,
+      "server": "161.129.60.66",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇺🇸US_16|345KB/s|M002-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 39495,
+      "server": "129.146.77.248",
+      "servername": "129.146.77.248",
+      "skip-cert-verify": false,
+      "sub_tag": "M002-260618",
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "f836c736-87fc-4fde-aabc-00857ecdff3e",
+      "ws-opts": {
+        "headers": {
+          "Host": "129.146.77.248"
+        },
+        "path": "/cctv13.m3u8"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇸🇬SG_1|89KB/s|R002-260618",
+      "password": "None",
+      "port": 9090,
+      "server": "152.42.170.187",
+      "sub_tag": "R002-260618",
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇨🇭CH_1|334KB/s|K001-260618",
+      "password": "None",
+      "port": 9443,
+      "server": "149.88.27.46",
+      "skip-cert-verify": true,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": ""
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇨🇦CA_1|602KB/s|M003-260806",
+      "password": "PmCqK98WqhSC",
+      "port": 443,
+      "server": "134.195.198.163",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "rc4-md5",
+      "name": "❓Other_15|259KB/s|A004-260618",
+      "password": "14fFPrbezE3HDZzsMOr6",
+      "port": 8080,
+      "server": "98.98.207.163",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "❓Other_16|146KB/s|A004-260618",
+      "password": "k1dBOmOB4oqi7Ump37a1bQ",
+      "port": 8080,
+      "server": "82.38.31.220",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇩🇪DE_3|457KB/s|K001-260618",
+      "password": "None",
+      "port": 9002,
+      "server": "158.173.154.3",
+      "skip-cert-verify": true,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": ""
+    },
+    {
+      "name": "🇺🇸US_17|185KB/s|R002-260618",
+      "password": "null",
+      "port": 443,
+      "server": "crosscards.site",
+      "sni": "crosscards.site",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "name": "❓Other_18|246KB/s|P002-260618",
+      "password": "null",
+      "port": 9002,
+      "server": "138.199.35.195",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "null"
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇨🇦CA_2|77KB/s|A004-260618",
+      "password": "zDNVedRFPQexG9v",
+      "port": 445,
+      "server": "51.222.141.125",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "rc4-md5",
+      "name": "🇺🇸US_18|69KB/s|M003-260806",
+      "password": "14fFPrbezE3HDZzsMOr6",
+      "port": 8080,
+      "server": "23.251.121.242",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇩🇪DE_4|557KB/s",
+      "password": "XKFKl2rULjIp74",
+      "port": 8008,
+      "server": "185.226.172.8",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "alterId": "0",
+      "cipher": "auto",
+      "name": "🇨🇦CA_3|198KB/s|C002-260622",
+      "network": "tcp",
       "packet-encoding": "xudp",
       "port": 18000,
       "server": "134.195.196.211",
@@ -97,7 +702,644 @@
     },
     {
       "cipher": "aes-256-cfb",
-      "name": "🇮🇹IT_1|229KB/s|A004-260618",
+      "name": "🇵🇱PL_1|118KB/s|A004-260618",
+      "password": "aQqJbtwFGcCCaeL3",
+      "port": 9063,
+      "server": "217.30.10.44",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇫🇷FR_2|289KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "167.17.64.175",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇨🇭CH_2|139KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "186.190.215.251",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "rc4-md5",
+      "name": "🇺🇸US_20|529KB/s|A004-260618",
+      "password": "14fFPrbezE3HDZzsMOr6",
+      "port": 8080,
+      "server": "79.110.54.250",
+      "sub_tag": "A004-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇺🇸US_21|471KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "38.22.17.219",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "alterId": "0",
+      "cipher": "auto",
+      "name": "🇺🇸US_22|234KB/s|K001-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 1270,
+      "server": "38.91.100.16",
+      "servername": "xmfhlpy.com",
+      "skip-cert-verify": false,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "xudp": true
+    },
+    {
+      "name": "🇨🇦CA_4|337KB/s|R002-260618",
+      "port": 443,
+      "server": "206.223.183.21",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "alterId": "0",
+      "cipher": "auto",
+      "name": "🇨🇦CA_5|304KB/s|M003-260806",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 18000,
+      "server": "134.195.196.211",
+      "servername": "@VPNine1",
+      "skip-cert-verify": false,
+      "sub_tag": "M003-260806",
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
+      "xudp": true
+    },
+    {
+      "name": "🇦🇺AU_1|69KB/s|R002-260618",
+      "port": 443,
+      "server": "103.62.50.130",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "❓Other_20|105KB/s|M002-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 80,
+      "server": "132.145.80.230",
+      "servername": "kr02.a0a.xyz",
+      "skip-cert-verify": false,
+      "sub_tag": "M002-260618",
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5155860e-d07d-46c3-9128-3afbd84626c7",
+      "ws-opts": {
+        "headers": {
+          "Host": "kr02.a0a.xyz"
+        },
+        "path": "/cctv13.m3u8"
+      },
+      "xudp": true
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇺🇸US_25|87KB/s|B007-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 39495,
+      "server": "129.146.77.248",
+      "skip-cert-verify": false,
+      "sub_tag": "B007-260618",
+      "tls": false,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "f836c736-87fc-4fde-aabc-00857ecdff3e",
+      "ws-opts": {
+        "headers": {},
+        "path": "/cctv13.m3u8"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇳🇱NL_11|600KB/s|P002-260618",
+      "password": "None",
+      "port": 9002,
+      "server": "84.17.47.126",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "❓Other_21|75KB/s|A004-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 14430,
+      "server": "213.176.92.168",
+      "sub_tag": "A004-260618",
+      "type": "vless",
+      "udp": true,
+      "uuid": "ba52cc43-700d-4040-9444-29214c98e6e0",
+      "ws-opts": {
+        "headers": {
+          "Host": "213.176.92.168",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36"
+        },
+        "path": "/vless"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇧🇪BE_1|768KB/s|R002-260618",
+      "port": 443,
+      "server": "146.70.123.98",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇩🇪DE_6|371KB/s|P002-260618",
+      "password": "None",
+      "port": 9443,
+      "server": "79.127.156.177",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "cipher": "rc4-md5",
+      "name": "🇺🇸US_27|285KB/s",
+      "password": "14fFPrbezE3HDZzsMOr6",
+      "port": 8080,
+      "server": "138.199.42.68",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇸🇬SG_2|191KB/s|P002-260618",
+      "port": 9090,
+      "server": "128.199.113.85",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "type": "http",
+      "udp": true
+    },
+    {
+      "encryption": "none",
+      "name": "🇫🇮FI_1|192KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 14430,
+      "server": "213.176.92.168",
+      "servername": "213.176.92.168",
+      "sub_tag": "M003-260806",
+      "type": "vless",
+      "udp": true,
+      "uuid": "ba52cc43-700d-4040-9444-29214c98e6e0",
+      "ws-opts": {
+        "headers": {
+          "Host": "213.176.92.168",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/60.0.3112.113 Safari/537.36"
+        },
+        "path": "/vless"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇯🇵JP_1|86KB/s|R002-260618",
+      "port": 443,
+      "server": "fan.571589.xyz",
+      "skip-cert-verify": false,
+      "sni": "fan.571589.xyz",
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇳🇱NL_12|652KB/s|K001-260618",
+      "password": "None",
+      "port": 9443,
+      "server": "149.36.51.161",
+      "skip-cert-verify": true,
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": ""
+    },
+    {
+      "name": "🇺🇸US_28|74KB/s|R002-260618",
+      "port": 443,
+      "server": "68.235.56.51",
+      "skip-cert-verify": true,
+      "sub_tag": "R002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇮🇪IE_2|383KB/s|P002-260618",
+      "password": "None",
+      "port": 9443,
+      "server": "149.88.96.12",
+      "skip-cert-verify": true,
+      "sub_tag": "P002-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true
+    },
+    {
+      "name": "🇫🇷FR_4|961KB/s|M001-260618",
+      "network": "ws",
+      "password": "reinz",
+      "port": 443,
+      "server": "104.26.6.171",
+      "skip-cert-verify": false,
+      "sni": "tsg3.pages.dev",
+      "sub_tag": "M001-260618",
+      "type": "trojan",
+      "udp": true,
+      "ws-opts": {
+        "early-data-header-name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "tsg3.pages.dev"
+        },
+        "max-early-data": 2560,
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇫🇷FR_5|1.4MB/s|C002-260622",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 2053,
+      "server": "104.26.6.109",
+      "servername": "pilot4f8f.pages.dev",
+      "sub_tag": "C002-260622",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
+      "ws-opts": {
+        "headers": {
+          "Host": "pilot4f8f.pages.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/63.0.3239.84 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "encryption": "none",
+      "name": "🇸🇬SG_3|868KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 8080,
+      "server": "104.19.174.68",
+      "servername": "www.digitalocean.com",
+      "sub_tag": "M003-260806",
+      "type": "vless",
+      "udp": true,
+      "uuid": "2500e602-671c-4654-a602-c518b7282167",
+      "ws-opts": {
+        "headers": {
+          "Host": "2639w-throbbing-band-3840.xphnn6jp.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.80 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "firefox",
+      "encryption": "none",
+      "name": "❓Other_23|141KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "162.159.249.92",
+      "servername": "DD-xx.PAGES.DEV",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "00c82fcb-2c67-465d-8432-6743a1593efa",
+      "ws-opts": {
+        "headers": {
+          "Host": "dd-xx.pages.dev",
+          "User-Agent": "Mozilla/5.0 (X11; U; Linux i586; en-US) AppleWebKit/533.2 (KHTML, like Gecko) Chrome/5.0.342.1 Safari/533.2"
+        },
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇫🇷FR_6|375KB/s|S004-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "epam.com",
+      "servername": "wallweb-av6.pages.dev",
+      "sub_tag": "S004-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "af51de90-852d-4eb6-a0c3-9ecca170385e",
+      "ws-opts": {
+        "headers": {
+          "Host": "wallweb-av6.pages.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.80 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇫🇷FR_7|1.2MB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 2053,
+      "server": "saas.sin.fan",
+      "servername": "vp21.1145678.xyz",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "ws-opts": {
+        "headers": {
+          "Host": "vp21.1145678.xyz",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 6.0.1; Redmi 4A Build/MMB29M; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/60.0.3112.116 Mobile Safari/537.36"
+        },
+        "path": "/items/downloads"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "❓Other_24|483KB/s|Q001-260618",
+      "network": "ws",
+      "port": 2087,
+      "server": "172.67.79.160",
+      "servername": "cvhpyn.pages.dev",
+      "skip-cert-verify": false,
+      "sub_tag": "Q001-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a4a951b9-901d-4db8-8a7d-6df82c4b5c23",
+      "ws-opts": {
+        "headers": {
+          "Host": "cvhpyn.pages.dev"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇫🇷FR_8|2.0MB/s|B004-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 8443,
+      "server": "104.19.52.70",
+      "servername": "edge-fef90023.pages.dev",
+      "sub_tag": "B004-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "fceb3200-2516-47d2-8e28-d04ecde9427a",
+      "ws-opts": {
+        "headers": {
+          "Host": "edge-fef90023.pages.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇫🇷FR_9|139KB/s|X001-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "172.67.160.192",
+      "servername": "nuclear.us.kg",
+      "sub_tag": "X001-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "2bcfbfba-b446-4ad5-93ad-72af9e008f61",
+      "ws-opts": {
+        "headers": {
+          "Host": "nuclear.us.kg",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.106 Safari/537.36"
+        },
+        "path": "/free/103.101.153.32:443"
+      },
+      "xudp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "🇩🇪DE_7|437KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "104.21.43.115",
+      "servername": "nETra-28E601.rUzgarsiS053GmaiLCoMSAccOunT.wOrKErs.DEV",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "ccaa9413-2163-466e-a915-29c215b0be0a",
+      "ws-opts": {
+        "early-data-header-name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "netra-28e601.ruzgarsis053gmailcomsaccount.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36"
+        },
+        "max-early-data": 2560,
+        "path": "/vl/77fpEQtFkK8EbA8c6"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇸🇬SG_4|228KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 627,
+      "server": "142.91.101.39",
+      "servername": "jr61rsc8fog5f.l6yr5b4ialxnf2ll2zcsgmlqf3u.workers.dev",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f077e9ba-5aa5-4b54-814e-4fbf87df4484",
+      "ws-opts": {
+        "headers": {
+          "Host": "jr61rsc8fog5f.l6yr5b4ialxnf2ll2zcsgmlqf3u.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.101 Safari/537.36"
+        },
+        "path": "/@Marisa_kristi"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇮🇱IL_1|847KB/s|A001-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 8443,
+      "server": "64.177.66.9",
+      "servername": "vp7.1145678.xyz",
+      "sub_tag": "A001-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5d7b401c-78fa-4254-872e-6d42bf7e75ec",
+      "ws-opts": {
+        "headers": {
+          "Host": "vp7.1145678.xyz",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/62.0.3202.94 Safari/537.36"
+        },
+        "path": "/events/classfp=chrome"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇫🇷FR_10|236KB/s|C002-260622",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "104.18.47.161",
+      "servername": "ahmad99hoseini.pages.dev",
+      "sub_tag": "C002-260622",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
+      "ws-opts": {
+        "headers": {
+          "Host": "ahmad99hoseini.pages.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/31.0.1650.57 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇫🇷FR_11|1.6MB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "185.18.250.2",
+      "servername": "worker3.wewotes286.workers.dev",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "5c9e3f77-5bde-4732-af3c-6a5d3ecee37a",
+      "ws-opts": {
+        "headers": {
+          "Host": "worker3.wewotes286.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 5.1; A37f Build/LMY47V) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.93 Mobile Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇫🇷FR_12|612KB/s|B007-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 2087,
+      "server": "104.21.93.170",
+      "servername": "worker3.daticah6555.workers.dev",
+      "sub_tag": "B007-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9f3d27a0-df9a-468d-9889-5dcdcccea6f3",
+      "ws-opts": {
+        "headers": {
+          "Host": "worker3.daticah6555.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.112 Safari/537.36"
+        },
+        "path": "/"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇧🇾BY_2|394KB/s|A004-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 14430,
+      "server": "178.172.227.228",
+      "sub_tag": "A004-260618",
+      "type": "vless",
+      "udp": true,
+      "uuid": "b6e5dc56-836f-48c1-9163-b0b0b43b647d",
+      "ws-opts": {
+        "headers": {
+          "Host": "178.172.227.228",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.71 Safari/537.36"
+        },
+        "path": "/vless"
+      },
+      "xudp": true
+    },
+    {
+      "cipher": "aes-256-cfb",
+      "name": "🇮🇹IT_2|341KB/s|A004-260618",
       "password": "bf7v334KKDV3YDhH",
       "port": 9070,
       "server": "91.201.65.122",
@@ -106,331 +1348,62 @@
       "udp": true
     },
     {
-      "alterId": "0",
-      "cipher": "auto",
-      "name": "❓Other_4|178KB/s|M002-260618",
-      "network": "tcp",
-      "packet-encoding": "xudp",
-      "port": 18000,
-      "server": "169.197.142.22",
-      "skip-cert-verify": false,
-      "sub_tag": "M002-260618",
-      "tls": false,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe",
-      "xudp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇳🇱NL_1|146KB/s|A003-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "82.38.31.207",
-      "sub_tag": "A003-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "name": "❓Other_5|68KB/s|P002-260618",
-      "password": "None",
-      "port": 9002,
-      "server": "193.176.84.32",
-      "skip-cert-verify": true,
-      "sub_tag": "P002-260618",
-      "tls": true,
-      "type": "http",
-      "udp": true
-    },
-    {
-      "cipher": "rc4-md5",
-      "name": "🇬🇧GB_1|2.4MB/s|A004-260618",
-      "password": "14fFPrbezE3HDZzsMOr6",
-      "port": 8080,
-      "server": "146.70.61.18",
-      "sub_tag": "A004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
       "cipher": "aes-256-gcm",
-      "name": "❓Other_6|326KB/s|M003-260806",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "23.166.88.189",
-      "sub_tag": "M003-260806",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "❓Other_7|179KB/s|A004-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "82.38.31.184",
-      "sub_tag": "A004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇳🇱NL_3|232KB/s|A004-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "82.38.31.199",
-      "sub_tag": "A004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "name": "🇺🇸US_5|536KB/s|R002-260618",
-      "port": 9002,
-      "server": "138.199.35.209",
-      "skip-cert-verify": true,
-      "sub_tag": "R002-260618",
-      "tls": true,
-      "type": "http",
-      "udp": true
-    },
-    {
-      "cipher": "rc4-md5",
-      "name": "❓Other_8|128KB/s|A004-260618",
-      "password": "14fFPrbezE3HDZzsMOr6",
-      "port": 8080,
-      "server": "107.151.182.197",
-      "sub_tag": "A004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇳🇱NL_5|99KB/s|B007-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "193.29.139.147",
+      "name": "🇨🇦CA_6|418KB/s|B007-260618",
+      "password": "itzvpn@321",
+      "port": 8388,
+      "server": "184.107.106.77",
       "sub_tag": "B007-260618",
       "type": "ss",
       "udp": true
     },
     {
-      "name": "🇺🇸US_6|323KB/s|R002-260618",
-      "password": "null",
+      "name": "🇺🇸US_29|74KB/s|R002-260618",
       "port": 443,
-      "server": "efr-marktplatz.club",
-      "sni": "efr-marktplatz.club",
-      "sub_tag": "R002-260618",
-      "tls": true,
-      "type": "http",
-      "udp": true,
-      "username": "null"
-    },
-    {
-      "cipher": "aes-128-gcm",
-      "name": "🇳🇱NL_6|1.7MB/s|T001-260618",
-      "password": "shadowsocks",
-      "port": 443,
-      "server": "158.173.20.171",
-      "sub_tag": "T001-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "name": "🇷🇴RO_2|151KB/s|R002-260618",
-      "port": 9002,
-      "server": "193.176.84.31",
+      "server": "149.34.248.65",
       "skip-cert-verify": true,
-      "sni": "www.bing.com",
+      "sni": "149.34.248.65",
       "sub_tag": "R002-260618",
       "tls": true,
       "type": "http",
       "udp": true
     },
     {
-      "name": "❓Other_9|86KB/s|P002-260618",
-      "password": "None",
-      "port": 9002,
-      "server": "138.199.35.212",
-      "skip-cert-verify": true,
-      "sub_tag": "P002-260618",
-      "tls": true,
-      "type": "http",
-      "udp": true
-    },
-    {
-      "name": "🇹🇭TH_1|168KB/s|R002-260618",
-      "password": "VAwyJQX0iKMJiyCw5UVK9wGH",
-      "port": 42000,
-      "server": "103.14.164.30",
-      "sub_tag": "R002-260618",
-      "type": "socks5",
-      "udp": true,
-      "username": "route164JIa2CBPxfy"
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
       "encryption": "none",
-      "name": "🇫🇮FI_1|166KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "104.21.209.174",
-      "servername": "auth-api-fbb93f-gw.dev-team-63276e.workers.dev",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "92720ee3-27b3-4204-ad2f-d5c8570a4404",
-      "ws-opts": {
-        "early-data-header-name": "Sec-WebSocket-Protocol",
-        "headers": {
-          "Host": "auth-api-fbb93f-gw.dev-team-63276e.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.87 Safari/537.36"
-        },
-        "max-early-data": 2560,
-        "path": "/0df6c30383d404f8"
-      },
-      "xudp": true
-    },
-    {
-      "name": "🇲🇽MX_1|170KB/s|K001-260618",
-      "password": "VvUAFi2E",
-      "port": 62000,
-      "server": "72.57.228.87",
-      "skip-cert-verify": true,
-      "sub_tag": "K001-260618",
-      "type": "socks5",
-      "udp": true,
-      "username": "UBXich0K"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇫🇷FR_1|1.6MB/s|B007-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "185.18.250.2",
-      "servername": "worker3.sicoro1729.workers.dev",
-      "sub_tag": "B007-260618",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "10997f19-2951-4a9b-a26f-611a6bd72d02",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.sicoro1729.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/59.0.3071.115 Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇫🇷FR_2|323KB/s|C002-260622",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "8.6.112.0",
-      "servername": "worker3.laneje8316.workers.dev",
-      "sub_tag": "C002-260622",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "369686d3-3758-42e6-af32-36fcc2f425dc",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.laneje8316.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Linux; Android 7.0; Moto C Build/NRD90M.059) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇳🇱NL_8|139KB/s|B007-260618",
-      "password": "k1dBOmOB4oqi7Ump37a1bQ",
-      "port": 8080,
-      "server": "82.38.31.202",
-      "sub_tag": "B007-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "alpn": [
-        ""
-      ],
-      "alterId": "0",
-      "cipher": "auto",
-      "http-opts": {
-        "headers": {
-          "Host": [
-            "tms.dingtalk.com"
-          ]
-        },
-        "path": [
-          "/"
-        ]
-      },
-      "name": "🇮🇪IE_1|313KB/s|B007-260618",
-      "network": "http",
-      "packet-encoding": "xudp",
-      "port": 59236,
-      "server": "54.229.151.97",
-      "skip-cert-verify": false,
-      "sub_tag": "B007-260618",
-      "tls": false,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "2387bfbc-10a6-4bd7-dc55-7cba954ce6e8",
-      "xudp": true
-    },
-    {
-      "name": "🇫🇮FI_2|234KB/s|A004-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 14430,
-      "server": "193.188.21.253",
-      "sub_tag": "A004-260618",
-      "type": "vless",
-      "udp": true,
-      "uuid": "57f7772d-f5d6-4d8f-992d-5fa5e0d6da55",
-      "ws-opts": {
-        "headers": {
-          "Host": "193.188.21.253",
-          "User-Agent": "Mozilla/5.0 (Linux; Android 7.1.2; Redmi Note 5A Build/N2G47H; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/63.0.3239.111 Mobile Safari/537.36"
-        },
-        "path": "/vless"
-      },
-      "xudp": true
-    },
-    {
-      "name": "❓Other_11|174KB/s|A004-260618",
+      "name": "🇳🇱NL_13|106KB/s|F003-260618",
       "network": "ws",
       "packet-encoding": "xudp",
       "port": 80,
-      "server": "ov-germany1.09vpn.com",
-      "sub_tag": "A004-260618",
+      "server": "sc-thenetherlands2.09vpn.com",
+      "servername": "SC-TheNetherlands2.09vpn.com",
+      "sub_tag": "F003-260618",
       "type": "vless",
       "udp": true,
-      "uuid": "7d90f043-ed7f-40c9-ac2f-352987904958",
+      "uuid": "e73df646-1f62-41bf-8c50-653497d603d0",
       "ws-opts": {
         "headers": {
-          "Host": "ov-germany1.09vpn.com",
-          "User-Agent": "Mozilla/5.0 (Linux; Android 5.1.1; SM-J120M Build/LMY47X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36"
+          "Host": "sc-thenetherlands2.09vpn.com",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/47.0.2526.106 Safari/537.36"
         },
         "path": "/vless/"
       },
       "xudp": true
     },
     {
-      "name": "🇨🇭CH_2|250KB/s",
+      "cipher": "aes-256-gcm",
+      "name": "❓Other_26|308KB/s|B007-260618",
+      "password": "123456",
+      "port": 5555,
+      "server": "47.91.31.150",
+      "sub_tag": "B007-260618",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "name": "🇨🇾CY_1|290KB/s",
       "password": "",
       "port": 9443,
-      "server": "149.88.27.46",
+      "server": "46.199.75.105",
       "skip-cert-verify": true,
       "tls": true,
       "type": "http",
@@ -438,495 +1411,373 @@
       "username": ""
     },
     {
-      "encryption": "none",
-      "name": "❓Other_12|289KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 8080,
-      "server": "104.19.173.68",
-      "sub_tag": "M003-260806",
-      "type": "vless",
-      "udp": true,
-      "uuid": "2500e602-671c-4654-a602-c518b7282167",
-      "ws-opts": {
-        "headers": {
-          "Host": "2639w-throbbing-band-3840.xphnn6jp.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.3; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/43.0.2357.65 Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "encryption": "none",
-      "name": "🇫🇷FR_3|255KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 80,
-      "server": "172.66.170.172",
-      "sub_tag": "M003-260806",
-      "type": "vless",
-      "udp": true,
-      "uuid": "e081da45-9fae-4687-9376-f9a6a0dbbe83",
-      "ws-opts": {
-        "headers": {
-          "Host": "e33xr.qzz.io",
-          "User-Agent": "Mozilla/5.0 (Windows; U; Windows NT 6.1; de-DE) AppleWebKit/534.17 (KHTML, like Gecko) Chrome/10.0.649.0 Safari/534.17"
-        },
-        "path": "/id-amz"
-      },
-      "xudp": true
-    },
-    {
-      "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "🇫🇷FR_4|899KB/s|T001-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "172.64.159.45",
-      "servername": "powered-by-surena.configfarsi695fce27aa549.workers.dev",
-      "sub_tag": "T001-260618",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5dc15e15-f285-4a9d-959b-0e4fbdd77b63",
-      "ws-opts": {
-        "headers": {
-          "Host": "powered-by-surena.configfarsi695fce27aa549.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.67 Safari/537.36"
-        },
-        "path": "/?ed"
-      },
-      "xudp": true
-    },
-    {
       "alpn": [
-        "http/1.1"
+        "h3"
       ],
       "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "❓Other_13|122KB/s|M003-260806",
+      "name": "🇫🇷FR_13|571KB/s|M003-260806",
       "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 2053,
-      "server": "172.64.80.1",
-      "servername": "FaNs.livErpoOl.qZZ.io",
+      "password": "bpb-trojan",
+      "port": 443,
+      "server": "104.26.4.57",
+      "skip-cert-verify": false,
+      "sni": "kargar001.pages.dev",
       "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
+      "type": "trojan",
       "udp": true,
-      "uuid": "2b8738de-1af5-4267-b101-c05707769ed4",
       "ws-opts": {
         "early-data-header-name": "Sec-WebSocket-Protocol",
         "headers": {
-          "Host": "fans.liverpool.qzz.io",
-          "User-Agent": "Mozilla/5.0 (X11; Linux i686) AppleWebKit/534.30 (KHTML, like Gecko) Chrome/12.0.742.100 Safari/534.30"
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.112 Safari/537.36"
         },
         "max-early-data": 2560,
-        "path": "/eyJqdW5rIjoiZXlpMnFWRURmWkp5ZCIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
-      },
-      "xudp": true
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "encryption": "none",
-      "name": "🇫🇷FR_5|122KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "8.6.112.242",
-      "servername": "parsa-panel-dy55x.railway1385-2a46.workers.dev",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "64726966-0000-4000-8000-740000000000",
-      "ws-opts": {
-        "headers": {
-          "Host": "parsa-panel-dy55x.railway1385-2a46.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.2; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/46.0.2490.80 Safari/537.36"
-        },
-        "path": "/drift?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      },
-      "xudp": true
-    },
-    {
-      "encryption": "none",
-      "name": "❓Other_14|208KB/s|T001-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 80,
-      "server": "188.114.98.112",
-      "servername": "elenaaaaaaaaaa.cloudns.pro",
-      "sub_tag": "T001-260618",
-      "type": "vless",
-      "udp": true,
-      "uuid": "0991a0c4-0ee5-4213-af89-7ad589f853f3",
-      "ws-opts": {
-        "headers": {
-          "Host": "elenaaaaaaaaaa.cloudns.pro",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.67 Safari/537.36"
-        },
-        "path": "/%2FELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY----ELiV2-RAY"
-      },
-      "xudp": true
-    },
-    {
-      "encryption": "none",
-      "name": "🇫🇷FR_6|712KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 2086,
-      "server": "vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev",
-      "servername": "vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev",
-      "sub_tag": "M003-260806",
-      "type": "vless",
-      "udp": true,
-      "uuid": "73796e63-0000-4000-8000-000000000007",
-      "ws-opts": {
-        "headers": {
-          "Host": "vqrlof-pwa5a7-onfjlv.zedbazi061.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/47.0.2526.106 Safari/537.36"
-        },
-        "path": "/sync"
-      },
-      "xudp": true
+        "path": "/tr"
+      }
     },
     {
       "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "🇫🇷FR_7|728KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "162.159.152.4",
-      "servername": "rAyAn-007.mAxImA.DpDnS.OrG",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f2a73750-3087-48ff-a763-1348c15dce68",
-      "ws-opts": {
-        "headers": {
-          "Host": "rAyAn-007.mAxImA.DpDnS.OrG",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "client-fingerprint": "random",
-      "encryption": "none",
-      "name": "🇫🇷FR_8|688KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "104.21.90.210",
-      "servername": "c7dabe95.proxy-978.pages.dev",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "767b6340-96dc-4aa0-8013-a8af7513d920",
-      "ws-opts": {
-        "headers": {
-          "Host": "c7dabe95.proxy-978.pages.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.81 Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "encryption": "none",
-      "name": "🇩🇪DE_2|329KB/s|B007-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 2052,
-      "server": "104.21.63.142",
-      "sub_tag": "B007-260618",
-      "type": "vless",
-      "udp": true,
-      "uuid": "5744e593-1cc8-48fa-b8ca-57cd494fe35b",
-      "ws-opts": {
-        "headers": {
-          "Host": "eu02.123450908.xyz",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36"
-        },
-        "path": "/rain1226"
-      },
-      "xudp": true
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "🇫🇷FR_9|2.2MB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "45.135.235.255",
-      "servername": "worker3.fivon81984.workers.dev",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "0b7337bf-dcff-432b-9ec6-b4fb6d22fc92",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.fivon81984.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/56.0.2924.87 Safari/537.36"
-        },
-        "path": "/"
-      },
-      "xudp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇫🇷FR_10|72KB/s|S004-260618",
-      "password": "ySGkGhr2sKHV",
-      "port": 443,
-      "server": "23.162.152.245",
-      "sub_tag": "S004-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇪🇸ES_1|250KB/s|M003-260806",
-      "password": "WSyL4XTwNsdv",
-      "port": 443,
-      "server": "108.181.121.178",
-      "sub_tag": "M003-260806",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇧🇬BG_1|983KB/s|S001-260618",
-      "password": "5acf789dd7c2bf40a670a342800eff57003c2b164c3c8f53",
-      "plugin": "v2ray-plugin",
-      "plugin-opts": {
-        "host": "bulgaria.astroapps.io",
-        "mode": "websocket",
-        "path": "/6318c86175d20088b16c98a7",
-        "tls": true
-      },
-      "port": 443,
-      "server": "bulgaria.astroapps.io",
-      "sub_tag": "S001-260618",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "🇯🇵JP_1|75KB/s|V006-260618",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 57554,
-      "server": "203.137.165.164",
-      "servername": "d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev",
-      "sub_tag": "V006-260618",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "980df025-74b9-4853-93e8-fb813006d7e5",
-      "ws-opts": {
-        "headers": {
-          "Host": "d-l28t5-65-b.pbe40wmcujaw726h7cpqernzmawz4stwtrnqve0n1s5reht.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows; U; Windows NT 6.1; de-DE) AppleWebKit/534.17 (KHTML, like Gecko) Chrome/10.0.649.0 Safari/534.17"
-        },
-        "path": "/@Marisa_kristi"
-      },
-      "xudp": true
-    },
-    {
-      "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "🇩🇪DE_3|278KB/s|M003-260806",
-      "network": "ws",
-      "packet-encoding": "xudp",
-      "port": 4443,
-      "server": "178.105.133.160",
-      "servername": "bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "39d32e21-92cb-4f99-82c7-59e34848bf1c",
-      "ws-opts": {
-        "headers": {
-          "Host": "bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev",
-          "User-Agent": "Mozilla/5.0 (Windows NT 6.2; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.90 Safari/537.36"
-        },
-        "path": "/@Marisa_kristi"
-      },
-      "xudp": true
-    },
-    {
-      "alpn": [
-        "h2"
-      ],
-      "client-fingerprint": "firefox",
-      "grpc-opts": {
-        "grpc-service-name": "mobile.api.Event"
-      },
-      "name": "🇷🇺RU_1|180KB/s|A001-260618",
-      "network": "grpc",
-      "packet-encoding": "xudp",
-      "port": 443,
-      "server": "vps3.nemnogogo.com",
-      "servername": "vps3.nemnogogo.com",
-      "sub_tag": "A001-260618",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "38308ff1-5aa9-494f-a25a-0f2870d56b3e",
-      "xudp": true
-    },
-    {
-      "encryption": "none",
-      "name": "🇫🇷FR_11|80KB/s|B007-260618",
-      "network": "tcp",
-      "packet-encoding": "xudp",
-      "port": 20302,
-      "server": "v2ray.x0netbot.net",
-      "sub_tag": "B007-260618",
-      "type": "vless",
-      "udp": true,
-      "uuid": "SoonTeam",
-      "xudp": true
-    },
-    {
-      "encryption": "mlkem768x25519plus.native.0rtt.i-mCIgozdUXjdnvwa_1h7C1tM-A4lq45e1XfJTCQawk",
-      "http-opts": {
-        "headers": {
-          "Host": [
-            "play.googleapis.com"
-          ]
-        },
-        "path": [
-          "/"
-        ]
-      },
-      "name": "🇹🇷TR_1|617KB/s|M003-260806",
-      "network": "http",
-      "packet-encoding": "xudp",
-      "port": 8443,
-      "server": "tr.subscriptionservice.ir",
-      "sub_tag": "M003-260806",
-      "type": "vless",
-      "udp": true,
-      "uuid": "411ea31f-a1ba-4a70-9cfc-c59b00a6932d",
-      "xudp": true
-    },
-    {
-      "cipher": "aes-256-cfb",
-      "name": "🇺🇸US_9|686KB/s|M003-260806",
-      "password": "amazonskr05",
-      "port": 443,
-      "server": "47.85.52.78",
-      "sub_tag": "M003-260806",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🇩🇪DE_4|1021KB/s|M003-260806",
+      "name": "🇺🇸US_32|177KB/s|M003-260806",
       "network": "ws",
       "packet-encoding": "xudp",
       "port": 2053,
-      "server": "188.114.99.132",
-      "servername": "demsnp.welnax.ir",
+      "server": "130.12.47.179",
+      "servername": "v1-24z.pages.dev",
       "sub_tag": "M003-260806",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "088dfdc6-1afc-cb3e-519a-ff15fe7bdd82",
+      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
       "ws-opts": {
         "headers": {
-          "Host": "demsnp.welnax.ir",
-          "User-Agent": "Mozilla/5.0 (Linux; Android 6.0; CAM-L03 Build/HUAWEICAM-L03) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36"
+          "Host": "v1-24z.pages.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/49.0.2623.110 Safari/537.36"
         },
-        "path": "/d0420e4972"
+        "path": "/fp=chrome"
       },
       "xudp": true
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "❓Other_18|437KB/s|M003-260806",
+      "client-fingerprint": "firefox",
+      "encryption": "none",
+      "name": "🇩🇪DE_10|324KB/s|M003-260806",
       "network": "ws",
       "packet-encoding": "xudp",
       "port": 443,
-      "server": "piracy-android.video-streams.org",
-      "servername": "piracy-android.video-streams.org",
+      "server": "185.18.250.2",
+      "servername": "worker3.fotatoc62553.workers.dev",
       "sub_tag": "M003-260806",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "909259b0-0a30-4ef5-bfd8-5ffe5d99cb56",
+      "uuid": "af3631e1-b5ca-430c-8d1c-bf6ea25041f4",
       "ws-opts": {
         "headers": {
-          "Host": "piracy-android.video-streams.org",
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.110 Safari/537.36"
+          "Host": "worker3.fotatoc62553.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 7.1.1; CPH1723 Build/N6F26Q) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.98 Mobile Safari/537.36"
         },
-        "path": "/ws"
-      },
-      "xudp": true
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "encryption": "none",
-      "name": "🇩🇪DE_5|356KB/s|M003-260806",
-      "network": "xhttp",
-      "packet-encoding": "xudp",
-      "port": 2087,
-      "server": "demsn.welnax.ir",
-      "servername": "demsn.welnax.ir",
-      "sub_tag": "M003-260806",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b",
-      "xhttp-opts": {
-        "host": "demsn.welnax.ir",
-        "mode": "auto",
-        "path": "/945746c7d0",
-        "x-padding-bytes": "100-1000"
+        "path": "/ZSwEHuFy9lC7zgDp"
       },
       "xudp": true
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "🇺🇸US_10|117KB/s|M003-260806",
+      "http-opts": {
+        "headers": {},
+        "path": [
+          "/3x"
+        ]
+      },
+      "name": "❓Other_27|207KB/s|B007-260618",
+      "network": "http",
+      "packet-encoding": "xudp",
+      "port": 52080,
+      "server": "107.172.18.132",
+      "sub_tag": "B007-260618",
+      "type": "vmess",
+      "udp": true,
+      "uuid": "2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59",
+      "xudp": true
+    },
+    {
+      "encryption": "none",
+      "http-opts": {
+        "headers": {
+          "Host": [
+            "fast.com"
+          ]
+        },
+        "path": [
+          "/"
+        ]
+      },
+      "name": "🇩🇪DE_11|270KB/s|M003-260806",
+      "network": "http",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "161.35.74.112",
+      "sub_tag": "M003-260806",
+      "type": "vless",
+      "udp": true,
+      "uuid": "40992c2a-513e-4837-9594-23411fd42afd",
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "encryption": "none",
+      "name": "🇩🇪DE_12|154KB/s|M003-260806",
+      "network": "xhttp",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "13.143.167.51",
+      "servername": "de3.vpsphones.site",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "86baf393-1d50-44f2-ad6e-0bf0089fd334",
+      "xhttp-opts": {
+        "path": "/y64dg77dnk7xzr5k"
+      },
+      "xudp": true
+    },
+    {
+      "cipher": "aes-256-cfb",
+      "name": "❓Other_28|108KB/s|M003-260806",
+      "password": "U6qnYRhfyDmn8sgn",
+      "port": 9041,
+      "server": "217.30.10.44",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇩🇪DE_13|328KB/s|M003-260806",
       "network": "ws",
       "packet-encoding": "xudp",
-      "port": 28167,
-      "server": "142.171.48.179",
-      "servername": "gw.alicdn.com",
-      "skip-cert-verify": false,
+      "port": 8082,
+      "server": "185.125.103.62",
+      "servername": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
       "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "ee1676ab-360f-4da3-848a-7db3cc574760",
+      "ws-opts": {
+        "headers": {
+          "Host": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/68.0.3440.75 Safari/537.36"
+        },
+        "path": "/@Marisa_kristi"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇹🇼TW_1|249KB/s|A004-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 59317,
+      "server": "156.245.236.104",
+      "sub_tag": "A004-260618",
+      "type": "vless",
+      "udp": true,
+      "uuid": "adac6223-170c-4f1c-8f52-88e5b4020673",
+      "ws-opts": {
+        "headers": {
+          "Host": "",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 7.1; vivo 1716 Build/N2G47H) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/61.0.3163.98 Mobile Safari/537.36"
+        },
+        "path": "/adac6223"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇩🇪DE_15|173KB/s|A004-260618",
+      "network": "tcp",
+      "packet-encoding": "xudp",
+      "port": 8009,
+      "server": "leviko-fi9113.shopingggg.ir",
+      "servername": "hy.cksurge.ir",
+      "sub_tag": "A004-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d5d738da-85e7-5ed0-fad0-491488c77ccf",
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "encryption": "none",
+      "name": "🇳🇱NL_16|266KB/s|F003-260618",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 2083,
+      "server": "leviko-us2619.shopingggg.ir",
+      "servername": "onecloudstream.com",
+      "sub_tag": "F003-260618",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "c514a68a-3386-44ff-a2fe-ace2de9fb204",
+      "ws-opts": {
+        "headers": {
+          "Host": "",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36"
+        },
+        "path": "/vless-ws"
+      },
+      "xudp": true
+    },
+    {
+      "alterId": "0",
+      "cipher": "auto",
+      "http-opts": {
+        "headers": {
+          "Host": [
+            "down-cdn.dingtalk.com"
+          ]
+        },
+        "path": [
+          "/QQqun-737805443"
+        ]
+      },
+      "name": "❓Other_29|83KB/s|K001-260618",
+      "network": "http",
+      "packet-encoding": "xudp",
+      "port": 52080,
+      "server": "23.94.83.37",
+      "skip-cert-verify": false,
+      "sub_tag": "K001-260618",
       "tls": false,
       "type": "vmess",
       "udp": true,
-      "uuid": "9806e5b1-a316-445e-bd3e-c5f96bd88d62",
+      "uuid": "355c1760-9bde-4b77-916b-5191e7f704a3",
+      "xudp": true
+    },
+    {
+      "name": "🇺🇸US_33|121KB/s|K001-260618",
+      "password": "1b609740-eec2-11ef-8543-f23c93136cb3",
+      "port": 5443,
+      "server": "9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com",
+      "skip-cert-verify": true,
+      "sni": "9420e530-te8ao0-tfnl0i-au6.fmtdc1.sghuawei.com",
+      "sub_tag": "K001-260618",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "1b609740-eec2-11ef-8543-f23c93136cb3"
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "🇨🇭CH_3|128KB/s|M003-260806",
+      "password": "ncIkubmoDGslAA",
+      "port": 443,
+      "server": "leviko-ch0671.shopingggg.ir",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "🇨🇭CH_4|233KB/s|M003-260806",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "leviko-ch9937.shopingggg.ir",
+      "sub_tag": "M003-260806",
+      "type": "ss",
+      "udp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "safari",
+      "encryption": "none",
+      "name": "🇩🇪DE_17|148KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 443,
+      "server": "87.228.33.73",
+      "servername": "api-vk.qrkassa.click",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "68c4dea9-6919-49dd-b440-2a2f3daed4b8",
       "ws-opts": {
         "headers": {
-          "Host": "gw.alicdn.com"
+          "Host": "api-vk.qrkassa.click",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 5.1; A1601 Build/LMY47I) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/52.0.2743.98 Mobile Safari/537.36"
         },
-        "path": "/"
+        "path": "/client/events/eaa64d6c24f0/"
+      },
+      "xudp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "🇩🇪DE_18|609KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 2053,
+      "server": "104.21.114.162",
+      "servername": "demsnp.welnax.ir",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b",
+      "ws-opts": {
+        "headers": {
+          "Host": "demsnp.welnax.ir",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.36"
+        },
+        "path": "/d0420e4972"
+      },
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "❓Other_34|198KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 8443,
+      "server": "104.17.20.55",
+      "servername": "cdn4.salamfox.ir",
+      "sub_tag": "M003-260806",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d027b485-4e11-4485-9d0f-2ef1f1129eff",
+      "ws-opts": {
+        "headers": {
+          "Host": "cdn4.salamfox.ir",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.2; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/70.0.3538.102 Safari/537.36"
+        },
+        "path": "/d027b485-4e11-4485-9d0f-2ef1f1129eff"
+      },
+      "xudp": true
+    },
+    {
+      "name": "❓Other_35|188KB/s|M003-260806",
+      "network": "ws",
+      "packet-encoding": "xudp",
+      "port": 80,
+      "server": "www.hcaptcha.com",
+      "sub_tag": "M003-260806",
+      "type": "vless",
+      "udp": true,
+      "uuid": "d2a90ced-5cca-485a-8d25-f3ae38049151",
+      "ws-opts": {
+        "headers": {
+          "Host": "worker3.xoxid22463.workers.dev",
+          "User-Agent": "Mozilla/5.0 (Linux; Android 8.0.0; WAS-LX3 Build/HUAWEIWAS-LX3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/69.0.3497.100 Mobile Safari/537.36"
+        },
+        "path": "/PRqCczzbfWhvkKK6"
       },
       "xudp": true
     }
