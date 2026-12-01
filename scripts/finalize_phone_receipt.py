@@ -96,7 +96,7 @@ if not final_nodes:
     if output_path:
         with open(output_path, "a", encoding="utf-8") as handle:
             handle.write("has_final_nodes=false\n")
-            handle.write("has_final_config=true\\n")
+            handle.write("has_final_config=true\n")
     print("All candidate nodes are confirmed dead; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
@@ -236,7 +236,7 @@ output_path = os.getenv("GITHUB_OUTPUT")
 if output_path:
     with open(output_path, "a", encoding="utf-8") as handle:
         handle.write("has_final_nodes=true\n")
-        handle.write("has_final_config=true\\n")
+        handle.write("has_final_config=true\n")
 
 if len(sys.argv) > 5:
     v2ray_path = sys.argv[5]
