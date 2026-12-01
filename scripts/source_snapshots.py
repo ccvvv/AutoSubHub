@@ -346,7 +346,10 @@ def reconcile_sources(
             record["status"] = "removed"
             record["removed_at"] = now
             state_nodes[fingerprint] = record
-        elif record.get("status") in {"failed", "precheck_failed"}:
+        elif record.get("status") in {
+            "failed", "temporarily_failed", "service_restricted", "test_error",
+            "insufficient_data", "confirmed_dead", "precheck_failed",
+        }:
             del state_nodes[fingerprint]
 
     pool = {
