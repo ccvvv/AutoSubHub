@@ -14,9 +14,9 @@ from datetime import datetime, timezone
 
 import requests
 import yaml
-from scripts.subscription_sources import load_subscription_sources
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
