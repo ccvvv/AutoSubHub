@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-SOURCE_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$")
+SOURCE_ID_RE = re.compile(r"^source-[a-zA-Z0-9][a-zA-Z0-9._-]{0,57}$")
 
 def load_subscription_sources(path, resolve_url):
     """Return enabled sources with stable IDs; fail closed on malformed config."""
