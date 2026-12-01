@@ -39,7 +39,7 @@ class CandidatePoolTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             remove_tested_nodes({"proxies": [self.a]}, {"f" * 64})
 
-    def test_receipt_pruning_refreshes_phone_snapshot_and_manifest(self):
+    def test_legacy_failed_receipt_refreshes_queue_without_removing_node(self):
         c = {"name": "c", "type": "ss", "server": "three.example", "port": 443}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "candidate"
@@ -77,16 +77,17 @@ class CandidatePoolTests(unittest.TestCase):
 
             # Receipt processing changes only probe state and the pending queue.
             pool_after = yaml.safe_load(pool_path.read_text())
-            self.assertEqual(pool_after["proxies"], [self.a, c])
+            self.assertEqual(pool_after["proxies"], [self.a, self.b, c])
             snapshot = yaml.safe_load((root / "subscription.yaml").read_text())
-            self.assertEqual(snapshot["proxies"], [self.a, c])
+            self.assertEqual(snapshot["proxies"], [self.a, self.b, c])
             refreshed = json.loads((root / "manifest.json").read_text())
             self.assertEqual(refreshed["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
-            self.assertEqual([n["node_id"] for n in refreshed["nodes"]], [node_id(self.a), node_id(c)])
+            self.assertEqual([n["node_id"] for n in refreshed["nodes"]],
+                             [node_id(self.a), node_id(self.b), node_id(c)])
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
-            self.assertEqual(state["nodes"][node_fingerprint(self.b)]["result"], "failed")
+            self.assertEqual(state["nodes"][node_fingerprint(self.b)]["result"], "temporarily_failed")
 
 
 if __name__ == "__main__":
