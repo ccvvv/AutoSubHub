@@ -37,8 +37,8 @@ class SubscriptionSourcesTests(unittest.TestCase):
     def test_rejects_duplicate_ids_even_when_disabled(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.write_config(tmp, [
-                self.source("same", "https://example.com/a"),
-                self.source("same", "https://example.com/b", False),
+                self.source("source-same", "https://example.com/a"),
+                self.source("source-same", "https://example.com/b", False),
             ])
             with self.assertRaisesRegex(ValueError, "Duplicate subscription source id"):
                 load_subscription_sources(path, lambda x: x)
@@ -46,8 +46,8 @@ class SubscriptionSourcesTests(unittest.TestCase):
     def test_rejects_duplicate_resolved_urls(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = self.write_config(tmp, [
-                self.source("a", "https://example.com/a"),
-                self.source("b", "https://example.com/b"),
+                self.source("source-a", "https://example.com/a"),
+                self.source("source-b", "https://example.com/b"),
             ])
             with self.assertRaisesRegex(ValueError, "Duplicate subscription source URL"):
                 load_subscription_sources(path, lambda _: "https://same.example/feed")
