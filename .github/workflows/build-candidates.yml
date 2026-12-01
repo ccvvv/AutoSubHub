@@ -22,8 +22,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - name: Check out repository
+      - name: Check out AutoSubHub code
         uses: actions/checkout@v4
+
+      - name: Check out subscription source configuration
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: subscription-sources
+          path: source-config
+          sparse-checkout: sources.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Verify subscription source configuration
+        run: test -s source-config/sources.json
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -35,7 +48,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check Python syntax for phone probe and receipt validator
-        run: python -m py_compile termux_probe.py download_candidates.py upload_receipt.py scripts/node_identity.py scripts/candidate_queue.py scripts/candidate_pool.py scripts/prune_candidate_pool.py scripts/finalize_phone_receipt.py scripts/source_cache.py scripts/source_snapshots.py scripts/build_incremental_candidates.py
+        run: python -m py_compile termux_probe.py download_candidates.py upload_receipt.py scripts/node_identity.py scripts/candidate_queue.py scripts/candidate_pool.py scripts/prune_candidate_pool.py scripts/finalize_phone_receipt.py scripts/source_cache.py scripts/source_snapshots.py scripts/subscription_sources.py scripts/build_incremental_candidates.py
 
       - name: Install Mihomo core
         run: |
@@ -79,7 +92,7 @@ jobs:
       - name: Generate candidate files
         id: generate
         env:
-          SUBSCRIPTION_URLS: ${{ secrets.SUBSCRIPTION_URLS }}
+          SUBSCRIPTION_SOURCES_FILE: source-config/sources.json
           SOURCE_WORKERS: "10"
           HTTP_WORKERS: "200"
         run: python scripts/build_incremental_candidates.py
