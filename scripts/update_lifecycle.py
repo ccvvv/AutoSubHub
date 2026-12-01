@@ -45,7 +45,7 @@ def main() -> None:
     lifecycle = read_json(lifecycle_path)
 
     proxies = subscription.get("proxies")
-    if not isinstance(proxies, list) or not proxies:
+    if not isinstance(proxies, list):
         raise SystemExit("Final subscription has no proxy list")
     if lifecycle.get("schema_version") != 1 or not isinstance(lifecycle.get("nodes"), dict):
         raise SystemExit("Existing lifecycle metadata has an unsupported schema")
