@@ -60,13 +60,28 @@ class UpdateLifecycleTests(unittest.TestCase):
         self.assertNotIn("do-not-copy-into-metadata", serialized)
         self.assertNotIn("203.0.113.10", serialized)
 
-    def test_empty_or_malformed_final_does_not_overwrite_lifecycle(self):
+    def test_empty_final_sets_zero_published_count_and_preserves_history(self):
+        self.lifecycle.write_text(
+            json.dumps({"schema_version": 1, "nodes": {"existing": {"first_seen_at": "2026-01-01T00:00:00Z"}}}),
+            encoding="utf-8",
+        )
+        self.final_subscription.write_text("proxies: []\n", encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, str(SCRIPT), str(self.final_subscription), str(self.lifecycle)],
+            cwd=ROOT, text=True, capture_output=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        updated = json.loads(self.lifecycle.read_text(encoding="utf-8"))
+        self.assertEqual(updated["published_node_count"], 0)
+        self.assertIn("existing", updated["nodes"])
+
+    def test_malformed_final_does_not_overwrite_lifecycle(self):
         self.lifecycle.write_text(
             json.dumps({"schema_version": 1, "nodes": {"existing": {"first_seen_at": "2026-01-01T00:00:00Z"}}}),
             encoding="utf-8",
         )
         before = self.lifecycle.read_text(encoding="utf-8")
-        self.final_subscription.write_text("proxies: []\n", encoding="utf-8")
+        self.final_subscription.write_text("not-a-proxy-list: true\n", encoding="utf-8")
         result = subprocess.run(
             [sys.executable, str(SCRIPT), str(self.final_subscription), str(self.lifecycle)],
             cwd=ROOT, text=True, capture_output=True,
