@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
 
 HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
+MIN_DOWNLOAD_SPEED_BPS = int(os.getenv("MIN_DOWNLOAD_SPEED_BPS", "200000"))
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
@@ -72,7 +73,15 @@ for item in results:
     # The phone is the sole authority for node lifecycle. Legacy v1 "failed"
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
-    if status != "confirmed_dead":
+    speed = item.get("download_speed_bps")
+    speed_rejected = (
+        status == "passed" and (
+            item.get("speed_category") == "rejected"
+            or (isinstance(speed, (int, float)) and not isinstance(speed, bool)
+                and speed < MIN_DOWNLOAD_SPEED_BPS)
+        )
+    )
+    if status != "confirmed_dead" and not speed_rejected:
         included_ids.add(node_id)
 
 if seen != set(id_to_name):
