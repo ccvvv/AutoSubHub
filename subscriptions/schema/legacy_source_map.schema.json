@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://autosubhub.example/schema/legacy_source_map.schema.json",
+  "title": "AutoSubHub legacy source map (draft)",
+  "description": "Structural draft only. Does not establish or freeze any mapping.",
+  "type": "object",
+  "required": ["schema_version", "entries"],
+  "properties": {
+    "schema_version": { "type": ["integer", "string"], "const": 1 },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["legacy_id", "normalized_url", "url_sha256", "source_id", "mapping_status", "evidence_source", "evidence_path", "evidence_status", "block_reason", "note"],
+      "properties": {
+        "legacy_id": { "type": "string", "minLength": 1 },
+        "normalized_url": { "type": ["string", "null"] },
+        "url_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "source_id": { "type": ["string", "null"], "pattern": "^src_[0-9a-f]{8}$" },
+        "mapping_status": { "enum": ["confirmed", "pending_evidence", "ambiguous", "missing"] },
+        "evidence_source": { "type": ["string", "null"] },
+        "evidence_path": { "type": ["string", "null"] },
+        "evidence_status": { "enum": ["present", "missing", "inaccessible"] },
+        "block_reason": { "type": ["string", "null"] },
+        "note": { "type": ["string", "null"] }
+      },
+      "allOf": [
+        { "if": { "properties": { "evidence_status": { "not": { "const": "present" } } }, "required": ["evidence_status"] }, "then": { "properties": { "mapping_status": { "not": { "const": "confirmed" } } } } },
+        { "if": { "properties": { "source_id": { "type": "null" } }, "required": ["source_id"] }, "then": { "properties": { "mapping_status": { "not": { "const": "confirmed" } } } } }
+      ],
+      "additionalProperties": false
+    }
+  }
+}
