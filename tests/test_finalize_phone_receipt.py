@@ -178,7 +178,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["slow-node", "failed-node"])
+                         ["slow-node [普通]", "failed-node [普通]"])
 
     def test_passed_node_at_minimum_download_speed_is_kept(self):
         receipt = dict(self.base_receipt)
