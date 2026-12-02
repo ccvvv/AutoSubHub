@@ -75,11 +75,9 @@ for item in results:
     # marks the node confirmed_dead.
     speed = item.get("download_speed_bps")
     speed_rejected = (
-        status == "passed" and (
-            item.get("speed_category") == "rejected"
-            or (isinstance(speed, (int, float)) and not isinstance(speed, bool)
-                and speed < MIN_DOWNLOAD_SPEED_BPS)
-        )
+        item.get("speed_category") == "rejected"
+        or (status == "passed" and isinstance(speed, (int, float))
+            and not isinstance(speed, bool) and speed < MIN_DOWNLOAD_SPEED_BPS)
     )
     if status != "confirmed_dead" and not speed_rejected:
         included_ids.add(node_id)
