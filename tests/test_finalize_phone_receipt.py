@@ -165,7 +165,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["slow-node", "failed-node"])
+                         ["slow-node [普通]", "failed-node [普通]"])
 
 
     def test_retryable_node_with_explicit_rejected_speed_is_excluded(self):
@@ -244,7 +244,9 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         self.assertTrue(self.output.exists())
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 3)
+        self.assertEqual(len(final["proxies"]), 2)
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["slow-node [普通]", "failed-node [普通]"])
 
 
 if __name__ == "__main__":
