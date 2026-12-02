@@ -1,80 +1,51 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://autosubhub.local/schema/sources.schema.json",
-  "title": "AutoSubHub Sources Config",
+  "title": "AutoSubHub Subscription Sources Config (Reader Contract)",
+  "description": "Read-only contract for subscription-sources/sources.json. The main branch consumes this file; source edits belong only on the subscription-sources branch.",
   "type": "object",
-  "additionalProperties": false,
   "required": ["schema_version", "sources"],
   "properties": {
-    "schema_version": { "const": 1 },
+    "schema_version": {
+      "const": 1
+    },
+    "updated_at": {
+      "type": ["string", "null"],
+      "description": "Optional metadata field currently present in the source registry."
+    },
     "sources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/source" }
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     }
   },
   "$defs": {
     "source": {
       "type": "object",
-      "additionalProperties": false,
-      "required": ["source_id", "url", "enabled", "parser"],
+      "required": ["id", "name", "url", "enabled"],
       "properties": {
-        "source_id": {
+        "id": {
           "type": "string",
-          "pattern": "^src_[0-9a-f]{8}$",
-          "description": "稳定 ID，src_<url_hash_8>，小写。禁止使用 source-001 或显示名。"
+          "pattern": "^source-[a-zA-Z0-9][a-zA-Z0-9._-]{0,57}$",
+          "description": "Stable source identifier. Keep existing IDs unchanged; never reuse an ID after deletion. New IDs follow source-001, source-002, and so on."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
         },
         "url": {
           "type": "string",
-          "format": "uri",
-          "description": "实际抓取地址。原始 URL 保留，不因规范化而改写。"
+          "minLength": 1,
+          "description": "HTTP(S) source URL. Date placeholders such as {Ymd}, {Y}, and {mm} are allowed and are resolved by the reader before runtime URL validation."
         },
-        "enabled": { "type": "boolean" },
-        "parser": {
-          "type": "string",
-          "enum": ["default", "clash", "v2ray", "singbox", "custom"],
-          "description": "解析器标识。新增值需同步代码，不要在配置里写自由文本。"
-        },
-        "dedupe_key": {
-          "type": "string",
-          "enum": ["url", "guid", "hash"],
-          "default": "url"
-        },
-        "schedule": {
-          "type": "string",
-          "description": "cron 表达式，仅描述意图；实际调度由 main 决定。"
-        },
-        "priority": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100,
-          "default": 50
-        },
-        "content_limit": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 10485760,
-          "default": 1048576,
-          "description": "单位字节，单条内容最大字节数或截断上限。"
-        },
-        "retention_days": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 3650,
-          "default": 30
-        },
-        "auth_ref": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9_.:-]{1,128}$",
-          "description": "凭据引用名，不含明文密钥。"
-        },
-        "owner": { "type": "string", "maxLength": 128 },
-        "notes": { "type": "string", "maxLength": 2000 },
-        "tags": {
-          "type": "array",
-          "items": { "type": "string", "maxLength": 32 },
-          "maxItems": 16
+        "enabled": {
+          "type": "boolean"
         }
-      }
+      },
+      "additionalProperties": true
     }
-  }
+  },
+  "additionalProperties": true
 }
