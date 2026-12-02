@@ -167,6 +167,19 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["slow-node", "failed-node"])
 
+
+    def test_retryable_node_with_explicit_rejected_speed_is_excluded(self):
+        receipt = dict(self.base_receipt)
+        receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
+        receipt["results"][0]["status"] = "temporarily_failed"
+        receipt["results"][0]["download_speed_bps"] = 199999
+        receipt["results"][0]["speed_category"] = "rejected"
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["slow-node", "failed-node"])
+
     def test_passed_node_at_minimum_download_speed_is_kept(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
