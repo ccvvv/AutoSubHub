@@ -131,22 +131,6 @@ proxies:
     path: /api/v1/stream
     host: crm.dpdns.org
     mode: auto
-- name: Igareck Node 011 | 🇺🇸 United States | 🌐 | [BL]
-  type: vless
-  server: ghosts-spasm.quick-cdn.net
-  port: 443
-  uuid: 01520a52-6d92-4683-b525-00d5df476dce
-  udp: true
-  tls: true
-  servername: ghosts-spasm.quick-cdn.net
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: ghosts-spasm.quick-cdn.net
 - name: Igareck Node 014 | 🇺🇸 United States | 🌐 | [BL]
   type: vless
   server: ghosts-spasm.quick-cdn.net
@@ -225,36 +209,6 @@ proxies:
     path: /ws
     headers:
       Host: minimize-evenness.cdn-content.com
-- name: Igareck Node 019 | 🇺🇸 United States | 🌐 | [BL]
-  type: vless
-  server: 151.101.1.242
-  port: 443
-  uuid: 172f27e4-ba6f-4744-a0eb-7bf15e89ae6c
-  udp: true
-  tls: true
-  servername: barbered-mattocks.video-streams.org
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: barbered-mattocks.video-streams.org
-- name: Igareck Node 020 | 🇺🇸 United States | 🌐 | [BL]
-  type: vless
-  server: bounded-crammed.video-streams.org
-  port: 443
-  uuid: 18b91bec-1abf-45c0-bd06-f2c6ed22a125
-  udp: true
-  tls: true
-  servername: bounded-crammed.video-streams.org
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: bounded-crammed.video-streams.org
 - name: Igareck Node 021 | 🇺🇸 United States | 🌐 | [BL]
   type: vless
   server: bounded-crammed.video-streams.org
@@ -543,22 +497,6 @@ proxies:
     path: /ws
     headers:
       Host: adheres-scruple.quick-cdn.net
-- name: Igareck Node 048 | 🇺🇸 United States | 🌐 | [BL]
-  type: vless
-  server: piracy-android.video-streams.org
-  port: 443
-  uuid: 72a258a9-281d-41ae-a9d9-2247064923e0
-  udp: true
-  tls: true
-  servername: piracy-android.video-streams.org
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: piracy-android.video-streams.org
 - name: Igareck Node 049 | 🇺🇸 United States | 🌐 | [BL]
   type: vless
   server: bounded-crammed.video-streams.org
@@ -4661,14 +4599,6 @@ proxies:
   tls: true
   type: http
   username: 'null'
-  udp: true
-- name: 🇮🇹IT_5|214KB/s|R002-260618
-  port: 443
-  server: 185.183.105.146
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
   udp: true
 - name: 🇨🇦CA_3|84KB/s|R002-260618
   port: 9443
@@ -47684,22 +47614,6 @@ proxies:
     path: /wss
     headers:
       Host: gtavi.xelviro.ir
-- name: 🇳🇱 The Netherlands, Amsterdam | 🌐 | [BL]
-  type: trojan
-  server: gta.xelviro.ir
-  port: 2087
-  password: QzVKeGlc2qYRxyzWb3xZFjHbqY2JmOfZ
-  udp: true
-  tls: true
-  servername: gtavi.xelviro.ir
-  alpn:
-  - http/1.1
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /wss
-    headers:
-      Host: gtavi.xelviro.ir
 - name: 🇳🇱 The Netherlands, Amsterdam | 🌐 | [BL] [e11ad2]
   type: trojan
   server: gta.xelviro.ir
@@ -51723,22 +51637,6 @@ proxies:
     path: /ws
     headers:
       Host: barbered-mattocks.video-streams.org
-- name: 🇺🇸 United States | 🌐 | [BL] [9fc930]
-  type: vless
-  server: piracy-android.video-streams.org
-  port: 443
-  uuid: 5334ebd8-9419-4847-9fc0-72ccf271a62e
-  udp: true
-  tls: true
-  servername: piracy-android.video-streams.org
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: piracy-android.video-streams.org
 - name: 🇺🇸 United States | 🌐 | [BL] [f91fe4]
   type: vless
   server: 104.18.41.190
