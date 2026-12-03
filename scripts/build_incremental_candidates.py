@@ -20,7 +20,7 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, reconcile_sources, node_fingerprint, url_fingerprint,
+    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint, url_fingerprint,
     can_retain_previous_snapshot, retain_eligible_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
