@@ -165,7 +165,7 @@ class SourceSnapshotTests(unittest.TestCase):
             {"source-002"},
         )
 
-    def test_unchanged_source_keeps_passed_nodes_but_drops_old_pending_nodes(self):
+    def test_unchanged_source_keeps_passed_and_pending_nodes(self):
         passed = proxy("passed", "passed.example")
         old_pending = proxy("old-pending", "old-pending.example")
         snapshot, _ = apply_source_response(
@@ -179,13 +179,15 @@ class SourceSnapshotTests(unittest.TestCase):
             {"source-001": snapshot}, state, changed_source_ids=set()
         )
 
-        self.assertEqual(pool["proxies"], [passed])
-        self.assertEqual(queue["proxies"], [passed])
+        self.assertEqual({p["server"] for p in pool["proxies"]},
+                         {"passed.example", "old-pending.example"})
+        self.assertEqual({p["server"] for p in queue["proxies"]},
+                         {"passed.example", "old-pending.example"})
         self.assertEqual(
-            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
+            next_state["nodes"][node_fingerprint(old_pending)]["status"], "pending"
         )
 
-    def test_changed_source_adds_only_new_fingerprints_and_keeps_passed_nodes(self):
+    def test_changed_source_keeps_old_pending_and_adds_new_fingerprints(self):
         passed = proxy("passed", "passed.example")
         old_pending = proxy("old-pending", "old-pending.example")
         new_node = proxy("new", "new.example")
@@ -207,14 +209,14 @@ class SourceSnapshotTests(unittest.TestCase):
 
         self.assertEqual(
             {item["server"] for item in pool["proxies"]},
-            {"passed.example", "new.example"},
+            {"passed.example", "old-pending.example", "new.example"},
         )
         self.assertEqual(
             {item["server"] for item in queue["proxies"]},
-            {"passed.example", "new.example"},
+            {"passed.example", "old-pending.example", "new.example"},
         )
         self.assertEqual(
-            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
+            next_state["nodes"][node_fingerprint(old_pending)]["status"], "pending"
         )
         self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
 
