@@ -142,10 +142,24 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     )
     candidate_path = pool_path.parent / "subscription.yaml"
     candidate_bytes = yaml_bytes({"proxies": queue["proxies"]})
+    previous_ids = {item["node_id"] for item in manifest_nodes}
+    next_ids = {item["node_id"] for item in queue["nodes"]}
+    if (any(not is_full_fingerprint(value) for value in previous_ids | next_ids)
+            or len(previous_ids) != len(manifest_nodes)
+            or len(next_ids) != len(queue["nodes"])):
+        raise SystemExit("Cannot calculate candidate snapshot delta from invalid node identities")
+    snapshot_delta = {
+        "baseline_available": True,
+        "previous_count": len(previous_ids),
+        "added_count": len(next_ids - previous_ids),
+        "removed_count": len(previous_ids - next_ids),
+        "net_change": len(next_ids) - len(previous_ids),
+    }
     next_manifest = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
+        "snapshot_delta": snapshot_delta,
         "nodes": queue["nodes"],
     }
     # All validation and derived outputs are complete before any live file changes.
