@@ -218,6 +218,27 @@ class SourceSnapshotTests(unittest.TestCase):
         )
         self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
 
+    def test_explicit_retest_request_survives_unchanged_source_refresh(self):
+        node = proxy("retest", "retest.example")
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200, [node],
+        )
+        _, _, state = reconcile_sources({"source-001": snapshot})
+        fingerprint = node_fingerprint(node)
+        state["nodes"][fingerprint].update({
+            "status": "pending",
+            "retest_requested": True,
+        })
+
+        pool, queue, next_state = reconcile_sources(
+            {"source-001": snapshot}, state, changed_source_ids=set(),
+        )
+
+        self.assertEqual(pool["proxies"], [node])
+        self.assertEqual(queue["proxies"], [node])
+        self.assertEqual(next_state["nodes"][fingerprint]["status"], "pending")
+        self.assertTrue(next_state["nodes"][fingerprint]["retest_requested"])
+
     def test_legacy_failed_receipt_is_terminal_and_keeps_only_passed_nodes(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example"), proxy("b", "b.example")])
