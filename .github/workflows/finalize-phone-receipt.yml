@@ -4,6 +4,8 @@ on:
   push:
     branches: [published-subscriptions]
   workflow_dispatch:
+  repository_dispatch:
+    types: [candidate-snapshot-published]
   workflow_call:
   schedule:
     - cron: "*/5 * * * *"
