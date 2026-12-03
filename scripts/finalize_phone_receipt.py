@@ -89,6 +89,13 @@ if not final_nodes:
     if len(sys.argv) > 5:
         with open(sys.argv[5], "w", encoding="utf-8") as handle:
             handle.write("")
+    if len(sys.argv) > 6:
+        with open(sys.argv[6], "w", encoding="utf-8") as handle:
+            json.dump({"schema_version": 1, "scope": "accepted_phone_receipt_final_nodes_only",
+                       "classification": {"encrypted": 0, "unencrypted": 0, "unknown": 0, "total": 0},
+                       "auto_encryption": {"attempted": 0, "converted": 0, "skipped": 0,
+                                           "reason": "No final nodes in accepted receipt"}}, handle, ensure_ascii=False, indent=2)
+            handle.write("\\n")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as handle:
