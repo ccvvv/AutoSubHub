@@ -200,7 +200,7 @@ class SourceSnapshotTests(unittest.TestCase):
         _, next_queue, next_state = reconcile_sources({"source-001": changed}, failed)
         self.assertEqual({item["fingerprint"] for item in next_queue["nodes"]},
                          {node_fingerprint(node), node_fingerprint(proxy("b", "b.example"))})
-        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "temporarily_failed")
+        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "pending")
 
     def test_only_confirmed_dead_is_excluded_from_reconcile_and_queue(self):
         dead = proxy("dead", "dead.example")
@@ -230,7 +230,8 @@ class SourceSnapshotTests(unittest.TestCase):
         state["nodes"][fp]["status"] = "failed"
         _, queue, migrated = reconcile_sources({"source-001": snapshot}, state)
         self.assertEqual(len(queue["nodes"]), 1)
-        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(migrated["nodes"][fp]["status"], "pending")
+        self.assertEqual(migrated["nodes"][fp]["reported_status"], "failed")
 
     def test_200_with_same_node_set_is_not_an_update(self):
         node = proxy("a", "a.example")
