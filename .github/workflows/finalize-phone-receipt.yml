@@ -22,7 +22,7 @@ jobs:
       - name: Checkout code from main
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: experiment/receipt-encryption-output
 
       - name: Install Python dependencies
         run: pip install pyyaml
@@ -58,7 +58,6 @@ jobs:
       - name: Validate receipt and build final
         id: finalize
         if: steps.receipt.outputs.has_receipt == 'true'
-        env:
         run: |
           set -euo pipefail
           python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml incoming/final-v2raytun.txt incoming/final-security-report.json
