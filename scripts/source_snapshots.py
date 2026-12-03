@@ -121,7 +121,7 @@ def build_queue_from_pool(
             if record.get("result") == "failed":
                 record["reported_status"] = "failed"
                 record["result"] = "temporarily_failed"
-        if record.get("status") in {"confirmed_dead", "precheck_failed"}:
+        if record.get("status") in {"confirmed_dead", "precheck_failed", "speed_rejected"}:
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -285,7 +285,9 @@ def reconcile_sources(
             if record.get("result") == "failed":
                 record["reported_status"] = "failed"
                 record["result"] = "temporarily_failed"
-        if record.get("status") == "confirmed_dead":
+        if record.get("status") in {"confirmed_dead", "speed_rejected"}:
+            # Confirmed-dead and explicitly speed-rejected fingerprints stay out
+            # of the live pool until their configuration fingerprint changes.
             continue
 
         proxy = dict(entry["proxy"])
@@ -348,7 +350,7 @@ def reconcile_sources(
             state_nodes[fingerprint] = record
         elif record.get("status") in {
             "failed", "temporarily_failed", "service_restricted", "test_error",
-            "insufficient_data", "confirmed_dead", "precheck_failed",
+            "insufficient_data", "confirmed_dead", "precheck_failed", "speed_rejected",
         }:
             del state_nodes[fingerprint]
 
