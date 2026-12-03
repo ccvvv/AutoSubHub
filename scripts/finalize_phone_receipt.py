@@ -235,4 +235,4 @@ if len(sys.argv) > 5:
     print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
 
 
-print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; high_speed={len(high_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
+print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
