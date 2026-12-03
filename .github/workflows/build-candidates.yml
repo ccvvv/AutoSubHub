@@ -84,7 +84,12 @@ jobs:
               if [ -f "/tmp/source-cache/candidate/$file" ]; then
                 cp "/tmp/source-cache/candidate/$file" "candidate/$file"
               fi
-            done
+            done            # Compare the next phone-test snapshot against the last published one.
+            # Keep this copy outside candidates/ so it cannot leak into the artifact.
+            if [ -f /tmp/source-cache/candidate/manifest.json ]; then
+              cp /tmp/source-cache/candidate/manifest.json previous-candidate-manifest.json
+              echo "Restored previous published candidate manifest for exact node-ID delta."
+            fi
           else
             echo "Data branch unavailable; first fetch will be unconditional."
           fi
