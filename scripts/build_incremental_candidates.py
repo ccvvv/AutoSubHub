@@ -108,7 +108,7 @@ def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
         response = requests.get(url, headers=headers, timeout=25)
         if response.status_code == 304:
             snapshot, _ = apply_source_response(previous, source_id, url, 304, None)
-            return source_id, snapshot, [], 304, dict(response.headers)
+            return source_id, snapshot, [], 304, dict(response.headers), 0, False
         if response.status_code == 429 or response.status_code >= 500:
             if attempt < 2:
                 time.sleep(2 ** (attempt + 1))
@@ -116,10 +116,10 @@ def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
         response.raise_for_status()
         break
     parsed, rejected = builder.parse_source(response.text)
-    snapshot, _ = apply_source_response(
+    snapshot, changed = apply_source_response(
         previous, source_id, url, response.status_code, parsed, dict(response.headers)
     )
-    return source_id, snapshot, parsed, response.status_code, dict(response.headers), rejected
+    return source_id, snapshot, parsed, response.status_code, dict(response.headers), rejected, changed
 
 
 def build_snapshot_delta(current_nodes: list[dict], previous_manifest_path: Path) -> dict:
@@ -177,6 +177,7 @@ def main() -> None:
         cache = empty_cache()
 
     fetched: dict[str, dict] = {}
+    changed_source_ids: set[str] = set()
     source_status: dict[str, dict] = {}
     cache_changed = False
     failures = []
@@ -201,8 +202,12 @@ def main() -> None:
             source_id, snapshot, parsed, status, headers, *tail = result
             fetched[source_id] = snapshot
             rejected = tail[0] if tail else 0
+            snapshot_changed = bool(tail[1]) if len(tail) > 1 else False
+            if snapshot_changed:
+                changed_source_ids.add(source_id)
             source_status[source_id] = {
                 "status": status, "node_count": len(snapshot["nodes"]),
+                "snapshot_changed": snapshot_changed,
                 "rejected_http": rejected, "configured_url_sha256": url_fingerprint(url),
             }
             if status == 200:
@@ -303,7 +308,10 @@ def main() -> None:
         raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
     print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
-    pool, queue, state = reconcile_sources(fetched, state, now_iso())
+    pool, queue, state = reconcile_sources(
+        fetched, state, now_iso(), changed_source_ids=changed_source_ids
+    )
+    print(f"Changed source snapshots: {len(changed_source_ids)} ({','.join(sorted(changed_source_ids)) or 'none'})")
     # Security metadata lives only in manifests, never inside proxy configs:
     # this preserves the canonical 64-character node fingerprint.
     pool_security_by_fp = {

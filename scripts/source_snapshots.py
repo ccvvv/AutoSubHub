@@ -338,14 +338,20 @@ def reconcile_sources(
     snapshots: dict[str, dict[str, Any]],
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
+    changed_source_ids: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Merge source snapshots, retaining only passed and never-tested nodes.
+    """Retain passed nodes and only new fingerprints from changed source snapshots.
 
-    Every non-passed result from a validated phone receipt is terminal for that
-    exact fingerprint, even while it remains in a raw source snapshot. A changed
-    proxy configuration receives a new fingerprint and can enter the pool.
+    Unchanged (304 or identical 200) snapshots do not reintroduce old untested
+    nodes. Passed nodes remain eligible across unchanged snapshots. A genuinely
+    new fingerprint from a changed source enters the phone queue once.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
+    changed_ids = set(snapshots) if changed_source_ids is None else set(changed_source_ids)
+    unknown_changed = changed_ids - set(snapshots)
+    if unknown_changed:
+        raise ValueError(f"Changed source IDs have no current snapshot: {sorted(unknown_changed)}")
+
     merged: OrderedDict[str, dict[str, Any]] = OrderedDict()
     for source_id in sorted(snapshots):
         snapshot = snapshots[source_id]
@@ -355,9 +361,12 @@ def reconcile_sources(
             fingerprint = node_fingerprint(proxy)
             entry = merged.setdefault(fingerprint, {
                 "proxy": dict(proxy), "sources": [], "source_names": [],
+                "changed_sources": [],
             })
             if source_id not in entry["sources"]:
                 entry["sources"].append(source_id)
+            if source_id in changed_ids and source_id not in entry["changed_sources"]:
+                entry["changed_sources"].append(source_id)
             if proxy["name"] not in entry["source_names"]:
                 entry["source_names"].append(proxy["name"])
 
@@ -374,13 +383,24 @@ def reconcile_sources(
     queue_nodes: list[dict[str, Any]] = []
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
-        record = state_nodes.get(fingerprint, {})
-        # Every phone failure and cloud prefilter failure is terminal for this
-        # exact fingerprint; only passed nodes and new fingerprints remain.
-        record = normalize_rejected_record(record)
+        existed = fingerprint in state_nodes
+        record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
         if is_terminal_precheck(record):
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
+            continue
+
+        status = record.get("status")
+        is_already_passed = status in {"completed", "passed"}
+        is_new_from_changed_source = bool(entry["changed_sources"]) and not existed
+        if not is_already_passed and not is_new_from_changed_source:
+            # Old untested fingerprints from unchanged sources are intentionally
+            # retired from the active pool; they are not silently re-added later.
+            if existed and status == "pending":
+                record["status"] = "removed"
+                record["removed_at"] = now
+                record["reason"] = "unchanged_source_not_requeued"
+                state_nodes[fingerprint] = record
             continue
 
         proxy = dict(entry["proxy"])
@@ -402,10 +422,7 @@ def reconcile_sources(
             "sources": entry["sources"],
             "source_names": entry["source_names"],
         })
-        status = record.get("status")
-        # Retain passed nodes alongside new fingerprints. Failed fingerprints
-        # were filtered above and cannot be reintroduced by unchanged snapshots.
-        if status not in {"completed", "passed"}:
+        if not is_already_passed:
             record["status"] = "pending"
             record["first_seen_at"] = record.get("first_seen_at") or now
         record["last_seen_at"] = now
@@ -418,9 +435,8 @@ def reconcile_sources(
             "sources": entry["sources"],
         })
 
-    # Entries no longer present in any current source are retired. In particular,
-    # discard stale failed-node history only after the fingerprint disappears from
-    # every source; shared nodes and unchanged failed nodes remain untouched.
+    # Retire records that disappeared from every configured source. Failed
+    # history is discarded only after the fingerprint is absent everywhere.
     for fingerprint, record in list(state_nodes.items()):
         if fingerprint in current_ids:
             continue

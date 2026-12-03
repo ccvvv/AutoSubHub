@@ -145,6 +145,59 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(queue["nodes"][0]["fingerprint"], node_fingerprint(new))
 
 
+    def test_unchanged_source_keeps_passed_nodes_but_drops_old_pending_nodes(self):
+        passed = proxy("passed", "passed.example")
+        old_pending = proxy("old-pending", "old-pending.example")
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200,
+            [passed, old_pending],
+        )
+        _, _, state = reconcile_sources({"source-001": snapshot})
+        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
+
+        pool, queue, next_state = reconcile_sources(
+            {"source-001": snapshot}, state, changed_source_ids=set()
+        )
+
+        self.assertEqual(pool["proxies"], [passed])
+        self.assertEqual(queue["proxies"], [passed])
+        self.assertEqual(
+            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
+        )
+
+    def test_changed_source_adds_only_new_fingerprints_and_keeps_passed_nodes(self):
+        passed = proxy("passed", "passed.example")
+        old_pending = proxy("old-pending", "old-pending.example")
+        new_node = proxy("new", "new.example")
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200,
+            [passed, old_pending],
+        )
+        _, _, state = reconcile_sources({"source-001": snapshot})
+        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
+        updated, changed = apply_source_response(
+            snapshot, "source-001", "https://feed.example/1", 200,
+            [passed, old_pending, new_node],
+        )
+        self.assertTrue(changed)
+
+        pool, queue, next_state = reconcile_sources(
+            {"source-001": updated}, state, changed_source_ids={"source-001"}
+        )
+
+        self.assertEqual(
+            {item["server"] for item in pool["proxies"]},
+            {"passed.example", "new.example"},
+        )
+        self.assertEqual(
+            {item["server"] for item in queue["proxies"]},
+            {"passed.example", "new.example"},
+        )
+        self.assertEqual(
+            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
+        )
+        self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
+
     def test_legacy_failed_receipt_is_terminal_and_keeps_only_passed_nodes(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example"), proxy("b", "b.example")])
