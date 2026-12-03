@@ -383,11 +383,11 @@ def reconcile_sources(
         # Every eligible node is queued on each source refresh: passed nodes
         # are retested together with newly discovered fingerprints.
         if status not in {"completed", "passed"}:
-            record = {
-                "status": "pending",
-                "first_seen_at": record.get("first_seen_at") or now,
-                "last_seen_at": now,
-            }
+            # Requeue for another phone attempt without discarding the previous
+            # failure reason/result; this keeps diagnostics and retry history.
+            record["status"] = "pending"
+            record["first_seen_at"] = record.get("first_seen_at") or now
+            record["last_seen_at"] = now
         else:
             record["last_seen_at"] = now
         state_nodes[fingerprint] = record
