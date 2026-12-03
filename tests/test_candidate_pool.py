@@ -84,7 +84,8 @@ class CandidatePoolTests(unittest.TestCase):
             self.assertEqual(refreshed["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual([n["node_id"] for n in refreshed["nodes"]],
-                             [node_id(self.a), node_id(self.b), node_id(c)])            self.assertEqual(refreshed["snapshot_delta"], {
+                             [node_id(self.a), node_id(self.b), node_id(c)])
+            self.assertEqual(refreshed["snapshot_delta"], {
                 "baseline_available": True,
                 "previous_count": 2,
                 "added_count": 1,
