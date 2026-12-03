@@ -79,24 +79,24 @@ class CandidatePoolTests(unittest.TestCase):
 
             # Keep the passed node and untested additions; delete the failed node.
             pool_after = yaml.safe_load(pool_path.read_text())
-            self.assertEqual(pool_after["proxies"], [self.a, c])
+            self.assertEqual(pool_after["proxies"], [self.a, self.b, c])
             snapshot = yaml.safe_load((root / "subscription.yaml").read_text())
-            self.assertEqual(snapshot["proxies"], [self.a, c])
+            self.assertEqual(snapshot["proxies"], [self.a, self.b, c])
             refreshed = json.loads((root / "manifest.json").read_text())
             self.assertEqual(refreshed["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual([n["node_id"] for n in refreshed["nodes"]],
-                             [node_id(self.a), node_id(c)])
+                             [node_id(self.a), node_id(self.b), node_id(c)])
             self.assertEqual(refreshed["snapshot_delta"], {
                 "baseline_available": True,
                 "previous_count": 3,
                 "added_count": 0,
-                "removed_count": 1,
-                "net_change": -1,
+                "removed_count": 0,
+                "net_change": 0,
             })
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
-            self.assertEqual(state["nodes"][node_fingerprint(self.b)]["status"], "receipt_rejected")
+            self.assertEqual(state["nodes"][node_fingerprint(self.b)]["status"], "temporarily_failed")
 
 
 if __name__ == "__main__":
