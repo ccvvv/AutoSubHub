@@ -188,5 +188,31 @@ jobs:
               echo "Could not publish candidate snapshot after three fast-forward retries."
               exit 1
             fi
+
+            # GITHUB_TOKEN pushes do not trigger another workflow's push event.
+            # Explicitly dispatch the finalizer after the candidate commit is durable.
+            dispatch_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/finalize-phone-receipt.yml/dispatches"
+            dispatched=false
+            for attempt in 1 2 3; do
+              status="$(curl -sS -o /tmp/finalizer-dispatch-response.txt -w '%{http_code}' \
+                -X POST "$dispatch_url" \
+                -H "Accept: application/vnd.github+json" \
+                -H "Authorization: Bearer ${GH_TOKEN}" \
+                -H "X-GitHub-Api-Version: 2022-11-28" \
+                -H "Content-Type: application/json" \
+                -d '{"ref":"published-subscriptions"}')"
+              if [ "$status" = "204" ]; then
+                dispatched=true
+                echo "Dispatched phone receipt finalizer for the published candidate snapshot."
+                break
+              fi
+              echo "Finalizer dispatch attempt $attempt/3 returned HTTP $status:"
+              cat /tmp/finalizer-dispatch-response.txt
+              if [ "$attempt" -lt 3 ]; then sleep 2; fi
+            done
+            if [ "$dispatched" != true ]; then
+              echo "Candidate was published, but finalizer dispatch failed after three attempts."
+              exit 1
+            fi
           fi
 
