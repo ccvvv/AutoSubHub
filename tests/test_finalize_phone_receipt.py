@@ -246,7 +246,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual(len(final["proxies"]), 2)
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["slow-node [普通]", "failed-node [普通]"])
+                         ["slow-node", "failed-node"])
 
 
 if __name__ == "__main__":
