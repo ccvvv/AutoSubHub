@@ -121,7 +121,7 @@ def build_queue_from_pool(
             if record.get("result") == "failed":
                 record["reported_status"] = "failed"
                 record["result"] = "temporarily_failed"
-        if record.get("status") in {"confirmed_dead", "precheck_failed"}:
+        if record.get("status") in {"confirmed_dead", "precheck_failed", "speed_rejected"}:
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -144,7 +144,7 @@ def build_queue_from_pool(
                 record["result"] = "temporarily_failed"
         if record.get("status") not in {
             "passed", "completed", "temporarily_failed", "service_restricted",
-            "test_error", "insufficient_data",
+            "test_error", "insufficient_data", "speed_rejected",
         }:
             record["status"] = "pending"
         record["last_seen_at"] = now
@@ -196,7 +196,7 @@ def apply_completed_receipt(
             normalized_status = "temporarily_failed"
         elif reported_status in {
             "passed", "temporarily_failed", "service_restricted",
-            "test_error", "insufficient_data", "confirmed_dead",
+            "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
         }:
             normalized_status = reported_status
         else:
@@ -308,7 +308,7 @@ def reconcile_sources(
             "source_names": entry["source_names"],
         })
         status = record.get("status")
-        if status == "precheck_failed":
+        if status in {"precheck_failed", "speed_rejected"}:
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
             continue
