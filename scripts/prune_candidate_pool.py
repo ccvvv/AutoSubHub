@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply a validated phone receipt; remove only phone-confirmed dead nodes."""
+"""Apply a validated phone receipt; retain passed nodes and remove every failure."""
 from __future__ import annotations
 
 import hashlib
@@ -122,15 +122,19 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     internal_receipt = {**receipt, "results": matched_results}
     completed_state = apply_completed_receipt(state, internal_manifest, internal_receipt)
     result_by_id = {item["node_id"]: item for item in matched_results}
-    confirmed_dead_ids = {
+    # A validated current receipt is authoritative for every tested node:
+    # only explicit "passed" results remain in the persistent pool. All other
+    # statuses are rejected for this exact fingerprint and cannot re-enter from
+    # unchanged source snapshots on the next candidate build.
+    rejected_ids = {
         item["node_id"] for item in matched_nodes
-        if result_by_id[item["node_id"]]["status"] == "confirmed_dead"
+        if result_by_id[item["node_id"]]["status"] != "passed"
     }
     if missing_ids:
         print(f"Receipt snapshot has {len(missing_ids)} full fingerprints already absent from the live pool; skipped safely")
     kept_pairs = [
         (proxy, meta) for proxy, meta in zip(pool_proxies, pool_nodes)
-        if meta["fingerprint"] not in confirmed_dead_ids
+        if meta["fingerprint"] not in rejected_ids
     ]
     next_pool = {"proxies": [proxy for proxy, _ in kept_pairs]}
     next_pool_meta = {"schema_version": pool_meta.get("schema_version", 1),

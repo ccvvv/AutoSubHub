@@ -113,7 +113,7 @@ class SourceSnapshotTests(unittest.TestCase):
         a2, _ = apply_source_response(a, "source-001", "https://feed.example/1", 200,
                                      [proxy("other", "other.example")])
         _, _, kept = reconcile_sources({"source-001": a2, "source-002": b}, failed)
-        self.assertEqual(kept["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(kept["nodes"][fp]["status"], "receipt_rejected")
         # Once absent from every source, its stale failed record is retired.
         b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 200,
                                      [proxy("another", "another.example")])
@@ -155,9 +155,10 @@ class SourceSnapshotTests(unittest.TestCase):
         completed = apply_completed_receipt(state, manifest, receipt)
         pending, _ = build_queue_from_pool(pool, completed)
         self.assertEqual({item["node_id"] for item in pending["nodes"]},
-                         {item["node_id"] for item in manifest["nodes"]})
+                         {manifest["nodes"][0]["node_id"]})
         outcomes = {v["result"] for v in completed["nodes"].values()}
-        self.assertEqual(outcomes, {"passed", "temporarily_failed"})
+        self.assertEqual(outcomes, {"passed", "failed"})
+        self.assertEqual(completed["nodes"][manifest["nodes"][1]["node_id"]]["status"], "receipt_rejected")
 
 
     def test_legacy_failed_nodes_stay_in_pool_and_are_requeued(self):
@@ -171,8 +172,8 @@ class SourceSnapshotTests(unittest.TestCase):
         ]}
         completed = apply_completed_receipt(state, manifest, receipt)
         next_pool, next_queue, _ = reconcile_sources({"source-001": a}, completed)
-        self.assertEqual({p["server"] for p in next_pool["proxies"]}, {"a.example", "b.example"})
-        self.assertEqual({p["server"] for p in next_queue["proxies"]}, {"a.example", "b.example"})
+        self.assertEqual({p["server"] for p in next_pool["proxies"]}, {"a.example"})
+        self.assertEqual({p["server"] for p in next_queue["proxies"]}, {"a.example"})
 
     def test_legacy_failed_node_returns_when_source_snapshot_is_unchanged(self):
         node = proxy("a", "a.example")
@@ -183,8 +184,7 @@ class SourceSnapshotTests(unittest.TestCase):
         ]}
         failed_state = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
         _, next_queue, _ = reconcile_sources({"source-001": a}, failed_state)
-        self.assertEqual(len(next_queue["nodes"]), 1)
-        self.assertEqual(next_queue["nodes"][0]["node_id"], queue["nodes"][0]["node_id"])
+        self.assertEqual(next_queue["nodes"], [])
 
 
     def test_source_update_queues_only_new_fingerprint_and_keeps_old_failure(self):
@@ -198,8 +198,8 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertTrue(is_changed)
         _, next_queue, next_state = reconcile_sources({"source-001": changed}, failed)
         self.assertEqual({item["fingerprint"] for item in next_queue["nodes"]},
-                         {node_fingerprint(node), node_fingerprint(proxy("b", "b.example"))})
-        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "temporarily_failed")
+                         {node_fingerprint(proxy("b", "b.example"))})
+        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "receipt_rejected")
 
     def test_only_confirmed_dead_is_excluded_from_reconcile_and_queue(self):
         dead = proxy("dead", "dead.example")
@@ -215,12 +215,12 @@ class SourceSnapshotTests(unittest.TestCase):
         ]}
         updated = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
         pool2, queue2, state2 = reconcile_sources({"source-001": snapshot}, updated)
-        self.assertEqual([p["server"] for p in pool2["proxies"]], ["alive.example"])
-        self.assertEqual([p["server"] for p in queue2["proxies"]], ["alive.example"])
-        self.assertEqual(state2["nodes"][alive_id]["status"], "service_restricted")
-        self.assertEqual(state2["nodes"][dead_id]["status"], "confirmed_dead")
+        self.assertEqual(pool2["proxies"], [])
+        self.assertEqual(queue2["proxies"], [])
+        self.assertEqual(state2["nodes"][alive_id]["status"], "receipt_rejected")
+        self.assertEqual(state2["nodes"][dead_id]["status"], "receipt_rejected")
 
-    def test_legacy_failed_state_is_migrated_to_retryable(self):
+    def test_legacy_failed_state_is_migrated_to_terminal_rejection(self):
         node = proxy("legacy", "legacy.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
@@ -228,8 +228,8 @@ class SourceSnapshotTests(unittest.TestCase):
         fp = node_fingerprint(node)
         state["nodes"][fp]["status"] = "failed"
         _, queue, migrated = reconcile_sources({"source-001": snapshot}, state)
-        self.assertEqual(len(queue["nodes"]), 1)
-        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(queue["nodes"], [])
+        self.assertEqual(migrated["nodes"][fp]["status"], "receipt_rejected")
 
     def test_200_with_same_node_set_is_not_an_update(self):
         node = proxy("a", "a.example")
@@ -288,9 +288,9 @@ class SourceSnapshotTests(unittest.TestCase):
             state, {"nodes": queue["nodes"]}, receipt)
         pool2, queue2, state2 = reconcile_sources(
             {"source-001": snapshot}, rejected_state)
-        self.assertEqual(len(pool2["proxies"]), 1)
+        self.assertEqual(pool2["proxies"], [])
         self.assertEqual(queue2["nodes"], [])
-        self.assertEqual(state2["nodes"][fingerprint]["status"], "speed_rejected")
+        self.assertEqual(state2["nodes"][fingerprint]["status"], "receipt_rejected")
 
         changed, _ = apply_source_response(
             snapshot, "source-001", "https://feed.example/1", 200,
