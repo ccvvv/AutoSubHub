@@ -71,7 +71,9 @@ for item in results:
     # The phone is the sole authority for node lifecycle. Legacy v1 "failed"
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
-    if status != "confirmed_dead":
+    speed_gate = item.get("speed_gate")
+    low_speed_rejected = isinstance(speed_gate, dict) and speed_gate.get("status") == "rejected"
+    if status != "confirmed_dead" and not low_speed_rejected:
         included_ids.add(node_id)
 
 if seen != set(id_to_name):
@@ -105,7 +107,8 @@ if not final_nodes:
     raise SystemExit(0)
 
 # # Classify only nodes covered by this fully accepted phone receipt.
-# Speed labels and speed-based proxy groups are intentionally disabled.
+# High/normal labels and speed-based proxy groups are disabled. The phone's explicit
+# minimum-speed gate still excludes low-speed nodes.
 security_by_name = {node["name"]: classify_proxy_security(node) for node in final_nodes}
 encrypted_nodes = [node for node in final_nodes if security_by_name[node["name"]]["classification"] == "encrypted"]
 unencrypted_nodes = [node for node in final_nodes if security_by_name[node["name"]]["classification"] == "unencrypted"]
