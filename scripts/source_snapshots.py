@@ -19,6 +19,19 @@ def url_fingerprint(url: str) -> str:
     return hashlib.sha256(url.encode("utf-8")).hexdigest()
 
 
+def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
+    """Migrate every persisted non-passed phone result to a terminal rejection."""
+    rejected = {
+        "failed", "temporarily_failed", "service_restricted", "test_error",
+        "insufficient_data", "confirmed_dead", "speed_rejected",
+        "precheck_failed", "receipt_rejected",
+    }
+    if record.get("status") in rejected:
+        record.setdefault("reported_status", record.get("result") or record.get("status"))
+        record["status"] = "receipt_rejected"
+    return record
+
+
 def can_retain_previous_snapshot(previous: dict[str, Any] | None, url: str) -> bool:
     """Only reuse a failed source's snapshot when its configured URL is unchanged."""
     return (isinstance(previous, dict)
@@ -113,17 +126,10 @@ def build_queue_from_pool(
         fingerprint = meta["fingerprint"]
         proxy = dict(by_fingerprint[fingerprint])
         record = state_nodes.get(fingerprint, {})
-        # Only failures recorded by a fully validated current phone receipt are
-        # terminal for this exact fingerprint. Legacy "failed" history is not
-        # consulted for deletion; it remains retryable for compatibility.
-        if record.get("status") == "failed":
-            record["status"] = "temporarily_failed"
-            if record.get("result") == "failed":
-                record["reported_status"] = "failed"
-                record["result"] = "temporarily_failed"
-        if record.get("status") in {
-            "receipt_rejected", "confirmed_dead", "precheck_failed", "speed_rejected",
-        }:
+        # Migrate old phone receipt outcomes too: a non-passed result is terminal
+        # for this exact fingerprint, even if it was stored under a legacy status.
+        record = normalize_rejected_record(record)
+        if record.get("status") == "receipt_rejected":
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -278,18 +284,10 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Current validated receipt failures and cloud precheck failures are
-        # excluded from both the persistent pool and next phone queue. Raw source
-        # snapshots remain untouched; the exact fingerprint is suppressed here.
-        # Old ambiguous "failed" history is not used as a deletion signal.
-        if record.get("status") == "failed":
-            record["status"] = "temporarily_failed"
-            if record.get("result") == "failed":
-                record["reported_status"] = "failed"
-                record["result"] = "temporarily_failed"
-        if record.get("status") in {
-            "receipt_rejected", "confirmed_dead", "precheck_failed", "speed_rejected",
-        }:
+        # Every persisted non-passed phone result is terminal for this exact
+        # fingerprint. Raw snapshots remain intact, but cannot re-import it.
+        record = normalize_rejected_record(record)
+        if record.get("status") == "receipt_rejected":
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
             continue
