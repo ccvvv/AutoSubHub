@@ -20,11 +20,10 @@ def url_fingerprint(url: str) -> str:
 
 
 def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
-    """Keep transient failures retryable; only confirmed-dead/structural failures are terminal.
+    """Normalize legacy states; a phone failure is terminal for this fingerprint.
 
-    Older releases collapsed every non-passed result into receipt_rejected. Recover
-    the original result/reason where available; ambiguous legacy failures are
-    retried rather than permanently blacklisted.
+    Only an explicit passed result remains eligible. A changed proxy configuration
+    has a new SHA-256 fingerprint and may enter the pool as a new node.
     """
     status = record.get("status")
     reported = record.get("reported_status") or record.get("result")
@@ -36,40 +35,47 @@ def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
         elif reason in {"invalid_reality", "mihomo_config"}:
             record["status"] = "precheck_failed"
         elif reported == "precheck_failed" and reason == "http_latency":
-            # A failed cloud rough-screen check stays out of the active pool.
             record["status"] = "precheck_failed"
         elif reported == "http_latency" and reason == "http_latency":
-            # Legacy cloud-latency rejection records used this reported status.
             record["status"] = "precheck_failed"
+        elif reported == "passed":
+            record["status"] = "passed"
         elif reported in {
             "temporarily_failed", "service_restricted", "test_error",
-            "insufficient_data", "speed_rejected",
+            "insufficient_data", "speed_rejected", "failed",
         }:
-            record["status"] = reported
+            record["status"] = "temporarily_failed" if reported == "failed" else reported
         else:
-            # "failed", missing, or unknown historical phone outcomes are ambiguous.
             record["status"] = "temporarily_failed"
     elif status == "failed":
         record.setdefault("reported_status", "failed")
         record["status"] = "temporarily_failed"
+    elif status == "pending":
+        # Recover older records whose lifecycle status was overwritten while
+        # their original phone/cloud outcome remained in diagnostic fields.
+        if reported == "precheck_failed" and reason == "http_latency":
+            record["status"] = "precheck_failed"
+        elif reported == "passed" or record.get("result") == "passed":
+            record["status"] = "passed"
+        elif reported in {
+            "failed", "temporarily_failed", "service_restricted",
+            "test_error", "insufficient_data", "speed_rejected", "confirmed_dead",
+        }:
+            record["status"] = "temporarily_failed" if reported == "failed" else reported
     elif (status == "temporarily_failed"
           and record.get("reported_status") == "precheck_failed"
           and reason == "http_latency"):
-        # Migrate PR #58's cloud timeouts back to the cloud-prefilter state.
         record["status"] = "precheck_failed"
     return record
 
 
 def is_terminal_precheck(record: dict[str, Any]) -> bool:
-    """Cloud rough-screen failures are excluded; phone transient failures retry."""
-    return (
-        record.get("status") in {"receipt_rejected", "confirmed_dead"}
-        or (
-            record.get("status") == "precheck_failed"
-            and record.get("reason") in {"invalid_reality", "mihomo_config", "http_latency"}
-        )
-    )
-
+    """Return true for every failed fingerprint; only passed/new nodes survive."""
+    return record.get("status") in {
+        "receipt_rejected", "confirmed_dead", "precheck_failed",
+        "temporarily_failed", "service_restricted", "test_error",
+        "insufficient_data", "speed_rejected", "failed",
+    }
 
 def retain_eligible_pool_nodes(
     pool: dict[str, Any],
@@ -335,7 +341,7 @@ def reconcile_sources(
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
     """Merge source snapshots, retaining only passed and never-tested nodes.
 
-    A non-passed result from a fully validated phone receipt is terminal for that
+    Every non-passed result from a validated phone receipt is terminal for that
     exact fingerprint, even while it remains in a raw source snapshot. A changed
     proxy configuration receives a new fingerprint and can enter the pool.
     """
@@ -369,8 +375,8 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Only confirmed-dead nodes and structurally invalid cloud configs are
-        # terminal. Transient phone/cloud network failures remain eligible.
+        # Every phone failure and cloud prefilter failure is terminal for this
+        # exact fingerprint; only passed nodes and new fingerprints remain.
         record = normalize_rejected_record(record)
         if is_terminal_precheck(record):
             record["last_seen_at"] = now
@@ -397,16 +403,12 @@ def reconcile_sources(
             "source_names": entry["source_names"],
         })
         status = record.get("status")
-        # Every eligible node is queued on each source refresh: passed nodes
-        # are retested together with newly discovered fingerprints.
+        # Retain passed nodes alongside new fingerprints. Failed fingerprints
+        # were filtered above and cannot be reintroduced by unchanged snapshots.
         if status not in {"completed", "passed"}:
-            # Requeue for another phone attempt without discarding the previous
-            # failure reason/result; this keeps diagnostics and retry history.
             record["status"] = "pending"
             record["first_seen_at"] = record.get("first_seen_at") or now
-            record["last_seen_at"] = now
-        else:
-            record["last_seen_at"] = now
+        record["last_seen_at"] = now
         state_nodes[fingerprint] = record
         queue_proxies.append(dict(proxy))
         queue_nodes.append({

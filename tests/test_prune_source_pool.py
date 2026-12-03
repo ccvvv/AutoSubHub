@@ -62,10 +62,10 @@ class SourcePoolReceiptTests(unittest.TestCase):
             queue_after = yaml.safe_load((root / "subscription.yaml").read_text(encoding="utf-8"))
             queue_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             state_after = json.loads(state_path.read_text(encoding="utf-8"))
-            self.assertEqual(pool_after["proxies"], [a, d])
-            self.assertEqual([p["server"] for p in queue_after["proxies"]], ["one.example", "three.example"])
+            self.assertEqual(pool_after["proxies"], [a])
+            self.assertEqual([p["server"] for p in queue_after["proxies"]], ["one.example"])
             self.assertEqual([item["node_id"] for item in queue_manifest["nodes"]],
-                             [fingerprints[0], fingerprints[2]])
+                             [fingerprints[0]])
             self.assertEqual(queue_manifest["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
