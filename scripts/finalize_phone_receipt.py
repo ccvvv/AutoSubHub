@@ -6,9 +6,7 @@ from urllib.parse import parse_qs, quote, urlencode, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
-
-HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
-MIN_DOWNLOAD_SPEED_BPS = int(os.getenv("MIN_DOWNLOAD_SPEED_BPS", "200000"))
+from scripts.security_classification import classify_proxy_security
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
@@ -73,13 +71,16 @@ for item in results:
     # The phone is the sole authority for node lifecycle. Legacy v1 "failed"
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
-    speed = item.get("download_speed_bps")
-    speed_rejected = (
-        item.get("speed_category") == "rejected"
-        or (status == "passed" and isinstance(speed, (int, float))
-            and not isinstance(speed, bool) and speed < MIN_DOWNLOAD_SPEED_BPS)
+    speed_gate = item.get("speed_gate")
+    speed_value = item.get("download_speed_bps")
+    # Read legacy receipts conservatively; current NewApp receipts use speed_gate.
+    low_speed_rejected = (
+        (isinstance(speed_gate, dict) and speed_gate.get("status") == "rejected")
+        or item.get("speed_category") == "rejected"
+        or (status == "passed" and isinstance(speed_value, (int, float))
+            and not isinstance(speed_value, bool) and speed_value < 200000)
     )
-    if status != "confirmed_dead" and not speed_rejected:
+    if status != "confirmed_dead" and not low_speed_rejected:
         included_ids.add(node_id)
 
 if seen != set(id_to_name):
@@ -97,6 +98,19 @@ if not final_nodes:
     if len(sys.argv) > 5:
         with open(sys.argv[5], "w", encoding="utf-8") as handle:
             handle.write("")
+    if len(sys.argv) > 6:
+        with open(sys.argv[6], "w", encoding="utf-8") as handle:
+            json.dump({"schema_version": 1, "scope": "accepted_phone_receipt_final_nodes_only",
+                       "classification": {"encrypted": 0, "unencrypted": 0, "unknown": 0, "total": 0},
+                       "auto_encryption": {"attempted": 0, "converted": 0, "skipped": 0,
+                                           "reason": "No final nodes in accepted receipt"}}, handle, ensure_ascii=False, indent=2)
+            handle.write("\\n")
+    if len(sys.argv) > 7:
+        Path(sys.argv[7]).parent.mkdir(parents=True, exist_ok=True)
+        with open(sys.argv[7], "w", encoding="utf-8") as handle:
+            yaml.safe_dump({"proxies": []}, handle, allow_unicode=True, sort_keys=False)
+    if len(sys.argv) > 8:
+        Path(sys.argv[8]).write_text("", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as handle:
@@ -105,30 +119,19 @@ if not final_nodes:
     print("All candidate nodes are confirmed dead; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
-# Keep one subscription, with speed categories exposed as selectable proxy groups.
-high_nodes = []
-normal_nodes = []
-for node in final_nodes:
-    speed = next((item.get("download_speed_bps") for item in results
-                  if item.get("node_id") in id_to_name
-                  and id_to_name[item["node_id"]] == node["name"]), None)
-    tagged = dict(node)
-    if isinstance(speed, (int, float)) and not isinstance(speed, bool) and speed >= HIGH_SPEED_BPS:
-        tagged["name"] = f'{node["name"]} [高速]'
-        high_nodes.append(tagged)
-    else:
-        tagged["name"] = f'{node["name"]} [普通]'
-        normal_nodes.append(tagged)
-
-published_nodes = high_nodes + normal_nodes
+# # Classify only nodes covered by this fully accepted phone receipt.
+# High/normal labels and speed-based proxy groups are disabled. The phone's explicit
+# minimum-speed gate still excludes low-speed nodes.
+security_by_name = {node["name"]: classify_proxy_security(node) for node in final_nodes}
+encrypted_nodes = [node for node in final_nodes if security_by_name[node["name"]]["classification"] == "encrypted"]
+unencrypted_nodes = [node for node in final_nodes if security_by_name[node["name"]]["classification"] == "unencrypted"]
+unknown_nodes = [node for node in final_nodes if security_by_name[node["name"]]["classification"] == "unknown"]
+published_nodes = [dict(node) for node in final_nodes]
 node_names = [node["name"] for node in published_nodes]
 groups = []
-if high_nodes:
-    groups.append({"name": "高速节点", "type": "select",
-                   "proxies": [node["name"] for node in high_nodes]})
-if normal_nodes:
-    groups.append({"name": "普通节点", "type": "select",
-                   "proxies": [node["name"] for node in normal_nodes]})
+for group_name, selected in (("已加密", encrypted_nodes), ("未加密", unencrypted_nodes), ("加密状态未知", unknown_nodes)):
+    if selected:
+        groups.append({"name": group_name, "type": "select", "proxies": [node["name"] for node in selected]})
 groups.extend([
     {"name": "AUTO", "type": "url-test", "proxies": node_names,
      "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 80},
@@ -136,15 +139,32 @@ groups.extend([
      "proxies": ["AUTO"] + [group["name"] for group in groups] + node_names},
 ])
 final_config = {
-    "mixed-port": 7890,
-    "allow-lan": False,
-    "mode": "rule",
-    "log-level": "warning",
-    "ipv6": False,
-    "proxies": published_nodes,
-    "proxy-groups": groups,
+    "mixed-port": 7890, "allow-lan": False, "mode": "rule",
+    "log-level": "warning", "ipv6": False,
+    "proxies": published_nodes, "proxy-groups": groups,
     "rules": ["MATCH,手动选择"],
 }
+
+if len(sys.argv) > 6:
+    security_report = {
+        "schema_version": 1,
+        "scope": "accepted_phone_receipt_final_nodes_only",
+        "classification": {"encrypted": len(encrypted_nodes), "unencrypted": len(unencrypted_nodes),
+                           "unknown": len(unknown_nodes), "total": len(final_nodes)},
+        "auto_encryption": {
+            "attempted": 0, "converted": 0,
+            "skipped": len(unencrypted_nodes) + len(unknown_nodes),
+            "reason": "No trusted server-side TLS/REALITY parameters are present; refusing to invent encryption settings",
+        },
+        "nodes": [
+            {"node_id": next(nid for nid, name in id_to_name.items() if name == node["name"]),
+             "name": node["name"], **security_by_name[node["name"]]}
+            for node in final_nodes
+        ],
+    }
+    with open(sys.argv[6], "w", encoding="utf-8") as handle:
+        json.dump(security_report, handle, ensure_ascii=False, indent=2)
+        handle.write("\n")
 
 def build_v2raytun_subscription(nodes):
     """Encode supported final nodes as a base64 V2Ray share-link subscription."""
@@ -237,6 +257,21 @@ def build_v2raytun_subscription(nodes):
 with open(out_path, "w", encoding="utf-8") as f:
     yaml.safe_dump(final_config, f, allow_unicode=True, sort_keys=False)
 
+# Publish a separate importable Clash/Mihomo subscription containing only
+# nodes classified as encrypted from the accepted phone-tested receipt.
+if len(sys.argv) > 7:
+    encrypted_path = sys.argv[7]
+    Path(encrypted_path).parent.mkdir(parents=True, exist_ok=True)
+    with open(encrypted_path, "w", encoding="utf-8") as handle:
+        yaml.safe_dump({"proxies": [dict(node) for node in encrypted_nodes]},
+                       handle, allow_unicode=True, sort_keys=False)
+if len(sys.argv) > 8:
+    encrypted_v2ray_path = sys.argv[8]
+    Path(encrypted_v2ray_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(encrypted_v2ray_path).write_text(
+        build_v2raytun_subscription(encrypted_nodes), encoding="utf-8"
+    )
+
 output_path = os.getenv("GITHUB_OUTPUT")
 if output_path:
     with open(output_path, "a", encoding="utf-8") as handle:
@@ -253,4 +288,4 @@ if len(sys.argv) > 5:
     print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
 
 
-print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; high={len(high_nodes)}, normal={len(normal_nodes)}, confirmed_dead={len(proxies)-len(published_nodes)}; publication follows phone node status only")
+print(f"Phone receipt accepted: {len(final_nodes)}/{len(proxies)} nodes; encrypted={len(encrypted_nodes)}, unencrypted={len(unencrypted_nodes)}, unknown={len(unknown_nodes)}; separate encrypted subscription contains {len(encrypted_nodes)} nodes")

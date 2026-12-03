@@ -220,6 +220,37 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(state2["nodes"][alive_id]["status"], "service_restricted")
         self.assertEqual(state2["nodes"][dead_id]["status"], "confirmed_dead")
 
+    def test_speed_rejected_fingerprint_stays_excluded_until_config_changes(self):
+        slow = proxy("slow", "slow.example")
+        healthy = proxy("healthy", "healthy.example")
+        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
+                                            200, [slow, healthy])
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        slow_id = node_fingerprint(slow)
+        state["nodes"][slow_id].update({
+            "status": "speed_rejected",
+            "result": "temporarily_failed",
+            "speed_rejection": {"minimum_bps": 200000, "observed_bps": 120000},
+        })
+
+        pool2, queue2, state2 = reconcile_sources({"source-001": snapshot}, state)
+        self.assertEqual([p["server"] for p in pool2["proxies"]], ["healthy.example"])
+        self.assertEqual([p["server"] for p in queue2["proxies"]], ["healthy.example"])
+        self.assertEqual(state2["nodes"][slow_id]["status"], "speed_rejected")
+
+        changed_slow = proxy("slow", "slow.example", port=8443)
+        updated, changed = apply_source_response(
+            snapshot, "source-001", "https://feed.example/1", 200,
+            [changed_slow, healthy],
+        )
+        self.assertTrue(changed)
+        pool3, queue3, state3 = reconcile_sources({"source-001": updated}, state2)
+        changed_id = node_fingerprint(changed_slow)
+        self.assertEqual({node_fingerprint(p) for p in pool3["proxies"]},
+                         {changed_id, node_fingerprint(healthy)})
+        self.assertIn(changed_id, {item["fingerprint"] for item in queue3["nodes"]})
+        self.assertNotIn(slow_id, state3["nodes"])
+
     def test_legacy_failed_state_is_migrated_to_retryable(self):
         node = proxy("legacy", "legacy.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",

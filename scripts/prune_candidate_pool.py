@@ -126,11 +126,41 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
         item["node_id"] for item in matched_nodes
         if result_by_id[item["node_id"]]["status"] == "confirmed_dead"
     }
+    # A completed transfer below the shared 200,000 B/s minimum is a
+    # quality rejection, not a connectivity-death claim. Remove it from the
+    # persistent pool and remember the fingerprint so unchanged source refreshes
+    # cannot silently reintroduce it. A changed config gets a new fingerprint.
+    MIN_DOWNLOAD_SPEED_BPS = 200000
+    speed_rejected_ids = set()
+    for item in matched_nodes:
+        result = result_by_id[item["node_id"]]
+        speed = result.get("download_speed_bps")
+        gate = result.get("speed_gate")
+        if (isinstance(speed, (int, float)) and not isinstance(speed, bool)
+                and speed < MIN_DOWNLOAD_SPEED_BPS
+                and isinstance(gate, dict) and gate.get("status") == "rejected"
+                and gate.get("minimum_bps") == MIN_DOWNLOAD_SPEED_BPS):
+            speed_rejected_ids.add(item["node_id"])
+            fingerprint = item["fingerprint"]
+            record = completed_state.setdefault("nodes", {}).setdefault(fingerprint, {})
+            # Keep result as the phone-reported status for receipt replay
+            # idempotence; status is the cloud-derived pool disposition.
+            record.update({
+                "status": "speed_rejected",
+                "result": record.get("result") or result.get("status"),
+                "speed_rejection": {
+                    "minimum_bps": MIN_DOWNLOAD_SPEED_BPS,
+                    "observed_bps": int(speed),
+                    "reason": "below_minimum_download_speed",
+                },
+            })
+    if speed_rejected_ids:
+        print(f"Removed {len(speed_rejected_ids)} nodes below the {MIN_DOWNLOAD_SPEED_BPS} B/s minimum download speed")
     if missing_ids:
         print(f"Receipt snapshot has {len(missing_ids)} full fingerprints already absent from the live pool; skipped safely")
     kept_pairs = [
         (proxy, meta) for proxy, meta in zip(pool_proxies, pool_nodes)
-        if meta["fingerprint"] not in confirmed_dead_ids
+        if meta["fingerprint"] not in (confirmed_dead_ids | speed_rejected_ids)
     ]
     next_pool = {"proxies": [proxy for proxy, _ in kept_pairs]}
     next_pool_meta = {"schema_version": pool_meta.get("schema_version", 1),

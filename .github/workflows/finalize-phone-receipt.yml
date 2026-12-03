@@ -22,7 +22,7 @@ jobs:
       - name: Checkout code from main
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: experiment/receipt-encryption-output
 
       - name: Install Python dependencies
         run: pip install pyyaml
@@ -58,11 +58,9 @@ jobs:
       - name: Validate receipt and build final
         id: finalize
         if: steps.receipt.outputs.has_receipt == 'true'
-        env:
-          HIGH_SPEED_BPS: "500000"
         run: |
           set -euo pipefail
-          python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml incoming/final-v2raytun.txt
+          python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml incoming/final-v2raytun.txt incoming/final-security-report.json incoming/final-encrypted.yaml incoming/final-encrypted-v2raytun.txt
 
       - name: Publish final versions without overwriting concurrent data
         if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
@@ -75,6 +73,10 @@ jobs:
           if [ -f final/latest.yaml ]; then cp final/latest.yaml final/previous.yaml; fi
           cp ../incoming/final.yaml final/latest.yaml
           cp ../incoming/final-v2raytun.txt final/latest-v2raytun.txt
+          cp ../incoming/final-security-report.json final/latest-security-report.json
+          mkdir -p final/encrypted
+          cp ../incoming/final-encrypted.yaml final/encrypted/latest.yaml
+          cp ../incoming/final-encrypted-v2raytun.txt final/encrypted/latest-v2raytun.txt
           python ../scripts/update_lifecycle.py final/latest.yaml lifecycle.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

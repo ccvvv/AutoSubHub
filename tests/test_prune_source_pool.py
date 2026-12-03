@@ -16,7 +16,8 @@ class SourcePoolReceiptTests(unittest.TestCase):
         b = {"name": "b", "type": "ss", "server": "two.example", "port": 443}
         c = {"name": "c", "type": "ss", "server": "old.example", "port": 443}
         d = {"name": "d", "type": "ss", "server": "three.example", "port": 443}
-        proxies = [a, b, d]
+        e = {"name": "e", "type": "ss", "server": "slow.example", "port": 443}
+        proxies = [a, b, d, e]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "candidate"
             root.mkdir()
@@ -53,6 +54,9 @@ class SourcePoolReceiptTests(unittest.TestCase):
                 {"node_id": fingerprints[0], "status": "passed"},
                 {"node_id": fingerprints[1], "status": "confirmed_dead"},
                 {"node_id": fingerprints[2], "status": "failed"},
+                {"node_id": fingerprints[3], "status": "temporarily_failed",
+                 "download_speed_bps": 120000,
+                 "speed_gate": {"minimum_bps": 200000, "status": "rejected"}},
                 {"node_id": stale_fingerprint, "status": "passed"},
             ]}), encoding="utf-8")
 
@@ -71,6 +75,8 @@ class SourcePoolReceiptTests(unittest.TestCase):
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
             self.assertEqual(state_after["nodes"][fingerprints[1]]["status"], "confirmed_dead")
             self.assertEqual(state_after["nodes"][fingerprints[2]]["status"], "temporarily_failed")
+            self.assertEqual(state_after["nodes"][fingerprints[3]]["status"], "speed_rejected")
+            self.assertEqual(state_after["nodes"][fingerprints[3]]["speed_rejection"]["observed_bps"], 120000)
 
 
 if __name__ == "__main__":

@@ -23,7 +23,6 @@ from scripts.source_snapshots import (
     apply_source_response, reconcile_sources, node_fingerprint, url_fingerprint,
     can_retain_previous_snapshot,
 )
-from scripts.security_classification import classify_proxy_security, classify_nodes
 
 USER_AGENT = builder.USER_AGENT
 
@@ -227,25 +226,10 @@ def main() -> None:
         })
 
     pool, queue, state = reconcile_sources(fetched, state, now_iso())
-    # Security metadata lives only in manifests, never inside proxy configs:
-    # this preserves the canonical 64-character node fingerprint.
-    pool_security_by_fp = {
-        node_fingerprint(proxy): classify_proxy_security(proxy)
-        for proxy in pool["proxies"]
-    }
-    for meta in pool["nodes"]:
-        meta["security"] = pool_security_by_fp[meta["fingerprint"]]
-    queue_security_by_fp = {
-        node_fingerprint(proxy): classify_proxy_security(proxy)
-        for proxy in queue["proxies"]
-    }
-    for meta in queue["nodes"]:
-        meta["security"] = queue_security_by_fp[meta["fingerprint"]]
-    security_summary = classify_nodes(pool["proxies"])
     atomic_yaml(Path("candidate/pool.yaml"), {"proxies": pool["proxies"]})
     atomic_json(Path("candidate/pool-manifest.json"), {
         "schema_version": 1, "generated_at": pool["generated_at"],
-        "security_summary": security_summary, "nodes": pool["nodes"],
+        "nodes": pool["nodes"],
     })
 
     # Run the existing cloud-side safety prefilter only on never-tested queue entries.
@@ -357,7 +341,6 @@ def main() -> None:
             "name": node["name"],
             "sources": meta["sources"],
             "github_delay_ms": next(delay for delay, item in tested if node_fingerprint(item) == fingerprint),
-            "security": classify_proxy_security(node),
         })
 
     candidate_path = Path("candidates/candidates.yaml")
@@ -367,7 +350,6 @@ def main() -> None:
         "schema_version": 1,
         "generated_at": now_iso(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
-        "security_summary": security_summary,
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
@@ -388,20 +370,6 @@ def main() -> None:
     ) or "none"
     print(
         f"Probe state distribution: {status_summary}"
-    )
-    print(
-        "Native security classification: "
-        f"encrypted={security_summary['encrypted']}, "
-        f"unencrypted={security_summary['unencrypted']}, "
-        f"unknown={security_summary['unknown']}; "
-        f"enabled={security_summary['enabled']}; "
-        f"not_enabled={security_summary['not_enabled']}; "
-        f"status_unknown={security_summary['status_unknown']}; "
-        f"native_capability={security_summary['native_capability']}; "
-        f"optional_tls_capability={security_summary['optional_tls_capability']}; "
-        f"server_support_unknown={security_summary['server_support_unknown']}; "
-        f"certificate_verification_disabled={security_summary['certificate_verification_disabled']} "
-        "(configuration-only; not live verified)"
     )
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
