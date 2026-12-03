@@ -66,14 +66,15 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["fast-node [高速]"])
+                         ["fast-node"])
         groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
         self.assertEqual(groups["高速节点"], ["fast-node [高速]"])
         self.assertNotIn("普通节点", groups)
+        self.assertNotIn("高速节点", groups)
         self.assertEqual(final["mixed-port"], 7890)
         self.assertIn("AUTO", groups)
         self.assertIn("手动选择", groups)
-        self.assertEqual(groups["手动选择"][:2], ["AUTO", "高速节点"])
+        self.assertEqual(groups["手动选择"], ["AUTO", "fast-node"])
         self.assertEqual(final["rules"], ["MATCH,手动选择"])
         self.assertTrue(MIHOMO.exists(), f"Mihomo binary not found: {MIHOMO}")
         checked = subprocess.run([str(MIHOMO), "-t", "-f", str(self.output)], cwd=ROOT, text=True, capture_output=True)
