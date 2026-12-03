@@ -267,22 +267,38 @@ class SourceSnapshotTests(unittest.TestCase):
 
         self.assertEqual(
             {item["server"] for item in filtered["proxies"]},
-            {"passed.example", "pending.example", "rejected.example"},
+            {"passed.example", "pending.example"},
         )
-        self.assertEqual(len(filtered["nodes"]), 3)
+        self.assertEqual(len(filtered["nodes"]), 2)
         self.assertEqual(
             filtered_state["nodes"][node_fingerprint(rejected)]["status"],
-            "temporarily_failed",
+            "precheck_failed",
         )
 
-    def test_cloud_latency_precheck_failure_is_requeued(self):
+    def test_cloud_latency_precheck_failure_is_excluded_from_queue(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example")])
         pool, queue, state = reconcile_sources({"source-001": a})
         fp = queue["nodes"][0]["fingerprint"]
         state["nodes"][fp].update({"status": "precheck_failed", "reason": "http_latency"})
-        pending, _ = build_queue_from_pool(pool, state)
-        self.assertEqual(len(pending["nodes"]), 1)
+        pending, migrated = build_queue_from_pool(pool, state)
+        self.assertEqual(len(pending["nodes"]), 0)
+        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
+
+    def test_pr58_cloud_latency_timeout_migrates_out_of_pool(self):
+        node = proxy("cloud-timeout", "cloud-timeout.example")
+        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
+                                            200, [node])
+        pool, _, state = reconcile_sources({"source-001": snapshot})
+        fp = node_fingerprint(node)
+        state["nodes"][fp].update({
+            "status": "temporarily_failed",
+            "reported_status": "precheck_failed",
+            "reason": "http_latency",
+        })
+        filtered, migrated = retain_eligible_pool_nodes(pool, state)
+        self.assertEqual(filtered["proxies"], [])
+        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
 
 
     def test_duplicate_receipt_is_idempotent_but_conflicting_receipt_is_rejected(self):
@@ -332,22 +348,22 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
 
 
-    def test_legacy_http_latency_rejection_is_migrated_and_retried(self):
+    def test_legacy_http_latency_rejection_is_migrated_out_of_pool(self):
         node = proxy("latency", "latency.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
-        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        pool, _, state = reconcile_sources({"source-001": snapshot})
         fp = node_fingerprint(node)
         state["nodes"][fp].update({
             "status": "receipt_rejected",
-            "reported_status": "http_latency",
+            "reported_status": "precheck_failed",
             "reason": "http_latency",
         })
         filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [node])
-        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(filtered["proxies"], [])
+        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
         _, retried, _ = reconcile_sources({"source-001": snapshot}, migrated)
-        self.assertEqual(len(retried["nodes"]), 1)
+        self.assertEqual(len(retried["nodes"]), 0)
 
     def test_legacy_confirmed_dead_rejection_stays_terminal(self):
         node = proxy("dead", "dead.example")
