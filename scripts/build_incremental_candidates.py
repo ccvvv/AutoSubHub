@@ -23,7 +23,6 @@ from scripts.source_snapshots import (
     apply_source_response, reconcile_sources, node_fingerprint, url_fingerprint,
     can_retain_previous_snapshot,
 )
-from scripts.security_classification import classify_proxy_security, classify_nodes
 
 USER_AGENT = builder.USER_AGENT
 
@@ -230,7 +229,7 @@ def main() -> None:
     atomic_yaml(Path("candidate/pool.yaml"), {"proxies": pool["proxies"]})
     atomic_json(Path("candidate/pool-manifest.json"), {
         "schema_version": 1, "generated_at": pool["generated_at"],
-        "security_summary": security_summary, "nodes": pool["nodes"],
+        "nodes": pool["nodes"],
     })
 
     # Run the existing cloud-side safety prefilter only on never-tested queue entries.
