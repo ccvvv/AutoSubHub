@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.source_snapshots import (
-    apply_source_response, reconcile_sources, node_fingerprint,
+    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint,
     build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
     retain_eligible_pool_nodes,
 )
