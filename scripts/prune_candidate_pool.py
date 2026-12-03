@@ -122,16 +122,12 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     internal_receipt = {**receipt, "results": matched_results}
     completed_state = apply_completed_receipt(state, internal_manifest, internal_receipt)
     result_by_id = {item["node_id"]: item for item in matched_results}
-    # A validated current receipt is authoritative for every tested node:
-    # only explicit "passed" results remain in the persistent pool. All other
-    # statuses are rejected for this exact fingerprint and cannot re-enter from
-    # unchanged source snapshots on the next candidate build.
-    # Only an explicit confirmed_dead result is terminal. Network timeouts,
-    # service restrictions, test errors, insufficient data, and speed fluctuations
-    # remain in the pool for another phone probe.
+    # A validated current receipt is authoritative: only explicit passed
+    # results remain in the persistent pool. Every other phone result is removed
+    # for this exact fingerprint and cannot re-enter from unchanged snapshots.
     rejected_ids = {
         item["node_id"] for item in matched_nodes
-        if result_by_id[item["node_id"]]["status"] == "confirmed_dead"
+        if result_by_id[item["node_id"]]["status"] != "passed"
     }
     if missing_ids:
         print(f"Receipt snapshot has {len(missing_ids)} full fingerprints already absent from the live pool; skipped safely")
