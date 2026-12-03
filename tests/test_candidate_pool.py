@@ -84,7 +84,13 @@ class CandidatePoolTests(unittest.TestCase):
             self.assertEqual(refreshed["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual([n["node_id"] for n in refreshed["nodes"]],
-                             [node_id(self.a), node_id(self.b), node_id(c)])
+                             [node_id(self.a), node_id(self.b), node_id(c)])            self.assertEqual(refreshed["snapshot_delta"], {
+                "baseline_available": True,
+                "previous_count": 2,
+                "added_count": 1,
+                "removed_count": 0,
+                "net_change": 1,
+            })
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
             self.assertEqual(state["nodes"][node_fingerprint(self.b)]["result"], "temporarily_failed")
