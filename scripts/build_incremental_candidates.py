@@ -393,7 +393,15 @@ def main() -> None:
         "Native security classification: "
         f"encrypted={security_summary['encrypted']}, "
         f"unencrypted={security_summary['unencrypted']}, "
-        f"unknown={security_summary['unknown']} (configuration-only; not live verified)"
+        f"unknown={security_summary['unknown']}; "
+        f"enabled={security_summary['enabled']}; "
+        f"not_enabled={security_summary['not_enabled']}; "
+        f"status_unknown={security_summary['status_unknown']}; "
+        f"native_capability={security_summary['native_capability']}; "
+        f"optional_tls_capability={security_summary['optional_tls_capability']}; "
+        f"server_support_unknown={security_summary['server_support_unknown']}; "
+        f"certificate_verification_disabled={security_summary['certificate_verification_disabled']} "
+        "(configuration-only; not live verified)"
     )
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "

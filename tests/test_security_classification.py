@@ -39,6 +39,23 @@ class SecurityClassificationTests(unittest.TestCase):
     def test_snell_is_not_guessed(self):
         self.assertEqual(self.classify("snell"), "unknown")
 
+    def test_enabled_status_is_separate_from_capability(self):
+        vless_plain = classify_proxy_security({"type": "vless"})
+        self.assertEqual(vless_plain["classification"], "unencrypted")
+        self.assertEqual(vless_plain["encryption_status"], "not_enabled")
+        self.assertEqual(vless_plain["encryption_capability"], "optional_tls_or_reality")
+        self.assertEqual(vless_plain["server_support"], "unknown")
+        self.assertFalse(vless_plain["auto_enable_eligible"])
+
+        vless_tls = classify_proxy_security({"type": "vless", "tls": True})
+        self.assertEqual(vless_tls["encryption_status"], "enabled")
+        self.assertEqual(vless_tls["server_support"], "confirmed_by_active_config")
+
+    def test_tls_skip_verify_is_reported_separately(self):
+        item = classify_proxy_security({"type": "vless", "tls": True, "skip-cert-verify": True})
+        self.assertEqual(item["encryption_status"], "enabled")
+        self.assertEqual(item["certificate_verification"], "disabled")
+
     def test_classification_does_not_mutate_input(self):
         proxy = {"type": "vless", "tls": False, "name": "test"}
         before = dict(proxy)
@@ -51,7 +68,15 @@ class SecurityClassificationTests(unittest.TestCase):
             {"type": "trojan"},
             {"type": "snell"},
         ])
-        self.assertEqual(counts, {"encrypted": 1, "unencrypted": 1, "unknown": 1})
+        self.assertEqual(counts["encrypted"], 1)
+        self.assertEqual(counts["unencrypted"], 1)
+        self.assertEqual(counts["unknown"], 1)
+        self.assertEqual(counts["enabled"], 1)
+        self.assertEqual(counts["not_enabled"], 1)
+        self.assertEqual(counts["status_unknown"], 1)
+        self.assertEqual(counts["native_capability"], 1)
+        self.assertEqual(counts["optional_tls_capability"], 1)
+        self.assertEqual(counts["capability_unknown"], 1)
 
 
 if __name__ == "__main__":
