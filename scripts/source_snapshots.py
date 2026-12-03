@@ -411,7 +411,9 @@ def reconcile_sources(
         status = record.get("status")
         is_already_passed = status in {"completed", "passed"}
         is_new_from_changed_source = bool(entry["changed_sources"]) and not existed
-        if not is_already_passed and not is_new_from_changed_source:
+        is_explicitly_retest_requested = record.get("retest_requested") is True
+        if (not is_already_passed and not is_new_from_changed_source
+                and not is_explicitly_retest_requested):
             # A previous pending fingerprint is not a successful node. Do not
             # carry it forward merely because an unchanged snapshot still lists it.
             if existed and status == "pending":
