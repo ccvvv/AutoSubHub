@@ -357,12 +357,12 @@ def reconcile_sources(
     generated_at: str | None = None,
     changed_source_ids: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Retain every non-failed fingerprint still present in a source snapshot.
+    """Retain passed fingerprints and newly discovered nodes from changed sources.
 
-    A 304 or identical 200 means the source data is unchanged, not that pending
-    nodes should be retired. Keep pending and passed nodes in the persistent
-    pool; terminal phone/cloud failures remain excluded. New fingerprints enter
-    the same pool and queue when discovered.
+    Unchanged (304 or identical 200) snapshots do not re-import old pending nodes.
+    Passed nodes remain in the pool across source refreshes; genuinely new
+    fingerprints from changed snapshots enter the pool once for phone probing.
+    Terminal phone/cloud failures remain excluded by their recorded fingerprint.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
     changed_ids = set(snapshots) if changed_source_ids is None else set(changed_source_ids)
@@ -410,11 +410,17 @@ def reconcile_sources(
 
         status = record.get("status")
         is_already_passed = status in {"completed", "passed"}
+        is_new_from_changed_source = bool(entry["changed_sources"]) and not existed
+        if not is_already_passed and not is_new_from_changed_source:
+            # A previous pending fingerprint is not a successful node. Do not
+            # carry it forward merely because an unchanged snapshot still lists it.
+            if existed and status == "pending":
+                record["status"] = "removed"
+                record["removed_at"] = now
+                record["reason"] = "unchanged_or_existing_fingerprint_not_requeued"
+                state_nodes[fingerprint] = record
+            continue
 
-        # Source freshness controls discovery of new fingerprints only. It must
-        # never evict an existing pending node: unchanged 304 snapshots still
-        # contain valid source data, and pending nodes must wait for the next
-        # phone batch alongside newly discovered nodes.
         proxy = dict(entry["proxy"])
         base_name = str(proxy["name"])
         name = base_name
