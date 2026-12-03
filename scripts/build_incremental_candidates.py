@@ -20,7 +20,7 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, reconcile_sources, node_fingerprint, url_fingerprint,
+    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint, url_fingerprint,
     can_retain_previous_snapshot, retain_eligible_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
@@ -279,7 +279,8 @@ def main() -> None:
         save_cache(cache_path, cache)
 
     state_path = Path("candidate/probe-state.json")
-    if state_path.exists():
+    probe_state_exists = state_path.is_file()
+    if probe_state_exists:
         state = json.loads(state_path.read_text(encoding="utf-8"))
     else:
         state = {"schema_version": 1, "nodes": {}}
@@ -308,10 +309,15 @@ def main() -> None:
         raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
     print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
-    pool, queue, state = reconcile_sources(
-        fetched, state, now_iso(), changed_source_ids=changed_source_ids
+    effective_changed_ids = effective_changed_source_ids(
+        fetched, changed_source_ids, probe_state_exists
     )
-    print(f"Changed source snapshots: {len(changed_source_ids)} ({','.join(sorted(changed_source_ids)) or 'none'})")
+    if not probe_state_exists:
+        print("Probe state missing: bootstrapping current source snapshots once")
+    pool, queue, state = reconcile_sources(
+        fetched, state, now_iso(), changed_source_ids=effective_changed_ids
+    )
+    print(f"Changed source snapshots: {len(effective_changed_ids)} ({','.join(sorted(effective_changed_ids)) or 'none'})")
     # Security metadata lives only in manifests, never inside proxy configs:
     # this preserves the canonical 64-character node fingerprint.
     pool_security_by_fp = {

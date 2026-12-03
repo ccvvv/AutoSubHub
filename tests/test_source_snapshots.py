@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.source_snapshots import (
-    apply_source_response, reconcile_sources, node_fingerprint,
+    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint,
     build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
     retain_eligible_pool_nodes,
 )
@@ -144,6 +144,26 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(len(queue["nodes"]), 1)
         self.assertEqual(queue["nodes"][0]["fingerprint"], node_fingerprint(new))
 
+
+    def test_missing_probe_state_bootstraps_all_snapshots_even_after_304(self):
+        self.assertEqual(
+            effective_changed_source_ids(
+                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
+                set(),
+                probe_state_exists=False,
+            ),
+            {"source-001", "source-002"},
+        )
+
+    def test_existing_probe_state_respects_only_actual_snapshot_changes(self):
+        self.assertEqual(
+            effective_changed_source_ids(
+                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
+                {"source-002"},
+                probe_state_exists=True,
+            ),
+            {"source-002"},
+        )
 
     def test_unchanged_source_keeps_passed_nodes_but_drops_old_pending_nodes(self):
         passed = proxy("passed", "passed.example")

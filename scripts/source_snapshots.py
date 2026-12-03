@@ -334,6 +334,23 @@ def apply_completed_receipt(
     return {"schema_version": 1, "updated_at": now, "nodes": state_nodes}
 
 
+def effective_changed_source_ids(
+    snapshots: dict[str, dict[str, Any]],
+    changed_source_ids: set[str],
+    probe_state_exists: bool,
+) -> set[str]:
+    """Bootstrap all retained snapshots if probe history is missing.
+
+    Without a probe-state file there is no trustworthy record of which
+    fingerprints were already tested. Treat current snapshots as the initial
+    baseline once, rather than silently publishing an empty candidate pool on
+    HTTP 304 responses.
+    """
+    if not probe_state_exists:
+        return set(snapshots)
+    return set(changed_source_ids)
+
+
 def reconcile_sources(
     snapshots: dict[str, dict[str, Any]],
     previous_state: dict[str, Any] | None = None,
