@@ -409,6 +409,7 @@ def reconcile_sources(
             continue
 
         status = record.get("status")
+        is_already_passed = status in {"completed", "passed"}
 
         # Source freshness controls discovery of new fingerprints only. It must
         # never evict an existing pending node: unchanged 304 snapshots still
