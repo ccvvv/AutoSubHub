@@ -35,21 +35,40 @@ def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
             record["status"] = "confirmed_dead"
         elif reason in {"invalid_reality", "mihomo_config"}:
             record["status"] = "precheck_failed"
+        elif reported == "precheck_failed" and reason == "http_latency":
+            # A failed cloud rough-screen check stays out of the active pool.
+            record["status"] = "precheck_failed"
+        elif reported == "http_latency" and reason == "http_latency":
+            # Legacy cloud-latency rejection records used this reported status.
+            record["status"] = "precheck_failed"
         elif reported in {
             "temporarily_failed", "service_restricted", "test_error",
             "insufficient_data", "speed_rejected",
         }:
             record["status"] = reported
         else:
-            # "failed", missing, or unknown historical outcomes are ambiguous.
+            # "failed", missing, or unknown historical phone outcomes are ambiguous.
             record["status"] = "temporarily_failed"
     elif status == "failed":
         record.setdefault("reported_status", "failed")
         record["status"] = "temporarily_failed"
-    elif status == "precheck_failed" and reason == "http_latency":
-        # A cloud-side latency timeout is not proof that a node is dead.
-        record["status"] = "temporarily_failed"
+    elif (status == "temporarily_failed"
+          and record.get("reported_status") == "precheck_failed"
+          and reason == "http_latency"):
+        # Migrate PR #58's cloud timeouts back to the cloud-prefilter state.
+        record["status"] = "precheck_failed"
     return record
+
+
+def is_terminal_precheck(record: dict[str, Any]) -> bool:
+    """Cloud rough-screen failures are excluded; phone transient failures retry."""
+    return (
+        record.get("status") in {"receipt_rejected", "confirmed_dead"}
+        or (
+            record.get("status") == "precheck_failed"
+            and record.get("reason") in {"invalid_reality", "mihomo_config", "http_latency"}
+        )
+    )
 
 
 def retain_eligible_pool_nodes(
@@ -79,7 +98,7 @@ def retain_eligible_pool_nodes(
             raise ValueError("Candidate pool metadata fingerprint mismatch")
         record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
         state_nodes[fingerprint] = record
-        if record.get("status") in {"receipt_rejected", "confirmed_dead"} or (record.get("status") == "precheck_failed" and record.get("reason") in {"invalid_reality", "mihomo_config"}):
+        if is_terminal_precheck(record):
             continue
         kept_proxies.append(proxy)
         kept_nodes.append(meta)
@@ -186,7 +205,7 @@ def build_queue_from_pool(
         # Migrate old phone receipt outcomes too: a non-passed result is terminal
         # for this exact fingerprint, even if it was stored under a legacy status.
         record = normalize_rejected_record(record)
-        if record.get("status") in {"receipt_rejected", "confirmed_dead"} or (record.get("status") == "precheck_failed" and record.get("reason") in {"invalid_reality", "mihomo_config"}):
+        if is_terminal_precheck(record):
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -353,9 +372,7 @@ def reconcile_sources(
         # Only confirmed-dead nodes and structurally invalid cloud configs are
         # terminal. Transient phone/cloud network failures remain eligible.
         record = normalize_rejected_record(record)
-        if (record.get("status") in {"receipt_rejected", "confirmed_dead"}
-                or (record.get("status") == "precheck_failed"
-                    and record.get("reason") in {"invalid_reality", "mihomo_config"})):
+        if is_terminal_precheck(record):
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
             continue
