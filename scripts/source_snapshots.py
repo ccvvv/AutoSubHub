@@ -113,15 +113,17 @@ def build_queue_from_pool(
         fingerprint = meta["fingerprint"]
         proxy = dict(by_fingerprint[fingerprint])
         record = state_nodes.get(fingerprint, {})
-        # Only an explicit phone-confirmed death (or an Auto coarse-precheck
-        # failure) is excluded. Legacy "failed" records are ambiguous and must
-        # be retried rather than silently treated as confirmed dead.
+        # Only failures recorded by a fully validated current phone receipt are
+        # terminal for this exact fingerprint. Legacy "failed" history is not
+        # consulted for deletion; it remains retryable for compatibility.
         if record.get("status") == "failed":
             record["status"] = "temporarily_failed"
             if record.get("result") == "failed":
                 record["reported_status"] = "failed"
                 record["result"] = "temporarily_failed"
-        if record.get("status") in {"confirmed_dead", "precheck_failed", "speed_rejected"}:
+        if record.get("status") in {
+            "receipt_rejected", "confirmed_dead", "precheck_failed", "speed_rejected",
+        }:
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -190,14 +192,12 @@ def apply_completed_receipt(
         if not isinstance(node_id, str) or node_id not in by_id or node_id in seen:
             raise ValueError("Receipt contains an unknown or duplicate node ID")
         reported_status = item.get("status")
-        if reported_status == "failed":
-            # Schema-v1 receipts used "failed" for every kind of failure. It
-            # does not prove node death, so retain it as a retryable failure.
-            normalized_status = "temporarily_failed"
-        elif reported_status in {
-            "passed", "temporarily_failed", "service_restricted",
+        if reported_status in {
+            "passed", "failed", "temporarily_failed", "service_restricted",
             "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
         }:
+            # A fully validated current receipt is authoritative: only passed
+            # nodes remain in the pool. Preserve the exact reported result below.
             normalized_status = reported_status
         else:
             raise ValueError("Receipt contains an unsupported node status")
@@ -226,7 +226,7 @@ def apply_completed_receipt(
             if record.get("result") == result_status:
                 continue
         record.update({
-            "status": result_status,
+            "status": "passed" if result_status == "passed" else "receipt_rejected",
             "result": result_status,
             "reported_status": item["_reported_status"],
             "completed_at": now,
@@ -241,11 +241,11 @@ def reconcile_sources(
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Merge source snapshots and queue every node not explicitly confirmed dead.
+    """Merge source snapshots, retaining only passed and never-tested nodes.
 
-    A fingerprint is retained while it exists in at least one source. Completed
-    results survive source removal so an identical node is not automatically retested
-    if it later reappears.
+    A non-passed result from a fully validated phone receipt is terminal for that
+    exact fingerprint, even while it remains in a raw source snapshot. A changed
+    proxy configuration receives a new fingerprint and can enter the pool.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
     merged: OrderedDict[str, dict[str, Any]] = OrderedDict()
@@ -277,15 +277,20 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Only explicit confirmed_dead results from the phone may remove a
-        # node. Legacy failed records are ambiguous and are migrated to a
-        # retryable state so they remain eligible for phone re-testing.
+        # Current validated receipt failures and cloud precheck failures are
+        # excluded from both the persistent pool and next phone queue. Raw source
+        # snapshots remain untouched; the exact fingerprint is suppressed here.
+        # Old ambiguous "failed" history is not used as a deletion signal.
         if record.get("status") == "failed":
             record["status"] = "temporarily_failed"
             if record.get("result") == "failed":
                 record["reported_status"] = "failed"
                 record["result"] = "temporarily_failed"
-        if record.get("status") == "confirmed_dead":
+        if record.get("status") in {
+            "receipt_rejected", "confirmed_dead", "precheck_failed", "speed_rejected",
+        }:
+            record["last_seen_at"] = now
+            state_nodes[fingerprint] = record
             continue
 
         proxy = dict(entry["proxy"])
@@ -308,18 +313,9 @@ def reconcile_sources(
             "source_names": entry["source_names"],
         })
         status = record.get("status")
-        if status in {"precheck_failed", "speed_rejected"}:
-            record["last_seen_at"] = now
-            state_nodes[fingerprint] = record
-            continue
-
-        # Every currently sourced, non-failed node is queued on each source
-        # refresh: new nodes and previously passed nodes are tested together.
-        # Failed nodes remain excluded until their configuration fingerprint changes.
-        if status not in {
-            "completed", "passed", "temporarily_failed", "service_restricted",
-            "test_error", "insufficient_data",
-        }:
+        # Every eligible node is queued on each source refresh: passed nodes
+        # are retested together with newly discovered fingerprints.
+        if status not in {"completed", "passed"}:
             record = {
                 "status": "pending",
                 "first_seen_at": record.get("first_seen_at") or now,
