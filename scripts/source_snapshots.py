@@ -32,6 +32,43 @@ def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
     return record
 
 
+def retain_eligible_pool_nodes(
+    pool: dict[str, Any],
+    previous_state: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Remove terminal failures discovered after source reconciliation.
+
+    The cloud Mihomo/latency precheck runs after the initial pool snapshot is
+    written. Re-apply probe state before publishing so precheck failures do not
+    remain in the persistent pool for one extra cycle.
+    """
+    proxies = pool.get("proxies")
+    nodes = pool.get("nodes")
+    if not isinstance(proxies, list) or not isinstance(nodes, list) or len(proxies) != len(nodes):
+        raise ValueError("Candidate pool requires matching proxy and node metadata lists")
+    state = previous_state if isinstance(previous_state, dict) else {}
+    state_nodes = {key: dict(value) for key, value in state.get("nodes", {}).items()
+                   if isinstance(value, dict)}
+    kept_proxies: list[dict[str, Any]] = []
+    kept_nodes: list[dict[str, Any]] = []
+    for proxy, meta in zip(proxies, nodes):
+        if not isinstance(proxy, dict) or not isinstance(meta, dict):
+            raise ValueError("Candidate pool contains invalid proxy metadata")
+        fingerprint = node_fingerprint(proxy)
+        if meta.get("fingerprint") != fingerprint or meta.get("node_id") != fingerprint:
+            raise ValueError("Candidate pool metadata fingerprint mismatch")
+        record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
+        state_nodes[fingerprint] = record
+        if record.get("status") == "receipt_rejected":
+            continue
+        kept_proxies.append(proxy)
+        kept_nodes.append(meta)
+    return (
+        {**pool, "proxies": kept_proxies, "nodes": kept_nodes},
+        {**state, "nodes": state_nodes},
+    )
+
+
 def can_retain_previous_snapshot(previous: dict[str, Any] | None, url: str) -> bool:
     """Only reuse a failed source's snapshot when its configured URL is unchanged."""
     return (isinstance(previous, dict)
