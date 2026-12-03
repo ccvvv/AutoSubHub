@@ -196,8 +196,8 @@ jobs:
             fi
 
             # GITHUB_TOKEN pushes do not trigger another workflow's push event.
-            # Explicitly dispatch the finalizer after the candidate commit is durable.
-            dispatch_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/workflows/finalize-phone-receipt.yml/dispatches"
+            # Use repository_dispatch, which is explicitly supported by the finalizer.
+            dispatch_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/dispatches"
             dispatched=false
             for attempt in 1 2 3; do
               status="$(curl -sS -o /tmp/finalizer-dispatch-response.txt -w '%{http_code}' \
@@ -206,7 +206,7 @@ jobs:
                 -H "Authorization: Bearer ${GH_TOKEN}" \
                 -H "X-GitHub-Api-Version: 2022-11-28" \
                 -H "Content-Type: application/json" \
-                -d '{"ref":"main"}')"
+                -d '{"event_type":"candidate-snapshot-published"}')"
               if [ "$status" = "204" ]; then
                 dispatched=true
                 echo "Dispatched phone receipt finalizer for the published candidate snapshot."
