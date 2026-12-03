@@ -9,3 +9,5 @@ The persistent phone-test pool contains only nodes that have passed phone probin
 - Download failures, parse failures, and unchanged snapshots must not erase previously passed nodes.
 
 The phone receipt finalizer is responsible for changing pending nodes to passed or failed based on the phone's actual probe result.
+
+<!-- one-time full refresh trigger -->
