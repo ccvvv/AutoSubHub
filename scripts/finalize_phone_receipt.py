@@ -72,7 +72,14 @@ for item in results:
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
     speed_gate = item.get("speed_gate")
-    low_speed_rejected = isinstance(speed_gate, dict) and speed_gate.get("status") == "rejected"
+    speed_value = item.get("download_speed_bps")
+    # Read legacy receipts conservatively; current NewApp receipts use speed_gate.
+    low_speed_rejected = (
+        (isinstance(speed_gate, dict) and speed_gate.get("status") == "rejected")
+        or item.get("speed_category") == "rejected"
+        or (status == "passed" and isinstance(speed_value, (int, float))
+            and not isinstance(speed_value, bool) and speed_value < 200000)
+    )
     if status != "confirmed_dead" and not low_speed_rejected:
         included_ids.add(node_id)
 
