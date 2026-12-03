@@ -68,7 +68,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["fast-node"])
         groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
-        self.assertEqual(groups["高速节点"], ["fast-node [高速]"])
+        self.assertEqual(groups["AUTO"], ["fast-node"])
         self.assertNotIn("普通节点", groups)
         self.assertNotIn("高速节点", groups)
         self.assertEqual(final["mixed-port"], 7890)
@@ -197,7 +197,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["fast-node [高速]"])
+                         ["fast-node"])
 
     def test_all_confirmed_dead_nodes_emit_empty_final_config(self):
         receipt = dict(self.base_receipt)
