@@ -120,7 +120,7 @@ class SourceSnapshotTests(unittest.TestCase):
         b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 200,
                                      [proxy("another", "another.example")])
         _, _, cleaned = reconcile_sources({"source-001": a2, "source-002": b2}, kept)
-        self.assertNotIn(fp, cleaned["nodes"])
+        self.assertEqual(cleaned["nodes"][fp]["status"], "removed")
 
     def test_old_successful_node_is_retested_with_new_nodes(self):
         node = proxy("a", "a.example")
