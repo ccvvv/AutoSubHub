@@ -145,6 +145,26 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(queue["nodes"][0]["fingerprint"], node_fingerprint(new))
 
 
+    def test_missing_probe_state_bootstraps_all_snapshots_even_after_304(self):
+        self.assertEqual(
+            effective_changed_source_ids(
+                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
+                set(),
+                probe_state_exists=False,
+            ),
+            {"source-001", "source-002"},
+        )
+
+    def test_existing_probe_state_respects_only_actual_snapshot_changes(self):
+        self.assertEqual(
+            effective_changed_source_ids(
+                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
+                {"source-002"},
+                probe_state_exists=True,
+            ),
+            {"source-002"},
+        )
+
     def test_unchanged_source_keeps_passed_nodes_but_drops_old_pending_nodes(self):
         passed = proxy("passed", "passed.example")
         old_pending = proxy("old-pending", "old-pending.example")
