@@ -122,6 +122,49 @@ def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
     return source_id, snapshot, parsed, response.status_code, dict(response.headers), rejected
 
 
+def build_snapshot_delta(current_nodes: list[dict], previous_manifest_path: Path) -> dict:
+    """Compare phone-test snapshots using complete SHA-256 node identities."""
+    current_ids = [item.get("node_id") for item in current_nodes if isinstance(item, dict)]
+    if (len(current_ids) != len(current_nodes)
+            or any(not isinstance(value, str) or len(value) != 64
+                   or any(char not in "0123456789abcdef" for char in value)
+                   for value in current_ids)
+            or len(set(current_ids)) != len(current_ids)):
+        raise RuntimeError("Current candidate manifest contains invalid or duplicate full SHA-256 node IDs")
+
+    if not previous_manifest_path.is_file():
+        return {
+            "baseline_available": False,
+            "previous_count": None,
+            "added_count": None,
+            "removed_count": None,
+            "net_change": None,
+        }
+
+    try:
+        previous = json.loads(previous_manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise RuntimeError(f"Previous published candidate manifest is unreadable: {exc}") from exc
+    previous_nodes = previous.get("nodes") if isinstance(previous, dict) else None
+    if not isinstance(previous_nodes, list):
+        raise RuntimeError("Previous published candidate manifest has no valid nodes array")
+    previous_ids = [item.get("node_id") for item in previous_nodes if isinstance(item, dict)]
+    if (len(previous_ids) != len(previous_nodes)
+            or any(not isinstance(value, str) or len(value) != 64
+                   or any(char not in "0123456789abcdef" for char in value)
+                   for value in previous_ids)
+            or len(set(previous_ids)) != len(previous_ids)):
+        raise RuntimeError("Previous published candidate manifest contains invalid or duplicate full SHA-256 node IDs")
+
+    current_set, previous_set = set(current_ids), set(previous_ids)
+    return {
+        "baseline_available": True,
+        "previous_count": len(previous_ids),
+        "added_count": len(current_set - previous_set),
+        "removed_count": len(previous_set - current_set),
+        "net_change": len(current_set) - len(previous_set),
+    }
+
 def main() -> None:
     sources = configured_sources()
     snapshot_dir = Path("source-snapshots")
@@ -397,11 +440,15 @@ def main() -> None:
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_bytes = atomic_yaml(candidate_path, {"proxies": passed_nodes})
+    snapshot_delta = build_snapshot_delta(
+        queue_manifest_nodes, Path("previous-candidate-manifest.json")
+    )
     candidate_manifest = {
         "schema_version": 1,
         "generated_at": now_iso(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
         "security_summary": security_summary,
+        "snapshot_delta": snapshot_delta,
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
