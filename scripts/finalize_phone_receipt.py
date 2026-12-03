@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
 
 HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
-MIN_DOWNLOAD_SPEED_BPS = int(os.getenv("MIN_DOWNLOAD_SPEED_BPS", "200000"))
+MIN_DOWNLOAD_SPEED_BPS = HIGH_SPEED_BPS
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
@@ -58,7 +58,7 @@ included_ids = set()
 seen = set()
 allowed_statuses = {
     "passed", "failed", "temporarily_failed", "service_restricted",
-    "test_error", "insufficient_data", "confirmed_dead",
+    "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
 }
 for item in results:
     if not isinstance(item, dict):
@@ -74,12 +74,14 @@ for item in results:
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
     speed = item.get("download_speed_bps")
-    speed_rejected = (
-        item.get("speed_category") == "rejected"
-        or (status == "passed" and isinstance(speed, (int, float))
-            and not isinstance(speed, bool) and speed < MIN_DOWNLOAD_SPEED_BPS)
+    high_speed = (
+        isinstance(speed, (int, float)) and not isinstance(speed, bool)
+        and speed >= MIN_DOWNLOAD_SPEED_BPS
+        and item.get("speed_category") != "rejected"
     )
-    if status != "confirmed_dead" and not speed_rejected:
+    # Strict retention policy: only an explicitly passed node with a measured
+    # transfer at or above 500 KB/s may enter the published subscription.
+    if status == "passed" and high_speed:
         included_ids.add(node_id)
 
 if seen != set(id_to_name):
@@ -102,39 +104,19 @@ if not final_nodes:
         with open(output_path, "a", encoding="utf-8") as handle:
             handle.write("has_final_nodes=false\n")
             handle.write("has_final_config=true\n")
-    print("All candidate nodes are confirmed dead; publish an empty final subscription and consume the complete receipt.")
+    print("No candidate nodes met the high-speed retention threshold; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
-# Keep one subscription, with speed categories exposed as selectable proxy groups.
-high_nodes = []
-normal_nodes = []
-for node in final_nodes:
-    speed = next((item.get("download_speed_bps") for item in results
-                  if item.get("node_id") in id_to_name
-                  and id_to_name[item["node_id"]] == node["name"]), None)
-    tagged = dict(node)
-    if isinstance(speed, (int, float)) and not isinstance(speed, bool) and speed >= HIGH_SPEED_BPS:
-        tagged["name"] = f'{node["name"]} [高速]'
-        high_nodes.append(tagged)
-    else:
-        tagged["name"] = f'{node["name"]} [普通]'
-        normal_nodes.append(tagged)
-
-published_nodes = high_nodes + normal_nodes
+# Publish only nodes that passed the phone lifecycle gate and measured >= 500 KB/s.
+# Keep original node names and the standard selection groups; do not expose speed categories.
+published_nodes = final_nodes
 node_names = [node["name"] for node in published_nodes]
-groups = []
-if high_nodes:
-    groups.append({"name": "高速节点", "type": "select",
-                   "proxies": [node["name"] for node in high_nodes]})
-if normal_nodes:
-    groups.append({"name": "普通节点", "type": "select",
-                   "proxies": [node["name"] for node in normal_nodes]})
-groups.extend([
+groups = [
     {"name": "AUTO", "type": "url-test", "proxies": node_names,
      "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 80},
     {"name": "手动选择", "type": "select",
-     "proxies": ["AUTO"] + [group["name"] for group in groups] + node_names},
-])
+     "proxies": ["AUTO"] + node_names},
+]
 final_config = {
     "mixed-port": 7890,
     "allow-lan": False,
@@ -253,4 +235,4 @@ if len(sys.argv) > 5:
     print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
 
 
-print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; high={len(high_nodes)}, normal={len(normal_nodes)}, confirmed_dead={len(proxies)-len(published_nodes)}; publication follows phone node status only")
+print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
