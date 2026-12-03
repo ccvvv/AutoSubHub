@@ -28,6 +28,23 @@ from scripts.security_classification import classify_proxy_security, classify_no
 USER_AGENT = builder.USER_AGENT
 
 
+def is_mainland_china_node_name(name: str) -> bool:
+    """Match mainland-China names, while explicitly preserving Taiwan labels."""
+    import re
+
+    value = name.strip()
+    if re.search(r"台湾|台灣|\\btaiwan\\b|\\btwn\\b|\\btw\\b|🇹🇼", value, re.IGNORECASE):
+        return False
+
+    patterns = (
+        r"中国大陆|中國大陸|大陆中国|大陸中國|\\bmainland\\s*china\\b|\\bchina\\s*mainland\\b",
+        r"中华人民共和国|中華人民共和國|\\bprc\\b",
+        r"中国|中國|🇨🇳|深圳|上海|北京|广州|廣州|杭州|南京|成都|重庆|重慶|武汉|武漢|西安|苏州|蘇州|天津|厦门|廈門",
+        r"(?<![A-Za-z0-9])CN(?![A-Za-z0-9])",
+    )
+    return any(re.search(pattern, value, re.IGNORECASE) for pattern in patterns)
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -179,6 +196,20 @@ def main() -> None:
 
     if not fetched:
         raise RuntimeError("No usable source snapshots are available; refusing to replace the existing pool")
+
+    # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
+    excluded_mainland_names = 0
+    for snapshot in fetched.values():
+        retained = []
+        for proxy in snapshot.get("nodes", []):
+            if is_mainland_china_node_name(str(proxy.get("name", ""))):
+                excluded_mainland_names += 1
+            else:
+                retained.append(proxy)
+        snapshot["nodes"] = retained
+    if not any(snapshot.get("nodes") for snapshot in fetched.values()):
+        raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
+    print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
     # Drop source groups whose configured URL changed but could not be fetched; never reuse an old URL's nodes.
     snapshot_dir.mkdir(parents=True, exist_ok=True)
