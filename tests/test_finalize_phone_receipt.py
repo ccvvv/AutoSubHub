@@ -27,6 +27,8 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.manifest = self.work / "manifest.json"
         self.receipt = self.work / "receipt.json"
         self.output = self.work / "final.yaml"
+        self.encrypted_output = self.work / "encrypted" / "latest.yaml"
+        self.encrypted_v2ray = self.work / "encrypted" / "latest-v2raytun.txt"
         config = {"proxies": [
             {"name": "fast-node", "type": "ss", "server": "127.0.0.1", "port": 443, "cipher": "aes-128-gcm", "password": "test-password"},
             {"name": "slow-node", "type": "ss", "server": "127.0.0.1", "port": 444, "cipher": "aes-128-gcm", "password": "test-password"},
@@ -57,7 +59,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
     def run_validator(self, receipt=None):
         self.receipt.write_text(json.dumps(receipt or self.base_receipt), encoding="utf-8")
         return subprocess.run(
-            [sys.executable, str(VALIDATOR), str(self.candidate), str(self.manifest), str(self.receipt), str(self.output)],
+            [sys.executable, str(VALIDATOR), str(self.candidate), str(self.manifest), str(self.receipt), str(self.output), str(self.work / "final-v2raytun.txt"), str(self.work / "security-report.json"), str(self.encrypted_output), str(self.encrypted_v2ray)],
             cwd=ROOT, text=True, capture_output=True,
         )
 
@@ -78,6 +80,61 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertTrue(MIHOMO.exists(), f"Mihomo binary not found: {MIHOMO}")
         checked = subprocess.run([str(MIHOMO), "-t", "-f", str(self.output)], cwd=ROOT, text=True, capture_output=True)
         self.assertEqual(checked.returncode, 0, checked.stderr + checked.stdout)
+
+    def test_separate_encrypted_subscription_contains_only_classified_encrypted_nodes(self):
+        config = {"proxies": [
+            {"name": "ss-encrypted", "type": "ss", "server": "127.0.0.1", "port": 443,
+             "cipher": "aes-128-gcm", "password": "test-password"},
+            {"name": "vless-plain", "type": "vless", "server": "127.0.0.1", "port": 444,
+             "uuid": "11111111-1111-4111-8111-111111111111"},
+            {"name": "vless-tls", "type": "vless", "server": "127.0.0.1", "port": 445,
+             "uuid": "22222222-2222-4222-8222-222222222222", "tls": True,
+             "servername": "example.com"},
+            {"name": "snell-unknown", "type": "snell", "server": "127.0.0.1", "port": 446,
+             "psk": "test"},
+        ]}
+        self.candidate.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        digest = hashlib.sha256(self.candidate.read_bytes()).hexdigest()
+        ids = {p["name"]: node_fingerprint(p) for p in config["proxies"]}
+        self.manifest.write_text(json.dumps({
+            "candidate_sha256": digest,
+            "nodes": [{"node_id": nid, "fingerprint": nid, "name": name} for name, nid in ids.items()],
+        }), encoding="utf-8")
+        receipt = {
+            "status": "completed", "candidate_commit": "b" * 40, "candidate_sha256": digest,
+            "results": [{"node_id": ids[name], "status": "passed", "download_speed_bps": 300000}
+                        for name in ids],
+        }
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        encrypted = yaml.safe_load(self.encrypted_output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in encrypted["proxies"]],
+                         ["ss-encrypted", "vless-tls"])
+        self.assertTrue(self.encrypted_v2ray.exists())
+        report = json.loads((self.work / "security-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["classification"],
+                         {"encrypted": 2, "unencrypted": 1, "unknown": 1, "total": 4})
+
+    def test_empty_encrypted_subscription_is_published_when_no_nodes_are_encrypted(self):
+        config = {"proxies": [
+            {"name": "plain", "type": "vless", "server": "127.0.0.1", "port": 443,
+             "uuid": "33333333-3333-4333-8333-333333333333"},
+        ]}
+        self.candidate.write_text(yaml.safe_dump(config, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        digest = hashlib.sha256(self.candidate.read_bytes()).hexdigest()
+        nid = node_fingerprint(config["proxies"][0])
+        self.manifest.write_text(json.dumps({
+            "candidate_sha256": digest,
+            "nodes": [{"node_id": nid, "fingerprint": nid, "name": "plain"}],
+        }), encoding="utf-8")
+        receipt = {"status": "completed", "candidate_commit": "c" * 40,
+                   "candidate_sha256": digest,
+                   "results": [{"node_id": nid, "status": "passed", "download_speed_bps": 300000}]}
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        encrypted = yaml.safe_load(self.encrypted_output.read_text(encoding="utf-8"))
+        self.assertEqual(encrypted["proxies"], [])
+        self.assertEqual(self.encrypted_v2ray.read_text(encoding="utf-8"), "")
 
     def test_legacy_receipt_is_accepted_without_download_metadata(self):
         receipt = dict(self.base_receipt)
