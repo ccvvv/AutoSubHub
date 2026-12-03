@@ -105,6 +105,11 @@ if not final_nodes:
                        "auto_encryption": {"attempted": 0, "converted": 0, "skipped": 0,
                                            "reason": "No final nodes in accepted receipt"}}, handle, ensure_ascii=False, indent=2)
             handle.write("\\n")
+    if len(sys.argv) > 7:
+        with open(sys.argv[7], "w", encoding="utf-8") as handle:
+            yaml.safe_dump({"proxies": []}, handle, allow_unicode=True, sort_keys=False)
+    if len(sys.argv) > 8:
+        Path(sys.argv[8]).write_text("", encoding="utf-8")
     output_path = os.getenv("GITHUB_OUTPUT")
     if output_path:
         with open(output_path, "a", encoding="utf-8") as handle:
@@ -251,6 +256,21 @@ def build_v2raytun_subscription(nodes):
 with open(out_path, "w", encoding="utf-8") as f:
     yaml.safe_dump(final_config, f, allow_unicode=True, sort_keys=False)
 
+# Publish a separate importable Clash/Mihomo subscription containing only
+# nodes classified as encrypted from the accepted phone-tested receipt.
+if len(sys.argv) > 7:
+    encrypted_path = sys.argv[7]
+    Path(encrypted_path).parent.mkdir(parents=True, exist_ok=True)
+    with open(encrypted_path, "w", encoding="utf-8") as handle:
+        yaml.safe_dump({"proxies": [dict(node) for node in encrypted_nodes]},
+                       handle, allow_unicode=True, sort_keys=False)
+if len(sys.argv) > 8:
+    encrypted_v2ray_path = sys.argv[8]
+    Path(encrypted_v2ray_path).parent.mkdir(parents=True, exist_ok=True)
+    Path(encrypted_v2ray_path).write_text(
+        build_v2raytun_subscription(encrypted_nodes), encoding="utf-8"
+    )
+
 output_path = os.getenv("GITHUB_OUTPUT")
 if output_path:
     with open(output_path, "a", encoding="utf-8") as handle:
@@ -267,4 +287,4 @@ if len(sys.argv) > 5:
     print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
 
 
-print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; encrypted={len(encrypted_nodes)}, unencrypted={len(unencrypted_nodes)}, unknown={len(unknown_nodes)}, confirmed_dead={len(proxies)-len(published_nodes)}; speed categories disabled")
+print(f"Phone receipt accepted: {len(final_nodes)}/{len(proxies)} nodes; encrypted={len(encrypted_nodes)}, unencrypted={len(unencrypted_nodes)}, unknown={len(unknown_nodes)}; separate encrypted subscription contains {len(encrypted_nodes)} nodes")
