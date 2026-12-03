@@ -197,20 +197,6 @@ def main() -> None:
     if not fetched:
         raise RuntimeError("No usable source snapshots are available; refusing to replace the existing pool")
 
-    # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
-    excluded_mainland_names = 0
-    for snapshot in fetched.values():
-        retained = []
-        for proxy in snapshot.get("nodes", []):
-            if is_mainland_china_node_name(str(proxy.get("name", ""))):
-                excluded_mainland_names += 1
-            else:
-                retained.append(proxy)
-        snapshot["nodes"] = retained
-    if not any(snapshot.get("nodes") for snapshot in fetched.values()):
-        raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
-    print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
-
     # Drop source groups whose configured URL changed but could not be fetched; never reuse an old URL's nodes.
     snapshot_dir.mkdir(parents=True, exist_ok=True)
     for old_id in set(old_snapshots) - set(fetched):
@@ -256,6 +242,20 @@ def main() -> None:
             "status": "completed", "result": "published",
             "completed_at": now_iso(), "source": "legacy-final-migration",
         })
+
+    # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
+    excluded_mainland_names = 0
+    for snapshot in fetched.values():
+        retained = []
+        for proxy in snapshot.get("nodes", []):
+            if is_mainland_china_node_name(str(proxy.get("name", ""))):
+                excluded_mainland_names += 1
+            else:
+                retained.append(proxy)
+        snapshot["nodes"] = retained
+    if not any(snapshot.get("nodes") for snapshot in fetched.values()):
+        raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
+    print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
     pool, queue, state = reconcile_sources(fetched, state, now_iso())
     # Security metadata lives only in manifests, never inside proxy configs:
