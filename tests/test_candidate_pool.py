@@ -79,9 +79,9 @@ class CandidatePoolTests(unittest.TestCase):
 
             # Keep the passed node and untested additions; delete the failed node.
             pool_after = yaml.safe_load(pool_path.read_text())
-            self.assertEqual(pool_after["proxies"], [self.a, self.b, c])
+            self.assertEqual(pool_after["proxies"], [self.a, c])
             snapshot = yaml.safe_load((root / "subscription.yaml").read_text())
-            self.assertEqual(snapshot["proxies"], [self.a, self.b, c])
+            self.assertEqual(snapshot["proxies"], [self.a, c])
             refreshed = json.loads((root / "manifest.json").read_text())
             self.assertEqual(refreshed["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
@@ -91,8 +91,8 @@ class CandidatePoolTests(unittest.TestCase):
                 "baseline_available": True,
                 "previous_count": 3,
                 "added_count": 0,
-                "removed_count": 0,
-                "net_change": 0,
+                "removed_count": 1,
+                "net_change": -1,
             })
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
