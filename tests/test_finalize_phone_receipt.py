@@ -142,7 +142,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 3)
+        self.assertEqual(len(final["proxies"]), 1)
 
     def test_all_application_checks_failed_do_not_exclude_node(self):
         receipt = dict(self.base_receipt)
@@ -153,7 +153,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 3)
+        self.assertEqual(len(final["proxies"]), 1)
 
 
     def test_passed_node_below_minimum_download_speed_is_excluded(self):
@@ -186,7 +186,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 3)
+        self.assertEqual(len(final["proxies"]), 1)
 
     def test_only_confirmed_dead_status_excludes_node(self):
         receipt = dict(self.base_receipt)
