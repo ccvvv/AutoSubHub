@@ -33,12 +33,12 @@ def is_mainland_china_node_name(name: str) -> bool:
     import re
 
     value = name.strip()
-    if re.search(r"台湾|台灣|\\btaiwan\\b|\\btwn\\b|\\btw\\b|🇹🇼", value, re.IGNORECASE):
+    if re.search(r"台湾|台灣|\btaiwan\b|\btwn\b|\btw\b|🇹🇼", value, re.IGNORECASE):
         return False
 
     patterns = (
-        r"中国大陆|中國大陸|大陆中国|大陸中國|\\bmainland\\s*china\\b|\\bchina\\s*mainland\\b",
-        r"中华人民共和国|中華人民共和國|\\bprc\\b",
+        r"中国大陆|中國大陸|大陆中国|大陸中國|\bmainland\s*china\b|\bchina\s*mainland\b",
+        r"中华人民共和国|中華人民共和國|\bprc\b",
         r"中国|中國|🇨🇳|深圳|上海|北京|广州|廣州|杭州|南京|成都|重庆|重慶|武汉|武漢|西安|苏州|蘇州|天津|厦门|廈門",
         r"(?<![A-Za-z0-9])CN(?![A-Za-z0-9])",
     )
