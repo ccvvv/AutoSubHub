@@ -11,7 +11,7 @@ publishes:
 - `final/latest-security-report.json`: receipt-scoped counts and per-node
   evidence.
 
-The classifier reads the supplied Mihomo proxy configuration. It does not
+The encrypted-only output is a filtered subscription, not a TLS conversion.\nNodes classified as unencrypted or unknown are deliberately excluded. When no\nencrypted nodes remain, an empty encrypted subscription is published to clear\nany stale prior content.\n\nThe classifier reads the supplied Mihomo proxy configuration. It does not
 perform a live TLS handshake and does not prove that the remote server accepts
 an optional TLS transport.
 
