@@ -3,6 +3,7 @@ import unittest
 from scripts.source_snapshots import (
     apply_source_response, reconcile_sources, node_fingerprint,
     build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
+    retain_eligible_pool_nodes,
 )
 
 
@@ -244,6 +245,33 @@ class SourceSnapshotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_completed_receipt(state, {"nodes": queue["nodes"]},
                                     {"results": []})
+
+    def test_cloud_precheck_failures_are_removed_from_persistent_pool(self):
+        passed = proxy("passed", "passed.example")
+        pending = proxy("pending", "pending.example")
+        rejected = proxy("rejected", "rejected.example")
+        pool, _, state = reconcile_sources({
+            "source-001": apply_source_response(
+                None, "source-001", "https://feed.example/1", 200,
+                [passed, pending, rejected],
+            )[0]
+        })
+        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
+        state["nodes"][node_fingerprint(rejected)].update({
+            "status": "precheck_failed", "reason": "http_latency",
+        })
+
+        filtered, filtered_state = retain_eligible_pool_nodes(pool, state)
+
+        self.assertEqual(
+            {item["server"] for item in filtered["proxies"]},
+            {"passed.example", "pending.example"},
+        )
+        self.assertEqual(len(filtered["nodes"]), 2)
+        self.assertEqual(
+            filtered_state["nodes"][node_fingerprint(rejected)]["status"],
+            "receipt_rejected",
+        )
 
     def test_precheck_failed_nodes_are_not_requeued(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
