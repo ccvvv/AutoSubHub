@@ -173,8 +173,8 @@ class SourceSnapshotTests(unittest.TestCase):
         ]}
         completed = apply_completed_receipt(state, manifest, receipt)
         next_pool, next_queue, _ = reconcile_sources({"source-001": a}, completed)
-        self.assertEqual({p["server"] for p in next_pool["proxies"]}, {"a.example"})
-        self.assertEqual({p["server"] for p in next_queue["proxies"]}, {"a.example"})
+        self.assertEqual({p["server"] for p in next_pool["proxies"]}, {"a.example", "b.example"})
+        self.assertEqual({p["server"] for p in next_queue["proxies"]}, {"a.example", "b.example"})
 
     def test_legacy_failed_node_returns_when_source_snapshot_is_unchanged(self):
         node = proxy("a", "a.example")
@@ -218,7 +218,7 @@ class SourceSnapshotTests(unittest.TestCase):
         pool2, queue2, state2 = reconcile_sources({"source-001": snapshot}, updated)
         self.assertEqual({p["server"] for p in pool2["proxies"]}, {"alive.example"})
         self.assertEqual({p["server"] for p in queue2["proxies"]}, {"alive.example"})
-        self.assertEqual(state2["nodes"][alive_id]["status"], "service_restricted")
+        self.assertEqual(state2["nodes"][alive_id]["status"], "pending")
         self.assertEqual(state2["nodes"][dead_id]["status"], "confirmed_dead")
 
     def test_legacy_failed_state_is_migrated_to_retryable_failure(self):
@@ -273,7 +273,7 @@ class SourceSnapshotTests(unittest.TestCase):
             "temporarily_failed",
         )
 
-    def test_precheck_failed_nodes_are_not_requeued(self):
+    def test_cloud_latency_precheck_failure_is_requeued(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example")])
         pool, queue, state = reconcile_sources({"source-001": a})
@@ -328,6 +328,38 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(len(changed_queue["nodes"]), 1)
         self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
 
+
+    def test_legacy_http_latency_rejection_is_migrated_and_retried(self):
+        node = proxy("latency", "latency.example")
+        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
+                                            200, [node])
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        fp = node_fingerprint(node)
+        state["nodes"][fp].update({
+            "status": "receipt_rejected",
+            "reported_status": "http_latency",
+            "reason": "http_latency",
+        })
+        filtered, migrated = retain_eligible_pool_nodes(pool, state)
+        self.assertEqual(filtered["proxies"], [node])
+        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
+        _, retried, _ = reconcile_sources({"source-001": snapshot}, migrated)
+        self.assertEqual(len(retried["nodes"]), 1)
+
+    def test_legacy_confirmed_dead_rejection_stays_terminal(self):
+        node = proxy("dead", "dead.example")
+        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
+                                            200, [node])
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        fp = node_fingerprint(node)
+        state["nodes"][fp].update({
+            "status": "receipt_rejected",
+            "reported_status": "confirmed_dead",
+            "result": "confirmed_dead",
+        })
+        filtered, migrated = retain_eligible_pool_nodes(pool, state)
+        self.assertEqual(filtered["proxies"], [])
+        self.assertEqual(migrated["nodes"][fp]["status"], "confirmed_dead")
 
 
 if __name__ == "__main__":
