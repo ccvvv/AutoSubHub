@@ -357,11 +357,12 @@ def reconcile_sources(
     generated_at: str | None = None,
     changed_source_ids: set[str] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Retain passed nodes and only new fingerprints from changed source snapshots.
+    """Retain every non-failed fingerprint still present in a source snapshot.
 
-    Unchanged (304 or identical 200) snapshots do not reintroduce old untested
-    nodes. Passed nodes remain eligible across unchanged snapshots. A genuinely
-    new fingerprint from a changed source enters the phone queue once.
+    A 304 or identical 200 means the source data is unchanged, not that pending
+    nodes should be retired. Keep pending and passed nodes in the persistent
+    pool; terminal phone/cloud failures remain excluded. New fingerprints enter
+    the same pool and queue when discovered.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
     changed_ids = set(snapshots) if changed_source_ids is None else set(changed_source_ids)
@@ -409,17 +410,11 @@ def reconcile_sources(
 
         status = record.get("status")
         is_already_passed = status in {"completed", "passed"}
-        is_new_from_changed_source = bool(entry["changed_sources"]) and not existed
-        if not is_already_passed and not is_new_from_changed_source:
-            # Old untested fingerprints from unchanged sources are intentionally
-            # retired from the active pool; they are not silently re-added later.
-            if existed and status == "pending":
-                record["status"] = "removed"
-                record["removed_at"] = now
-                record["reason"] = "unchanged_source_not_requeued"
-                state_nodes[fingerprint] = record
-            continue
 
+        # Source freshness controls discovery of new fingerprints only. It must
+        # never evict an existing pending node: unchanged 304 snapshots still
+        # contain valid source data, and pending nodes must wait for the next
+        # phone batch alongside newly discovered nodes.
         proxy = dict(entry["proxy"])
         base_name = str(proxy["name"])
         name = base_name
