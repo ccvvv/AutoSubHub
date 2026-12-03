@@ -108,24 +108,15 @@ if not final_nodes:
     raise SystemExit(0)
 
 # Publish only nodes that passed the phone lifecycle gate and measured >= 500 KB/s.
-high_nodes = []
-for node in final_nodes:
-    tagged = dict(node)
-    tagged["name"] = f'{node["name"]} [高速]'
-    high_nodes.append(tagged)
-
-published_nodes = high_nodes
+# Keep original node names and the standard selection groups; do not expose speed categories.
+published_nodes = final_nodes
 node_names = [node["name"] for node in published_nodes]
-groups = []
-if high_nodes:
-    groups.append({"name": "高速节点", "type": "select",
-                   "proxies": [node["name"] for node in high_nodes]})
-groups.extend([
+groups = [
     {"name": "AUTO", "type": "url-test", "proxies": node_names,
      "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 80},
     {"name": "手动选择", "type": "select",
-     "proxies": ["AUTO"] + [group["name"] for group in groups] + node_names},
-])
+     "proxies": ["AUTO"] + node_names},
+]
 final_config = {
     "mixed-port": 7890,
     "allow-lan": False,
