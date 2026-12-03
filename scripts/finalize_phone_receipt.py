@@ -106,6 +106,7 @@ if not final_nodes:
                                            "reason": "No final nodes in accepted receipt"}}, handle, ensure_ascii=False, indent=2)
             handle.write("\\n")
     if len(sys.argv) > 7:
+        Path(sys.argv[7]).parent.mkdir(parents=True, exist_ok=True)
         with open(sys.argv[7], "w", encoding="utf-8") as handle:
             yaml.safe_dump({"proxies": []}, handle, allow_unicode=True, sort_keys=False)
     if len(sys.argv) > 8:
