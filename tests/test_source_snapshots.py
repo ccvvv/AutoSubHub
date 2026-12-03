@@ -114,7 +114,8 @@ class SourceSnapshotTests(unittest.TestCase):
         a2, _ = apply_source_response(a, "source-001", "https://feed.example/1", 200,
                                      [proxy("other", "other.example")])
         _, _, kept = reconcile_sources({"source-001": a2, "source-002": b}, failed)
-        self.assertEqual(kept["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(kept["nodes"][fp]["status"], "pending")
+        self.assertEqual(kept["nodes"][fp]["reported_status"], "failed")
         # Once absent from every source, its stale failed record is retired.
         b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 200,
                                      [proxy("another", "another.example")])
@@ -319,7 +320,8 @@ class SourceSnapshotTests(unittest.TestCase):
             {"source-001": snapshot}, rejected_state)
         self.assertEqual(pool2["proxies"], [node])
         self.assertEqual(queue2["nodes"][0]["fingerprint"], fingerprint)
-        self.assertEqual(state2["nodes"][fingerprint]["status"], "speed_rejected")
+        self.assertEqual(state2["nodes"][fingerprint]["status"], "pending")
+        self.assertEqual(state2["nodes"][fingerprint]["result"], "speed_rejected")
 
         changed, _ = apply_source_response(
             snapshot, "source-001", "https://feed.example/1", 200,
