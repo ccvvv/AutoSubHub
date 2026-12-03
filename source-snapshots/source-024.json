@@ -1,30 +1,92 @@
 {
-  "checked_at": "2026-12-03T14:00:36.625379+00:00",
-  "etag": "W/\"9c5c345b9fdaf89dfba3286bd834a6cf072593310abef92d66a71026e7d1f66c\"",
-  "fetched_at": "2026-12-03T09:41:03.832779+00:00",
+  "checked_at": "2026-12-03T14:24:44.109267+00:00",
+  "etag": "W/\"fe0acf9784b8d276d50b1f24586628ca13d849c907fdcdf1cd03f32cc2fa379c\"",
+  "fetched_at": "2026-12-03T14:24:44.109267+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
-      "name": "🇨🇿 Czechia, Prague | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "153.76.190.31",
-      "servername": "speedtestmark.com",
+      "client-fingerprint": "random",
+      "flow": "xtls-rprx-vision",
+      "name": "🇫🇷 France, Paris | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "172.99.189.133",
+      "servername": "cloudflare.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "d65fb384-5029-4edf-bdc7-0f5960600e3d",
-      "ws-opts": {
-        "path": "/vless-ws"
-      }
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     },
     {
-      "client-fingerprint": "edge",
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪 Germany | 🌐 | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "10e6b484e4ec"
+      },
+      "server": "152.53.182.222",
+      "servername": "www.github.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2"
+    },
+    {
+      "client-fingerprint": "ios",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪 Germany | 🌐 | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "10e6b484e4ec"
+      },
+      "server": "152.53.182.222",
+      "servername": "www.github.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2"
+    },
+    {
+      "client-fingerprint": "safari",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪 Germany | 🌐 | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "10e6b484e4ec"
+      },
+      "server": "152.53.182.222",
+      "servername": "www.github.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪 Germany | 🌐 | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "10e6b484e4ec"
+      },
+      "server": "152.53.182.222",
+      "servername": "www.github.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2"
+    },
+    {
+      "client-fingerprint": "firefox",
       "flow": "xtls-rprx-vision",
       "name": "🇩🇪 Germany | 🌐 | [BL]",
       "port": 8443,
@@ -56,24 +118,114 @@
       "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2"
     },
     {
-      "client-fingerprint": "firefox",
+      "client-fingerprint": "chrome",
+      "grpc-opts": {
+        "grpc-service-name": "grpc"
+      },
       "name": "🇩🇪 Germany, Frankfurt am Main | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "191.217.215.228",
-      "servername": "st3b6e5.rumedia-cdn.com",
+      "network": "grpc",
+      "port": 8444,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "bcefc042d39188e0"
+      },
+      "server": "177.3.213.177",
+      "servername": "yastatic.net",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "fbe22815-0718-4eae-816f-e91c67d15b54",
-      "ws-opts": {
-        "headers": {
-          "Host": "st3b6e5.rumedia-cdn.com"
-        },
-        "path": "/cdn/v3/live"
-      }
+      "uuid": "43add026-128a-47d3-a403-b3875b4638db"
     },
     {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "edge",
+      "name": "🇩🇪 Germany, Frankfurt am Main (Bergen-Enkheim) | [BL]",
+      "port": 2087,
+      "server": "demsn.welnax.ir",
+      "servername": "demsn.welnax.ir",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a8ddc7d3-dd39-3273-61df-a7d74d9a4e2b"
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "🇩🇪 Germany, Frankfurt am Main (Bergen-Enkheim) | [BL]",
+      "port": 2087,
+      "server": "demsnp.welnax.ir",
+      "servername": "demsnp.welnax.ir",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cf333cda-0935-5b11-3b59-2617f7f59afd"
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "safari",
+      "name": "🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | [BL]",
+      "port": 443,
+      "server": "188.114.97.6",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
+    },
+    {
+      "client-fingerprint": "safari",
+      "name": "🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | [BL]",
+      "port": 443,
+      "server": "188.114.97.6",
+      "servername": "crm.dpdns.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
+    },
+    {
+      "client-fingerprint": "random",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "c41e35299956dfb4"
+      },
+      "server": "168.113.143.31",
+      "servername": "glyphs.larchstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "safari",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "c41e35299956dfb4"
+      },
+      "server": "168.113.143.31",
+      "servername": "glyphs.larchstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
       "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
       "port": 8443,
@@ -87,6 +239,133 @@
       "type": "vless",
       "udp": true,
       "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "c41e35299956dfb4"
+      },
+      "server": "217.60.57.76",
+      "servername": "glyphs.larchstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "ios",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "c41e35299956dfb4"
+      },
+      "server": "217.60.57.76",
+      "servername": "glyphs.larchstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Castel Maggiore | [BL]",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "c41e35299956dfb4"
+      },
+      "server": "217.60.57.76",
+      "servername": "glyphs.larchstatic.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d6f86ea2-e932-4ee8-aa54-e5203d42c173"
+    },
+    {
+      "client-fingerprint": "safari",
+      "flow": "xtls-rprx-vision",
+      "name": "🇮🇹 Italy, Milan | 🌐 | [BL]",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "cd6065902eea7a02"
+      },
+      "server": "82.118.16.187",
+      "servername": "www.cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "dc2259c4-388e-4285-ba18-df619b6672b6"
+    },
+    {
+      "client-fingerprint": "ios",
+      "flow": "xtls-rprx-vision",
+      "name": "🇪🇸 Spain, Madrid | [BL]",
+      "port": 20113,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "fcfff30694e4a94b"
+      },
+      "server": "179.255.176.26",
+      "servername": "betmenvpn.store",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cc84e386-b814-4cc8-bef1-a0732da9a6b3"
+    },
+    {
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "138.199.55.246",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "edge",
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "138.199.55.246",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "ios",
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "138.199.55.246",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     },
     {
       "flow": "xtls-rprx-vision",
@@ -106,6 +385,22 @@
     {
       "client-fingerprint": "firefox",
       "flow": "xtls-rprx-vision",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "62.93.166.168",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "edge",
+      "flow": "xtls-rprx-vision",
       "name": "🇨🇭 Switzerland, Buchs | [BL]",
       "port": 52014,
       "reality-opts": {
@@ -120,7 +415,67 @@
       "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
     },
     {
-      "client-fingerprint": "edge",
+      "flow": "xtls-rprx-vision",
+      "name": "🇨🇭 Switzerland, Zurich | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "134.195.199.16",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "random",
+      "flow": "xtls-rprx-vision",
+      "name": "🇨🇭 Switzerland, Zurich | [BL]",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "186.190.215.47",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "ios",
+      "name": "🇨🇭 Switzerland, Zurich | [BL]",
+      "port": 2053,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "e5bf7369f94cab43"
+      },
+      "server": "208.69.78.217",
+      "servername": "www.apple.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d29d7c7e-3dc0-4f21-9861-501ffbf936ae"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇨🇭 Switzerland, Zurich | [BL]",
+      "port": 2053,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "e5bf7369f94cab43"
+      },
+      "server": "208.69.78.217",
+      "servername": "www.apple.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d29d7c7e-3dc0-4f21-9861-501ffbf936ae"
+    },
+    {
       "name": "🇨🇭 Switzerland, Zurich | [BL]",
       "port": 2053,
       "reality-opts": {
@@ -136,83 +491,18 @@
     },
     {
       "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Newark (Central Business District) | [BL]",
-      "port": 443,
+      "name": "🇬🇧 United Kingdom, Bolton | [BL]",
+      "port": 38611,
       "reality-opts": {
         "public-key": "",
-        "short-id": "4e1a1a1c3d18869e"
+        "short-id": "a8a92bcc6870ff9d"
       },
-      "server": "lesson15.schoolpizorbz.xyz",
-      "servername": "lesson15.schoolpizorbz.xyz",
+      "server": "45.88.176.232",
+      "servername": "golubka-kzn.ru",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Newark (Central Business District) | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "4e1a1a1c3d18869e"
-      },
-      "server": "leviko-pl1122.shopingggg.ir",
-      "servername": "lesson15.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "ios",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "0df067145606c0b0"
-      },
-      "server": "201.58.178.197",
-      "servername": "lesson4.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "fd417540c0fab072"
-      },
-      "server": "201.58.178.207",
-      "servername": "lesson2.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "ios",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "2e3656d5425ca623"
-      },
-      "server": "201.58.190.223",
-      "servername": "lesson7.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
+      "uuid": "f89f6a45-0ef5-463e-b0ce-10ceb7ba6044"
     },
     {
       "client-fingerprint": "chrome",
@@ -221,42 +511,10 @@
       "port": 443,
       "reality-opts": {
         "public-key": "",
-        "short-id": "2e3656d5425ca623"
+        "short-id": "d14566fcec627162"
       },
-      "server": "201.58.190.223",
-      "servername": "lesson7.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "random",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "d52f9a703c9bf2d9"
-      },
-      "server": "lesson14.schoolpizorbz.xyz",
-      "servername": "lesson14.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "fd417540c0fab072"
-      },
-      "server": "lesson2.schoolpizorbz.xyz",
-      "servername": "lesson2.schoolpizorbz.xyz",
+      "server": "leviko-pl4280.shopingggg.ir",
+      "servername": "lesson1.schoolpizorbz.xyz",
       "tls": true,
       "type": "vless",
       "udp": true,
@@ -264,356 +522,6 @@
     },
     {
       "client-fingerprint": "edge",
-      "flow": "xtls-rprx-vision",
-      "name": "🇺🇸 United States, Orem | [BL]",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "fda0df7561508080"
-      },
-      "server": "lesson3.schoolpizorbz.xyz",
-      "servername": "lesson3.schoolpizorbz.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e894c08a-fecc-46f5-bf03-c95d0274c79d"
-    },
-    {
-      "client-fingerprint": "edge",
-      "name": "🌐 Anycast-IP | 🇦🇷 🇨🇦 🇬🇧 🇵🇱 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "104.19.52.70",
-      "servername": "104.19.52.70",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "fceb3200-2516-47d2-8e28-d04ecde9427a",
-      "ws-opts": {
-        "headers": {
-          "Host": "edge-fef90023.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.0",
-      "servername": "worker3.jiyaho8345.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2ef30a82-2f35-42a7-8908-da4b6124f293",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.jiyaho8345.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.0",
-      "servername": "8.6.112.0",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2ef30a82-2f35-42a7-8908-da4b6124f293",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.jiyaho8345.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.0",
-      "servername": "8.6.112.0",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2ef30a82-2f35-42a7-8908-da4b6124f293",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.jiyaho8345.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.26.0.1",
-      "servername": "ezaccess-project-f62c30.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f",
-      "ws-opts": {
-        "headers": {
-          "Host": "ezaccess-project-f62c30.pages.dev"
-        },
-        "path": "/eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
-      "servername": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "50414e45-4c5f-5a45-5553-17877f908191",
-      "ws-opts": {
-        "headers": {
-          "Host": "6izx53eiuuzs.sandy-canyon-9143.workers.dev"
-        },
-        "path": "/stream/PANEL_ZEUS/17877f908191"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
-      "servername": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "50414e45-4c5f-5a45-5553-17877f908191",
-      "ws-opts": {
-        "headers": {
-          "Host": "6izx53eiuuzs.sandy-canyon-9143.workers.dev"
-        },
-        "path": "/stream/PANEL_ZEUS/17877f908191"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.160.192",
-      "servername": "nuclear.us.kg",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2bcfbfba-b446-4ad5-93ad-72af9e008f61",
-      "ws-opts": {
-        "headers": {
-          "Host": "nuclear.us.kg"
-        },
-        "path": "/free/103.101.153.32:443"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "104.25.0.1",
-      "servername": "rainfall0705.cc.cd",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "341832cc-ba98-425b-8225-b3db621a0da3",
-      "ws-opts": {
-        "headers": {
-          "Host": "rainfall0705.cc.cd"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "104.25.0.1",
-      "servername": "rainfall0705.cc.cd",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "341832cc-ba98-425b-8225-b3db621a0da3",
-      "ws-opts": {
-        "headers": {
-          "Host": "rainfall0705.cc.cd"
-        },
-        "path": "/fp=chromesecurity=tls"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "8.6.112.0",
-      "servername": "worker3.laneje8316.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "369686d3-3758-42e6-af32-36fcc2f425dc",
-      "ws-opts": {
-        "headers": {
-          "Host": "worker3.laneje8316.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "edge",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "172.67.204.145",
-      "servername": "proxy-1cu.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-1cu.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "172.67.204.145",
-      "servername": "proxy-1cu.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-1cu.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "proxy-34l.pages.dev",
-      "servername": "proxy-34l.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-34l.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "safari",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "proxy-34l.pages.dev",
-      "servername": "proxy-34l.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-34l.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "proxy-34l.pages.dev",
-      "servername": "proxy-34l.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-34l.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "safari",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "104.20.30.179",
-      "servername": "ahmad99hoseini.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "ahmad99hoseini.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.26.6.109",
-      "servername": "pilot4f8f.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "pilot4f8f.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
       "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
       "port": 2053,
@@ -631,176 +539,55 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
+      "client-fingerprint": "safari",
       "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
       "network": "ws",
-      "port": 443,
-      "server": "172.67.174.198",
-      "servername": "putak.wopexiv687.workers.dev",
+      "port": 2053,
+      "server": "104.20.0.89",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "7b102311-43fd-4e8f-877e-8090623c101d",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "putak.wopexiv687.workers.dev"
-        },
-        "path": "/proxyip=103.229.31.44"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.18.40.171",
-      "servername": "wallweb-boi.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "8895be79-9817-4011-b81a-14a35a3d328e",
-      "ws-opts": {
-        "headers": {
-          "Host": "wallweb-boi.pages.dev"
+          "Host": "farsnewsir.pages.dev"
         },
         "path": "/"
       }
     },
     {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "client-fingerprint": "ios",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 2083,
-      "server": "104.18.1.1",
-      "servername": "vlsovip.1d.mom",
+      "port": 2053,
+      "server": "104.20.0.89",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "a1de0630-5786-48a0-84f6-dc6f2de10d6d",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "vlsovip.1d.mom"
-        },
-        "path": "/socks5=888:888"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.74.90",
-      "servername": "cvhpyn.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a4a951b9-901d-4db8-8a7d-6df82c4b5c23",
-      "ws-opts": {
-        "headers": {
-          "Host": "cvhpyn.pages.dev"
-        },
-        "path": "/fp=chromefp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "172.67.79.160",
-      "servername": "172.67.79.160",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a4a951b9-901d-4db8-8a7d-6df82c4b5c23",
-      "ws-opts": {
-        "headers": {
-          "Host": "cvhpyn.pages.dev"
+          "Host": "farsnewsir.pages.dev"
         },
         "path": "/"
       }
     },
     {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "client-fingerprint": "firefox",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
       "network": "ws",
-      "port": 8443,
-      "server": "104.26.14.111",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
+      "port": 2053,
+      "server": "104.20.0.89",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.67.74.177",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.67.74.177",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "www.visa.com",
-      "servername": "www.visa.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
-      "ws-opts": {
-        "headers": {
-          "Host": "v4-77j.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "spacex.com",
-      "servername": "spacex.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cced2d3b-9840-4579-a6b3-5de365f3bf50",
-      "ws-opts": {
-        "headers": {
-          "Host": "wallweb6.pages.dev"
+          "Host": "farsnewsir.pages.dev"
         },
         "path": "/"
       }
@@ -809,239 +596,21 @@
       "alpn": [
         "http/1.1"
       ],
-      "client-fingerprint": "edge",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
+      "client-fingerprint": "ios",
+      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "188.114.97.6",
-      "servername": "ezaccess-project-f62c30.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e56059f1-5a1a-4d0a-a2d0-58ecb4eb2f3f",
-      "ws-opts": {
-        "headers": {
-          "Host": "ezaccess-project-f62c30.pages.dev"
-        },
-        "path": "/eyJqdW5rIjoiZWlPODVjTnhnaSIsInByb3RvY29sIjoidmwiLCJtb2RlIjoicHJveHlpcCIsInBhbmVsSVBzIjpbXX0="
-      }
-    },
-    {
-      "client-fingerprint": "random",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "104.18.12.229",
-      "servername": "ydyg0908.mynameiszt.eu.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "1753c03f-39c4-4bf2-ae83-38e90c847e8e",
-      "ws-opts": {
-        "headers": {
-          "Host": "ydyg0908.mynameiszt.eu.org"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "104.27.38.85",
-      "servername": "789156.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f11c240-89df-494c-9c81-8b619023bb58",
-      "ws-opts": {
-        "headers": {
-          "Host": "789156.xyz"
-        },
-        "path": "/?ed=2048fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "789156.xyz",
-      "servername": "789156.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f11c240-89df-494c-9c81-8b619023bb58",
-      "ws-opts": {
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇷 🇮🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "45.12.30.196",
-      "servername": "fgzb39ezu86s.ycz7syeeu3is.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "50414e45-4c5f-5a45-5553-ccc0e8cd3a83",
-      "ws-opts": {
-        "headers": {
-          "Host": "fgzb39ezu86s.ycz7syeeu3is.workers.dev"
-        },
-        "path": "/stream/PANEL_ZEUS/ccc0e8cd3a83"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇬🇧 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "185.73.38.41",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
+      "server": "188.114.98.0",
+      "servername": "senflarelink-node-c43.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
       "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
       "ws-opts": {
         "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
+          "Host": "senflarelink-node-c43.pages.dev"
         },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "104.21.32.240",
-      "servername": "dry-snow-82af.xncncnxnnsnz.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "70bd7e36-518b-4ff7-a185-9085d220bdda",
-      "ws-opts": {
-        "headers": {
-          "Host": "dry-snow-82af.xncncnxnnsnz.workers.dev"
-        },
-        "path": "/?ed=2560"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇮🇩 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "kozel.cc.cd",
-      "servername": "kozel.cc.cd",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "3b01a777-55e7-49f6-8637-d94ee69607c6",
-      "ws-opts": {
-        "headers": {
-          "Host": "kozel.cc.cd"
-        },
-        "path": "/118.151.222.66=17317fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇳🇱 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "82.115.5.140",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "789156.xyz",
-      "servername": "789156.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f11c240-89df-494c-9c81-8b619023bb58",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "162.159.160.72",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "www.visa.com",
-      "servername": "v4-77j.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "bf14dc50-e9f2-49fd-8642-620446edeafb",
-      "ws-opts": {
-        "headers": {
-          "Host": "v4-77j.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "yd.2.hhhhh.eu.org",
-      "servername": "yd.2.hhhhh.eu.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc",
-      "ws-opts": {
-        "headers": {
-          "Host": "ssj-wkg.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "kclx.eu.org",
-      "servername": "kclx.eu.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b",
-      "ws-opts": {
-        "path": "/154.16.10.34-8080"
+        "path": "/flow="
       }
     },
     {
@@ -1049,30 +618,15 @@
       "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "kclx.eu.org",
-      "servername": "kclx.eu.org",
+      "server": "188.114.98.0",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "0575005f-0ba9-4d6d-85e0-4a6a8cbafc1b",
-      "ws-opts": {
-        "path": "/154.16.10.34-8080"
-      }
-    },
-    {
-      "client-fingerprint": "random",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "www.visa.com.sg",
-      "servername": "ydyg0908.mynameiszt.eu.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "1753c03f-39c4-4bf2-ae83-38e90c847e8e",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "ydyg0908.mynameiszt.eu.org"
+          "Host": "farsnewsir.pages.dev"
         },
         "path": "/"
       }
@@ -1082,104 +636,37 @@
       "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.20.19.236",
-      "servername": "tn1r.eu.cc",
+      "server": "188.114.98.0",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "22424ee2-6fe3-42ca-9749-6d4c5a8acc82",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "tn1r.eu.cc"
+          "Host": "farsnewsir.pages.dev"
         },
-        "path": "/id-pusat"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.67.160.192",
-      "servername": "nuclear.us.kg",
+      "server": "188.114.98.0",
+      "servername": "farsnewsir.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "2bcfbfba-b446-4ad5-93ad-72af9e008f61",
+      "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
       "ws-opts": {
         "headers": {
-          "Host": "nuclear.us.kg"
+          "Host": "farsnewsir.pages.dev"
         },
-        "path": "/free/103.101.153.32:443"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.20.22.159",
-      "servername": "cf.zhahui.de5.net",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2d4b819d-6fa6-4db2-8434-61e7db0fe93c",
-      "ws-opts": {
-        "headers": {
-          "Host": "cf.zhahui.de5.net"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "104.25.0.1",
-      "servername": "rainfall0705.cc.cd",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "341832cc-ba98-425b-8225-b3db621a0da3",
-      "ws-opts": {
-        "headers": {
-          "Host": "rainfall0705.cc.cd"
-        },
-        "path": "/fp=chromesecurity=tls"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "104.25.0.1",
-      "servername": "rainfall0705.cc.cd",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "341832cc-ba98-425b-8225-b3db621a0da3",
-      "ws-opts": {
-        "headers": {
-          "Host": "rainfall0705.cc.cd"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.172.155",
-      "servername": "oooyo.bi8bo.cyou",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "3de5a94c-aadc-4e40-ba1a-7d4b6545f8a3",
-      "ws-opts": {
-        "headers": {
-          "Host": "oooyo.bi8bo.cyou"
-        },
-        "path": "/"
+        "path": "/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
       }
     },
     {
@@ -1187,444 +674,18 @@
       "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
       "network": "ws",
       "port": 2096,
-      "server": "104.21.41.180",
-      "servername": "k1zztyenuvbs.awzh8gevukos.workers.dev",
+      "server": "104.19.45.16",
+      "servername": "sayna-marazazian-try3324xyzcvbsfdg.pages.dev",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "50414e45-4c5f-5a45-5553-843ff44251c2",
+      "uuid": "87f11bac-7d5a-408b-877b-5436bf9a1485",
       "ws-opts": {
         "headers": {
-          "Host": "k1zztyenuvbs.awzh8gevukos.workers.dev"
+          "Host": "sayna-marazazian-try3324xyzcvbsfdg.pages.dev"
         },
-        "path": "/stream/PANEL_ZEUS/843ff44251c2"
+        "path": "/novels/torrent/teacher/pasargadco"
       }
-    },
-    {
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.26.6.109",
-      "servername": "pilot4f8f.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "pilot4f8f.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "safari",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.26.6.109",
-      "servername": "pilot4f8f.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "pilot4f8f.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.26.6.109",
-      "servername": "104.26.6.109",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "pilot4f8f.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.26.6.109",
-      "servername": "104.26.6.109",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "51a0af77-a60c-4d9b-81a4-f50e1b38d90b",
-      "ws-opts": {
-        "headers": {
-          "Host": "pilot4f8f.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.18.34.16",
-      "servername": "powered-by-surena.configfarsi695fcfe8a2e58.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5dc15e15-f285-4a9d-959b-0e4fbdd77b63",
-      "ws-opts": {
-        "headers": {
-          "Host": "powered-by-surena.configfarsi695fcfe8a2e58.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.133.103",
-      "servername": "789156.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f11c240-89df-494c-9c81-8b619023bb58",
-      "ws-opts": {
-        "headers": {
-          "Host": "789156.xyz"
-        },
-        "path": "/?ed=2048fp=chrome"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "789156.xyz",
-      "servername": "789156.xyz",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5f11c240-89df-494c-9c81-8b619023bb58",
-      "ws-opts": {
-        "path": "/fp=chromefp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.97.3",
-      "servername": "xa6jgykbpcfy6na3tt4zeefsquy2x5kank9hmzdqieofbqkbv3kukzmdfsssaaa.b5mq1ob64b.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "72f10005-8849-4072-b081-db3258c1350f",
-      "ws-opts": {
-        "headers": {
-          "Host": "xa6jgykbpcfy6na3tt4zeefsquy2x5kank9hmzdqieofbqkbv3kukzmdfsssaaa.b5mq1ob64b.workers.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "104.18.1.1",
-      "servername": "vlsovip.1d.mom",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a1de0630-5786-48a0-84f6-dc6f2de10d6d",
-      "ws-opts": {
-        "headers": {
-          "Host": "vlsovip.1d.mom"
-        },
-        "path": "/socks5=888:888@hkip.1d.mom:1080fp=ios"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "104.18.1.1",
-      "servername": "vlsovip.1d.mom",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a1de0630-5786-48a0-84f6-dc6f2de10d6d",
-      "ws-opts": {
-        "headers": {
-          "Host": "vlsovip.1d.mom"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2083,
-      "server": "104.18.1.1",
-      "servername": "vlsovip.1d.mom",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a1de0630-5786-48a0-84f6-dc6f2de10d6d",
-      "ws-opts": {
-        "headers": {
-          "Host": "vlsovip.1d.mom"
-        },
-        "path": "/socks5=888:888@hkip.1d.mom:1080"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "188.215.31.134",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 8443,
-      "server": "217.60.3.126",
-      "servername": "senflarelink-node-wj1gsa.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "b69cf773-da16-486e-afce-a45b94f998b3",
-      "ws-opts": {
-        "headers": {
-          "Host": "senflarelink-node-wj1gsa.pages.dev"
-        },
-        "path": "/flow=fp=chrome"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2096,
-      "server": "working.betti1.workers.dev",
-      "servername": "working.betti1.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "c9dbf14a-cf9c-4faf-97ee-52fc460b3edc",
-      "ws-opts": {
-        "headers": {
-          "Host": "working.betti1.workers.dev"
-        },
-        "path": "/?ed=2048"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "spacex.com",
-      "servername": "wallweb6.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cced2d3b-9840-4579-a6b3-5de365f3bf50",
-      "ws-opts": {
-        "headers": {
-          "Host": "wallweb6.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "spacex.com",
-      "servername": "wallweb6.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cced2d3b-9840-4579-a6b3-5de365f3bf50",
-      "ws-opts": {
-        "headers": {
-          "Host": "wallweb6.pages.dev"
-        },
-        "path": "/fp=chrome"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.24.225.89",
-      "servername": "GhzO7q51sn2b5e2I1670V7dmx.paGES.DEv",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "dbbed131-4ae8-4297-a102-438a2e19b0d9",
-      "ws-opts": {
-        "headers": {
-          "Host": "GhzO7q51sn2b5e2I1670V7dmx.paGES.DEv"
-        },
-        "path": "/vl/c5R0DRvdSoEZO90UjW3StIJxLpFWZod?ed=2560fp=chrome"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.24.225.89",
-      "servername": "GhzO7q51sn2b5e2I1670V7dmx.paGES.DEv",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "dbbed131-4ae8-4297-a102-438a2e19b0d9",
-      "ws-opts": {
-        "headers": {
-          "Host": "ghzo7q51sn2b5e2i1670v7dmx.pages.dev"
-        },
-        "path": "/vl/c5R0DRvdSoEZO90UjW3StIJxLpFWZod?ed=2560"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.170.172",
-      "servername": "e33xr.qzz.io",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e081da45-9fae-4687-9376-f9a6a0dbbe83",
-      "ws-opts": {
-        "headers": {
-          "Host": "e33xr.qzz.io"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "edge",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "web-tomcat.pages.dev",
-      "servername": "web-tomcat.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac",
-      "ws-opts": {
-        "headers": {
-          "Host": "web-tomcat.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "meno-vmrb.mobi-h9b3uq.workers.dev",
-      "servername": "meno-vmrb.mobi-h9b3uq.workers.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e6de38f0-9355-4a86-ac71-078919253448",
-      "ws-opts": {
-        "headers": {
-          "Host": "meno-vmrb.mobi-h9b3uq.workers.dev"
-        },
-        "path": "/stream/DEVCOP/078919253448?ed=2048"
-      }
-    },
-    {
-      "client-fingerprint": "qq",
-      "name": "🌐 Anycast-IP | 🇩🇪 | [BL]",
-      "port": 443,
-      "server": "188.114.97.6",
-      "servername": "crm.dpdns.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇩🇪 | [BL]",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "crm.dpdns.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
-    },
-    {
-      "alpn": [
-        "h2",
-        "http/1.1"
-      ],
-      "client-fingerprint": "safari",
-      "name": "🌐 Anycast-IP | 🇩🇪 | [BL]",
-      "port": 443,
-      "server": "188.114.98.0",
-      "servername": "crm.dpdns.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
     },
     {
       "alpn": [
@@ -1657,128 +718,47 @@
       "uuid": "e58384f2-76ba-400b-ae0a-8271b4c9c310"
     },
     {
-      "client-fingerprint": "edge",
-      "name": "🌐 Anycast-IP | 🇬🇧 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "www.speedtest.net",
-      "servername": "fetu-h75c.biso-8npjxp.workers.dev",
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇫🇷 France, Paris | [BL]",
+      "port": 1270,
+      "server": "172.99.189.239",
+      "servername": "xmfhlpy.com",
       "tls": true,
-      "type": "vless",
+      "type": "vmess",
       "udp": true,
-      "uuid": "d72527e1-0091-46ad-ba0b-e2197613ffed",
-      "ws-opts": {
-        "headers": {
-          "Host": "fetu-h75c.biso-8npjxp.workers.dev"
-        },
-        "path": "/stream/DEVCOP/e2197613ffed?ed=2048"
-      }
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
-      "client-fingerprint": "ios",
-      "name": "🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "web-tomcat.pages.dev",
-      "servername": "web-tomcat.pages.dev",
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇫🇷 France, Paris | [BL]",
+      "port": 1270,
+      "server": "172.99.189.239",
+      "servername": "xmfhlpy.com",
       "tls": true,
-      "type": "vless",
+      "type": "vmess",
       "udp": true,
-      "uuid": "2cf94f4d-9d5b-49ca-81a3-ddc0529a2dac",
-      "ws-opts": {
-        "headers": {
-          "Host": "web-tomcat.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "104.18.19.2",
-      "servername": "proxy-34l.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
-      "ws-opts": {
-        "headers": {
-          "Host": "proxy-34l.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.96.3",
-      "servername": "snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.Dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5b716e51-489e-4e97-b5c8-dd10803eff93",
-      "ws-opts": {
-        "headers": {
-          "Host": "snc9ne2f7zclhn5uzth7hcfgsrnympmmrnej7w2uzdjtsyt2fssssssssssssss.n0xp4ed8mc.workers.Dev"
-        },
-        "path": "Telegram channel : @pandavpntc"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 2087,
-      "server": "172.67.79.160",
-      "servername": "cvhpyn.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a4a951b9-901d-4db8-8a7d-6df82c4b5c23",
-      "ws-opts": {
-        "headers": {
-          "Host": "cvhpyn.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "www.xiaoshuofen.com",
-      "servername": "ssj-wkg.pages.dev",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "f0d6aa7c-0b34-4b68-9af8-1ea5e0b39bdc",
-      "ws-opts": {
-        "headers": {
-          "Host": "ssj-wkg.pages.dev"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇧🇪 Belgium, Zaventem | [BL]",
-      "password": "c40d60d1c847e63098058c7524680f349c9042f932d8e79c",
-      "port": 443,
-      "server": "belgium.astroapps.io",
-      "type": "ss",
-      "udp": true
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "🇩🇪 Germany, Frankfurt am Main | [BL]",
       "port": 1270,
-      "server": "193.108.117.61",
+      "server": "185.177.229.95",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇩🇪 Germany, Frankfurt am Main | [BL]",
+      "port": 1270,
+      "server": "185.177.229.95",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -1812,6 +792,42 @@
     {
       "alterId": 0,
       "cipher": "auto",
+      "name": "🇩🇪 Germany, Frankfurt am Main | [BL]",
+      "port": 1270,
+      "server": "193.108.117.61",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇩🇪 Germany, Frankfurt am Main | [BL]",
+      "port": 1270,
+      "server": "193.108.117.61",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇩🇪 Germany, Passau | [BL]",
+      "port": 1270,
+      "server": "193.108.119.87",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
       "name": "🇩🇪 Germany, Passau | [BL]",
       "port": 1270,
       "server": "193.108.119.87",
@@ -1839,6 +855,78 @@
       "name": "🇩🇪 Germany, Passau | [BL]",
       "port": 1270,
       "server": "193.108.119.87",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "138.199.55.230",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "138.199.55.230",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "62.93.166.184",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "62.93.166.184",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "62.93.166.184",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇸🇪 Sweden, Stockholm | [BL]",
+      "port": 1270,
+      "server": "62.93.166.184",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -1907,6 +995,54 @@
     {
       "alterId": 0,
       "cipher": "auto",
+      "name": "🇨🇭 Switzerland, Zurich | [BL]",
+      "port": 1270,
+      "server": "186.190.215.4",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
+      "port": 1270,
+      "server": "209.38.42.238",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
+      "port": 1270,
+      "server": "209.38.42.238",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
+      "port": 1270,
+      "server": "209.38.42.238",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
       "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
       "port": 1270,
       "server": "209.38.42.238",
@@ -1946,7 +1082,6 @@
       "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
       "port": 1270,
       "server": "188.166.81.135",
-      "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1969,7 +1104,19 @@
       "cipher": "auto",
       "name": "🇳🇱 The Netherlands, Amsterdam | [BL]",
       "port": 1270,
-      "server": "209.38.42.238",
+      "server": "188.166.81.135",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇬🇧 United Kingdom, London | [BL]",
+      "port": 1270,
+      "server": "149.7.16.228",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -1999,87 +1146,6 @@
       "type": "vmess",
       "udp": true,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alpn": [
-        "h3"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇩🇪 🇫🇮 | [BL]",
-      "network": "ws",
-      "password": "bpb-trojan",
-      "port": 443,
-      "server": "russia.com",
-      "servername": "kargar001.pages.dev",
-      "tls": true,
-      "type": "trojan",
-      "udp": true,
-      "ws-opts": {
-        "path": "/tr?ed=2560"
-      }
-    },
-    {
-      "client-fingerprint": "unsafe",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]",
-      "network": "ws",
-      "password": "reinz",
-      "port": 443,
-      "server": "104.26.6.171",
-      "servername": "tsg3.pages.dev",
-      "tls": true,
-      "type": "trojan",
-      "udp": true,
-      "ws-opts": {
-        "path": "/?ed=2560"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇬🇧 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "password": "auto",
-      "port": 2096,
-      "server": "104.17.128.1",
-      "servername": "azadnet-5o5.pages.dev",
-      "tls": true,
-      "type": "trojan",
-      "udp": true,
-      "ws-opts": {
-        "headers": {
-          "Host": "azadnet-5o5.pages.dev"
-        },
-        "path": "/azadnet-5o5.pages.dev/?ed=2560"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "password": "e7TTceggMwUMg+aFN:F4",
-      "port": 443,
-      "server": "172.66.47.18",
-      "servername": "APkD964o1oghlTghHt0L0Of.pAgeS.Dev",
-      "tls": true,
-      "type": "trojan",
-      "udp": true,
-      "ws-opts": {
-        "path": "/tr/SIeRkg2QvR2Zcpu0SeEMow?ed=2560"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🌐 Anycast-IP | 🇨🇦 🇸🇪 🇺🇸 | [BL]",
-      "network": "ws",
-      "password": "GanNiNiangJiBai-Gun",
-      "port": 443,
-      "server": "190.93.246.83",
-      "servername": "ganniniang-hahaha.pages.dev",
-      "tls": true,
-      "type": "trojan",
-      "udp": true,
-      "ws-opts": {
-        "path": "/"
-      }
     }
   ],
   "schema_version": 1,
