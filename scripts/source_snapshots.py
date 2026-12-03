@@ -20,15 +20,35 @@ def url_fingerprint(url: str) -> str:
 
 
 def normalize_rejected_record(record: dict[str, Any]) -> dict[str, Any]:
-    """Migrate every persisted non-passed phone result to a terminal rejection."""
-    rejected = {
-        "failed", "temporarily_failed", "service_restricted", "test_error",
-        "insufficient_data", "confirmed_dead", "speed_rejected",
-        "precheck_failed", "receipt_rejected",
-    }
-    if record.get("status") in rejected:
-        record.setdefault("reported_status", record.get("result") or record.get("status"))
-        record["status"] = "receipt_rejected"
+    """Keep transient failures retryable; only confirmed-dead/structural failures are terminal.
+
+    Older releases collapsed every non-passed result into receipt_rejected. Recover
+    the original result/reason where available; ambiguous legacy failures are
+    retried rather than permanently blacklisted.
+    """
+    status = record.get("status")
+    reported = record.get("reported_status") or record.get("result")
+    reason = record.get("reason")
+
+    if status == "receipt_rejected":
+        if reported == "confirmed_dead":
+            record["status"] = "confirmed_dead"
+        elif reason in {"invalid_reality", "mihomo_config"}:
+            record["status"] = "precheck_failed"
+        elif reported in {
+            "temporarily_failed", "service_restricted", "test_error",
+            "insufficient_data", "speed_rejected",
+        }:
+            record["status"] = reported
+        else:
+            # "failed", missing, or unknown historical outcomes are ambiguous.
+            record["status"] = "temporarily_failed"
+    elif status == "failed":
+        record.setdefault("reported_status", "failed")
+        record["status"] = "temporarily_failed"
+    elif status == "precheck_failed" and reason == "http_latency":
+        # A cloud-side latency timeout is not proof that a node is dead.
+        record["status"] = "temporarily_failed"
     return record
 
 
@@ -59,7 +79,7 @@ def retain_eligible_pool_nodes(
             raise ValueError("Candidate pool metadata fingerprint mismatch")
         record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
         state_nodes[fingerprint] = record
-        if record.get("status") == "receipt_rejected":
+        if record.get("status") in {"receipt_rejected", "confirmed_dead"} or (record.get("status") == "precheck_failed" and record.get("reason") in {"invalid_reality", "mihomo_config"}):
             continue
         kept_proxies.append(proxy)
         kept_nodes.append(meta)
@@ -166,7 +186,7 @@ def build_queue_from_pool(
         # Migrate old phone receipt outcomes too: a non-passed result is terminal
         # for this exact fingerprint, even if it was stored under a legacy status.
         record = normalize_rejected_record(record)
-        if record.get("status") == "receipt_rejected":
+        if record.get("status") in {"receipt_rejected", "confirmed_dead"} or (record.get("status") == "precheck_failed" and record.get("reason") in {"invalid_reality", "mihomo_config"}):
             continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
@@ -269,8 +289,17 @@ def apply_completed_receipt(
             # Replaying the same receipt is idempotent.
             if record.get("result") == result_status:
                 continue
+        if result_status == "confirmed_dead":
+            lifecycle_status = "confirmed_dead"
+        elif result_status == "failed":
+            lifecycle_status = "temporarily_failed"
+        else:
+            # Temporary, restricted, incomplete, and slow results stay eligible
+            # for another phone probe; final publication still applies its own
+            # explicit high-speed threshold.
+            lifecycle_status = result_status
         record.update({
-            "status": "passed" if result_status == "passed" else "receipt_rejected",
+            "status": "passed" if result_status == "passed" else lifecycle_status,
             "result": result_status,
             "reported_status": item["_reported_status"],
             "completed_at": now,
@@ -321,10 +350,12 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Every persisted non-passed phone result is terminal for this exact
-        # fingerprint. Raw snapshots remain intact, but cannot re-import it.
+        # Only confirmed-dead nodes and structurally invalid cloud configs are
+        # terminal. Transient phone/cloud network failures remain eligible.
         record = normalize_rejected_record(record)
-        if record.get("status") == "receipt_rejected":
+        if (record.get("status") in {"receipt_rejected", "confirmed_dead"}
+                or (record.get("status") == "precheck_failed"
+                    and record.get("reason") in {"invalid_reality", "mihomo_config"})):
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
             continue
@@ -352,11 +383,11 @@ def reconcile_sources(
         # Every eligible node is queued on each source refresh: passed nodes
         # are retested together with newly discovered fingerprints.
         if status not in {"completed", "passed"}:
-            record = {
-                "status": "pending",
-                "first_seen_at": record.get("first_seen_at") or now,
-                "last_seen_at": now,
-            }
+            # Requeue for another phone attempt without discarding the previous
+            # failure reason/result; this keeps diagnostics and retry history.
+            record["status"] = "pending"
+            record["first_seen_at"] = record.get("first_seen_at") or now
+            record["last_seen_at"] = now
         else:
             record["last_seen_at"] = now
         state_nodes[fingerprint] = record

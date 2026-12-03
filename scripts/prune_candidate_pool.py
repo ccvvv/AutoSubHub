@@ -126,9 +126,12 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     # only explicit "passed" results remain in the persistent pool. All other
     # statuses are rejected for this exact fingerprint and cannot re-enter from
     # unchanged source snapshots on the next candidate build.
+    # Only an explicit confirmed_dead result is terminal. Network timeouts,
+    # service restrictions, test errors, insufficient data, and speed fluctuations
+    # remain in the pool for another phone probe.
     rejected_ids = {
         item["node_id"] for item in matched_nodes
-        if result_by_id[item["node_id"]]["status"] != "passed"
+        if result_by_id[item["node_id"]]["status"] == "confirmed_dead"
     }
     if missing_ids:
         print(f"Receipt snapshot has {len(missing_ids)} full fingerprints already absent from the live pool; skipped safely")
