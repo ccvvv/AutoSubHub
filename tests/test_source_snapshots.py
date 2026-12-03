@@ -273,5 +273,34 @@ class SourceSnapshotTests(unittest.TestCase):
             })
 
 
+    def test_speed_rejected_node_is_not_requeued_until_fingerprint_changes(self):
+        node = proxy("slow", "slow.example")
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200, [node])
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        fingerprint = node_fingerprint(node)
+        receipt = {
+            "task_id": "speed-rejected-receipt",
+            "results": [{"node_id": fingerprint, "status": "speed_rejected",
+                         "download_speed_bps": 350000}],
+        }
+        rejected_state = apply_completed_receipt(
+            state, {"nodes": queue["nodes"]}, receipt)
+        pool2, queue2, state2 = reconcile_sources(
+            {"source-001": snapshot}, rejected_state)
+        self.assertEqual(len(pool2["proxies"]), 1)
+        self.assertEqual(queue2["nodes"], [])
+        self.assertEqual(state2["nodes"][fingerprint]["status"], "speed_rejected")
+
+        changed, _ = apply_source_response(
+            snapshot, "source-001", "https://feed.example/1", 200,
+            [proxy("slow", "slow.example", port=8443)])
+        _, changed_queue, changed_state = reconcile_sources(
+            {"source-001": changed}, state2)
+        self.assertEqual(len(changed_queue["nodes"]), 1)
+        self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
+
+
+
 if __name__ == "__main__":
     unittest.main()
