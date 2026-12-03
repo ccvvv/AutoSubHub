@@ -350,10 +350,12 @@ def reconcile_sources(
     queue_proxies: list[dict[str, Any]] = []
     for fingerprint, entry in merged.items():
         record = state_nodes.get(fingerprint, {})
-        # Every persisted non-passed phone result is terminal for this exact
-        # fingerprint. Raw snapshots remain intact, but cannot re-import it.
+        # Only confirmed-dead nodes and structurally invalid cloud configs are
+        # terminal. Transient phone/cloud network failures remain eligible.
         record = normalize_rejected_record(record)
-        if record.get("status") == "receipt_rejected":
+        if (record.get("status") in {"receipt_rejected", "confirmed_dead"}
+                or (record.get("status") == "precheck_failed"
+                    and record.get("reason") in {"invalid_reality", "mihomo_config"})):
             record["last_seen_at"] = now
             state_nodes[fingerprint] = record
             continue
