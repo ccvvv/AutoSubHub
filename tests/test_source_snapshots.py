@@ -220,7 +220,7 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(state2["nodes"][alive_id]["status"], "receipt_rejected")
         self.assertEqual(state2["nodes"][dead_id]["status"], "receipt_rejected")
 
-    def test_legacy_failed_state_is_migrated_to_retryable(self):
+    def test_legacy_failed_state_is_migrated_to_terminal_rejection(self):
         node = proxy("legacy", "legacy.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
@@ -228,8 +228,8 @@ class SourceSnapshotTests(unittest.TestCase):
         fp = node_fingerprint(node)
         state["nodes"][fp]["status"] = "failed"
         _, queue, migrated = reconcile_sources({"source-001": snapshot}, state)
-        self.assertEqual(len(queue["nodes"]), 1)
-        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
+        self.assertEqual(queue["nodes"], [])
+        self.assertEqual(migrated["nodes"][fp]["status"], "receipt_rejected")
 
     def test_200_with_same_node_set_is_not_an_update(self):
         node = proxy("a", "a.example")
