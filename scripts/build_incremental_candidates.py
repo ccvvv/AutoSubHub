@@ -21,7 +21,7 @@ import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
     apply_source_response, reconcile_sources, node_fingerprint, url_fingerprint,
-    can_retain_previous_snapshot,
+    can_retain_previous_snapshot, retain_eligible_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -420,6 +420,22 @@ def main() -> None:
                         process.wait(timeout=5)
                     except __import__("subprocess").TimeoutExpired:
                         process.kill()
+
+    # Cloud Mihomo/latency prechecks run after the first pool write. Remove
+    # every node rejected in this stage before persisting the authoritative pool.
+    pool, state = retain_eligible_pool_nodes(pool, state)
+    pool_security_by_fp = {
+        node_fingerprint(proxy): classify_proxy_security(proxy)
+        for proxy in pool["proxies"]
+    }
+    for meta in pool["nodes"]:
+        meta["security"] = pool_security_by_fp[meta["fingerprint"]]
+    security_summary = classify_nodes(pool["proxies"])
+    atomic_yaml(Path("candidate/pool.yaml"), {"proxies": pool["proxies"]})
+    atomic_json(Path("candidate/pool-manifest.json"), {
+        "schema_version": 1, "generated_at": pool["generated_at"],
+        "security_summary": security_summary, "nodes": pool["nodes"],
+    })
 
     tested.sort(key=lambda item: item[0])
     passed_nodes = [dict(node) for _, node in tested]
