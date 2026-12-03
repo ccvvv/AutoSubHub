@@ -66,14 +66,14 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["fast-node [高速]", "slow-node [普通]", "failed-node [普通]"])
+                         ["fast-node", "slow-node", "failed-node"])
         groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
-        self.assertEqual(groups["高速节点"], ["fast-node [高速]"])
-        self.assertEqual(groups["普通节点"], ["slow-node [普通]", "failed-node [普通]"])
+        self.assertEqual(groups["已加密"], ["fast-node", "slow-node", "failed-node"])
+        self.assertEqual(groups.get("未加密", []), [])
         self.assertEqual(final["mixed-port"], 7890)
         self.assertIn("AUTO", groups)
         self.assertIn("手动选择", groups)
-        self.assertEqual(groups["手动选择"][:3], ["AUTO", "高速节点", "普通节点"])
+        self.assertEqual(groups["手动选择"][:2], ["AUTO", "已加密"])
         self.assertEqual(final["rules"], ["MATCH,手动选择"])
         self.assertTrue(MIHOMO.exists(), f"Mihomo binary not found: {MIHOMO}")
         checked = subprocess.run([str(MIHOMO), "-t", "-f", str(self.output)], cwd=ROOT, text=True, capture_output=True)
@@ -160,12 +160,12 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
         receipt["results"][0]["download_speed_bps"] = 199999
-        receipt["results"][0]["speed_category"] = "rejected"
+        receipt["results"][0]["speed_gate"] = {"status": "rejected"}
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["slow-node [普通]", "failed-node [普通]"])
+                         ["slow-node", "failed-node"])
 
 
     def test_retryable_node_with_explicit_rejected_speed_is_excluded(self):
@@ -184,7 +184,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
         receipt["results"][0]["download_speed_bps"] = 200000
-        receipt["results"][0]["speed_category"] = "normal"
+        receipt["results"][0]["speed_gate"] = {"status": "passed"}
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
@@ -198,7 +198,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["fast-node [高速]", "failed-node [普通]"])
+                         ["fast-node", "failed-node"])
 
     def test_all_confirmed_dead_nodes_emit_empty_final_config(self):
         receipt = dict(self.base_receipt)
