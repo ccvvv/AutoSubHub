@@ -68,6 +68,8 @@ class CandidatePoolTests(unittest.TestCase):
                 "nodes": {node["fingerprint"]: {"status": "pending"} for node in pool_nodes},
             }))
             manifest_path.write_text(json.dumps(manifest))
+            # The published snapshot can be newer than the phone receipt sidecar.
+            (root / "manifest.json").write_text(json.dumps({"schema_version": 1, "nodes": pool_nodes}))
             receipt_path.write_text(json.dumps({"task_id": "full-fingerprint-receipt", "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(), "results": [
                 {"node_id": node_id(self.a), "status": "passed"},
                 {"node_id": node_id(self.b), "status": "failed"},
@@ -85,6 +87,13 @@ class CandidatePoolTests(unittest.TestCase):
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             self.assertEqual([n["node_id"] for n in refreshed["nodes"]],
                              [node_id(self.a), node_id(self.b), node_id(c)])
+            self.assertEqual(refreshed["snapshot_delta"], {
+                "baseline_available": True,
+                "previous_count": 3,
+                "added_count": 0,
+                "removed_count": 0,
+                "net_change": 0,
+            })
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
             self.assertEqual(state["nodes"][node_fingerprint(self.b)]["result"], "temporarily_failed")

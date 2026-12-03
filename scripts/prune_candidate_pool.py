@@ -142,10 +142,37 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     )
     candidate_path = pool_path.parent / "subscription.yaml"
     candidate_bytes = yaml_bytes({"proxies": queue["proxies"]})
+    # Prefer the latest published snapshot on the data branch. The receipt sidecar
+    # can be older when the phone finishes after the cloud has already refreshed.
+    published_manifest_path = pool_path.parent / "manifest.json"
+    if published_manifest_path.is_file():
+        try:
+            published_manifest = json.loads(published_manifest_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SystemExit(f"Latest published candidate manifest is unreadable: {exc}")
+        previous_nodes = published_manifest.get("nodes") if isinstance(published_manifest, dict) else None
+        if not isinstance(previous_nodes, list):
+            raise SystemExit("Latest published candidate manifest has no nodes array")
+    else:
+        # First-generation/test fallback: the validated receipt manifest is the baseline.
+        previous_nodes = manifest_nodes
+    previous_ids = {item.get("node_id") for item in previous_nodes if isinstance(item, dict)}
+    next_ids = {item.get("node_id") for item in queue["nodes"] if isinstance(item, dict)}
+    if (len(previous_ids) != len(previous_nodes) or len(next_ids) != len(queue["nodes"])
+            or any(not is_full_fingerprint(value) for value in previous_ids | next_ids)):
+        raise SystemExit("Cannot calculate candidate snapshot delta from invalid node identities")
+    snapshot_delta = {
+        "baseline_available": True,
+        "previous_count": len(previous_ids),
+        "added_count": len(next_ids - previous_ids),
+        "removed_count": len(previous_ids - next_ids),
+        "net_change": len(next_ids) - len(previous_ids),
+    }
     next_manifest = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
+        "snapshot_delta": snapshot_delta,
         "nodes": queue["nodes"],
     }
     # All validation and derived outputs are complete before any live file changes.
