@@ -214,7 +214,8 @@ def apply_completed_receipt(
     for node_id, fingerprint in by_id.items():
         item = result_by_id[node_id]
         record = state_nodes.get(fingerprint, {})
-        if record.get("status") == "failed" or record.get("result") == "failed":
+        if (record.get("status") == "failed"
+                or (record.get("result") == "failed" and record.get("status") != "receipt_rejected")):
             record["status"] = "temporarily_failed"
             record["result"] = "temporarily_failed"
             record["reported_status"] = "failed"
@@ -345,6 +346,7 @@ def reconcile_sources(
         elif record.get("status") in {
             "failed", "temporarily_failed", "service_restricted", "test_error",
             "insufficient_data", "confirmed_dead", "precheck_failed", "speed_rejected",
+            "receipt_rejected",
         }:
             del state_nodes[fingerprint]
 
