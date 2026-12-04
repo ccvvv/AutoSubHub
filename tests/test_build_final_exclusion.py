@@ -50,6 +50,9 @@ class FinalNodeExclusionTests(unittest.TestCase):
         }
         self.assertEqual(final_node_fingerprints(data), {node_key(real_node)})
 
+    def test_accepts_explicitly_empty_final_subscription(self):
+        self.assertEqual(final_node_fingerprints({"proxies": []}), set())
+
     def test_rejects_final_subscription_without_real_proxy_nodes(self):
         data = {"proxies": [
             {"name": "AUTO", "type": "url-test", "proxies": ["DIRECT"]},

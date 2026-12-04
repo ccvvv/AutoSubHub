@@ -2,7 +2,6 @@
 """Validate a phone receipt and build the final subscription from phone-owned lifecycle statuses."""
 import hashlib, json, os, sys, yaml
 from pathlib import Path
-from urllib.parse import parse_qs, quote, urlencode, urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
@@ -96,4 +95,46 @@ if not final_nodes:
     with open(out_path, "w", encoding="utf-8") as handle:
         yaml.safe_dump({"proxies": [], "proxy-groups": [], "rules": []},
                        handle, allow_unicode=True, sort_keys=False)
-    print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
+    output_path = os.getenv("GITHUB_OUTPUT")
+    if output_path:
+        with open(output_path, "a", encoding="utf-8") as handle:
+            handle.write("has_final_nodes=false\n")
+            handle.write("has_final_config=true\n")
+    print("No candidate nodes met the high-speed retention threshold; publish an empty final subscription and consume the complete receipt.")
+    raise SystemExit(0)
+
+# Publish only nodes that passed the phone lifecycle gate and measured >= 500 KB/s.
+# Keep original node names and the standard selection groups; do not expose speed categories.
+published_nodes = final_nodes
+node_names = [node["name"] for node in published_nodes]
+groups = [
+    {"name": "AUTO", "type": "url-test", "proxies": node_names,
+     "url": "https://www.gstatic.com/generate_204", "interval": 300, "tolerance": 80},
+    {"name": "手动选择", "type": "select",
+     "proxies": ["AUTO"] + node_names},
+]
+final_config = {
+    "mixed-port": 7890,
+    "allow-lan": False,
+    "mode": "rule",
+    "log-level": "warning",
+    "ipv6": False,
+    "proxies": published_nodes,
+    "proxy-groups": groups,
+    "rules": ["MATCH,手动选择"],
+}
+
+
+
+with open(out_path, "w", encoding="utf-8") as f:
+    yaml.safe_dump(final_config, f, allow_unicode=True, sort_keys=False)
+
+output_path = os.getenv("GITHUB_OUTPUT")
+if output_path:
+    with open(output_path, "a", encoding="utf-8") as handle:
+        handle.write("has_final_nodes=true\n")
+        handle.write("has_final_config=true\n")
+
+
+
+print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
