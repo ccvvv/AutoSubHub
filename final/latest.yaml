@@ -1,3 +1,173 @@
-proxies: []
-proxy-groups: []
-rules: []
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: warning
+ipv6: false
+proxies:
+- name: US_speednode_0027
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🇩🇪DE_2|3.3MB/s
+  password: 'null'
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: '[336.0ms +/-3ms] http-172.64.69.89'
+  server: 172.64.69.89
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: 🇨🇦 加拿大 | CAN
+  server: cdn-411946.poiskfilma.org
+  port: 443
+  type: vless
+  uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
+  tls: true
+  servername: cdn-411946.poiskfilma.org
+  client-fingerprint: firefox
+  network: xhttp
+  xhttp-opts:
+    path: /assets-sync-7f9dbe2a/
+    host: cdn-411946.poiskfilma.org
+    mode: packet-up
+    sc-max-each-post-bytes: 16384
+    sc-min-posts-interval-ms: 10
+  udp: true
+- client-fingerprint: firefox
+  flow: xtls-rprx-vision
+  name: vless-2098820729
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
+    short-id: a8
+  server: api.videobereg.cc
+  servername: api.videobereg.cc
+  tls: true
+  type: vless
+  udp: true
+  uuid: a5848112-56cc-432b-83b5-9f00e2064c4b
+- name: 🇳🇱 荷兰 | NLD 3 [5905d8]
+  server: render.com
+  port: 2095
+  type: vless
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: xn--alspeedtest.net.onlinewebsite24.ir
+    v2ray-http-upgrade: true
+  udp: true
+- name: 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2053
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+  client-fingerprint: safari
+- name: 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2053
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+  client-fingerprint: ios
+- name: 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
+  type: vless
+  server: 172.64.146.66
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: 🇬🇧 United Kingdom, London | [BL] [5816b9]
+  type: trojan
+  server: ru-1.krugvpn.me
+  port: 2095
+  password: loFIxnzejQ
+  udp: true
+  tls: true
+  servername: n1.krugvpn.me
+  alpn:
+  - h2
+  client-fingerprint: edge
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (5)
+  server: 38.6.222.131
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- name: 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
+  server: mfjh645drfj1dr6j5.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 0324fbc29561
+  udp: true
+  sni: px.ads.linkedin.com
+  skip-cert-verify: true
+proxy-groups:
+- name: AUTO
+  type: url-test
+  proxies:
+  - US_speednode_0027
+  - 🇩🇪DE_2|3.3MB/s
+  - '[336.0ms +/-3ms] http-172.64.69.89'
+  - 🇨🇦 加拿大 | CAN
+  - vless-2098820729
+  - 🇳🇱 荷兰 | NLD 3 [5905d8]
+  - 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
+  - 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
+  - 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
+  - 🇬🇧 United Kingdom, London | [BL] [5816b9]
+  - 🇺🇸_US_美国_IPV4 (5)
+  - 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  tolerance: 80
+- name: 手动选择
+  type: select
+  proxies:
+  - AUTO
+  - US_speednode_0027
+  - 🇩🇪DE_2|3.3MB/s
+  - '[336.0ms +/-3ms] http-172.64.69.89'
+  - 🇨🇦 加拿大 | CAN
+  - vless-2098820729
+  - 🇳🇱 荷兰 | NLD 3 [5905d8]
+  - 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
+  - 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
+  - 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
+  - 🇬🇧 United Kingdom, London | [BL] [5816b9]
+  - 🇺🇸_US_美国_IPV4 (5)
+  - 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
+rules:
+- MATCH,手动选择
