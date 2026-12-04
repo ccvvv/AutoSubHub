@@ -286,9 +286,11 @@ def final_node_fingerprints(data: dict) -> set[str]:
         and isinstance(node.get("port"), int)
         and 1 <= node["port"] <= 65535
     }
-    # An explicitly empty final subscription is valid (for example, after
-    # a completed phone receipt rejects every candidate). It contains no
-    # historical nodes to exclude, so allow candidate generation to recover.
+    # An explicitly empty proxy list is valid (for example, after a completed
+    # phone receipt rejects every candidate). A non-empty list with no valid
+    # proxy nodes is malformed and must still fail closed.
+    if not fingerprints and data["proxies"]:
+        raise RuntimeError("Published final subscription contains no valid proxy nodes")
     return fingerprints
 
 
