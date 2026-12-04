@@ -139,10 +139,17 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     next_pool_meta = {"schema_version": pool_meta.get("schema_version", 1),
                       "generated_at": pool_meta.get("generated_at"),
                       "nodes": [meta for _, meta in kept_pairs]}
-    queue, completed_state = build_queue_from_pool(
-        {"proxies": next_pool["proxies"], "nodes": next_pool_meta["nodes"]},
-        completed_state,
-    )
+    if next_pool["proxies"]:
+        queue, completed_state = build_queue_from_pool(
+            {"proxies": next_pool["proxies"], "nodes": next_pool_meta["nodes"]},
+            completed_state,
+        )
+    else:
+        # An all-failed receipt can legitimately empty the persistent pool.
+        # Do not pass that valid empty state to validate_nodes(), which is
+        # intentionally strict for downloaded source snapshots. Persist an
+        # empty, hash-consistent queue and finish consuming the receipt.
+        queue = {"proxies": [], "nodes": []}
     candidate_path = pool_path.parent / "subscription.yaml"
     candidate_bytes = yaml_bytes({"proxies": queue["proxies"]})
     # Prefer the latest published snapshot on the data branch. The receipt sidecar
