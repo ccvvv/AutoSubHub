@@ -6,7 +6,6 @@ AutoSubHub 提供候选节点和手机测速后的最终订阅。订阅使用者
 
 - **候选订阅（尚待手机测速）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/candidate/subscription.yaml
 - **最终订阅（手机验收节点，Clash/Mihomo YAML）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml
-- **最终订阅（同一批最终节点，V2Ray 分享链接/Base64）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest-v2raytun.txt
 
 候选订阅仅供待测使用；最终订阅只包含手机回执通过验收的节点。**候选和最终订阅不可混用，也不要把候选列表当作可用节点列表。** V2Ray 文件由同一份最终节点转换而来，不支持的协议可能只在该格式中被跳过。
 
