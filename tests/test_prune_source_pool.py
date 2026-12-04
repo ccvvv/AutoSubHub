@@ -11,6 +11,49 @@ from scripts.source_snapshots import node_fingerprint
 
 
 class SourcePoolReceiptTests(unittest.TestCase):
+    def test_all_failed_receipt_can_empty_pool_and_finish(self):
+        node = {"name": "dead", "type": "ss", "server": "dead.example", "port": 443}
+        fingerprint = node_fingerprint(node)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "candidate"
+            root.mkdir()
+            pool_path = root / "pool.yaml"
+            manifest_path = root / "manifest.json"
+            receipt_path = root / "receipt.json"
+            candidate_bytes = yaml.safe_dump({"proxies": [node]}, sort_keys=False).encode()
+            digest = hashlib.sha256(candidate_bytes).hexdigest()
+            manifest = {
+                "schema_version": 1,
+                "candidate_sha256": digest,
+                "nodes": [{"node_id": fingerprint, "fingerprint": fingerprint,
+                           "name": node["name"], "sources": ["source-001"]}],
+            }
+            pool_path.write_bytes(candidate_bytes)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            (root / "pool-manifest.json").write_text(json.dumps({
+                "nodes": [{"fingerprint": fingerprint, "node_id": fingerprint,
+                           "name": node["name"], "sources": ["source-001"]}]
+            }), encoding="utf-8")
+            (root / "probe-state.json").write_text(json.dumps({
+                "schema_version": 1, "nodes": {fingerprint: {"status": "pending"}}
+            }), encoding="utf-8")
+            receipt_path.write_text(json.dumps({
+                "task_id": "all-failed-receipt",
+                "candidate_sha256": digest,
+                "results": [{"node_id": fingerprint, "status": "failed"}],
+            }), encoding="utf-8")
+
+            prune_and_refresh(pool_path, manifest_path, receipt_path)
+
+            self.assertEqual(yaml.safe_load(pool_path.read_text())["proxies"], [])
+            self.assertEqual(yaml.safe_load((root / "subscription.yaml").read_text())["proxies"], [])
+            updated_manifest = json.loads(manifest_path.read_text())
+            self.assertEqual(updated_manifest["nodes"], [])
+            self.assertEqual(updated_manifest["candidate_sha256"],
+                             hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
+            state = json.loads((root / "probe-state.json").read_text())
+            self.assertEqual(state["nodes"][fingerprint]["status"], "temporarily_failed")
+
     def test_receipt_keeps_only_passed_nodes_in_live_pool(self):
         a = {"name": "a", "type": "ss", "server": "one.example", "port": 443}
         b = {"name": "b", "type": "ss", "server": "two.example", "port": 443}
