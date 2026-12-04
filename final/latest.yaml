@@ -4,14 +4,13 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: US_speednode_0027
+- name: '[336.0ms +/-3ms] http-172.64.69.89'
   port: 443
   server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
-  udp: true
-- name: 🇩🇪DE_2|3.3MB/s
+- name: '[292.3ms +/-11ms] http-172.64.68.89'
   password: 'null'
   port: 443
   server: 172.64.68.89
@@ -19,137 +18,165 @@ proxies:
   tls: true
   type: http
   username: 'null'
-- name: '[336.0ms +/-3ms] http-172.64.69.89'
+- name: US_speednode_0027
+  port: 443
   server: 172.64.69.89
-  port: 443
-  type: http
-  tls: true
   skip-cert-verify: true
-- name: 🇨🇦 加拿大 | CAN
-  server: cdn-411946.poiskfilma.org
-  port: 443
-  type: vless
-  uuid: ab92c3c2-8ffa-4818-a54b-d901b00e348b
   tls: true
-  servername: cdn-411946.poiskfilma.org
-  client-fingerprint: firefox
-  network: xhttp
-  xhttp-opts:
-    path: /assets-sync-7f9dbe2a/
-    host: cdn-411946.poiskfilma.org
-    mode: packet-up
-    sc-max-each-post-bytes: 16384
-    sc-min-posts-interval-ms: 10
+  type: http
   udp: true
-- client-fingerprint: firefox
+- name: 🇺🇸US_5|3.2MB/s
+  password: 'null'
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  username: 'null'
+- name: 🇺🇸US_10|3.2MB/s
+  password: ''
+  port: 9443
+  server: 198.44.137.27
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: ''
+- name: 🇺🇸US_2|3.3MB/s
+  password: self:x6uDCwbYrdqPUcmotDvuGXOi
+  port: 8444
+  server: vps.wannian.fun
+  servername: vps.wannian.fun
+  skip-cert-verify: false
+  sni: vps.wannian.fun
+  type: hysteria2
+  udp: true
+- client-fingerprint: chrome
   flow: xtls-rprx-vision
-  name: vless-2098820729
+  name: 荷兰_BC8AB6
+  port: 443
+  reality-opts:
+    public-key: 6VMgXXhZdJCiOG05EyK_zTHh00kpFGrZJeZIEPgqhjY
+    short-id: 1c3e8241a8743df9
+  server: 94.228.222.89
+  servername: key-master-saver.com
+  tls: true
+  type: vless
+  udp: true
+  uuid: 792adb6f-cf3d-0001-92a7-018295ec24e6
+- name: end-gfw-sg89-HY2
+  type: hysteria2
+  server: 47.129.160.255
+  port: 443
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  sni: www.bing.com
+  skip-cert-verify: true
+  fingerprint: c1fd40941f919b5c7896244097f22d9d958e625cd958b75f34ccfa42181f50b2
+- name: 🇹🇼TW_1|1.1MB/s
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 1443
+  server: twmoon1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  udp: true
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- client-fingerprint: chrome
+  encryption: none
+  name: 🇳🇱NL_2|2.3MB/s
   network: tcp
   port: 443
   reality-opts:
-    public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-    short-id: a8
-  server: api.videobereg.cc
-  servername: api.videobereg.cc
+    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
+    short-id: 3c32e1d148f1b29c
+  server: 8d3887t.nl25.h1clayd.shop
+  servername: 8d3887t.nl25.h1clayd.shop
   tls: true
   type: vless
   udp: true
-  uuid: a5848112-56cc-432b-83b5-9f00e2064c4b
-- name: 🇳🇱 荷兰 | NLD 3 [5905d8]
-  server: render.com
-  port: 2095
-  type: vless
-  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
-  tls: false
+  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  xudp: true
+- name: 🇷🇴RO_5|1.7MB/s
+  port: 9002
+  server: 193.176.84.36
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 🇷🇴RO_3|1.4MB/s
+  port: 9002
+  server: 193.176.84.32
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+- name: 🇷🇴RO_6|3.1MB/s
+  port: 9002
+  server: 193.176.84.34
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+- name: 🇳🇱 荷兰 | NLD 3
   network: ws
+  port: 2095
+  server: render.com
+  tls: false
+  type: vless
+  udp: true
+  uuid: ed809ef1-338d-4355-b9e8-2de0e522202f
   ws-opts:
-    path: /
     headers:
       Host: xn--alspeedtest.net.onlinewebsite24.ir
-    v2ray-http-upgrade: true
-  udp: true
-- name: 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
-  type: trojan
-  server: ru-1.krugvpn.me
-  port: 2053
-  password: loFIxnzejQ
-  udp: true
-  tls: true
-  servername: n1.krugvpn.me
-  alpn:
-  - h2
-  client-fingerprint: safari
-- name: 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
-  type: trojan
-  server: ru-1.krugvpn.me
-  port: 2053
-  password: loFIxnzejQ
-  udp: true
-  tls: true
-  servername: n1.krugvpn.me
-  alpn:
-  - h2
-  client-fingerprint: ios
-- name: 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
-  type: vless
-  server: 172.64.146.66
-  port: 8080
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  udp: true
-  network: ws
-  ws-opts:
     path: /
-    headers:
-      Host: free.nadun.store
-- name: 🇬🇧 United Kingdom, London | [BL] [5816b9]
-  type: trojan
-  server: ru-1.krugvpn.me
-  port: 2095
-  password: loFIxnzejQ
-  udp: true
-  tls: true
-  servername: n1.krugvpn.me
-  alpn:
-  - h2
-  client-fingerprint: edge
-- type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (5)
-  server: 38.6.222.131
-  port: 11008
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
+    v2ray-http-upgrade: true
+- alpn:
   - h3
-  up: '11'
-  down: '55'
   auth-str: dongtaiwang.com
-- name: 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
-  server: mfjh645drfj1dr6j5.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  udp: true
-  sni: px.ads.linkedin.com
+  down: '55'
+  name: 🇺🇸US_7|1.4MB/s
+  password: dongtaiwang.com
+  port: 11008
+  server: 38.6.222.132
+  servername: bing.com
   skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: '55'
+  name: 🇺🇸US_6|1.2MB/s
+  password: dongtaiwang.com
+  port: 11008
+  server: 38.6.222.131
+  servername: bing.com
+  skip-cert-verify: true
+  sni: bing.com
+  tls: true
+  type: hysteria
+  up: '11'
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - US_speednode_0027
-  - 🇩🇪DE_2|3.3MB/s
   - '[336.0ms +/-3ms] http-172.64.69.89'
-  - 🇨🇦 加拿大 | CAN
-  - vless-2098820729
-  - 🇳🇱 荷兰 | NLD 3 [5905d8]
-  - 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
-  - 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
-  - 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
-  - 🇬🇧 United Kingdom, London | [BL] [5816b9]
-  - 🇺🇸_US_美国_IPV4 (5)
-  - 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
+  - '[292.3ms +/-11ms] http-172.64.68.89'
+  - US_speednode_0027
+  - 🇺🇸US_5|3.2MB/s
+  - 🇺🇸US_10|3.2MB/s
+  - 🇺🇸US_2|3.3MB/s
+  - 荷兰_BC8AB6
+  - end-gfw-sg89-HY2
+  - 🇹🇼TW_1|1.1MB/s
+  - 🇳🇱NL_2|2.3MB/s
+  - 🇷🇴RO_5|1.7MB/s
+  - 🇷🇴RO_3|1.4MB/s
+  - 🇷🇴RO_6|3.1MB/s
+  - 🇳🇱 荷兰 | NLD 3
+  - 🇺🇸US_7|1.4MB/s
+  - 🇺🇸US_6|1.2MB/s
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -157,17 +184,21 @@ proxy-groups:
   type: select
   proxies:
   - AUTO
-  - US_speednode_0027
-  - 🇩🇪DE_2|3.3MB/s
   - '[336.0ms +/-3ms] http-172.64.69.89'
-  - 🇨🇦 加拿大 | CAN
-  - vless-2098820729
-  - 🇳🇱 荷兰 | NLD 3 [5905d8]
-  - 🇳🇱 The Netherlands, Amsterdam | [BL] [fe26da]
-  - 🇳🇱 The Netherlands, Amsterdam | [BL] [3650e8]
-  - 🌐 Anycast-IP | 🇱🇰 | [BL] [0e1c5a]
-  - 🇬🇧 United Kingdom, London | [BL] [5816b9]
-  - 🇺🇸_US_美国_IPV4 (5)
-  - 🇹🇼 🇨🇳 台湾 | TWN 4 [437795]
+  - '[292.3ms +/-11ms] http-172.64.68.89'
+  - US_speednode_0027
+  - 🇺🇸US_5|3.2MB/s
+  - 🇺🇸US_10|3.2MB/s
+  - 🇺🇸US_2|3.3MB/s
+  - 荷兰_BC8AB6
+  - end-gfw-sg89-HY2
+  - 🇹🇼TW_1|1.1MB/s
+  - 🇳🇱NL_2|2.3MB/s
+  - 🇷🇴RO_5|1.7MB/s
+  - 🇷🇴RO_3|1.4MB/s
+  - 🇷🇴RO_6|3.1MB/s
+  - 🇳🇱 荷兰 | NLD 3
+  - 🇺🇸US_7|1.4MB/s
+  - 🇺🇸US_6|1.2MB/s
 rules:
 - MATCH,手动选择
