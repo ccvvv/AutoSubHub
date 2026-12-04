@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T14:53:38Z",
+  "generated_at": "2026-12-04T15:02:06Z",
   "nodes": [
     {
       "fingerprint": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
@@ -108,30 +108,6 @@
         "source-003",
         "source-005",
         "source-013",
-        "source-017"
-      ]
-    },
-    {
-      "fingerprint": "c1119cfc990391dc621ea5d931cc98812c6036aa05abd80fc88004fd1baf4279",
-      "name": "🇩🇪 德国 | DEU 4",
-      "node_id": "c1119cfc990391dc621ea5d931cc98812c6036aa05abd80fc88004fd1baf4279",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "source_names": [
-        "🇩🇪 德国 | DEU 4"
-      ],
-      "sources": [
-        "source-005",
         "source-017"
       ]
     },
@@ -492,21 +468,251 @@
       "sources": [
         "source-025"
       ]
+    },
+    {
+      "fingerprint": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
+      "name": "SOCKS5-1",
+      "node_id": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "SOCKS5-1"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
+      "name": "SOCKS5-2",
+      "node_id": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "SOCKS5-2"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
+      "name": "SOCKS5-3",
+      "node_id": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "SOCKS5-3"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
+      "name": "HTTP-5",
+      "node_id": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "HTTP-5"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
+      "name": "HTTP-6",
+      "node_id": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "HTTP-6"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
+      "name": "SOCKS5-7",
+      "node_id": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "SOCKS5-7"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
+      "name": "HTTP-8",
+      "node_id": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "HTTP-8"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
+      "name": "HTTP-10",
+      "node_id": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "HTTP-10"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
+      "name": "SOCKS5-11",
+      "node_id": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "SOCKS5-11"
+      ],
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
+      "name": "HTTP-13",
+      "node_id": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "source_names": [
+        "HTTP-13"
+      ],
+      "sources": [
+        "source-035"
+      ]
     }
   ],
   "schema_version": 1,
   "security_summary": {
     "capability_unknown": 0,
     "certificate_verification_disabled": 6,
-    "enabled": 18,
-    "encrypted": 18,
+    "enabled": 17,
+    "encrypted": 17,
     "native_capability": 4,
-    "not_enabled": 2,
-    "optional_tls_capability": 16,
-    "server_support_confirmed": 18,
-    "server_support_unknown": 2,
+    "not_enabled": 12,
+    "optional_tls_capability": 25,
+    "server_support_confirmed": 17,
+    "server_support_unknown": 12,
     "status_unknown": 0,
-    "unencrypted": 2,
+    "unencrypted": 12,
     "unknown": 0
   }
 }

@@ -1,10 +1,31 @@
 {
-  "candidate_sha256": "e7817e0ee786ba67382a6b2a2ac99555e3034c5f32a3d0ff6b8da386fc86a59a",
-  "generated_at": "2026-12-04T14:53:50Z",
+  "candidate_sha256": "0911c2033925c71999f6af692c318487509c422cbd637124ffb98750756a6e27",
+  "generated_at": "2026-12-04T15:02:23Z",
   "nodes": [
     {
+      "fingerprint": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
+      "github_delay_ms": 53,
+      "name": "[292.3ms +/-11ms] http-172.64.68.89",
+      "node_id": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "http TLS transport is explicitly enabled",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-007"
+      ]
+    },
+    {
       "fingerprint": "41e72fb4749594eeda7f3a36ed0680444c420bf720e476526abb6657b324209e",
-      "github_delay_ms": 33,
+      "github_delay_ms": 56,
       "name": "US_speednode_0027",
       "node_id": "41e72fb4749594eeda7f3a36ed0680444c420bf720e476526abb6657b324209e",
       "security": {
@@ -27,29 +48,8 @@
       ]
     },
     {
-      "fingerprint": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
-      "github_delay_ms": 38,
-      "name": "[292.3ms +/-11ms] http-172.64.68.89",
-      "node_id": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "tls",
-        "reason": "http TLS transport is explicitly enabled",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-007"
-      ]
-    },
-    {
       "fingerprint": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
-      "github_delay_ms": 44,
+      "github_delay_ms": 59,
       "name": "[336.0ms +/-3ms] http-172.64.69.89",
       "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
       "security": {
@@ -69,8 +69,50 @@
       ]
     },
     {
+      "fingerprint": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
+      "github_delay_ms": 188,
+      "name": "SOCKS5-1",
+      "node_id": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
+      "github_delay_ms": 240,
+      "name": "HTTP-5",
+      "node_id": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
       "fingerprint": "0d7c79631b2c1d2a1222d2628de8784a2ab1de23aa51eb6297e09f89a5fc2a1e",
-      "github_delay_ms": 216,
+      "github_delay_ms": 244,
       "name": "🇨🇦 加拿大 | CAN #1",
       "node_id": "0d7c79631b2c1d2a1222d2628de8784a2ab1de23aa51eb6297e09f89a5fc2a1e",
       "security": {
@@ -93,29 +135,113 @@
       ]
     },
     {
-      "fingerprint": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
-      "github_delay_ms": 412,
-      "name": "vless-2078012485",
-      "node_id": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
+      "fingerprint": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
+      "github_delay_ms": 280,
+      "name": "HTTP-10",
+      "node_id": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
         "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
         "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
       },
       "sources": [
-        "source-008"
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
+      "github_delay_ms": 293,
+      "name": "HTTP-6",
+      "node_id": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
+      "github_delay_ms": 394,
+      "name": "HTTP-8",
+      "node_id": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
+      "github_delay_ms": 521,
+      "name": "SOCKS5-11",
+      "node_id": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
+      "github_delay_ms": 535,
+      "name": "SOCKS5-7",
+      "node_id": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
       ]
     },
     {
       "fingerprint": "5905d8845c5c7f361f5bf91c625336c8845ef3f79e440f5b6fd00fadcbbee189",
-      "github_delay_ms": 430,
+      "github_delay_ms": 687,
       "name": "🇳🇱 荷兰 | NLD 3",
       "node_id": "5905d8845c5c7f361f5bf91c625336c8845ef3f79e440f5b6fd00fadcbbee189",
       "security": {
@@ -137,10 +263,10 @@
       ]
     },
     {
-      "fingerprint": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
-      "github_delay_ms": 431,
-      "name": "vless-2084283760",
-      "node_id": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
+      "fingerprint": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
+      "github_delay_ms": 804,
+      "name": "意大利_0DC977",
+      "node_id": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
       "security": {
         "auto_enable_eligible": false,
         "certificate_verification": "enabled_or_default",
@@ -154,12 +280,12 @@
         "server_support": "confirmed_by_active_config"
       },
       "sources": [
-        "source-008"
+        "source-019"
       ]
     },
     {
       "fingerprint": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
-      "github_delay_ms": 433,
+      "github_delay_ms": 826,
       "name": "vless-2080558017",
       "node_id": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
       "security": {
@@ -179,8 +305,72 @@
       ]
     },
     {
+      "fingerprint": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
+      "github_delay_ms": 827,
+      "name": "vless-2084283760",
+      "node_id": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-008"
+      ]
+    },
+    {
+      "fingerprint": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
+      "github_delay_ms": 831,
+      "name": "vless-2078012485",
+      "node_id": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-008"
+      ]
+    },
+    {
+      "fingerprint": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
+      "github_delay_ms": 835,
+      "name": "Igareck Node 017 | 🇮🇹 Italy， Castel Maggiore | [BL]",
+      "node_id": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-001",
+        "source-008"
+      ]
+    },
+    {
       "fingerprint": "32ede715734fdbf0212ef4ca3532346733e07861a499e8a6b7c460acb9d14166",
-      "github_delay_ms": 436,
+      "github_delay_ms": 854,
       "name": "Igareck Node 019 | 🇮🇹 Italy， Castel Maggiore | [BL]",
       "node_id": "32ede715734fdbf0212ef4ca3532346733e07861a499e8a6b7c460acb9d14166",
       "security": {
@@ -204,52 +394,8 @@
       ]
     },
     {
-      "fingerprint": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
-      "github_delay_ms": 439,
-      "name": "意大利_0DC977",
-      "node_id": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
-      "fingerprint": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
-      "github_delay_ms": 708,
-      "name": "🇲🇾 马来西亚 | MYS",
-      "node_id": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_cipher",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "shadowsocks_cipher",
-        "reason": "Shadowsocks cipher is aes-256-cfb",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-005",
-        "source-008",
-        "source-017"
-      ]
-    },
-    {
       "fingerprint": "e86a703734fa7fff0255206aba38e27c1e527915e7fef6807268cca44a6127bc",
-      "github_delay_ms": 724,
+      "github_delay_ms": 868,
       "name": "🇸🇪 瑞典 | SWE",
       "node_id": "e86a703734fa7fff0255206aba38e27c1e527915e7fef6807268cca44a6127bc",
       "security": {
@@ -271,115 +417,8 @@
       ]
     },
     {
-      "fingerprint": "c1119cfc990391dc621ea5d931cc98812c6036aa05abd80fc88004fd1baf4279",
-      "github_delay_ms": 746,
-      "name": "🇩🇪 德国 | DEU 4",
-      "node_id": "c1119cfc990391dc621ea5d931cc98812c6036aa05abd80fc88004fd1baf4279",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-005",
-        "source-017"
-      ]
-    },
-    {
-      "fingerprint": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
-      "github_delay_ms": 846,
-      "name": "Igareck Node 017 | 🇮🇹 Italy， Castel Maggiore | [BL]",
-      "node_id": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-001",
-        "source-008"
-      ]
-    },
-    {
-      "fingerprint": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
-      "github_delay_ms": 1066,
-      "name": "[OpenRay] 🌐XX-1660",
-      "node_id": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "TLS/REALITY is not enabled in this node config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-025"
-      ]
-    },
-    {
-      "fingerprint": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
-      "github_delay_ms": 1908,
-      "name": "🇺🇸_US_美国_IPV4 (4)",
-      "node_id": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_protocol",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
-      "fingerprint": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
-      "github_delay_ms": 1970,
-      "name": "🇺🇸_US_美国_IPV4 (3)",
-      "node_id": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_protocol",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
       "fingerprint": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
-      "github_delay_ms": 2217,
+      "github_delay_ms": 902,
       "name": "ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2",
       "node_id": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
       "security": {
@@ -400,8 +439,157 @@
       ]
     },
     {
+      "fingerprint": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
+      "github_delay_ms": 1092,
+      "name": "[OpenRay] 🌐XX-1660",
+      "node_id": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "TLS/REALITY is not enabled in this node config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
+      "github_delay_ms": 1116,
+      "name": "HTTP-13",
+      "node_id": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "http TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
+      "fingerprint": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
+      "github_delay_ms": 1146,
+      "name": "🇺🇸_US_美国_IPV4 (3)",
+      "node_id": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "native_protocol",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "protocol_native",
+        "reason": "hysteria uses an encrypted transport",
+        "server_support": "confirmed_by_protocol"
+      },
+      "sources": [
+        "source-019"
+      ]
+    },
+    {
+      "fingerprint": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
+      "github_delay_ms": 1151,
+      "name": "🇲🇾 马来西亚 | MYS",
+      "node_id": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "native_cipher",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "shadowsocks_cipher",
+        "reason": "Shadowsocks cipher is aes-256-cfb",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-005",
+        "source-008",
+        "source-017"
+      ]
+    },
+    {
+      "fingerprint": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
+      "github_delay_ms": 1956,
+      "name": "🇺🇸_US_美国_IPV4 (4)",
+      "node_id": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "native_protocol",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "protocol_native",
+        "reason": "hysteria uses an encrypted transport",
+        "server_support": "confirmed_by_protocol"
+      },
+      "sources": [
+        "source-019"
+      ]
+    },
+    {
+      "fingerprint": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "github_delay_ms": 2040,
+      "name": "🇺🇸US_700|224KB/s|R002-260618 [49a15303cbfb]",
+      "node_id": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "http TLS transport is explicitly enabled",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-016"
+      ]
+    },
+    {
+      "fingerprint": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
+      "github_delay_ms": 2195,
+      "name": "SOCKS5-3",
+      "node_id": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-035"
+      ]
+    },
+    {
       "fingerprint": "3801d85f63f0e2dd27e9c587e100201a3b8f9585bcfb8445634769a737f75327",
-      "github_delay_ms": 2934,
+      "github_delay_ms": 3155,
       "name": "荷兰_EE414F",
       "node_id": "3801d85f63f0e2dd27e9c587e100201a3b8f9585bcfb8445634769a737f75327",
       "security": {
@@ -421,24 +609,24 @@
       ]
     },
     {
-      "fingerprint": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
-      "github_delay_ms": 3525,
-      "name": "🇺🇸US_700|224KB/s|R002-260618 [49a15303cbfb]",
-      "node_id": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "fingerprint": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
+      "github_delay_ms": 3294,
+      "name": "SOCKS5-2",
+      "node_id": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
         "config_only": true,
         "encryption_capability": "optional_tls",
-        "encryption_status": "enabled",
+        "encryption_status": "not_enabled",
         "live_verified": false,
-        "method": "tls",
-        "reason": "http TLS transport is explicitly enabled",
-        "server_support": "confirmed_by_active_config"
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
       },
       "sources": [
-        "source-016"
+        "source-035"
       ]
     }
   ],
@@ -446,22 +634,22 @@
   "security_summary": {
     "capability_unknown": 0,
     "certificate_verification_disabled": 6,
-    "enabled": 18,
-    "encrypted": 18,
+    "enabled": 17,
+    "encrypted": 17,
     "native_capability": 4,
-    "not_enabled": 2,
-    "optional_tls_capability": 16,
-    "server_support_confirmed": 18,
-    "server_support_unknown": 2,
+    "not_enabled": 12,
+    "optional_tls_capability": 25,
+    "server_support_confirmed": 17,
+    "server_support_unknown": 12,
     "status_unknown": 0,
-    "unencrypted": 2,
+    "unencrypted": 12,
     "unknown": 0
   },
   "snapshot_delta": {
-    "added_count": 0,
+    "added_count": 10,
     "baseline_available": true,
-    "net_change": 0,
+    "net_change": 9,
     "previous_count": 20,
-    "removed_count": 0
+    "removed_count": 1
   }
 }
