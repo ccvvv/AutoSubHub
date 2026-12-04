@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": null,
+  "updated_at": "2026-12-05",
   "sources": [
     {
       "id": "source-001",
@@ -211,6 +211,35 @@
       "name": "steam-100 免费代理订阅",
       "url": "https://raw.githubusercontent.com/steam-100/free-proxy-sub/data/clash.yaml",
       "enabled": true
+    },
+    {
+      "id": "source-036",
+      "name": "Databay HTTP 代理",
+      "url": "https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/http.txt",
+      "enabled": true,
+      "format": "ip_port",
+      "proxy_type": "http"
+    },
+    {
+      "id": "source-037",
+      "name": "Databay SOCKS5 代理",
+      "url": "https://raw.githubusercontent.com/databay-labs/free-proxy-list/master/socks5.txt",
+      "enabled": true,
+      "format": "ip_port",
+      "proxy_type": "socks5"
+    },
+    {
+      "id": "source-038",
+      "name": "Monosans 混合代理列表",
+      "url": "https://raw.githubusercontent.com/monosans/proxy-list/main/proxies/all.txt",
+      "enabled": true
+    },
+    {
+      "id": "source-039",
+      "name": "Proxifly 全协议代理列表",
+      "url": "https://raw.githubusercontent.com/proxifly/free-proxy-list/main/proxies/all/data.yaml",
+      "enabled": true,
+      "format": "proxy_uri_yaml"
     }
   ]
 }
