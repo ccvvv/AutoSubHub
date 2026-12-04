@@ -98,7 +98,8 @@ def load_snapshots(directory: Path) -> dict[str, dict]:
     return result
 
 
-def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
+def fetch_one(source: dict, cache: dict, previous: dict | None):
+    source_id, url = source["id"], source["url"]
     headers = {"User-Agent": USER_AGENT}
     # A validator is safe only when its matching full source snapshot exists.
     if can_retain_previous_snapshot(previous, url):
@@ -115,7 +116,9 @@ def fetch_one(source_id: str, url: str, cache: dict, previous: dict | None):
                 continue
         response.raise_for_status()
         break
-    parsed, rejected = builder.parse_source(response.text)
+    parsed, rejected = builder.parse_source(
+        response.text, source.get("format"), source.get("proxy_type")
+    )
     snapshot, changed = apply_source_response(
         previous, source_id, url, response.status_code, parsed, dict(response.headers)
     )
@@ -186,7 +189,7 @@ def main() -> None:
         source_id, url = source["id"], source["url"]
         previous = old_snapshots.get(source_id)
         try:
-            return ("ok", source_id, url, previous, fetch_one(source_id, url, cache, previous), None)
+            return ("ok", source_id, url, previous, fetch_one(source, cache, previous), None)
         except Exception as exc:
             return ("error", source_id, url, previous, None, exc)
 
