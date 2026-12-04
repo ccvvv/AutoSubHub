@@ -193,8 +193,25 @@ def parse_uri(uri: str) -> dict | None:
     return node
 
 
+def strip_disallowed_control_chars(text: str) -> tuple[str, int]:
+    """Remove C0/C1 control characters that YAML 1.1 forbids, preserving whitespace."""
+    import unicodedata
+
+    cleaned = []
+    removed = 0
+    for char in text:
+        if unicodedata.category(char) == "Cc" and char not in "\\t\\n\\r":
+            removed += 1
+            continue
+        cleaned.append(char)
+    return "".join(cleaned), removed
+
+
 def parse_source(text: str) -> tuple[list[dict], int]:
     text = decode_subscription(text)
+    text, removed_controls = strip_disallowed_control_chars(text)
+    if removed_controls:
+        print(f"Removed {removed_controls} disallowed control characters before parsing")
     yaml_error = None
     try:
         data = yaml.safe_load(text)
