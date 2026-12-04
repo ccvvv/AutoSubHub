@@ -195,9 +195,11 @@ def parse_uri(uri: str) -> dict | None:
 
 def parse_source(text: str) -> tuple[list[dict], int]:
     text = decode_subscription(text)
+    yaml_error = None
     try:
         data = yaml.safe_load(text)
-    except Exception:
+    except Exception as exc:
+        yaml_error = exc
         data = None
     if isinstance(data, dict) and isinstance(data.get("proxies"), list):
         # Normalize common YAML variations and discard incomplete/unsupported entries
@@ -251,7 +253,9 @@ def parse_source(text: str) -> tuple[list[dict], int]:
     # error page, malformed payload, or unsupported response; do not cache its
     # HTTP validators or turn a transient upstream problem into a 304 loop.
     if meaningful_lines and not nodes:
-        raise ValueError("Subscription response contains no supported proxy entries")
+        detail = (f" (YAML parse failed: {type(yaml_error).__name__}: {yaml_error})"
+                  if yaml_error is not None else "")
+        raise ValueError(f"Subscription response contains no supported proxy entries{detail}")
     return nodes, 0
 
 
