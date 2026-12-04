@@ -46,8 +46,21 @@ def load_subscription_sources(path, resolve_url):
         if resolved in seen_urls:
             raise ValueError(f"Duplicate subscription source URL: {source_id}")
         seen_urls.add(resolved)
+        source_format = item.get("format")
+        proxy_type = item.get("proxy_type")
+        if source_format is not None and source_format not in {"ip_port", "proxy_uri_yaml"}:
+            raise ValueError(f"{source_id}: unsupported source format")
+        if proxy_type is not None and proxy_type not in {"http", "socks5"}:
+            raise ValueError(f"{source_id}: unsupported proxy_type")
+        if source_format == "ip_port" and proxy_type not in {"http", "socks5"}:
+            raise ValueError(f"{source_id}: ip_port format requires proxy_type")
         if active:
-            enabled.append({"id": source_id, "name": name.strip(), "url": resolved})
+            source = {"id": source_id, "name": name.strip(), "url": resolved}
+            if source_format is not None:
+                source["format"] = source_format
+            if proxy_type is not None:
+                source["proxy_type"] = proxy_type
+            enabled.append(source)
     if not enabled:
         raise ValueError("No enabled subscription sources configured")
     return enabled
