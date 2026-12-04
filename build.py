@@ -200,7 +200,7 @@ def strip_disallowed_control_chars(text: str) -> tuple[str, int]:
     cleaned = []
     removed = 0
     for char in text:
-        if unicodedata.category(char) == "Cc" and char not in "\\t\\n\\r":
+        if unicodedata.category(char) == "Cc" and char not in ("\t", "\n", "\r"):
             removed += 1
             continue
         cleaned.append(char)
