@@ -70,6 +70,23 @@ class SubscriptionSourcesTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "schema_version"):
                 load_subscription_sources(path, lambda x: x)
 
+    def test_preserves_source_specific_parser_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            entry = self.source()
+            entry.update({"format": "ip_port", "proxy_type": "socks5"})
+            path = self.write_config(tmp, [entry])
+            result = load_subscription_sources(path, lambda value: value)
+        self.assertEqual(result[0]["format"], "ip_port")
+        self.assertEqual(result[0]["proxy_type"], "socks5")
+
+    def test_rejects_unsupported_source_format(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            entry = self.source()
+            entry["format"] = "unknown"
+            path = self.write_config(tmp, [entry])
+            with self.assertRaisesRegex(ValueError, "unsupported source format"):
+                load_subscription_sources(path, lambda value: value)
+
     def test_missing_config_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             with self.assertRaisesRegex(RuntimeError, "config is missing"):
