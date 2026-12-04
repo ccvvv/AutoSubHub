@@ -286,8 +286,9 @@ def final_node_fingerprints(data: dict) -> set[str]:
         and isinstance(node.get("port"), int)
         and 1 <= node["port"] <= 65535
     }
-    if not fingerprints:
-        raise RuntimeError("Published final subscription contains no valid proxy nodes")
+    # An explicitly empty final subscription is valid (for example, after
+    # a completed phone receipt rejects every candidate). It contains no
+    # historical nodes to exclude, so allow candidate generation to recover.
     return fingerprints
 
 
