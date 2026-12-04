@@ -223,7 +223,7 @@ def main() -> None:
                 "configured_url_sha256": current_url_hash,
             }
             failures.append(source_id)
-            print(f"{source_id}: initial fetch failed ({type(error).__name__}); no empty snapshot created")
+            print(f"{source_id}: initial fetch failed ({type(error).__name__}: {error}); no empty snapshot created")
             continue
         if not can_retain_previous_snapshot(previous, url):
             source_status[source_id] = {
@@ -233,7 +233,7 @@ def main() -> None:
                 "configured_url_sha256": current_url_hash,
             }
             failures.append(source_id)
-            print(f"{source_id}: configured URL changed and fetch failed; old source snapshot discarded")
+            print(f"{source_id}: configured URL changed and fetch failed ({type(error).__name__}: {error}); old source snapshot discarded")
             continue
         fetched[source_id] = previous
         source_status[source_id] = {
@@ -242,7 +242,7 @@ def main() -> None:
             "configured_url_sha256": current_url_hash,
         }
         failures.append(source_id)
-        print(f"{source_id}: fetch/parse failed; retained matching previous snapshot ({type(error).__name__})")
+        print(f"{source_id}: fetch/parse failed; retained matching previous snapshot ({type(error).__name__}: {error})")
 
     if not fetched:
         raise RuntimeError("No usable source snapshots are available; refusing to replace the existing pool")
