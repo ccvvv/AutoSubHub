@@ -130,7 +130,7 @@ def parse_uri(uri: str) -> dict | None:
     if scheme == "vmess":
         return vmess_from_uri(uri)
     p = urlsplit(uri)
-    if scheme not in {"vless", "trojan", "ss", "socks", "socks5"}:
+    if scheme not in {"vless", "trojan", "ss", "socks", "socks5", "http"}:
         return None
     host, port = p.hostname, p.port
     if not host or not port:
@@ -140,6 +140,13 @@ def parse_uri(uri: str) -> dict | None:
     q = lambda key, default="": query.get(key, [default])[0]
     if scheme in {"socks", "socks5"}:
         node = {"name": name, "type": "socks5", "server": host, "port": port, "udp": True}
+        if p.username:
+            node["username"] = unquote(p.username)
+        if p.password:
+            node["password"] = unquote(p.password)
+        return node
+    if scheme == "http":
+        node = {"name": name, "type": "http", "server": host, "port": port}
         if p.username:
             node["username"] = unquote(p.username)
         if p.password:
@@ -207,7 +214,7 @@ def strip_disallowed_control_chars(text: str) -> tuple[str, int]:
     return "".join(cleaned), removed
 
 
-def parse_source(text: str) -> tuple[list[dict], int]:
+def parse_source(text: str, source_format: str | None = None, proxy_type: str | None = None) -> tuple[list[dict], int]:
     text = decode_subscription(text)
     text, removed_controls = strip_disallowed_control_chars(text)
     if removed_controls:
@@ -218,6 +225,51 @@ def parse_source(text: str) -> tuple[list[dict], int]:
     except Exception as exc:
         yaml_error = exc
         data = None
+
+    # Some free-proxy publishers expose structured YAML records containing a
+    # URI in "proxy" rather than a native Clash "proxies" list.
+    if source_format == "proxy_uri_yaml":
+        if not isinstance(data, list):
+            raise ValueError("Expected a YAML list of proxy URI records")
+        nodes = []
+        for index, record in enumerate(data, 1):
+            if not isinstance(record, dict) or not isinstance(record.get("proxy"), str):
+                continue
+            node = parse_uri(record["proxy"])
+            if node:
+                node["name"] = (
+                    f"{node['type']}-{node['server']}-{node['port']}"
+                )
+                nodes.append(node)
+        if data and not nodes:
+            raise ValueError("Proxy URI YAML contains no supported proxy entries")
+        return nodes, 0
+
+    if source_format == "ip_port":
+        if proxy_type not in {"http", "socks5"}:
+            raise ValueError("ip_port source requires proxy_type http or socks5")
+        nodes = []
+        for line in text.splitlines():
+            value = line.strip()
+            if not value or value.startswith("#"):
+                continue
+            host, separator, port_text = value.rpartition(":")
+            if not separator or not host or not port_text.isdigit():
+                continue
+            port = int(port_text)
+            if not 1 <= port <= 65535:
+                continue
+            nodes.append({
+                "name": f"{proxy_type}-{host}-{port}",
+                "type": proxy_type,
+                "server": host.strip("[]"),
+                "port": port,
+                **({"udp": True} if proxy_type == "socks5" else {}),
+            })
+        if text.strip() and not nodes:
+            raise ValueError("IP:PORT source contains no valid proxy endpoints")
+        return nodes, 0
+
     if isinstance(data, dict) and isinstance(data.get("proxies"), list):
         # Normalize common YAML variations and discard incomplete/unsupported entries
         # before they reach TCP and Mihomo testing.
