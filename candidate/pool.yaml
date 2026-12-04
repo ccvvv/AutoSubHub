@@ -208,54 +208,202 @@ proxies:
   type: vless
   udp: true
   uuid: d6f86ea2-e932-4ee8-aa54-e5203d42c173
-- name: '[OpenRay] 🌐XX-1660'
-  network: ws
-  port: 8080
-  server: 172.64.146.66
-  type: vless
+- name: '[OpenRay] 🇺🇸US-40'
+  type: socks5
+  server: 45.74.31.40
+  port: 10001
   udp: true
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+- name: '[OpenRay] 🇺🇸US-100'
+  type: socks5
+  server: 45.74.31.41
+  port: 7186
+  udp: true
+- name: '[OpenRay] 🇧🇷BR-27'
+  type: vless
+  server: 201.51.12.98
+  port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  udp: true
+  tls: true
+  servername: vps3.nemnogogo.com
+  alpn:
+  - h2
+  client-fingerprint: safari
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: '[OpenRay] 🌐XX-303'
+  type: vless
+  server: xray-ikmqcro3-rapid-river-6.cloady.io
+  port: 443
+  uuid: 213224a4-6cd1-b7f4-8bbc-4f50e5ed847b
+  udp: true
+  tls: true
+  servername: xray-ikmqcro3-rapid-river-6.cloady.io
+  client-fingerprint: chrome
+  network: ws
   ws-opts:
+    path: /c54a815e676d9acc
+- name: '[OpenRay] 🇧🇷BR-36'
+  type: vless
+  server: 201.51.12.98
+  port: 443
+  uuid: 38308ff1-5aa9-494f-a25a-0f2870d56b3e
+  udp: true
+  tls: true
+  servername: vps3.nemnogogo.com
+  client-fingerprint: ios
+  network: grpc
+  grpc-opts:
+    grpc-service-name: mobile.api.Event
+- name: '[OpenRay] 🌐XX-479'
+  type: vless
+  server: baza221.wba-pn.ru
+  port: 443
+  uuid: 62713f49-9138-410b-b249-7a53c843c5d2
+  udp: true
+  tls: true
+  servername: baza221.wba-pn.ru
+  client-fingerprint: ios
+  network: ws
+  ws-opts:
+    path: /
+- name: '[OpenRay] 🇺🇸US-451'
+  type: socks5
+  server: 45.74.31.41
+  port: 6849
+  udp: true
+- name: '[OpenRay] 🇺🇸US-452'
+  type: socks5
+  server: 45.74.31.41
+  port: 6592
+  udp: true
+- name: '[OpenRay] 🇺🇸US-462'
+  type: socks5
+  server: 45.74.31.41
+  port: 6977
+  udp: true
+- name: '[OpenRay] 🇺🇸US-483'
+  type: socks5
+  server: 45.74.31.41
+  port: 6421
+  udp: true
+- name: '[OpenRay] 🇺🇸US-527'
+  type: socks5
+  server: 45.74.31.41
+  port: 7997
+  udp: true
+- name: '[OpenRay] 🇺🇸US-530'
+  type: socks5
+  server: 45.74.31.47
+  port: 10651
+  udp: true
+- name: '[OpenRay] 🇺🇸US-651'
+  type: socks5
+  server: 45.74.31.40
+  port: 12890
+  udp: true
+- name: '[OpenRay] 🌐XX-941'
+  type: vless
+  server: 104.16.148.244
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
     headers:
       Host: free.nadun.store
-    path: /
-- name: SOCKS5-1
+- name: '[OpenRay] 🇺🇸US-679'
   type: socks5
-  server: 104.222.242.132
-  port: 20000
-- name: SOCKS5-2
-  type: socks5
-  server: 104.222.242.132
-  port: 20167
-- name: SOCKS5-3
-  type: socks5
-  server: 104.222.245.104
-  port: 20000
-- name: HTTP-5
-  type: http
-  server: 134.199.192.3
-  port: 3128
-- name: HTTP-6
-  type: http
-  server: 20.98.234.24
-  port: 8080
-- name: SOCKS5-7
-  type: socks5
-  server: 148.113.175.17
-  port: 1090
-- name: HTTP-8
-  type: http
-  server: 70.38.101.182
-  port: 40000
-- name: HTTP-10
-  type: http
-  server: 34.43.46.91
-  port: 80
-- name: SOCKS5-11
-  type: socks5
-  server: 45.61.188.134
-  port: 44499
-- name: HTTP-13
-  type: http
-  server: 34.43.46.91
+  server: 45.74.31.42
+  port: 6569
+  udp: true
+- name: '[OpenRay] 🇷🇺RU-100'
+  type: vless
+  server: 5.23.53.44
   port: 443
+  uuid: 62713f49-9138-410b-b249-7a53c843c5d2
+  udp: true
+  tls: true
+  servername: baza221.wba-pn.ru
+  client-fingerprint: safari
+  network: ws
+  ws-opts:
+    path: /
+- name: '[OpenRay] 🇺🇸US-792'
+  type: socks5
+  server: 45.74.31.40
+  port: 8793
+  udp: true
+- name: '[OpenRay] 🌐XX-1160'
+  type: vless
+  server: 104.18.30.133
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: '[OpenRay] 🇺🇸US-852'
+  type: socks5
+  server: 45.74.31.41
+  port: 7228
+  udp: true
+- name: '[OpenRay] 🇺🇸US-865'
+  type: socks5
+  server: 45.74.31.41
+  port: 6561
+  udp: true
+- name: '[OpenRay] 🇺🇸US-950'
+  type: socks5
+  server: 45.74.31.41
+  port: 6903
+  udp: true
+- name: '[OpenRay] 🌐XX-1360'
+  type: vmess
+  server: US032010.westmgreen.com
+  port: 443
+  uuid: 9fbdc725-5523-457c-a6f6-923073237162
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  network: ws
+  ws-opts:
+    path: /wes
+    headers:
+      Host: US032010.westmgreen.com
+- name: '[OpenRay] 🇺🇸US-1024'
+  type: socks5
+  server: 45.74.31.41
+  port: 6140
+  udp: true
+- name: '[OpenRay] 🇺🇸US-1045'
+  type: socks5
+  server: 45.74.31.47
+  port: 10883
+  udp: true
+- name: '[OpenRay] 🇺🇸US-1203'
+  type: socks5
+  server: 45.74.31.42
+  port: 6058
+  udp: true
+- name: '[OpenRay] 🌐XX-1600'
+  type: vless
+  server: 172.64.146.66
+  port: 8080
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  udp: true
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+- name: '[OpenRay] 🇺🇸US-1254'
+  type: socks5
+  server: 45.74.31.41
+  port: 6652
+  udp: true

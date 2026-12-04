@@ -1,10 +1,31 @@
 {
-  "candidate_sha256": "0911c2033925c71999f6af692c318487509c422cbd637124ffb98750756a6e27",
-  "generated_at": "2026-12-04T15:02:23Z",
+  "candidate_sha256": "ed20587b9969d2ebb9383e5c9ba0719d0c4cb8b0deb4c7850a35d1fd2d437f0c",
+  "generated_at": "2026-12-04T15:11:02Z",
   "nodes": [
     {
+      "fingerprint": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
+      "github_delay_ms": 58,
+      "name": "[336.0ms +/-3ms] http-172.64.69.89",
+      "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "http TLS transport is explicitly enabled",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-007"
+      ]
+    },
+    {
       "fingerprint": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
-      "github_delay_ms": 53,
+      "github_delay_ms": 59,
       "name": "[292.3ms +/-11ms] http-172.64.68.89",
       "node_id": "3f5221342860bdab36861d08bcbd1085d8a683d718a8fa060a699a7407c83be6",
       "security": {
@@ -25,7 +46,7 @@
     },
     {
       "fingerprint": "41e72fb4749594eeda7f3a36ed0680444c420bf720e476526abb6657b324209e",
-      "github_delay_ms": 56,
+      "github_delay_ms": 72,
       "name": "US_speednode_0027",
       "node_id": "41e72fb4749594eeda7f3a36ed0680444c420bf720e476526abb6657b324209e",
       "security": {
@@ -48,71 +69,8 @@
       ]
     },
     {
-      "fingerprint": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
-      "github_delay_ms": 59,
-      "name": "[336.0ms +/-3ms] http-172.64.69.89",
-      "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "tls",
-        "reason": "http TLS transport is explicitly enabled",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-007"
-      ]
-    },
-    {
-      "fingerprint": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
-      "github_delay_ms": 188,
-      "name": "SOCKS5-1",
-      "node_id": "0672788aef9c6101e450a57860df0ea30bed1da28599e786ceea921cda1f6259",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "socks5 TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
-      "fingerprint": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
-      "github_delay_ms": 240,
-      "name": "HTTP-5",
-      "node_id": "e906c22879b11a14286ff972844050b992ae9ed9661fbaba6ea24ca93375ae2a",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "http TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
       "fingerprint": "0d7c79631b2c1d2a1222d2628de8784a2ab1de23aa51eb6297e09f89a5fc2a1e",
-      "github_delay_ms": 244,
+      "github_delay_ms": 414,
       "name": "🇨🇦 加拿大 | CAN #1",
       "node_id": "0d7c79631b2c1d2a1222d2628de8784a2ab1de23aa51eb6297e09f89a5fc2a1e",
       "security": {
@@ -135,113 +93,8 @@
       ]
     },
     {
-      "fingerprint": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
-      "github_delay_ms": 280,
-      "name": "HTTP-10",
-      "node_id": "fc043c572746b96ef04098c2c6f84b670115b73b8a925c2b4467378d836159ec",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "http TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
-      "fingerprint": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
-      "github_delay_ms": 293,
-      "name": "HTTP-6",
-      "node_id": "2223d3400d4361fb5fcfe70b9565d70cdabef6a9f9c8cd28ec1910423eb4ecb8",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "http TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
-      "fingerprint": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
-      "github_delay_ms": 394,
-      "name": "HTTP-8",
-      "node_id": "b5537b08873814357e662facc2172cb2f7ac21046c7975f32ee80cf6bd16e5c9",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "http TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
-      "fingerprint": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
-      "github_delay_ms": 521,
-      "name": "SOCKS5-11",
-      "node_id": "4ad0684e22fc26843d344e44a65776660e2932d6c516470c49a0d5c91aec58ec",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "socks5 TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
-      "fingerprint": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
-      "github_delay_ms": 535,
-      "name": "SOCKS5-7",
-      "node_id": "227c4d2d9b29186c4a254d2e1237ac20789d49ba540c02c33f06a36a52d3bd05",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "socks5 TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
-      ]
-    },
-    {
       "fingerprint": "5905d8845c5c7f361f5bf91c625336c8845ef3f79e440f5b6fd00fadcbbee189",
-      "github_delay_ms": 687,
+      "github_delay_ms": 426,
       "name": "🇳🇱 荷兰 | NLD 3",
       "node_id": "5905d8845c5c7f361f5bf91c625336c8845ef3f79e440f5b6fd00fadcbbee189",
       "security": {
@@ -263,92 +116,8 @@
       ]
     },
     {
-      "fingerprint": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
-      "github_delay_ms": 804,
-      "name": "意大利_0DC977",
-      "node_id": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
-      "fingerprint": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
-      "github_delay_ms": 826,
-      "name": "vless-2080558017",
-      "node_id": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-008"
-      ]
-    },
-    {
-      "fingerprint": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
-      "github_delay_ms": 827,
-      "name": "vless-2084283760",
-      "node_id": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-008"
-      ]
-    },
-    {
-      "fingerprint": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
-      "github_delay_ms": 831,
-      "name": "vless-2078012485",
-      "node_id": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-008"
-      ]
-    },
-    {
       "fingerprint": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
-      "github_delay_ms": 835,
+      "github_delay_ms": 443,
       "name": "Igareck Node 017 | 🇮🇹 Italy， Castel Maggiore | [BL]",
       "node_id": "4fd7299ebb30e8a0cb4f8098a938b03720fbbd8148370167afcddd7f1f079777",
       "security": {
@@ -369,8 +138,50 @@
       ]
     },
     {
+      "fingerprint": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
+      "github_delay_ms": 444,
+      "name": "vless-2078012485",
+      "node_id": "0f23ed734f5f2b79f1b3633a14e0c4fd09ac222de15b5d44b100c3ae29a2275a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-008"
+      ]
+    },
+    {
+      "fingerprint": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
+      "github_delay_ms": 469,
+      "name": "vless-2080558017",
+      "node_id": "82e700b1d723bcedf4a8d12532d8d544dc7df03feb614c749248dd95f0468525",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-008"
+      ]
+    },
+    {
       "fingerprint": "32ede715734fdbf0212ef4ca3532346733e07861a499e8a6b7c460acb9d14166",
-      "github_delay_ms": 854,
+      "github_delay_ms": 470,
       "name": "Igareck Node 019 | 🇮🇹 Italy， Castel Maggiore | [BL]",
       "node_id": "32ede715734fdbf0212ef4ca3532346733e07861a499e8a6b7c460acb9d14166",
       "security": {
@@ -394,8 +205,50 @@
       ]
     },
     {
+      "fingerprint": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
+      "github_delay_ms": 473,
+      "name": "意大利_0DC977",
+      "node_id": "cd9c03bcd87618059e7e167f5d87ee42e60f650b6e886dbc960e41368e498398",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-019"
+      ]
+    },
+    {
+      "fingerprint": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
+      "github_delay_ms": 481,
+      "name": "vless-2084283760",
+      "node_id": "0a2c4f571cab0b803f3ef1205039bd4d7d0af5cb9fa2843d87657be13ffb1a30",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "reality",
+        "reason": "REALITY public-key parameters are configured",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-008"
+      ]
+    },
+    {
       "fingerprint": "e86a703734fa7fff0255206aba38e27c1e527915e7fef6807268cca44a6127bc",
-      "github_delay_ms": 868,
+      "github_delay_ms": 587,
       "name": "🇸🇪 瑞典 | SWE",
       "node_id": "e86a703734fa7fff0255206aba38e27c1e527915e7fef6807268cca44a6127bc",
       "security": {
@@ -417,93 +270,113 @@
       ]
     },
     {
-      "fingerprint": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
-      "github_delay_ms": 902,
-      "name": "ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2",
-      "node_id": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
+      "fingerprint": "cb6d95e2021ac5bccf07062c68722b56800576d74b2c8eebb465278fdae56cda",
+      "github_delay_ms": 590,
+      "name": "[OpenRay] 🌐XX-1360",
+      "node_id": "cb6d95e2021ac5bccf07062c68722b56800576d74b2c8eebb465278fdae56cda",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
+        "certificate_verification": "enabled_or_default",
         "classification": "encrypted",
         "config_only": true,
-        "encryption_capability": "native_protocol",
+        "encryption_capability": "native_cipher",
         "encryption_status": "enabled",
         "live_verified": false,
-        "method": "protocol_native",
-        "reason": "anytls uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "sources": [
-        "source-005",
-        "source-017"
-      ]
-    },
-    {
-      "fingerprint": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
-      "github_delay_ms": 1092,
-      "name": "[OpenRay] 🌐XX-1660",
-      "node_id": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "TLS/REALITY is not enabled in this node config",
-        "server_support": "unknown"
+        "method": "vmess_cipher",
+        "reason": "VMess cipher is auto",
+        "server_support": "confirmed_by_active_config"
       },
       "sources": [
         "source-025"
       ]
     },
     {
-      "fingerprint": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
-      "github_delay_ms": 1116,
-      "name": "HTTP-13",
-      "node_id": "9f9a8984500af97f70d7d6cf7128cc2e689158ec8bd8c0d88bb4fb2259819ff3",
+      "fingerprint": "d831c86c5ce20a81373db934a18112aa868d13ef4fb2f78032febb8588a2b5ae",
+      "github_delay_ms": 624,
+      "name": "[OpenRay] 🇧🇷BR-36",
+      "node_id": "d831c86c5ce20a81373db934a18112aa868d13ef4fb2f78032febb8588a2b5ae",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
         "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
         "live_verified": false,
-        "method": "none",
-        "reason": "http TLS transport is not enabled in this config",
-        "server_support": "unknown"
+        "method": "tls",
+        "reason": "TLS is explicitly enabled in the node config",
+        "server_support": "confirmed_by_active_config"
       },
       "sources": [
-        "source-035"
+        "source-025"
       ]
     },
     {
-      "fingerprint": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
-      "github_delay_ms": 1146,
-      "name": "🇺🇸_US_美国_IPV4 (3)",
-      "node_id": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
+      "fingerprint": "750bcc750705782b6965e746f7754c56f501dfb436ab3a1ab4987cbe3a3323b8",
+      "github_delay_ms": 632,
+      "name": "[OpenRay] 🇧🇷BR-27",
+      "node_id": "750bcc750705782b6965e746f7754c56f501dfb436ab3a1ab4987cbe3a3323b8",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
+        "certificate_verification": "enabled_or_default",
         "classification": "encrypted",
         "config_only": true,
-        "encryption_capability": "native_protocol",
+        "encryption_capability": "optional_tls_or_reality",
         "encryption_status": "enabled",
         "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
+        "method": "tls",
+        "reason": "TLS is explicitly enabled in the node config",
+        "server_support": "confirmed_by_active_config"
       },
       "sources": [
-        "source-019"
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "e0283f8b50ee5e4fc5723cef23089c4670489b55a501c6870afb215710f7c83a",
+      "github_delay_ms": 707,
+      "name": "[OpenRay] 🇷🇺RU-100",
+      "node_id": "e0283f8b50ee5e4fc5723cef23089c4670489b55a501c6870afb215710f7c83a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "TLS is explicitly enabled in the node config",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "48f97e3ecada5e658fcc5fefe1429b7163f42b0fd0508cca9f940c83f1c7b873",
+      "github_delay_ms": 734,
+      "name": "[OpenRay] 🌐XX-479",
+      "node_id": "48f97e3ecada5e658fcc5fefe1429b7163f42b0fd0508cca9f940c83f1c7b873",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "TLS is explicitly enabled in the node config",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-025"
       ]
     },
     {
       "fingerprint": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
-      "github_delay_ms": 1151,
+      "github_delay_ms": 1071,
       "name": "🇲🇾 马来西亚 | MYS",
       "node_id": "e14b6ff12917b41f7570f922d65fc2604a282a3035b86a383b04d4553d8f64cc",
       "security": {
@@ -525,8 +398,134 @@
       ]
     },
     {
+      "fingerprint": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
+      "github_delay_ms": 1417,
+      "name": "[OpenRay] 🌐XX-1600",
+      "node_id": "0e1c5a07095ce19a58ddac4c50a255108e3c58fd332ba6e03dd5b570895503e6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "TLS/REALITY is not enabled in this node config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "db60680416b90021c29e5edd8a9f7e3653d4dbc152cf0f8549b853279b289d82",
+      "github_delay_ms": 1752,
+      "name": "[OpenRay] 🌐XX-303",
+      "node_id": "db60680416b90021c29e5edd8a9f7e3653d4dbc152cf0f8549b853279b289d82",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "enabled_or_default",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "TLS is explicitly enabled in the node config",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "b4d46386bf6af47164259c1d397fc36894c2a41a2efc402cbb1ef591aac005b6",
+      "github_delay_ms": 2064,
+      "name": "[OpenRay] 🇺🇸US-527",
+      "node_id": "b4d46386bf6af47164259c1d397fc36894c2a41a2efc402cbb1ef591aac005b6",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "1f4104d3b9fbb4aeb32ce44a0715367779f9a5c7806cf37f2752bdd275d43257",
+      "github_delay_ms": 2210,
+      "name": "[OpenRay] 🌐XX-1160",
+      "node_id": "1f4104d3b9fbb4aeb32ce44a0715367779f9a5c7806cf37f2752bdd275d43257",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "TLS/REALITY is not enabled in this node config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "84998799afafecfbed58e54bf9ab0da9a93ca322f55a2df15de98c19efde19c9",
+      "github_delay_ms": 2239,
+      "name": "[OpenRay] 🌐XX-941",
+      "node_id": "84998799afafecfbed58e54bf9ab0da9a93ca322f55a2df15de98c19efde19c9",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls_or_reality",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "TLS/REALITY is not enabled in this node config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "94dc00d9580ceee03e660c311f8e6e2d07d2642d8e752dbce6bc646663df11d1",
+      "github_delay_ms": 2587,
+      "name": "[OpenRay] 🇺🇸US-40",
+      "node_id": "94dc00d9580ceee03e660c311f8e6e2d07d2642d8e752dbce6bc646663df11d1",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
       "fingerprint": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
-      "github_delay_ms": 1956,
+      "github_delay_ms": 2635,
       "name": "🇺🇸_US_美国_IPV4 (4)",
       "node_id": "a96daa72a49a62778a8bcca7fab4094eabd800de71f701ee341a0a580699b4c5",
       "security": {
@@ -546,50 +545,51 @@
       ]
     },
     {
-      "fingerprint": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
-      "github_delay_ms": 2040,
-      "name": "🇺🇸US_700|224KB/s|R002-260618 [49a15303cbfb]",
-      "node_id": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "fingerprint": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
+      "github_delay_ms": 2669,
+      "name": "ProxyPool | 🇹🇼 🇨🇳 台湾 | TWN 2",
+      "node_id": "4377953f7b9e87856a8e948b18d26e80807aa3066b5ea2e2ce7f8df128e8039a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "native_protocol",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "protocol_native",
+        "reason": "anytls uses an encrypted transport",
+        "server_support": "confirmed_by_protocol"
+      },
+      "sources": [
+        "source-005",
+        "source-017"
+      ]
+    },
+    {
+      "fingerprint": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
+      "github_delay_ms": 3005,
+      "name": "🇺🇸_US_美国_IPV4 (3)",
+      "node_id": "11ceb00286adeade1bca61b63311ecbaf968e7f456459d8002921a24096e9980",
       "security": {
         "auto_enable_eligible": false,
         "certificate_verification": "disabled",
         "classification": "encrypted",
         "config_only": true,
-        "encryption_capability": "optional_tls",
+        "encryption_capability": "native_protocol",
         "encryption_status": "enabled",
         "live_verified": false,
-        "method": "tls",
-        "reason": "http TLS transport is explicitly enabled",
-        "server_support": "confirmed_by_active_config"
+        "method": "protocol_native",
+        "reason": "hysteria uses an encrypted transport",
+        "server_support": "confirmed_by_protocol"
       },
       "sources": [
-        "source-016"
-      ]
-    },
-    {
-      "fingerprint": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
-      "github_delay_ms": 2195,
-      "name": "SOCKS5-3",
-      "node_id": "e9f6f4d774b3f114299d9f0e542fef0a4f8744ab1af4d7898f62be035ae61be6",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "unencrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "not_enabled",
-        "live_verified": false,
-        "method": "none",
-        "reason": "socks5 TLS transport is not enabled in this config",
-        "server_support": "unknown"
-      },
-      "sources": [
-        "source-035"
+        "source-019"
       ]
     },
     {
       "fingerprint": "3801d85f63f0e2dd27e9c587e100201a3b8f9585bcfb8445634769a737f75327",
-      "github_delay_ms": 3155,
+      "github_delay_ms": 3008,
       "name": "荷兰_EE414F",
       "node_id": "3801d85f63f0e2dd27e9c587e100201a3b8f9585bcfb8445634769a737f75327",
       "security": {
@@ -609,10 +609,10 @@
       ]
     },
     {
-      "fingerprint": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
-      "github_delay_ms": 3294,
-      "name": "SOCKS5-2",
-      "node_id": "5bbb847205316947636c977084fb3199185ec621d403c0ab0989b59a8ab10afb",
+      "fingerprint": "4c34725d5041c174ec56bf79e8e2f95a3a6a2663fadc38ddf0e9e7b6ca8ed51f",
+      "github_delay_ms": 3111,
+      "name": "[OpenRay] 🇺🇸US-1203",
+      "node_id": "4c34725d5041c174ec56bf79e8e2f95a3a6a2663fadc38ddf0e9e7b6ca8ed51f",
       "security": {
         "auto_enable_eligible": false,
         "certificate_verification": "not_applicable_or_unknown",
@@ -626,7 +626,343 @@
         "server_support": "unknown"
       },
       "sources": [
-        "source-035"
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "4a2d90cb44d72c8c42468e77cb39d121d2193310109e5a6535c97b6fd836486a",
+      "github_delay_ms": 3725,
+      "name": "[OpenRay] 🇺🇸US-852",
+      "node_id": "4a2d90cb44d72c8c42468e77cb39d121d2193310109e5a6535c97b6fd836486a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "c0dc73c30901563b9fb232067773e346fc75dcfbf5bcf4007bef5ed0758fced9",
+      "github_delay_ms": 3857,
+      "name": "[OpenRay] 🇺🇸US-792",
+      "node_id": "c0dc73c30901563b9fb232067773e346fc75dcfbf5bcf4007bef5ed0758fced9",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "github_delay_ms": 4025,
+      "name": "🇺🇸US_700|224KB/s|R002-260618 [49a15303cbfb]",
+      "node_id": "49a15303cbfb94258b043a30166e1205a9f363ec19f2d19567d04e0ef108cf94",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "disabled",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "tls",
+        "reason": "http TLS transport is explicitly enabled",
+        "server_support": "confirmed_by_active_config"
+      },
+      "sources": [
+        "source-016"
+      ]
+    },
+    {
+      "fingerprint": "def39530dd5b731cc9377a277991c487f2342d36744422509551bed835ef58e7",
+      "github_delay_ms": 4085,
+      "name": "[OpenRay] 🇺🇸US-950",
+      "node_id": "def39530dd5b731cc9377a277991c487f2342d36744422509551bed835ef58e7",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "8f889f039f2b07daef7f6b9e2238a77a5304489aaf17ae06305356ae2f06a384",
+      "github_delay_ms": 4222,
+      "name": "[OpenRay] 🇺🇸US-651",
+      "node_id": "8f889f039f2b07daef7f6b9e2238a77a5304489aaf17ae06305356ae2f06a384",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "a9665ef3b5f0acb4ac1dd264a7dd4f6f7cbb92cd3dd61118fe95a2d58c8ab04f",
+      "github_delay_ms": 4663,
+      "name": "[OpenRay] 🇺🇸US-451",
+      "node_id": "a9665ef3b5f0acb4ac1dd264a7dd4f6f7cbb92cd3dd61118fe95a2d58c8ab04f",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "ae19efc9f4885cce73b5cd1d768f98ce0e686dd628d18931cd68cdab2a31d9f4",
+      "github_delay_ms": 4778,
+      "name": "[OpenRay] 🇺🇸US-530",
+      "node_id": "ae19efc9f4885cce73b5cd1d768f98ce0e686dd628d18931cd68cdab2a31d9f4",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "f4caa838368de48c384b0c2c956db4ef40a539c47b7fd6e87822c52bfbdb4044",
+      "github_delay_ms": 4818,
+      "name": "[OpenRay] 🇺🇸US-1254",
+      "node_id": "f4caa838368de48c384b0c2c956db4ef40a539c47b7fd6e87822c52bfbdb4044",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "35ef920357deda9f5f063fc08bf4d9a924ea755d5f8c49caf6b4b6eb8412a84c",
+      "github_delay_ms": 5032,
+      "name": "[OpenRay] 🇺🇸US-452",
+      "node_id": "35ef920357deda9f5f063fc08bf4d9a924ea755d5f8c49caf6b4b6eb8412a84c",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "57200ca94e21411bb65074e81e3ea1fd6b7d3da703fd7e3d7f6614f657ede226",
+      "github_delay_ms": 5493,
+      "name": "[OpenRay] 🇺🇸US-865",
+      "node_id": "57200ca94e21411bb65074e81e3ea1fd6b7d3da703fd7e3d7f6614f657ede226",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "ea7d1d2a9f99d09145618849e42aaf2db34476c1eb9aa56b8df1119abb95750a",
+      "github_delay_ms": 5908,
+      "name": "[OpenRay] 🇺🇸US-462",
+      "node_id": "ea7d1d2a9f99d09145618849e42aaf2db34476c1eb9aa56b8df1119abb95750a",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "ed14afdf1b0e7d4c49137bf889807240017da8f9e842e670ed904320e884e53e",
+      "github_delay_ms": 5917,
+      "name": "[OpenRay] 🇺🇸US-483",
+      "node_id": "ed14afdf1b0e7d4c49137bf889807240017da8f9e842e670ed904320e884e53e",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "167408f9763084a06f847c739df99fc970daa4e1481a180128646dc2c069311f",
+      "github_delay_ms": 6794,
+      "name": "[OpenRay] 🇺🇸US-1045",
+      "node_id": "167408f9763084a06f847c739df99fc970daa4e1481a180128646dc2c069311f",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "cff489da68abb09065f99d56c2920c9e26db8a35361735e9042da6e6a6565228",
+      "github_delay_ms": 7740,
+      "name": "[OpenRay] 🇺🇸US-100",
+      "node_id": "cff489da68abb09065f99d56c2920c9e26db8a35361735e9042da6e6a6565228",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "9476100fa2f6167c3047748b0d1c5fee1c1c37ea3f234351c621c401e1c6347b",
+      "github_delay_ms": 7773,
+      "name": "[OpenRay] 🇺🇸US-1024",
+      "node_id": "9476100fa2f6167c3047748b0d1c5fee1c1c37ea3f234351c621c401e1c6347b",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
+      ]
+    },
+    {
+      "fingerprint": "e70f0e0f586b2c803a02f07976629fe61cdae4f410947252d4b0bc909eb11c8c",
+      "github_delay_ms": 7879,
+      "name": "[OpenRay] 🇺🇸US-679",
+      "node_id": "e70f0e0f586b2c803a02f07976629fe61cdae4f410947252d4b0bc909eb11c8c",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "unencrypted",
+        "config_only": true,
+        "encryption_capability": "optional_tls",
+        "encryption_status": "not_enabled",
+        "live_verified": false,
+        "method": "none",
+        "reason": "socks5 TLS transport is not enabled in this config",
+        "server_support": "unknown"
+      },
+      "sources": [
+        "source-025"
       ]
     }
   ],
@@ -634,22 +970,22 @@
   "security_summary": {
     "capability_unknown": 0,
     "certificate_verification_disabled": 6,
-    "enabled": 17,
-    "encrypted": 17,
-    "native_capability": 4,
-    "not_enabled": 12,
-    "optional_tls_capability": 25,
-    "server_support_confirmed": 17,
-    "server_support_unknown": 12,
+    "enabled": 23,
+    "encrypted": 23,
+    "native_capability": 5,
+    "not_enabled": 22,
+    "optional_tls_capability": 40,
+    "server_support_confirmed": 23,
+    "server_support_unknown": 22,
     "status_unknown": 0,
-    "unencrypted": 12,
+    "unencrypted": 22,
     "unknown": 0
   },
   "snapshot_delta": {
-    "added_count": 10,
+    "added_count": 26,
     "baseline_available": true,
-    "net_change": 9,
-    "previous_count": 20,
-    "removed_count": 1
+    "net_change": 16,
+    "previous_count": 29,
+    "removed_count": 10
   }
 }
