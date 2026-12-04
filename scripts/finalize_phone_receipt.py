@@ -229,10 +229,17 @@ if len(sys.argv) > 5:
     v2ray_path = sys.argv[5]
     encoded = build_v2raytun_subscription(published_nodes)
     if not encoded.strip():
-        raise SystemExit("No nodes supported by V2Ray share-link format; refusing empty output")
-    with open(v2ray_path, "w", encoding="utf-8") as f:
-        f.write(encoded)
-    print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
+        # Some valid Mihomo proxy types (for example, HTTP proxies) have no
+        # compatible V2Ray share-link representation. Their absence from the
+        # optional V2RayTun export must never block publishing the Mihomo config
+        # or consuming a fully validated phone receipt.
+        with open(v2ray_path, "w", encoding="utf-8") as f:
+            f.write("")
+        print("WARNING: no nodes support V2Ray share-link export; publishing Mihomo subscription only.")
+    else:
+        with open(v2ray_path, "w", encoding="utf-8") as f:
+            f.write(encoded)
+        print(f"V2Ray share-link subscription generated: {len(base64.b64decode(encoded).decode('utf-8').splitlines())} nodes")
 
 
 print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
