@@ -4,18 +4,6 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇩🇪DE_5|4.2MB/s
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: '[305.9ms +/-2ms] http-172.64.69.89'
-  server: 172.64.69.89
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
 - name: US_speednode_0027
   port: 443
   server: 172.64.69.89
@@ -23,112 +11,35 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: '[438.3ms +/-2ms] http-45.150.164.18'
-  server: 45.150.164.18
-  port: 8443
+- name: 🇩🇪DE_2|1.1MB/s
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: '[295.6ms +/-12ms] http-172.64.69.89'
+  server: 172.64.69.89
+  port: 443
   type: http
   tls: true
   skip-cert-verify: true
-- cipher: aes-256-cfb
-  name: shadowsocks-2120168865
-  password: amazonskr05
-  port: 443
-  server: 47.250.37.244
-  type: ss
-  udp: true
-- client-fingerprint: firefox
-  name: 🇳🇱NL_13|1.9MB/s
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  server: 13.141.51.162
-  servername: 55661dt.nl9.hopnode.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  xudp: true
-- name: 🇩🇪 [500.7ms +/-3ms] vless-2115512717
-  server: 92.243.74.21
-  port: 443
-  type: vless
-  uuid: b4887bab-f981-43d3-8d74-43390cc7bc10
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: gm2.omgcloud.ru
-  skip-cert-verify: true
-  reality-opts:
-    public-key: dyFdd14ulopER6RRVVV-xZG1iC05eYiZXRim2jWv8Hw
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-- client-fingerprint: edge
-  flow: xtls-rprx-vision
-  name: 德国_327F84
-  port: 443
-  reality-opts:
-    public-key: dyFdd14ulopER6RRVVV-xZG1iC05eYiZXRim2jWv8Hw
-  server: 92.243.74.21
-  servername: gm2.omgcloud.ru
-  tls: true
-  type: vless
-  udp: true
-  uuid: b4887bab-f981-43d3-8d74-43390cc7bc10
-- name: 🇩🇪 德国 | DEU 2
-  server: 92.243.74.21
-  port: 443
-  type: vless
-  uuid: b4887bab-f981-43d3-8d74-43390cc7bc10
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: dyFdd14ulopER6RRVVV-xZG1iC05eYiZXRim2jWv8Hw
-  servername: gm2.omgcloud.ru
-  client-fingerprint: edge
-  network: tcp
-  udp: true
-- client-fingerprint: chrome
-  encryption: none
-  flow: xtls-rprx-vision
-  name: 🇫🇷FR_3|2.2MB/s
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  server: us-tube-01.kolhoz.fuck-rkn.xyz
-  servername: crops-video.download
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3fca127d-f515-4afe-8742-32478fc784e4
-  xudp: true
-- name: 🇩🇪 德国|@ripaojiedian
-  server: de004.fjolskylduoryggisverndar.com
-  port: 443
-  type: anytls
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: de004.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
 - alpn:
   - h2
-  client-fingerprint: firefox
-  name: 🇳🇱NL_6|1.7MB/s
-  network: xhttp
+  client-fingerprint: chrome
+  encryption: mlkem768x25519plus.native.0rtt.7y4BE0w38Hkqp-CvBHexzNfRG_p_IJuepY96jCHgYhg
+  grpc-opts:
+    grpc-service-name: syncae60ad36af601694e92bafad
+  name: 🇫🇮FI_1|1.1MB/s
+  network: grpc
   port: 443
-  server: 196.240.4.22
-  servername: 4c922a45.ferrin.uk
+  server: 5.222.59.141
+  servername: forall.proasist.cl
   tls: true
   type: vless
   udp: true
-  uuid: 4c922a45-0f84-449e-8bc9-99d9e2b7cf06
-  xhttp-opts:
-    mode: auto
-    path: /
+  uuid: 6692a5a0-22b6-403f-b41a-e12eedfc50d6
   xudp: true
-- name: 🇫🇷 法国 | FRA 6
+- name: 🇫🇷 法国 | FRA 2
   password: dongtaiwang.com
   port: 23550
   server: ip5.934618.xyz
@@ -136,120 +47,15 @@ proxies:
   sni: ip5.934618.xyz
   type: anytls
   udp: true
-- name: 🇳🇱 荷兰 | NLD
-  server: 164.5.225.125
-  port: 443
-  type: vless
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
-  tls: true
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: e1fe01eaac657173
-  servername: 55661dt.nl9.hopnode.icu
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: 🇸🇬SG_1|1.5MB/s
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  tls: true
-  type: http
-- client-fingerprint: chrome
-  name: 🇵🇱PL_2|1.2MB/s
-  network: xhttp
-  port: 443
-  reality-opts:
-    public-key: _NYsDQ9L1VzkIq24rFHS6jhqZS-0MoWnH1niOwlon1U
-    short-id: 5f848932f8ec5dcd
-  server: 45.92.143.22
-  servername: 878a3bx.pl17.hopnode.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  xhttp-opts:
-    mode: auto
-    path: /405a9161442e
-  xudp: true
-- name: '[HTTPS] D🔴🇸🇬hos[🤖💬🔮📺]_dokng.com_185196af'
-  port: 443
-  server: 154.26.139.24
-  skip-cert-verify: true
-  tfo: false
-  tls: true
-  type: http
-- name: 🇭🇰HK_2|2.1MB/s
-  password: 0324fbc29561
-  port: 443
-  server: 5641sdds.df6h451rh.xin
-  skip-cert-verify: true
-  sni: images.ctfassets.net
-  type: anytls
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 8cafe89a2a70
-  name: 荷兰_D03B81
-  network: grpc
-  port: 443
-  reality-opts:
-    public-key: _3KAzl_eW7p1PXOdYMulQQvFTcXOv3UK9l3iZjCIlXs
-    short-id: 69168c6957418f5a
-  server: fcfb68g.nl28.nodegate.club
-  servername: fcfb68g.nl28.nodegate.club
-  tls: true
-  type: vless
-  udp: true
-  uuid: 2da4ad05-f029-43a1-927c-fa50b817f2b5
-- type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (4)
-  server: 38.6.222.132
-  port: 11008
-  password: dongtaiwang.com
-  tls: true
-  servername: bing.com
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  up: '11'
-  down: '55'
-  auth-str: dongtaiwang.com
-- fingerprint: ''
-  name: 🇺🇸US_4|1.0MB/s
-  password: 0324fbc29561
-  port: 443
-  server: sdf65h46wr.df6h451rh.xin
-  skip-cert-verify: true
-  sni: sdf65h46wr.df6h451rh.xin
-  type: anytls
-  udp: true
-  username: 0324fbc29561
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇩🇪DE_5|4.2MB/s
-  - '[305.9ms +/-2ms] http-172.64.69.89'
   - US_speednode_0027
-  - '[438.3ms +/-2ms] http-45.150.164.18'
-  - shadowsocks-2120168865
-  - 🇳🇱NL_13|1.9MB/s
-  - 🇩🇪 [500.7ms +/-3ms] vless-2115512717
-  - 德国_327F84
-  - 🇩🇪 德国 | DEU 2
-  - 🇫🇷FR_3|2.2MB/s
-  - 🇩🇪 德国|@ripaojiedian
-  - 🇳🇱NL_6|1.7MB/s
-  - 🇫🇷 法国 | FRA 6
-  - 🇳🇱 荷兰 | NLD
-  - 🇸🇬SG_1|1.5MB/s
-  - 🇵🇱PL_2|1.2MB/s
-  - '[HTTPS] D🔴🇸🇬hos[🤖💬🔮📺]_dokng.com_185196af'
-  - 🇭🇰HK_2|2.1MB/s
-  - 荷兰_D03B81
-  - 🇺🇸_US_美国_IPV4 (4)
-  - 🇺🇸US_4|1.0MB/s
+  - 🇩🇪DE_2|1.1MB/s
+  - '[295.6ms +/-12ms] http-172.64.69.89'
+  - 🇫🇮FI_1|1.1MB/s
+  - 🇫🇷 法国 | FRA 2
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -257,26 +63,10 @@ proxy-groups:
   type: select
   proxies:
   - AUTO
-  - 🇩🇪DE_5|4.2MB/s
-  - '[305.9ms +/-2ms] http-172.64.69.89'
   - US_speednode_0027
-  - '[438.3ms +/-2ms] http-45.150.164.18'
-  - shadowsocks-2120168865
-  - 🇳🇱NL_13|1.9MB/s
-  - 🇩🇪 [500.7ms +/-3ms] vless-2115512717
-  - 德国_327F84
-  - 🇩🇪 德国 | DEU 2
-  - 🇫🇷FR_3|2.2MB/s
-  - 🇩🇪 德国|@ripaojiedian
-  - 🇳🇱NL_6|1.7MB/s
-  - 🇫🇷 法国 | FRA 6
-  - 🇳🇱 荷兰 | NLD
-  - 🇸🇬SG_1|1.5MB/s
-  - 🇵🇱PL_2|1.2MB/s
-  - '[HTTPS] D🔴🇸🇬hos[🤖💬🔮📺]_dokng.com_185196af'
-  - 🇭🇰HK_2|2.1MB/s
-  - 荷兰_D03B81
-  - 🇺🇸_US_美国_IPV4 (4)
-  - 🇺🇸US_4|1.0MB/s
+  - 🇩🇪DE_2|1.1MB/s
+  - '[295.6ms +/-12ms] http-172.64.69.89'
+  - 🇫🇮FI_1|1.1MB/s
+  - 🇫🇷 法国 | FRA 2
 rules:
 - MATCH,手动选择
