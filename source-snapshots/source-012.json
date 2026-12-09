@@ -1,73 +1,221 @@
 {
-  "checked_at": "2026-12-08T18:19:43.102702+00:00",
-  "etag": "W/\"facab2aaa00e0777864963bbb76b1f93bcae2594c1f202914603b33087b01552\"",
-  "fetched_at": "2026-12-08T18:19:43.102702+00:00",
+  "checked_at": "2026-12-09T05:42:22.526547+00:00",
+  "etag": "W/\"b26d5df0e594e4196b97155960a106c1f9cdaa293f0b03a2a0d695cdd3ab8710\"",
+  "fetched_at": "2026-12-09T05:42:22.526547+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
-      "auth": "9f1c560b-441f-40a4-a5fd-14b81b53838e",
-      "name": "🇷🇴RO_1|1.4MB/s",
-      "password": "9f1c560b-441f-40a4-a5fd-14b81b53838e",
-      "port": 443,
-      "server": "72.5.43.195",
-      "skip-cert-verify": true,
-      "sni": "buch-3.turbo-tunnel.com",
-      "type": "hysteria2"
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹IT_1|1.4MB/s",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.63",
+      "type": "ss",
+      "udp": true
     },
     {
-      "auth": "2c11e026-9a44-47f4-9232-712c7a5288ce",
-      "name": "🇺🇸US_1|2.5MB/s",
-      "obfs": "salamander",
-      "obfs-password": "QDubtywIPbBBrO05cbzysuqjcsQf66JE",
-      "password": "2c11e026-9a44-47f4-9232-712c7a5288ce",
-      "port": 8443,
-      "server": "179.254.186.152",
-      "skip-cert-verify": true,
-      "sni": "portal-702s5.tokmods.top",
-      "type": "hysteria2"
+      "cipher": "aes-256-gcm",
+      "name": "🇮🇹IT_2|1.5MB/s",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.72",
+      "type": "ss",
+      "udp": true
     },
     {
-      "name": "🇧🇪BE_1|1.2MB/s",
+      "alterId": 1,
+      "cipher": "auto",
+      "name": "🇯🇵JP_1|4.3MB/s",
+      "network": "tcp",
+      "port": 21583,
+      "server": "jz2w1ev-g03.jp01-nn-vm0.entry.fr0528.art",
+      "skip-cert-verify": false,
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "9b46460c-cc69-30a9-be58-73ddd1d9dff9",
+      "xudp": true
+    },
+    {
+      "name": "🇩🇪DE_1|1.1MB/s",
       "port": 443,
-      "server": "146.70.123.98",
+      "server": "172.64.69.89",
       "skip-cert-verify": true,
       "tls": true,
       "type": "http",
       "udp": true
     },
     {
-      "encryption": "mlkem768x25519plus.native.0rtt.LiAF7TBMB4ODfh3BchCzsFXcYv-Jb87Fshc5y_MnaTU",
-      "http-opts": {
-        "headers": {
-          "Host": [
-            "render.com"
-          ]
-        },
-        "path": [
-          "/"
-        ]
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "grpc-opts": {
+        "grpc-service-name": "trgrpc"
       },
-      "name": "🇬🇧GB_1|1.4MB/s",
-      "network": "http",
-      "port": 25565,
-      "server": "bulgaria.cdnwizardxray.com",
+      "name": "🇫🇮FI_1|1.1MB/s",
+      "network": "grpc",
+      "password": "Vv_seVKb5HuKLQn2DJdW7sCee5KJf2sv",
+      "port": 443,
+      "server": "45.89.196.146",
+      "servername": "info.cdn-ui.info",
+      "skip-cert-verify": true,
+      "type": "trojan",
+      "x-toolall-mihomo": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇪SE_1|1.1MB/s",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8",
+        "short-id": "a712c20c9ae9fc24"
+      },
+      "server": "212.2.36.103",
+      "servername": "e9cc2et.se-p1.hopnode.icu",
+      "tls": true,
+      "type": "vless",
+      "uuid": "6b15d456-3843-411d-9812-da7a57df4e0a",
+      "x-toolall-mihomo": true
+    },
+    {
+      "name": "🇪🇨EC_1|1.2MB/s",
+      "password": "",
+      "port": 9443,
+      "server": "38.165.231.71",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "",
+      "x-toolall-mihomo": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "🇩🇪DE_2|1.2MB/s",
+      "port": 8443,
+      "reality-opts": {
+        "public-key": "KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU",
+        "short-id": "10e6b484e4ec"
+      },
+      "server": "leviko-de2021.shopingggg.ir",
+      "servername": "www.github.com",
+      "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "12baad66-cc16-463b-9d0e-068b85b0591e",
+      "uuid": "9e42c913-9d18-46ba-8017-93bcd6fce6c2",
+      "x-toolall-mihomo": true
+    },
+    {
+      "name": "🇭🇰HK_1|5.1MB/s",
+      "password": "9ec9f3de-cb43-418e-9377-22e5e404c784",
+      "port": 27110,
+      "server": "hkff.fzvip1.com",
+      "skip-cert-verify": true,
+      "sni": "www.biliimg.com",
+      "type": "trojan",
+      "udp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇳🇴NO_1|1.1MB/s",
+      "network": "ws",
+      "port": 443,
+      "server": "18.245.62.76",
+      "servername": "d2a1gr4sy2alwn.cloudfront.net",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "656823aa-f266-4698-b462-1c7d68076d14",
+      "ws-opts": {
+        "headers": {
+          "Host": "d2a1gr4sy2alwn.cloudfront.net",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/32.0.1700.107 Safari/537.36"
+        },
+        "path": "/?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24//"
+      },
+      "xudp": true
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇫🇮FI_2|1.2MB/s",
+      "network": "ws",
+      "port": 443,
+      "server": "18.64.46.166",
+      "servername": "d2gxbug39qnklw.cloudfront.net",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "656823aa-f266-4698-b462-1c7d68076d14",
+      "ws-opts": {
+        "headers": {
+          "Host": "d2gxbug39qnklw.cloudfront.net",
+          "User-Agent": "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/57.0.2987.133 Safari/537.36"
+        },
+        "path": "/?Telegram---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24---@iranping24//"
+      },
       "xudp": true
     },
     {
       "client-fingerprint": "chrome",
-      "name": "🇺🇸US_2|3.7MB/s",
+      "encryption": "none",
+      "flow": "xtls-rprx-vision",
+      "name": "🇸🇪SE_2|2.0MB/s",
       "network": "tcp",
-      "password": "8d6e558e-1095-4286-90c9-954ca0d77e9b",
-      "port": 29375,
-      "server": "daishu8.nanmei56654.com",
-      "skip-cert-verify": true,
-      "sni": "www.itunes.com",
-      "type": "trojan",
-      "udp": true
+      "port": 443,
+      "reality-opts": {
+        "public-key": "UAsWDaUPLWQszABVQZP4REXqUilr7ML7cuy0jE1ZvT8",
+        "short-id": "a712c20c9ae9fc24"
+      },
+      "server": "212.2.36.103",
+      "servername": "e9cc2et.se-p1.hopnode.icu",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "6b15d456-3843-411d-9812-da7a57df4e0a",
+      "xudp": true
+    },
+    {
+      "client-fingerprint": "chrome",
+      "encryption": "none",
+      "name": "🇨🇭CH_1|1.0MB/s",
+      "network": "xhttp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "KsGVSj0SERucXqAqKbxFRIv5qioIhW5tCE33Bra2eQE",
+        "short-id": "c898929c408fec52"
+      },
+      "server": "153.56.229.45",
+      "servername": "e3b2d8x.ch1.h1clayd.click",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e3a5bf36-5607-4fc7-bd56-a11d335e204b",
+      "xhttp-opts": {
+        "path": "/958588e311e6"
+      },
+      "xudp": true
+    },
+    {
+      "name": "🇹🇼TW_1|1.2MB/s",
+      "password": "exaxgqkKkd0TAMrCxeonWg==",
+      "port": 1443,
+      "server": "twmoon1-cdn-route.couldflare-cdn.com",
+      "tls": true,
+      "type": "http",
+      "udp": true,
+      "username": "mrwdfNTD8M79LCukCieldrqZWqs="
     }
   ],
   "schema_version": 1,
