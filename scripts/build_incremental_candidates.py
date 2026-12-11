@@ -170,7 +170,7 @@ def build_snapshot_delta(current_nodes: list[dict], previous_manifest_path: Path
 
 def sanitized_mihomo_output(result, proxies: list[dict]) -> str:
     """Return useful Mihomo diagnostics without exposing proxy credentials or endpoints."""
-    output = "\\n".join(
+    output = "\n".join(
         part.strip() for part in (result.stdout or "", result.stderr or "") if part.strip()
     )
     secrets = set()
@@ -189,7 +189,7 @@ def sanitized_mihomo_output(result, proxies: list[dict]) -> str:
     for secret in sorted(secrets, key=len, reverse=True):
         output = output.replace(secret, "[REDACTED]")
     lines = [line[:500] for line in output.splitlines() if line.strip()]
-    return "\\n".join(lines[:30]) or "(Mihomo returned no diagnostic text)"
+    return "\n".join(lines[:30]) or "(Mihomo returned no diagnostic text)"
 
 
 def main() -> None:
