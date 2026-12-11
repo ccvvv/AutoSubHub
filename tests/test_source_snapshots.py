@@ -3,7 +3,7 @@ import unittest
 from scripts.source_snapshots import (
     apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint,
     build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
-    retain_eligible_pool_nodes,
+    retain_eligible_pool_nodes, compact_inactive_node_history,
 )
 
 
@@ -13,6 +13,44 @@ def proxy(name, server, port=443):
 
 
 class SourceSnapshotTests(unittest.TestCase):
+    def test_compaction_keeps_failure_tombstones_but_removes_diagnostics(self):
+        failed_id = "a" * 64
+        removed_id = "b" * 64
+        passed_id = "c" * 64
+        state = {"schema_version": 1, "nodes": {
+            failed_id: {
+                "status": "temporarily_failed", "result": "failed",
+                "reported_status": "failed", "reason": "timeout",
+                "receipt_id": "receipt-1", "completed_at": "2026-01-01T00:00:00Z",
+                "diagnostic": {"large": "payload"},
+            },
+            removed_id: {
+                "status": "removed", "reason": "not_in_changed_snapshot",
+                "last_seen_at": "2026-01-01T00:00:00Z",
+            },
+            passed_id: {"status": "passed", "result": "passed", "details": "keep"},
+        }}
+        compacted, count = compact_inactive_node_history(state)
+        self.assertEqual(count, 2)
+        self.assertEqual(compacted["nodes"][failed_id], {
+            "status": "temporarily_failed", "result": "failed",
+            "receipt_id": "receipt-1", "completed_at": "2026-01-01T00:00:00Z",
+        })
+        self.assertEqual(compacted["nodes"][removed_id], {"status": "removed"})
+        self.assertEqual(compacted["nodes"][passed_id], state["nodes"][passed_id])
+        # A compact tombstone still blocks the same fingerprint from re-entering.
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200,
+            [proxy("failed", "failed.example")],
+        )
+        failed_fp = node_fingerprint(proxy("failed", "failed.example"))
+        compacted["nodes"][failed_fp] = compacted["nodes"].pop(failed_id)
+        pool, queue, _ = reconcile_sources(
+            {"source-001": snapshot}, compacted, changed_source_ids={"source-001"}
+        )
+        self.assertEqual(pool["proxies"], [])
+        self.assertEqual(queue["nodes"], [])
+
     def test_304_reuses_its_own_previous_snapshot(self):
         old, _ = apply_source_response(None, "source-001", "https://feed.example/a",
                                        200, [proxy("a", "a.example")])
