@@ -138,6 +138,25 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(len(queue2["nodes"]), 1)
         self.assertEqual(state2["nodes"][fp]["status"], "completed")
 
+    def test_removed_tombstone_is_deleted_after_fingerprint_leaves_all_sources(self):
+        node = proxy("retired", "retired.example")
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/1", 200, [node]
+        )
+        _, _, state = reconcile_sources({"source-001": snapshot})
+        fingerprint = node_fingerprint(node)
+        state["nodes"][fingerprint] = {
+            "status": "removed", "reason": "old_pending_node"
+        }
+        replacement, _ = apply_source_response(
+            snapshot, "source-001", "https://feed.example/1", 200,
+            [proxy("replacement", "replacement.example")],
+        )
+        _, _, cleaned = reconcile_sources(
+            {"source-001": replacement}, state, changed_source_ids={"source-001"}
+        )
+        self.assertNotIn(fingerprint, cleaned["nodes"])
+
     def test_removed_failed_node_state_is_cleared_but_shared_failure_is_kept(self):
         node = proxy("a", "a.example")
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
