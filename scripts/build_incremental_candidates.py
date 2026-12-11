@@ -24,6 +24,7 @@ from scripts.source_cache import load_cache, empty_cache, conditional_headers, r
 from scripts.source_snapshots import (
     apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint, url_fingerprint,
     can_retain_previous_snapshot, retain_eligible_pool_nodes,
+    compact_inactive_node_history,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -552,6 +553,9 @@ def main() -> None:
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
+    state, compacted_history = compact_inactive_node_history(state)
+    if compacted_history:
+        print(f"Compacted inactive node history records: {compacted_history}")
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
