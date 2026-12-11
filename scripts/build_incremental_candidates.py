@@ -535,7 +535,6 @@ def main() -> None:
             "fingerprint": fingerprint,
             "name": node["name"],
             "sources": meta["sources"],
-            "github_delay_ms": None,
             "security": classify_proxy_security(node),
         })
     candidate_path = Path("candidates/candidates.yaml")
