@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import errno
+import socket
 from pathlib import Path
 import sys
 import tempfile
@@ -167,6 +169,66 @@ def build_snapshot_delta(current_nodes: list[dict], previous_manifest_path: Path
         "removed_count": len(previous_set - current_set),
         "net_change": len(current_set) - len(previous_set),
     }
+
+UDP_QUIC_PROXY_TYPES = {"hysteria", "hysteria2", "tuic", "wireguard", "mieru", "juicity"}
+UDP_QUIC_NETWORKS = {"udp", "quic"}
+
+
+def tcp_prefilter(proxy: dict, timeout: float = 3.0) -> tuple[str, str]:
+    """Only reject an explicit TCP connection refusal; preserve every uncertain result."""
+    proxy_type = str(proxy.get("type", "")).strip().lower()
+    network = str(proxy.get("network", "")).strip().lower()
+    if proxy_type in UDP_QUIC_PROXY_TYPES or network in UDP_QUIC_NETWORKS:
+        return "skipped", "udp_quic"
+    server = proxy.get("server")
+    port = proxy.get("port")
+    if not isinstance(server, str) or not server.strip():
+        return "preserved", "missing_server"
+    try:
+        port = int(port)
+    except (TypeError, ValueError):
+        return "preserved", "invalid_port"
+    if not 1 <= port <= 65535:
+        return "preserved", "invalid_port"
+    try:
+        with socket.create_connection((server.strip(), port), timeout=timeout):
+            return "connected", "tcp_connected"
+    except OSError as exc:
+        if exc.errno == errno.ECONNREFUSED or getattr(exc, "winerror", None) == 10061:
+            return "rejected", "tcp_connection_refused"
+        return "preserved", f"uncertain_{type(exc).__name__}"
+
+
+def run_tcp_prefilter(proxies: list[dict]) -> tuple[list[dict], list[dict]]:
+    """One TCP attempt per eligible node; no retries and no timeout-based deletion."""
+    if not proxies:
+        return [], []
+    workers = min(100, len(proxies))
+    kept, rejected = [], []
+    counts = {"connected": 0, "skipped": 0, "preserved": 0, "rejected": 0}
+    reasons = {}
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {executor.submit(tcp_prefilter, proxy): proxy for proxy in proxies}
+        for future in as_completed(futures):
+            proxy = futures[future]
+            try:
+                status, reason = future.result()
+            except Exception as exc:
+                status, reason = "preserved", f"uncertain_{type(exc).__name__}"
+            counts[status] += 1
+            reasons[reason] = reasons.get(reason, 0) + 1
+            if status == "rejected":
+                rejected.append(proxy)
+            else:
+                kept.append(proxy)
+    print(
+        "Cloud TCP prefilter (single attempt; only ECONNREFUSED is rejected): "
+        f"connected={counts['connected']}, skipped_udp_quic={counts['skipped']}, "
+        f"preserved_uncertain={counts['preserved']}, explicitly_refused={counts['rejected']}"
+    )
+    for reason, count in sorted(reasons.items()):
+        print(f"Cloud TCP result {reason}: {count}")
+    return kept, rejected
 
 def sanitized_mihomo_output(result, proxies: list[dict]) -> str:
     """Return useful Mihomo diagnostics without exposing proxy credentials or endpoints."""
@@ -381,7 +443,6 @@ def main() -> None:
     for fingerprint in invalid:
         state_nodes[fingerprint].update({"status": "precheck_failed", "reason": "invalid_reality", "completed_at": now_iso()})
 
-    tested = []
     if validated:
         with tempfile.TemporaryDirectory(prefix="autohub-incremental-") as tmp:
             test_path = str(Path(tmp) / "test.yaml")
@@ -427,61 +488,17 @@ def main() -> None:
                             f"one_worker_returncode={diagnostic.returncode}, "
                             f"full_worker_returncode={retry.returncode}"
                         )
-            if validated:
-                process = __import__("subprocess").Popen(
-                    [mihomo_bin, "-d", tmp, "-f", test_path],
-                    stdout=__import__("subprocess").DEVNULL,
-                    stderr=__import__("subprocess").STDOUT,
-                )
-                try:
-                    api = requests.Session()
-                    api.headers.update({"Authorization": "Bearer autohub-local-test"})
-                    for _ in range(40):
-                        if process.poll() is not None:
-                            raise RuntimeError("Mihomo exited before the incremental HTTP API became ready")
-                        try:
-                            if api.get(builder.CONTROLLER + "/version", timeout=1).ok:
-                                break
-                        except requests.RequestException:
-                            time.sleep(0.5)
-                    else:
-                        raise RuntimeError("Mihomo API did not become ready")
 
-                    def proxy_delay(node):
-                        from urllib.parse import quote
-                        endpoint = builder.CONTROLLER + "/proxies/" + quote(node["name"], safe="") + "/delay"
-                        for target in (builder.LATENCY_URL, builder.LATENCY_FALLBACK_URL):
-                            try:
-                                response = api.get(endpoint, params={"url": target, "timeout": builder.HTTP_TIMEOUT_MS},
-                                                   timeout=builder.HTTP_TIMEOUT_MS / 1000 + 5)
-                                response.raise_for_status()
-                                delay = response.json().get("delay")
-                                if delay and int(delay) > 0:
-                                    return int(delay), node
-                            except Exception:
-                                continue
-                        return None, node
-
-                    with ThreadPoolExecutor(max_workers=builder.HTTP_WORKERS) as executor:
-                        futures = [executor.submit(proxy_delay, item) for item in validated]
-                        for future in as_completed(futures):
-                            delay, node = future.result()
-                            if delay is None:
-                                state_nodes[node_fingerprint(node)].update({
-                                    "status": "precheck_failed", "reason": "http_latency",
-                                    "completed_at": now_iso(),
-                                })
-                            else:
-                                tested.append((delay, node))
-                finally:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=5)
-                    except __import__("subprocess").TimeoutExpired:
-                        process.kill()
-
-    # Cloud Mihomo/latency prechecks run after the first pool write. Remove
-    # every node rejected in this stage before persisting the authoritative pool.
+    # One TCP attempt: only an explicit connection refusal is grounds for deletion.
+    validated, tcp_rejected = run_tcp_prefilter(validated)
+    for proxy in tcp_rejected:
+        fingerprint = node_fingerprint(proxy)
+        state_nodes[fingerprint].update({
+            "status": "precheck_failed",
+            "reason": "tcp_connection_refused",
+            "completed_at": now_iso(),
+        })
+    # Remove nodes rejected by Mihomo config validation or explicit TCP refusal.
     pool, state = retain_eligible_pool_nodes(pool, state)
     pool_security_by_fp = {
         node_fingerprint(proxy): classify_proxy_security(proxy)
@@ -496,9 +513,7 @@ def main() -> None:
         "security_summary": security_summary, "nodes": pool["nodes"],
     })
 
-    tested.sort(key=lambda item: item[0])
-    passed_nodes = [dict(node) for _, node in tested]
-    passed_fingerprints = {node_fingerprint(node) for node in passed_nodes}
+    passed_nodes = [dict(node) for node in validated]
     queue_manifest_nodes = []
     for node in passed_nodes:
         fingerprint = node_fingerprint(node)
@@ -508,10 +523,9 @@ def main() -> None:
             "fingerprint": fingerprint,
             "name": node["name"],
             "sources": meta["sources"],
-            "github_delay_ms": next(delay for delay, item in tested if node_fingerprint(item) == fingerprint),
+            "github_delay_ms": None,
             "security": classify_proxy_security(node),
         })
-
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_bytes = atomic_yaml(candidate_path, {"proxies": passed_nodes})
@@ -562,7 +576,7 @@ def main() -> None:
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
-        f"new_queue_nodes={len(queue['nodes'])}, cloud_passed={len(passed_nodes)}"
+        f"new_queue_nodes={len(queue['nodes'])}, cloud_candidates={len(passed_nodes)}"
     )
 
 
