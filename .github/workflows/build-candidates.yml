@@ -102,7 +102,6 @@ jobs:
         env:
           SUBSCRIPTION_SOURCES_FILE: source-config/sources.json
           SOURCE_WORKERS: "10"
-          HTTP_WORKERS: "20"
         run: python scripts/build_incremental_candidates.py
 
       - name: Upload candidate artifact
