@@ -398,6 +398,18 @@ def main() -> None:
         raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
     print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
+    # The former cloud HTTP-latency gate is retired. Requeue only nodes
+    # rejected by that obsolete gate so the new conservative TCP policy can assess them.
+    reset_legacy_latency = 0
+    for record in state_nodes.values():
+        if record.get("status") == "precheck_failed" and record.get("reason") == "http_latency":
+            record["status"] = "pending"
+            record.pop("reason", None)
+            record.pop("completed_at", None)
+            reset_legacy_latency += 1
+    if reset_legacy_latency:
+        print(f"Requeued {reset_legacy_latency} nodes previously rejected only by retired cloud HTTP latency test.")
+
     effective_changed_ids = effective_changed_source_ids(
         fetched, changed_source_ids, probe_state_exists
     )
