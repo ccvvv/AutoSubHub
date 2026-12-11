@@ -168,6 +168,30 @@ def build_snapshot_delta(current_nodes: list[dict], previous_manifest_path: Path
         "net_change": len(current_set) - len(previous_set),
     }
 
+def sanitized_mihomo_output(result, proxies: list[dict]) -> str:
+    """Return useful Mihomo diagnostics without exposing proxy credentials or endpoints."""
+    output = "\\n".join(
+        part.strip() for part in (result.stdout or "", result.stderr or "") if part.strip()
+    )
+    secrets = set()
+
+    def collect(value):
+        if isinstance(value, dict):
+            for item in value.values():
+                collect(item)
+        elif isinstance(value, list):
+            for item in value:
+                collect(item)
+        elif isinstance(value, str) and value:
+            secrets.add(value)
+
+    collect(proxies)
+    for secret in sorted(secrets, key=len, reverse=True):
+        output = output.replace(secret, "[REDACTED]")
+    lines = [line[:500] for line in output.splitlines() if line.strip()]
+    return "\\n".join(lines[:30]) or "(Mihomo returned no diagnostic text)"
+
+
 def main() -> None:
     sources = configured_sources()
     snapshot_dir = Path("source-snapshots")
@@ -384,7 +408,25 @@ def main() -> None:
                         [mihomo_bin, "-t", "-f", test_path], capture_output=True, text=True, timeout=45
                     )
                     if retry.returncode:
-                        raise RuntimeError("Mihomo still rejects the incremental queue after isolating invalid nodes")
+                        print("Mihomo full-worker config validation failed; checking the same remaining nodes with one worker.")
+                        diagnostic_path = str(Path(tmp) / "diagnostic-one-worker.yaml")
+                        builder.write_yaml(diagnostic_path, builder.test_config(
+                            builder.unique_names(validated), 1
+                        ))
+                        diagnostic = __import__("subprocess").run(
+                            [mihomo_bin, "-t", "-f", diagnostic_path],
+                            capture_output=True, text=True, timeout=45
+                        )
+                        print(f"Mihomo one-worker diagnostic return code: {diagnostic.returncode}")
+                        print("Mihomo one-worker diagnostic output (redacted):")
+                        print(sanitized_mihomo_output(diagnostic, validated))
+                        print("Mihomo full-worker retry output (redacted):")
+                        print(sanitized_mihomo_output(retry, validated))
+                        raise RuntimeError(
+                            "Mihomo rejected the remaining queue after node isolation; "
+                            f"one_worker_returncode={diagnostic.returncode}, "
+                            f"full_worker_returncode={retry.returncode}"
+                        )
             if validated:
                 process = __import__("subprocess").Popen(
                     [mihomo_bin, "-d", tmp, "-f", test_path],
