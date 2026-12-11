@@ -499,8 +499,11 @@ def reconcile_sources(
         elif record.get("status") in {
             "failed", "temporarily_failed", "service_restricted", "test_error",
             "insufficient_data", "confirmed_dead", "precheck_failed", "speed_rejected",
-            "receipt_rejected",
+            "receipt_rejected", "removed",
         }:
+            # Once absent from every configured source, this tombstone can no
+            # longer prevent an unchanged snapshot from re-queuing the node.
+            # If it reappears in a future changed snapshot, it is genuinely new.
             del state_nodes[fingerprint]
 
     pool = {
