@@ -1,7 +1,27 @@
 {
-  "candidate_sha256": "343f152b670e78b9a05781f685c6f81d0b81bea14eecf26d05a7cfaac3d238fb",
-  "generated_at": "2026-12-11T14:32:00Z",
+  "candidate_sha256": "aa785dd21162e20fd98196deae803f26c5d732dd6ee1dd4a0ca33107bd3a0cbe",
+  "generated_at": "2026-12-11T14:32:35Z",
   "nodes": [
+    {
+      "fingerprint": "517ac17942f3abae93dac3fb91fbf877ccb13a1a7d094a110a3cbd03d27d3e5d",
+      "name": "🇺🇸 美国 | USA 4",
+      "node_id": "517ac17942f3abae93dac3fb91fbf877ccb13a1a7d094a110a3cbd03d27d3e5d",
+      "security": {
+        "auto_enable_eligible": false,
+        "certificate_verification": "not_applicable_or_unknown",
+        "classification": "encrypted",
+        "config_only": true,
+        "encryption_capability": "native_protocol",
+        "encryption_status": "enabled",
+        "live_verified": false,
+        "method": "protocol_native",
+        "reason": "hysteria uses an encrypted transport",
+        "server_support": "confirmed_by_protocol"
+      },
+      "sources": [
+        "source-013"
+      ]
+    },
     {
       "fingerprint": "60e12610efaa3199184ad7bcd47a138b1201035479674f1648c8fe38b08273bf",
       "name": "🇺🇸 美国 | USA 13",
@@ -25,23 +45,23 @@
       ]
     },
     {
-      "fingerprint": "517ac17942f3abae93dac3fb91fbf877ccb13a1a7d094a110a3cbd03d27d3e5d",
-      "name": "🇺🇸 美国 | USA 4",
-      "node_id": "517ac17942f3abae93dac3fb91fbf877ccb13a1a7d094a110a3cbd03d27d3e5d",
+      "fingerprint": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
+      "name": "[203.1ms +/-10ms] US_speednode_0027",
+      "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
       "security": {
         "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
+        "certificate_verification": "disabled",
         "classification": "encrypted",
         "config_only": true,
-        "encryption_capability": "native_protocol",
+        "encryption_capability": "optional_tls",
         "encryption_status": "enabled",
         "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
+        "method": "tls",
+        "reason": "http TLS transport is explicitly enabled",
+        "server_support": "confirmed_by_active_config"
       },
       "sources": [
-        "source-013"
+        "source-007"
       ]
     },
     {
@@ -89,26 +109,6 @@
         "source-007",
         "source-012",
         "source-017"
-      ]
-    },
-    {
-      "fingerprint": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
-      "name": "[203.1ms +/-10ms] US_speednode_0027",
-      "node_id": "4b41bcbcef27274ef8055ca60ecb36efd3a374090a21320e67c9fa0a55b53a42",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "disabled",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "tls",
-        "reason": "http TLS transport is explicitly enabled",
-        "server_support": "confirmed_by_active_config"
-      },
-      "sources": [
-        "source-007"
       ]
     }
   ],

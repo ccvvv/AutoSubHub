@@ -4,10 +4,10 @@ proxies:
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: 🇺🇸 美国 | USA 13
+  name: 🇺🇸 美国 | USA 4
   port: 11008
   protocol: udp
-  server: 38.6.222.131
+  server: 38.6.222.132
   skip-cert-verify: true
   sni: bing.com
   type: hysteria
@@ -18,15 +18,21 @@ proxies:
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
   down: 55
-  name: 🇺🇸 美国 | USA 4
+  name: 🇺🇸 美国 | USA 13
   port: 11008
   protocol: udp
-  server: 38.6.222.132
+  server: 38.6.222.131
   skip-cert-verify: true
   sni: bing.com
   type: hysteria
   udp: true
   up: 11
+- name: '[203.1ms +/-10ms] US_speednode_0027'
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: US_speednode_0027
   port: 443
   server: 172.64.69.89
@@ -37,12 +43,6 @@ proxies:
 - name: 🇩🇪DE_2|1.5MB/s
   port: 443
   server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-- name: '[203.1ms +/-10ms] US_speednode_0027'
-  port: 443
-  server: 172.64.69.89
   skip-cert-verify: true
   tls: true
   type: http
