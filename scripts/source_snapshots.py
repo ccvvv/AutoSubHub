@@ -77,6 +77,40 @@ def is_terminal_precheck(record: dict[str, Any]) -> bool:
         "insufficient_data", "speed_rejected", "failed",
     }
 
+def compact_inactive_node_history(state: dict[str, Any]) -> tuple[dict[str, Any], int]:
+    """Strip diagnostic detail from terminal/retired nodes while preserving tombstones.
+
+    The fingerprint key plus canonical status prevents a failed node that is still
+    present in a source snapshot from being re-imported as a new candidate. Receipt
+    identity/result are retained for duplicate-receipt conflict protection.
+    """
+    nodes = state.get("nodes")
+    if not isinstance(nodes, dict):
+        raise ValueError("Probe state requires a nodes object")
+    compacted: dict[str, dict[str, Any]] = {}
+    changed = 0
+    compact_statuses = {
+        "receipt_rejected", "confirmed_dead", "precheck_failed",
+        "temporarily_failed", "service_restricted", "test_error",
+        "insufficient_data", "speed_rejected", "failed", "removed",
+    }
+    for fingerprint, raw_record in nodes.items():
+        if not isinstance(raw_record, dict):
+            continue
+        record = dict(raw_record)
+        if record.get("status") in compact_statuses:
+            minimal = {"status": record["status"]}
+            for key in ("result", "receipt_id", "completed_at", "removed_at"):
+                value = record.get(key)
+                if value is not None:
+                    minimal[key] = value
+            if minimal != record:
+                changed += 1
+            record = minimal
+        compacted[fingerprint] = record
+    return {**state, "nodes": compacted}, changed
+
+
 def retain_eligible_pool_nodes(
     pool: dict[str, Any],
     previous_state: dict[str, Any],
