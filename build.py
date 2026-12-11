@@ -408,7 +408,7 @@ def unique_names(nodes: list[dict]) -> list[dict]:
 def test_config(proxies: list[dict], speed_workers: int) -> dict:
     names = [p["name"] for p in proxies]
     groups = [
-        {"name": f"TEST-{worker:02d}", "type": "select", "proxies": names}
+        {"name": f"TEST-{worker:02d}", "type": "select", "proxies": list(names)}
         for worker in range(speed_workers)
     ]
     listeners = [
