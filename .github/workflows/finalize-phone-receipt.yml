@@ -139,15 +139,37 @@ jobs:
             exit 0
           fi
           git rm -- "${files[@]}"
-          # Durable content-addressed receipt record; latest.json is transient.
+          # Archive the exact receipt using its upload commit time in China Standard Time.
+          # Keep a SHA256 ledger as well, so receipt_status.py can verify processing efficiently.
           receipt_sha="$(cat ../incoming/receipt.sha256)"
+          upload_epoch="$(git show -s --format=%ct "$RECEIPT_COMMIT")"
+          upload_name="$(python - "$upload_epoch" <<'PYCODE'
+          import sys
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          uploaded = datetime.fromtimestamp(int(sys.argv[1]), timezone.utc).astimezone(ZoneInfo("Asia/Shanghai"))
+          print(uploaded.strftime("%Y%m%d-%H%M"))
+          PYCODE
+          )"
           mkdir -p receipts/processed
-          python - "$receipt_sha" "$RECEIPT_COMMIT" ../incoming/receipt.json "receipts/processed/${receipt_sha}.json" <<'PYCODE'
+          archive_path="receipts/processed/${upload_name}.json"
+          if [ -f "$archive_path" ]; then
+            existing_sha="$(sha256sum "$archive_path" | cut -d' ' -f1)"
+            if [ "$existing_sha" != "$receipt_sha" ]; then
+              archive_path="receipts/processed/${upload_name}-${receipt_sha:0:8}.json"
+            fi
+          fi
+          python - "$receipt_sha" "$RECEIPT_COMMIT" "$upload_epoch" ../incoming/receipt.json "$archive_path" "receipts/processed/${receipt_sha}.json" <<'PYCODE'
           import json, sys
           from datetime import datetime, timezone
-          receipt_sha, receipt_commit, receipt_path, output_path = sys.argv[1:]
-          with open(receipt_path, encoding="utf-8") as f:
-              receipt = json.load(f)
+          from zoneinfo import ZoneInfo
+          receipt_sha, receipt_commit, upload_epoch, receipt_path, archive_path, ledger_path = sys.argv[1:]
+          with open(receipt_path, "rb") as f:
+              raw_receipt = f.read()
+          receipt = json.loads(raw_receipt.decode("utf-8"))
+          uploaded_at = datetime.fromtimestamp(int(upload_epoch), timezone.utc).astimezone(ZoneInfo("Asia/Shanghai"))
+          with open(archive_path, "wb") as f:
+              f.write(raw_receipt)
           record = {
               "schema_version": 1,
               "status": "processed",
@@ -155,13 +177,16 @@ jobs:
               "receipt_commit": receipt_commit,
               "candidate_commit": receipt["candidate_commit"],
               "candidate_commits": receipt["candidate_commits"],
+              "uploaded_at": uploaded_at.isoformat(),
+              "archive_path": archive_path,
               "processed_at": datetime.now(timezone.utc).isoformat(),
           }
           encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
-          with open(output_path, "w", encoding="utf-8") as f:
+          with open(ledger_path, "w", encoding="utf-8") as f:
               f.write(encoded)
           with open("receipts/processed/latest.json", "w", encoding="utf-8") as f:
               f.write(encoded)
+          print(f"Archived full phone receipt: {archive_path}")
           PYCODE
           git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json receipts/processed
           git config user.name "github-actions[bot]"
