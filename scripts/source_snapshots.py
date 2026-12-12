@@ -213,6 +213,158 @@ def apply_source_response(
 
 
 
+
+def build_incremental_pool(
+    snapshots: dict[str, dict[str, Any]],
+    previous_snapshots: dict[str, dict[str, Any]] | None = None,
+    existing_pool: dict[str, Any] | None = None,
+    existing_nodes: list[dict[str, Any]] | None = None,
+    generated_at: str | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Add only per-source snapshot deltas to the current pool.
+
+    Fingerprints are used only for set difference and de-duplication:
+    1) compare each source with its own previous snapshot;
+    2) de-duplicate additions across sources;
+    3) de-duplicate additions against the current pool.
+
+    No receipt/probe history or official-final subscription is consulted.
+    Nodes removed from a source snapshot do not implicitly delete current-pool
+    entries; only the current pool and newly added snapshot nodes are merged.
+    """
+    now = generated_at or datetime.now(timezone.utc).isoformat()
+    previous_snapshots = previous_snapshots if isinstance(previous_snapshots, dict) else {}
+    existing_pool = existing_pool if isinstance(existing_pool, dict) else {"proxies": []}
+    existing_proxies = existing_pool.get("proxies")
+    if not isinstance(existing_proxies, list):
+        raise ValueError("Current candidate pool requires a proxies list")
+    if existing_proxies:
+        existing_proxies = validate_nodes(existing_proxies)
+    existing_nodes = existing_nodes if isinstance(existing_nodes, list) else []
+    meta_by_fp: dict[str, dict[str, Any]] = {}
+    for meta in existing_nodes:
+        if not isinstance(meta, dict):
+            raise ValueError("Current pool manifest contains invalid node metadata")
+        fingerprint = meta.get("fingerprint")
+        if not isinstance(fingerprint, str) or len(fingerprint) != 64:
+            raise ValueError("Current pool manifest contains an invalid fingerprint")
+        if fingerprint in meta_by_fp:
+            raise ValueError("Current pool manifest contains duplicate fingerprints")
+        meta_by_fp[fingerprint] = dict(meta)
+
+    merged: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    for proxy in existing_proxies:
+        fingerprint = node_fingerprint(proxy)
+        if fingerprint in merged:
+            continue
+        merged[fingerprint] = {
+            "proxy": dict(proxy),
+            "sources": list(meta_by_fp.get(fingerprint, {}).get("sources") or []),
+            "source_names": list(meta_by_fp.get(fingerprint, {}).get("source_names") or []),
+            "meta": dict(meta_by_fp.get(fingerprint, {})),
+            "is_new": False,
+        }
+
+    additions: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    current_sources: dict[str, set[str]] = {}
+    current_source_names: dict[str, set[str]] = {}
+    for source_id in sorted(snapshots):
+        snapshot = snapshots[source_id]
+        if not isinstance(snapshot, dict) or snapshot.get("source_id") != source_id:
+            raise ValueError(f"Invalid source snapshot: {source_id}")
+        previous = previous_snapshots.get(source_id)
+        if (not isinstance(previous, dict)
+                or previous.get("source_url_sha256") != snapshot.get("source_url_sha256")):
+            previous_ids: set[str] = set()
+        else:
+            previous_ids = {node_fingerprint(item) for item in validate_nodes(previous.get("nodes"))}
+        for proxy in validate_nodes(snapshot.get("nodes")):
+            fingerprint = node_fingerprint(proxy)
+            current_sources.setdefault(fingerprint, set()).add(source_id)
+            current_source_names.setdefault(fingerprint, set()).add(str(proxy.get("name", "")))
+            if fingerprint in previous_ids:
+                continue
+            entry = additions.setdefault(fingerprint, {
+                "proxy": dict(proxy), "sources": [], "source_names": [],
+            })
+            if source_id not in entry["sources"]:
+                entry["sources"].append(source_id)
+            source_name = str(proxy.get("name", ""))
+            if source_name and source_name not in entry["source_names"]:
+                entry["source_names"].append(source_name)
+
+    added_ids: list[str] = []
+    for fingerprint, entry in additions.items():
+        if fingerprint in merged:
+            existing = merged[fingerprint]
+            for source_id in entry["sources"]:
+                if source_id not in existing["sources"]:
+                    existing["sources"].append(source_id)
+            for source_name in entry["source_names"]:
+                if source_name not in existing["source_names"]:
+                    existing["source_names"].append(source_name)
+            continue
+        merged[fingerprint] = {
+            "proxy": dict(entry["proxy"]),
+            "sources": list(entry["sources"]),
+            "source_names": list(entry["source_names"]),
+            "meta": {},
+            "is_new": True,
+        }
+        added_ids.append(fingerprint)
+
+    # Refresh provenance for nodes already in the current pool without using
+    # their historical test outcome as an eligibility decision.
+    for fingerprint, source_ids in current_sources.items():
+        if fingerprint in merged:
+            entry = merged[fingerprint]
+            for source_id in sorted(source_ids):
+                if source_id not in entry["sources"]:
+                    entry["sources"].append(source_id)
+            for source_name in sorted(current_source_names.get(fingerprint, set())):
+                if source_name and source_name not in entry["source_names"]:
+                    entry["source_names"].append(source_name)
+
+    used_names: set[str] = set()
+    pool_proxies: list[dict[str, Any]] = []
+    pool_nodes: list[dict[str, Any]] = []
+    queue_proxies: list[dict[str, Any]] = []
+    queue_nodes: list[dict[str, Any]] = []
+    added_set = set(added_ids)
+    for fingerprint, entry in merged.items():
+        proxy = dict(entry["proxy"])
+        base_name = str(proxy.get("name") or fingerprint[:12])
+        name = base_name
+        if name in used_names:
+            name = f"{base_name} [{fingerprint[:6]}]"
+        if name in used_names:
+            name = f"{base_name} [{fingerprint[:12]}]"
+        if name in used_names:
+            raise ValueError("Unable to generate unique node names in current pool")
+        proxy["name"] = name
+        used_names.add(name)
+        old_meta = entry.get("meta") or {}
+        meta = {
+            **old_meta,
+            "node_id": fingerprint,
+            "fingerprint": fingerprint,
+            "name": name,
+            "sources": entry["sources"],
+            "source_names": entry["source_names"],
+        }
+        pool_proxies.append(proxy)
+        pool_nodes.append(meta)
+        if fingerprint in added_set:
+            queue_proxies.append(dict(proxy))
+            queue_nodes.append(dict(meta))
+
+    return (
+        {"schema_version": 1, "generated_at": now,
+         "proxies": pool_proxies, "nodes": pool_nodes},
+        {"schema_version": 1, "generated_at": now,
+         "proxies": queue_proxies, "nodes": queue_nodes},
+    )
+
 def build_queue_from_pool(
     pool: dict[str, Any],
     previous_state: dict[str, Any] | None = None,
