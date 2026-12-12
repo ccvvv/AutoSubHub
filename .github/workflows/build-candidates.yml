@@ -28,6 +28,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || 'main' }}
 
       - name: Check out subscription source configuration
+        if: github.event_name != 'pull_request'
         uses: actions/checkout@v4
         with:
           repository: ${{ github.repository }}
@@ -38,6 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Verify subscription source configuration
+        if: github.event_name != 'pull_request'
         run: test -s source-config/sources.json
 
       - name: Set up Python
@@ -64,6 +66,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Restore subscription source validator cache
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -98,6 +101,7 @@ jobs:
           fi
 
       - name: Generate candidate files
+        if: github.event_name != 'pull_request'
         id: generate
         env:
           SUBSCRIPTION_SOURCES_FILE: source-config/sources.json
