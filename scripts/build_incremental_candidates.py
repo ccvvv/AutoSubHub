@@ -367,6 +367,21 @@ def main() -> None:
     if cache_changed:
         save_cache(cache_path, cache)
 
+    # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
+    # Persisted per-source snapshots remain raw; filter only this build's working copies.
+    excluded_mainland_names = 0
+    for snapshot in fetched.values():
+        retained = []
+        for proxy in snapshot.get("nodes", []):
+            if is_mainland_china_node_name(str(proxy.get("name", ""))):
+                excluded_mainland_names += 1
+            else:
+                retained.append(proxy)
+        snapshot["nodes"] = retained
+    if not any(snapshot.get("nodes") for snapshot in fetched.values()):
+        raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
+    print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
+
     state_path = Path("candidate/probe-state.json")
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {
         "schema_version": 1, "nodes": {}
@@ -420,7 +435,7 @@ def main() -> None:
         meta["security"] = queue_security_by_fp[meta["fingerprint"]]
     security_summary = classify_nodes(pool["proxies"])
 
-    # Run the existing cloud-side safety prefilter only on never-tested queue entries.
+    # Run the existing cloud-side safety prefilter only on new snapshot-delta entries.
     pending_by_fp = {item["fingerprint"]: item for item in queue["nodes"]}
     candidates = queue["proxies"]
     state_nodes = state["nodes"]
