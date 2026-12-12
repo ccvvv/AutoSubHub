@@ -22,9 +22,9 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint, url_fingerprint,
-    can_retain_previous_snapshot, retain_eligible_pool_nodes,
-    compact_inactive_node_history,
+    apply_source_response, reconcile_sources, snapshot_new_fingerprints,
+    node_fingerprint, url_fingerprint, can_retain_previous_snapshot,
+    retain_eligible_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -369,24 +369,10 @@ def main() -> None:
         save_cache(cache_path, cache)
 
     state_path = Path("candidate/probe-state.json")
-    probe_state_exists = state_path.is_file()
-    if probe_state_exists:
+    if state_path.is_file():
         state = json.loads(state_path.read_text(encoding="utf-8"))
     else:
         state = {"schema_version": 1, "nodes": {}}
-
-    # A missing probe-state file marks an intentional clean bootstrap/reset.
-    # In that case, do not import fingerprints from the old official final list:
-    # every node freshly fetched from the configured sources must be eligible
-    # for the new phone-probe queue. Normal incremental builds retain the
-    # legacy-final migration behavior.
-    final_ids = builder.load_final_node_fingerprints() if probe_state_exists else set()
-    state_nodes = state.setdefault("nodes", {})
-    for fingerprint in final_ids:
-        state_nodes.setdefault(fingerprint, {
-            "status": "completed", "result": "published",
-            "completed_at": now_iso(), "source": "legacy-final-migration",
-        })
 
     # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
     # Raw per-source snapshots and source manifests remain unmodified for future reconciliation.
@@ -403,27 +389,57 @@ def main() -> None:
         raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
     print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
 
-    # The former cloud HTTP-latency gate is retired. Requeue only nodes
-    # rejected by that obsolete gate so the new conservative TCP policy can assess them.
-    reset_legacy_latency = 0
-    for record in state_nodes.values():
-        if record.get("status") == "precheck_failed" and record.get("reason") == "http_latency":
-            record["status"] = "pending"
-            record.pop("reason", None)
-            record.pop("completed_at", None)
-            reset_legacy_latency += 1
-    if reset_legacy_latency:
-        print(f"Requeued {reset_legacy_latency} nodes previously rejected only by retired cloud HTTP latency test.")
+    # Build the source delta from each source's own prior snapshot. A source
+    # whose URL changed has no valid prior baseline; its current nodes are new.
+    previous_for_delta = {}
+    source_by_id = {source["id"]: source for source in sources}
+    for source_id, previous in old_snapshots.items():
+        source = source_by_id.get(source_id)
+        if source and can_retain_previous_snapshot(previous, source["url"]):
+            previous_for_delta[source_id] = {
+                **previous,
+                "nodes": [
+                    proxy for proxy in previous.get("nodes", [])
+                    if not is_mainland_china_node_name(str(proxy.get("name", "")))
+                ],
+            }
+    new_fingerprints_by_source = snapshot_new_fingerprints(fetched, previous_for_delta)
 
-    effective_changed_ids = effective_changed_source_ids(
-        fetched, changed_source_ids, probe_state_exists
-    )
-    if not probe_state_exists:
-        print("Probe state missing: bootstrapping current source snapshots once")
+    # The current persistent pool is the only cross-run deduplication baseline.
+    # Historical probe-state fingerprints are not used to exclude new snapshot nodes.
+    pool_path = Path("candidate/pool.yaml")
+    pool_manifest_path = Path("candidate/pool-manifest.json")
+    if pool_path.is_file() != pool_manifest_path.is_file():
+        raise RuntimeError("Persistent pool YAML/manifest pair is incomplete; refusing to rebuild")
+    previous_pool = None
+    if pool_path.is_file():
+        previous_pool_yaml = yaml.safe_load(pool_path.read_text(encoding="utf-8")) or {}
+        previous_pool_manifest = json.loads(pool_manifest_path.read_text(encoding="utf-8"))
+        previous_pool = {
+            "proxies": previous_pool_yaml.get("proxies"),
+            "nodes": previous_pool_manifest.get("nodes"),
+        }
+
     pool, queue, state = reconcile_sources(
-        fetched, state, now_iso(), changed_source_ids=effective_changed_ids
+        fetched,
+        state,
+        now_iso(),
+        previous_pool=previous_pool,
+        new_fingerprints_by_source=new_fingerprints_by_source,
     )
-    print(f"Changed source snapshots: {len(effective_changed_ids)} ({','.join(sorted(effective_changed_ids)) or 'none'})")
+    added_by_source = {
+        source_id: len(fingerprints)
+        for source_id, fingerprints in sorted(new_fingerprints_by_source.items())
+    }
+    print(
+        "Per-source snapshot additions: "
+        + ", ".join(f"{source_id}={count}" for source_id, count in added_by_source.items())
+    )
+    print(
+        f"Current-pool deduplication: retained={len(previous_pool['proxies']) if previous_pool else 0}, "
+        f"new_unique={len(queue['proxies']) - (len(previous_pool['proxies']) if previous_pool else 0)}, "
+        f"pool_total={len(pool['proxies'])}"
+    )
     # Security metadata lives only in manifests, never inside proxy configs:
     # this preserves the canonical 64-character node fingerprint.
     pool_security_by_fp = {
@@ -557,9 +573,6 @@ def main() -> None:
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
-    state, compacted_history = compact_inactive_node_history(state)
-    if compacted_history:
-        print(f"Compacted inactive node history records: {compacted_history}")
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
