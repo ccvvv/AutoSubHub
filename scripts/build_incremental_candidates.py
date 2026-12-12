@@ -435,10 +435,16 @@ def main() -> None:
         "Per-source snapshot additions: "
         + ", ".join(f"{source_id}={count}" for source_id, count in added_by_source.items())
     )
+    previous_pool_ids = {
+        item.get("fingerprint") for item in (previous_pool.get("nodes", []) if previous_pool else [])
+        if isinstance(item, dict)
+    }
+    current_pool_ids = {item["fingerprint"] for item in pool["nodes"]}
+    retained_count = len(previous_pool_ids & current_pool_ids)
+    new_unique_count = len(current_pool_ids - previous_pool_ids)
     print(
-        f"Current-pool deduplication: retained={len(previous_pool['proxies']) if previous_pool else 0}, "
-        f"new_unique={len(queue['proxies']) - (len(previous_pool['proxies']) if previous_pool else 0)}, "
-        f"pool_total={len(pool['proxies'])}"
+        f"Current-pool deduplication: retained={retained_count}, "
+        f"new_unique={new_unique_count}, pool_total={len(pool['proxies'])}"
     )
     # Security metadata lives only in manifests, never inside proxy configs:
     # this preserves the canonical 64-character node fingerprint.
