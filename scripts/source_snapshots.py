@@ -218,12 +218,12 @@ def build_queue_from_pool(
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Rebuild the pending phone queue from the current source-derived pool."""
+    """Build the queue from the current pool; do not consult historical tombstones."""
     now = generated_at or datetime.now(timezone.utc).isoformat()
     proxies = pool.get("proxies")
     nodes = pool.get("nodes")
-    if not isinstance(proxies, list) or not isinstance(nodes, list):
-        raise ValueError("Candidate pool requires proxies and node metadata lists")
+    if not isinstance(proxies, list) or not isinstance(nodes, list) or len(proxies) != len(nodes):
+        raise ValueError("Candidate pool requires matching proxies and node metadata lists")
     by_fingerprint = {node_fingerprint(proxy): proxy for proxy in validate_nodes(proxies)}
     if len(by_fingerprint) != len(proxies):
         raise ValueError("Candidate pool contains duplicate node fingerprints")
@@ -233,20 +233,21 @@ def build_queue_from_pool(
     state = previous_state if isinstance(previous_state, dict) else {}
     if state.get("schema_version", 1) != 1 or not isinstance(state.get("nodes", {}), dict):
         raise ValueError("Unsupported probe state schema")
-    state_nodes = {key: dict(value) for key, value in state.get("nodes", {}).items()
-                   if isinstance(value, dict)}
+    old_state_nodes = {
+        key: dict(value) for key, value in state.get("nodes", {}).items()
+        if isinstance(value, dict)
+    }
     queue_proxies: list[dict[str, Any]] = []
     queue_nodes: list[dict[str, Any]] = []
     used_names: set[str] = set()
+    active_state_nodes: dict[str, dict[str, Any]] = {}
     for meta in nodes:
-        fingerprint = meta["fingerprint"]
+        if not isinstance(meta, dict):
+            raise ValueError("Candidate pool manifest contains invalid node metadata")
+        fingerprint = meta.get("fingerprint")
+        if not isinstance(fingerprint, str) or fingerprint not in by_fingerprint:
+            raise ValueError("Candidate pool manifest contains an unknown fingerprint")
         proxy = dict(by_fingerprint[fingerprint])
-        record = state_nodes.get(fingerprint, {})
-        # Migrate old phone receipt outcomes too: a non-passed result is terminal
-        # for this exact fingerprint, even if it was stored under a legacy status.
-        record = normalize_rejected_record(record)
-        if is_terminal_precheck(record):
-            continue
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
             name = f"{name} [{fingerprint[:6]}]"
@@ -261,24 +262,16 @@ def build_queue_from_pool(
             "name": name,
             "sources": list(meta.get("sources") or []),
         })
-        if record.get("status") == "failed":
-            record["status"] = "temporarily_failed"
-            if record.get("result") == "failed":
-                record["reported_status"] = "failed"
-                record["result"] = "temporarily_failed"
-        if record.get("status") not in {
-            "passed", "completed", "temporarily_failed", "service_restricted",
-            "test_error", "insufficient_data", "speed_rejected",
-        }:
-            record["status"] = "pending"
+        record = old_state_nodes.get(fingerprint, {})
+        if not record:
+            record = {"status": "pending", "first_seen_at": now}
         record["last_seen_at"] = now
-        record.setdefault("first_seen_at", now)
-        state_nodes[fingerprint] = record
+        active_state_nodes[fingerprint] = record
 
     return (
         {"schema_version": 1, "generated_at": now, "proxies": queue_proxies,
          "nodes": queue_nodes},
-        {"schema_version": 1, "updated_at": now, "nodes": state_nodes},
+        {"schema_version": 1, "updated_at": now, "nodes": active_state_nodes},
     )
 
 
