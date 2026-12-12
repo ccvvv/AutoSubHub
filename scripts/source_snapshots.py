@@ -1,8 +1,9 @@
-"""Per-source subscription snapshots and a fingerprint-based incremental probe queue.
+"""Per-source subscription snapshots and snapshot-delta candidate-pool helpers.
 
 Raw subscription URLs are never persisted: only their SHA-256 identifiers are stored.
-A 304 response reuses that source's previous snapshot. A failed or empty 200 response
-must be rejected by the caller and must never replace a known-good snapshot.
+A 304 response reuses that source's previous snapshot. New candidates are derived
+from each source's own snapshot delta, then de-duplicated against the current pool.
+Historical probe/receipt fingerprints are not an eligibility blacklist.
 """
 from __future__ import annotations
 
