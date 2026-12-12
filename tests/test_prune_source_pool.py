@@ -52,7 +52,7 @@ class SourcePoolReceiptTests(unittest.TestCase):
             self.assertEqual(updated_manifest["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
             state = json.loads((root / "probe-state.json").read_text())
-            self.assertEqual(state["nodes"][fingerprint]["status"], "temporarily_failed")
+            self.assertNotIn(fingerprint, state["nodes"])
 
     def test_receipt_keeps_only_passed_nodes_in_live_pool(self):
         a = {"name": "a", "type": "ss", "server": "one.example", "port": 443}
@@ -111,9 +111,8 @@ class SourcePoolReceiptTests(unittest.TestCase):
                              [fingerprints[0]])
             self.assertEqual(queue_manifest["candidate_sha256"],
                              hashlib.sha256((root / "subscription.yaml").read_bytes()).hexdigest())
+            self.assertEqual(set(state_after["nodes"]), {fingerprints[0]})
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
-            self.assertEqual(state_after["nodes"][fingerprints[1]]["status"], "confirmed_dead")
-            self.assertEqual(state_after["nodes"][fingerprints[2]]["status"], "temporarily_failed")
 
 
 if __name__ == "__main__":

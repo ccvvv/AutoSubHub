@@ -193,6 +193,14 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     temporary.write_bytes(candidate_bytes)
     temporary.replace(candidate_path)
     atomic_json(pool_path.parent / "manifest.json", next_manifest)
+    # Keep lifecycle records only for nodes still present in the current pool.
+    # Removed/failed fingerprints are not retained as a historical blacklist.
+    active_pool_ids = {node_fingerprint(proxy) for proxy in next_pool["proxies"]}
+    completed_state["nodes"] = {
+        fingerprint: record
+        for fingerprint, record in completed_state.get("nodes", {}).items()
+        if fingerprint in active_pool_ids and isinstance(record, dict)
+    }
     atomic_json(state_path, completed_state)
     return
 
