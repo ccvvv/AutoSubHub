@@ -22,9 +22,8 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint, url_fingerprint,
-    can_retain_previous_snapshot, retain_eligible_pool_nodes,
-    compact_inactive_node_history,
+    apply_source_response, build_incremental_pool, node_fingerprint, url_fingerprint,
+    can_retain_previous_snapshot,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -369,63 +368,44 @@ def main() -> None:
         save_cache(cache_path, cache)
 
     state_path = Path("candidate/probe-state.json")
-    probe_state_exists = state_path.is_file()
-    if probe_state_exists:
-        state = json.loads(state_path.read_text(encoding="utf-8"))
-    else:
-        state = {"schema_version": 1, "nodes": {}}
-
-    # A missing probe-state file marks an intentional clean bootstrap/reset.
-    # In that case, do not import fingerprints from the old official final list:
-    # every node freshly fetched from the configured sources must be eligible
-    # for the new phone-probe queue. Normal incremental builds retain the
-    # legacy-final migration behavior.
-    final_ids = builder.load_final_node_fingerprints() if probe_state_exists else set()
+    state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.is_file() else {
+        "schema_version": 1, "nodes": {}
+    }
     state_nodes = state.setdefault("nodes", {})
-    for fingerprint in final_ids:
-        state_nodes.setdefault(fingerprint, {
-            "status": "completed", "result": "published",
-            "completed_at": now_iso(), "source": "legacy-final-migration",
-        })
 
-    # Name-only mainland-China filter. Taiwan labels take precedence and are retained.
-    # Raw per-source snapshots and source manifests remain unmodified for future reconciliation.
-    excluded_mainland_names = 0
-    for snapshot in fetched.values():
-        retained = []
-        for proxy in snapshot.get("nodes", []):
-            if is_mainland_china_node_name(str(proxy.get("name", ""))):
-                excluded_mainland_names += 1
-            else:
-                retained.append(proxy)
-        snapshot["nodes"] = retained
-    if not any(snapshot.get("nodes") for snapshot in fetched.values()):
-        raise RuntimeError("Mainland-China name filter removed every source node; refusing to replace the existing pool")
-    print(f"Mainland-China name filter: excluded={excluded_mainland_names}; Taiwan labels preserved")
+    pool_path = Path("candidate/pool.yaml")
+    if pool_path.is_file():
+        existing_pool = yaml.safe_load(pool_path.read_text(encoding="utf-8")) or {"proxies": []}
+    else:
+        existing_pool = {"proxies": []}
+    pool_manifest_path = Path("candidate/pool-manifest.json")
+    if pool_manifest_path.is_file():
+        existing_pool_manifest = json.loads(pool_manifest_path.read_text(encoding="utf-8"))
+        existing_pool_nodes = existing_pool_manifest.get("nodes", [])
+    else:
+        existing_pool_nodes = []
 
-    # The former cloud HTTP-latency gate is retired. Requeue only nodes
-    # rejected by that obsolete gate so the new conservative TCP policy can assess them.
-    reset_legacy_latency = 0
-    for record in state_nodes.values():
-        if record.get("status") == "precheck_failed" and record.get("reason") == "http_latency":
-            record["status"] = "pending"
-            record.pop("reason", None)
-            record.pop("completed_at", None)
-            reset_legacy_latency += 1
-    if reset_legacy_latency:
-        print(f"Requeued {reset_legacy_latency} nodes previously rejected only by retired cloud HTTP latency test.")
-
-    effective_changed_ids = effective_changed_source_ids(
-        fetched, changed_source_ids, probe_state_exists
+    # Build the next pool strictly from per-source snapshot additions plus
+    # the current pool. Probe/receipt history is not used to decide eligibility.
+    pool, queue = build_incremental_pool(
+        fetched, old_snapshots, existing_pool,
+        existing_nodes=existing_pool_nodes, generated_at=now_iso(),
     )
-    if not probe_state_exists:
-        print("Probe state missing: bootstrapping current source snapshots once")
-    pool, queue, state = reconcile_sources(
-        fetched, state, now_iso(), changed_source_ids=effective_changed_ids
+    print(
+        f"Snapshot delta: added_unique={len(queue['proxies'])}; "
+        f"current_pool_before_cloud_prefilter={len(pool['proxies'])}"
     )
-    print(f"Changed source snapshots: {len(effective_changed_ids)} ({','.join(sorted(effective_changed_ids)) or 'none'})")
-    # Security metadata lives only in manifests, never inside proxy configs:
-    # this preserves the canonical 64-character node fingerprint.
+
+    # A node that reappears as a new snapshot delta starts with a fresh lifecycle
+    # record. Old receipt fingerprints are not a permanent blacklist.
+    for item in queue["nodes"]:
+        fingerprint = item["fingerprint"]
+        state_nodes[fingerprint] = {
+            "status": "pending",
+            "first_seen_at": now_iso(),
+            "last_seen_at": now_iso(),
+        }
+
     pool_security_by_fp = {
         node_fingerprint(proxy): classify_proxy_security(proxy)
         for proxy in pool["proxies"]
@@ -439,26 +419,23 @@ def main() -> None:
     for meta in queue["nodes"]:
         meta["security"] = queue_security_by_fp[meta["fingerprint"]]
     security_summary = classify_nodes(pool["proxies"])
-    atomic_yaml(Path("candidate/pool.yaml"), {"proxies": pool["proxies"]})
-    atomic_json(Path("candidate/pool-manifest.json"), {
-        "schema_version": 1, "generated_at": pool["generated_at"],
-        "security_summary": security_summary, "nodes": pool["nodes"],
-    })
 
     # Run the existing cloud-side safety prefilter only on never-tested queue entries.
     pending_by_fp = {item["fingerprint"]: item for item in queue["nodes"]}
     candidates = queue["proxies"]
     state_nodes = state["nodes"]
-    invalid = []
+    rejected_this_run: set[str] = set()
     validated = []
     for proxy in candidates:
         fingerprint = node_fingerprint(proxy)
         if builder.valid_reality_node(proxy):
             validated.append(proxy)
         else:
-            invalid.append(fingerprint)
-    for fingerprint in invalid:
-        state_nodes[fingerprint].update({"status": "precheck_failed", "reason": "invalid_reality", "completed_at": now_iso()})
+            rejected_this_run.add(fingerprint)
+            state_nodes[fingerprint].update({
+                "status": "precheck_failed", "reason": "invalid_reality",
+                "completed_at": now_iso(),
+            })
 
     if validated:
         with tempfile.TemporaryDirectory(prefix="autohub-incremental-") as tmp:
@@ -475,6 +452,7 @@ def main() -> None:
                 if not rejected:
                     raise RuntimeError("Mihomo rejected the incremental queue but no invalid node could be isolated")
                 rejected_ids = {node_fingerprint(item) for item in rejected}
+                rejected_this_run.update(rejected_ids)
                 for fingerprint in rejected_ids:
                     state_nodes[fingerprint].update({"status": "precheck_failed", "reason": "mihomo_config", "completed_at": now_iso()})
                 validated = [item for item in validated if node_fingerprint(item) not in rejected_ids]
@@ -510,13 +488,29 @@ def main() -> None:
     validated, tcp_rejected = run_tcp_prefilter(validated)
     for proxy in tcp_rejected:
         fingerprint = node_fingerprint(proxy)
+        rejected_this_run.add(fingerprint)
         state_nodes[fingerprint].update({
             "status": "precheck_failed",
             "reason": "tcp_connection_refused",
             "completed_at": now_iso(),
         })
-    # Remove nodes rejected by Mihomo config validation or explicit TCP refusal.
-    pool, state = retain_eligible_pool_nodes(pool, state)
+
+    # Only failures found in this build are removed. Historical state never
+    # filters nodes that are already in the pool or newly reintroduced by a
+    # changed source snapshot.
+    kept_pairs = [
+        (proxy, meta) for proxy, meta in zip(pool["proxies"], pool["nodes"])
+        if node_fingerprint(proxy) not in rejected_this_run
+    ]
+    pool["proxies"] = [proxy for proxy, _ in kept_pairs]
+    pool["nodes"] = [meta for _, meta in kept_pairs]
+    active_ids = {node_fingerprint(proxy) for proxy in pool["proxies"]}
+    state["nodes"] = {
+        fingerprint: record for fingerprint, record in state_nodes.items()
+        if fingerprint in active_ids and isinstance(record, dict)
+    }
+    state_nodes = state["nodes"]
+
     pool_security_by_fp = {
         node_fingerprint(proxy): classify_proxy_security(proxy)
         for proxy in pool["proxies"]
@@ -557,9 +551,6 @@ def main() -> None:
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
-    state, compacted_history = compact_inactive_node_history(state)
-    if compacted_history:
-        print(f"Compacted inactive node history records: {compacted_history}")
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
