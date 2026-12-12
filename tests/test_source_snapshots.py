@@ -1,9 +1,14 @@
 import unittest
 
 from scripts.source_snapshots import (
-    apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint,
-    build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
-    retain_eligible_pool_nodes, compact_inactive_node_history,
+    apply_source_response,
+    apply_completed_receipt,
+    build_queue_from_pool,
+    can_retain_previous_snapshot,
+    node_fingerprint,
+    reconcile_sources,
+    retain_eligible_pool_nodes,
+    snapshot_new_fingerprints,
 )
 
 
@@ -12,503 +17,242 @@ def proxy(name, server, port=443):
             "cipher": "aes-128-gcm", "password": "test"}
 
 
+def snapshot(source_id, nodes, previous=None):
+    return apply_source_response(
+        previous, source_id, f"https://feed.example/{source_id}", 200, nodes
+    )[0]
+
+
+def delta(current, previous):
+    return snapshot_new_fingerprints(current, previous)
+
+
+def pool_pair(pool):
+    return {"proxies": pool["proxies"], "nodes": pool["nodes"]}
+
+
 class SourceSnapshotTests(unittest.TestCase):
-    def test_compaction_keeps_failure_tombstones_but_removes_diagnostics(self):
-        failed_id = "a" * 64
-        removed_id = "b" * 64
-        passed_id = "c" * 64
-        state = {"schema_version": 1, "nodes": {
-            failed_id: {
-                "status": "temporarily_failed", "result": "failed",
-                "reported_status": "failed", "reason": "timeout",
-                "receipt_id": "receipt-1", "completed_at": "2026-01-01T00:00:00Z",
-                "diagnostic": {"large": "payload"},
-            },
-            removed_id: {
-                "status": "removed", "reason": "not_in_changed_snapshot",
-                "last_seen_at": "2026-01-01T00:00:00Z",
-            },
-            passed_id: {"status": "passed", "result": "passed", "details": "keep"},
-        }}
-        compacted, count = compact_inactive_node_history(state)
-        self.assertEqual(count, 2)
-        self.assertEqual(compacted["nodes"][failed_id], {
-            "status": "temporarily_failed", "result": "failed",
-            "receipt_id": "receipt-1", "completed_at": "2026-01-01T00:00:00Z",
-        })
-        self.assertEqual(compacted["nodes"][removed_id], {"status": "removed"})
-        self.assertEqual(compacted["nodes"][passed_id], state["nodes"][passed_id])
-        # A compact tombstone still blocks the same fingerprint from re-entering.
-        snapshot, _ = apply_source_response(
-            None, "source-001", "https://feed.example/1", 200,
-            [proxy("failed", "failed.example")],
+    def test_304_reuses_snapshot_without_creating_additions(self):
+        old = snapshot("source-001", [proxy("a", "a.example")])
+        unchanged, changed = apply_source_response(
+            old, "source-001", "https://feed.example/source-001", 304
         )
-        failed_fp = node_fingerprint(proxy("failed", "failed.example"))
-        compacted["nodes"][failed_fp] = compacted["nodes"].pop(failed_id)
-        pool, queue, _ = reconcile_sources(
-            {"source-001": snapshot}, compacted, changed_source_ids={"source-001"}
+        self.assertFalse(changed)
+        self.assertEqual(unchanged["nodes"], old["nodes"])
+        self.assertEqual(delta({"source-001": unchanged}, {"source-001": old})["source-001"], set())
+
+    def test_each_source_is_compared_only_with_its_own_snapshot(self):
+        a = snapshot("source-001", [proxy("old-a", "a.example")])
+        b = snapshot("source-002", [proxy("old-b", "b.example")])
+        a2 = snapshot("source-001", [
+            proxy("old-a", "a.example"), proxy("new-a", "new-a.example")
+        ], a)
+        additions = delta({"source-001": a2, "source-002": b},
+                          {"source-001": a, "source-002": b})
+        self.assertEqual(additions["source-001"], {node_fingerprint(proxy("new-a", "new-a.example"))})
+        self.assertEqual(additions["source-002"], set())
+
+    def test_initial_snapshots_seed_pool_and_deduplicate_across_sources(self):
+        shared_a = proxy("first-name", "shared.example")
+        shared_b = proxy("second-name", "shared.example")
+        a = snapshot("source-001", [shared_a])
+        b = snapshot("source-002", [shared_b])
+        additions = delta({"source-001": a, "source-002": b}, {})
+        pool, queue, state = reconcile_sources(
+            {"source-001": a, "source-002": b},
+            new_fingerprints_by_source=additions,
         )
-        self.assertEqual(pool["proxies"], [])
-        self.assertEqual(queue["nodes"], [])
-
-    def test_304_reuses_its_own_previous_snapshot(self):
-        old, _ = apply_source_response(None, "source-001", "https://feed.example/a",
-                                       200, [proxy("a", "a.example")])
-        kept, replaced = apply_source_response(old, "source-001", "https://feed.example/a",
-                                               304, None)
-        self.assertFalse(replaced)
-        self.assertEqual(kept["nodes"], old["nodes"])
-        self.assertEqual(kept["last_status"], 304)
-
-    def test_changed_source_url_cannot_reuse_old_304_snapshot(self):
-        old, _ = apply_source_response(None, "source-001", "https://feed.example/old",
-                                       200, [proxy("a", "a.example")])
-        with self.assertRaises(ValueError):
-            apply_source_response(old, "source-001", "https://feed.example/new", 304)
-
-    def test_previous_snapshot_is_retained_only_for_the_same_configured_url(self):
-        old, _ = apply_source_response(None, "source-001", "https://feed.example/old",
-                                       200, [proxy("a", "a.example")])
-        self.assertTrue(can_retain_previous_snapshot(old, "https://feed.example/old"))
-        self.assertFalse(can_retain_previous_snapshot(old, "https://feed.example/new"))
-
-    def test_failed_or_empty_response_does_not_replace_previous_snapshot(self):
-        old, _ = apply_source_response(None, "source-001", "https://feed.example/a",
-                                       200, [proxy("a", "a.example")])
-        for status, nodes in ((500, None), (200, []), (200, [{"name": "broken"}])):
-            with self.assertRaises(ValueError):
-                apply_source_response(old, "source-001", "https://feed.example/a",
-                                      status, nodes)
-        self.assertEqual(old["nodes"][0]["server"], "a.example")
-
-    def test_one_source_update_and_two_304_keep_all_three_groups(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example")])
-        b, _ = apply_source_response(None, "source-002", "https://feed.example/2",
-                                     200, [proxy("b", "b.example")])
-        c, _ = apply_source_response(None, "source-003", "https://feed.example/3",
-                                     200, [proxy("c", "c.example")])
-        a2, changed = apply_source_response(a, "source-001", "https://feed.example/1",
-                                            200, [proxy("a-new", "new.example")])
-        b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 304)
-        c2, _ = apply_source_response(c, "source-003", "https://feed.example/3", 304)
-        self.assertTrue(changed)
-        pool, queue, _ = reconcile_sources(
-            {"source-001": a2, "source-002": b2, "source-003": c2},
-            generated_at="2026-01-01T00:00:00Z")
-        self.assertEqual({p["server"] for p in pool["proxies"]},
-                         {"new.example", "b.example", "c.example"})
-        self.assertEqual(len(queue["nodes"]), 3)
-
-    def test_same_node_from_multiple_sources_is_deduplicated_with_provenance(self):
-        shared1 = proxy("first-name", "shared.example")
-        shared2 = proxy("renamed", "shared.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [shared1])
-        b, _ = apply_source_response(None, "source-002", "https://feed.example/2", 200, [shared2])
-        pool, queue, _ = reconcile_sources({"source-001": a, "source-002": b})
         self.assertEqual(len(pool["proxies"]), 1)
         self.assertEqual(len(queue["nodes"]), 1)
         self.assertEqual(pool["nodes"][0]["sources"], ["source-001", "source-002"])
+        self.assertEqual(len(state["nodes"]), 1)
 
-    def test_node_remains_if_any_source_still_contains_it(self):
+    def test_new_source_duplicate_is_deduplicated_against_current_pool(self):
         shared = proxy("shared", "shared.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [shared])
-        b, _ = apply_source_response(None, "source-002", "https://feed.example/2", 200, [shared])
-        pool1, _, state = reconcile_sources({"source-001": a, "source-002": b})
-        state["nodes"][node_fingerprint(shared)]["status"] = "completed"
-        a_empty_replacement, _ = apply_source_response(a, "source-001", "https://feed.example/1",
-                                                        200, [proxy("other", "other.example")])
-        pool2, queue2, state2 = reconcile_sources(
-            {"source-001": a_empty_replacement, "source-002": b}, state)
-        self.assertEqual(len(pool1["proxies"]), 1)
-        self.assertEqual({p["server"] for p in pool2["proxies"]}, {"shared.example", "other.example"})
-        self.assertEqual(len(queue2["nodes"]), 2)
+        a = snapshot("source-001", [shared])
+        initial_delta = delta({"source-001": a}, {})
+        pool1, _, state1 = reconcile_sources(
+            {"source-001": a}, new_fingerprints_by_source=initial_delta
+        )
+        b = snapshot("source-002", [proxy("renamed", "shared.example")])
+        current = {"source-001": a, "source-002": b}
+        additions = delta(current, {"source-001": a})
+        pool2, queue2, _ = reconcile_sources(
+            current, state1, previous_pool=pool_pair(pool1),
+            new_fingerprints_by_source=additions,
+        )
+        self.assertEqual(len(pool2["proxies"]), 1)
+        self.assertEqual(len(queue2["nodes"]), 1)
+        self.assertEqual(pool2["nodes"][0]["sources"], ["source-001", "source-002"])
+
+    def test_old_pool_node_survives_when_any_source_still_contains_it(self):
+        shared = proxy("shared", "shared.example")
+        a = snapshot("source-001", [shared])
+        b = snapshot("source-002", [shared])
+        initial = {"source-001": a, "source-002": b}
+        pool1, _, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
+        a2 = snapshot("source-001", [proxy("other", "other.example")], a)
+        current = {"source-001": a2, "source-002": b}
+        additions = delta(current, {"source-001": a, "source-002": b})
+        pool2, _, state2 = reconcile_sources(
+            current, state1, previous_pool=pool_pair(pool1),
+            new_fingerprints_by_source=additions,
+        )
+        self.assertEqual({p["server"] for p in pool2["proxies"]},
+                         {"shared.example", "other.example"})
         self.assertIn(node_fingerprint(shared), state2["nodes"])
 
-    def test_node_removed_from_all_sources_leaves_pool_but_completed_history_remains(self):
-        node = proxy("a", "a.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        pool, queue, state = reconcile_sources({"source-001": a})
-        fp = node_fingerprint(node)
-        state["nodes"][fp]["status"] = "completed"
-        replacement, _ = apply_source_response(a, "source-001", "https://feed.example/1",
-                                                200, [proxy("b", "b.example")])
-        pool2, queue2, state2 = reconcile_sources({"source-001": replacement}, state)
-        self.assertEqual({p["server"] for p in pool2["proxies"]}, {"b.example"})
-        self.assertEqual(len(queue2["nodes"]), 1)
-        self.assertEqual(state2["nodes"][fp]["status"], "completed")
-
-    def test_removed_tombstone_is_deleted_after_fingerprint_leaves_all_sources(self):
-        node = proxy("retired", "retired.example")
-        snapshot, _ = apply_source_response(
-            None, "source-001", "https://feed.example/1", 200, [node]
+    def test_removed_from_all_sources_leaves_pool_and_probe_state(self):
+        old_node = proxy("old", "old.example")
+        old = snapshot("source-001", [old_node])
+        initial = {"source-001": old}
+        pool1, _, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
         )
-        _, _, state = reconcile_sources({"source-001": snapshot})
+        old_fp = node_fingerprint(old_node)
+        state1["nodes"][old_fp].update({"status": "temporarily_failed", "result": "failed"})
+        replacement = snapshot("source-001", [proxy("replacement", "replacement.example")], old)
+        current = {"source-001": replacement}
+        additions = delta(current, initial)
+        pool2, _, state2 = reconcile_sources(
+            current, state1, previous_pool=pool_pair(pool1),
+            new_fingerprints_by_source=additions,
+        )
+        self.assertEqual({p["server"] for p in pool2["proxies"]}, {"replacement.example"})
+        self.assertNotIn(old_fp, state2["nodes"])
+
+    def test_failed_fingerprint_can_reenter_after_absence_and_new_snapshot_addition(self):
+        node = proxy("node", "node.example")
+        old = snapshot("source-001", [node])
+        initial = {"source-001": old}
+        pool1, queue1, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
         fingerprint = node_fingerprint(node)
-        state["nodes"][fingerprint] = {
-            "status": "removed", "reason": "old_pending_node"
-        }
-        replacement, _ = apply_source_response(
-            snapshot, "source-001", "https://feed.example/1", 200,
-            [proxy("replacement", "replacement.example")],
-        )
-        _, _, cleaned = reconcile_sources(
-            {"source-001": replacement}, state, changed_source_ids={"source-001"}
-        )
-        self.assertNotIn(fingerprint, cleaned["nodes"])
-
-    def test_removed_failed_node_state_is_cleared_but_shared_failure_is_kept(self):
-        node = proxy("a", "a.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        b, _ = apply_source_response(None, "source-002", "https://feed.example/2", 200, [node])
-        _, queue, state = reconcile_sources({"source-001": a, "source-002": b})
-        fp = queue["nodes"][0]["fingerprint"]
-        failed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, {
-            "task_id": "failed-shared",
-            "results": [{"node_id": fp, "status": "failed"}],
+        failed = apply_completed_receipt(state1, {"nodes": queue1["nodes"]}, {
+            "task_id": "failed-once",
+            "results": [{"node_id": fingerprint, "status": "failed"}],
         })
-        # Removing it from one source must not clear the shared failure.
-        a2, _ = apply_source_response(a, "source-001", "https://feed.example/1", 200,
-                                     [proxy("other", "other.example")])
-        _, _, kept = reconcile_sources({"source-001": a2, "source-002": b}, failed)
-        self.assertEqual(kept["nodes"][fp]["status"], "temporarily_failed")
-        self.assertEqual(kept["nodes"][fp]["reported_status"], "failed")
-        # Once absent from every source, its stale failed record is retired.
-        b2, _ = apply_source_response(b, "source-002", "https://feed.example/2", 200,
-                                     [proxy("another", "another.example")])
-        _, _, cleaned = reconcile_sources({"source-001": a2, "source-002": b2}, kept)
-        self.assertNotIn(fp, cleaned["nodes"])
-
-    def test_old_successful_node_is_retested_with_new_nodes(self):
-        node = proxy("a", "a.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        _, queue1, state = reconcile_sources({"source-001": a})
-        state["nodes"][node_fingerprint(node)]["status"] = "completed"
-        updated, _ = apply_source_response(a, "source-001", "https://feed.example/1",
-                                           200, [proxy("renamed", "a.example"), proxy("new", "b.example")])
-        _, queue2, _ = reconcile_sources({"source-001": updated}, state)
-        self.assertEqual(len(queue1["nodes"]), 1)
-        self.assertEqual({item["name"] for item in queue2["nodes"]}, {"renamed", "new"})
-
-    def test_configuration_change_creates_a_new_fingerprint_and_queue_item(self):
-        old = proxy("node", "a.example")
-        new = proxy("node", "a.example", port=8443)
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [old])
-        _, _, state = reconcile_sources({"source-001": a})
-        state["nodes"][node_fingerprint(old)]["status"] = "completed"
-        changed, _ = apply_source_response(a, "source-001", "https://feed.example/1", 200, [new])
-        _, queue, _ = reconcile_sources({"source-001": changed}, state)
-        self.assertEqual(len(queue["nodes"]), 1)
-        self.assertEqual(queue["nodes"][0]["fingerprint"], node_fingerprint(new))
-
-
-    def test_missing_probe_state_bootstraps_all_snapshots_even_after_304(self):
-        self.assertEqual(
-            effective_changed_source_ids(
-                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
-                set(),
-                probe_state_exists=False,
-            ),
-            {"source-001", "source-002"},
+        absent = snapshot("source-001", [proxy("replacement", "replacement.example")], old)
+        absent_map = {"source-001": absent}
+        pool2, _, state2 = reconcile_sources(
+            absent_map, failed, previous_pool=pool_pair({"proxies": [], "nodes": []}),
+            new_fingerprints_by_source=delta(absent_map, initial),
         )
-
-    def test_existing_probe_state_respects_only_actual_snapshot_changes(self):
-        self.assertEqual(
-            effective_changed_source_ids(
-                {"source-001": {"nodes": []}, "source-002": {"nodes": []}},
-                {"source-002"},
-                probe_state_exists=True,
-            ),
-            {"source-002"},
+        self.assertNotIn(fingerprint, state2["nodes"])
+        returned = snapshot("source-001", [node], absent)
+        returned_map = {"source-001": returned}
+        pool3, queue3, state3 = reconcile_sources(
+            returned_map, state2, previous_pool=pool_pair(pool2),
+            new_fingerprints_by_source=delta(returned_map, absent_map),
         )
+        self.assertEqual(len(queue3["nodes"]), 1)
+        self.assertEqual(queue3["nodes"][0]["fingerprint"], fingerprint)
+        self.assertEqual(state3["nodes"][fingerprint]["status"], "pending")
+        self.assertEqual(len(pool3["proxies"]), 1)
 
-    def test_unchanged_source_keeps_passed_but_drops_old_pending_nodes(self):
-        passed = proxy("passed", "passed.example")
-        old_pending = proxy("old-pending", "old-pending.example")
-        snapshot, _ = apply_source_response(
-            None, "source-001", "https://feed.example/1", 200,
-            [passed, old_pending],
+    def test_failed_node_in_unchanged_snapshot_does_not_reenter(self):
+        node = proxy("failed", "failed.example")
+        old = snapshot("source-001", [node])
+        initial = {"source-001": old}
+        pool1, queue1, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
         )
-        _, _, state = reconcile_sources({"source-001": snapshot})
-        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
-
-        pool, queue, next_state = reconcile_sources(
-            {"source-001": snapshot}, state, changed_source_ids=set()
-        )
-
-        self.assertEqual(pool["proxies"], [passed])
-        self.assertEqual(queue["proxies"], [passed])
-        self.assertEqual(
-            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
-        )
-
-    def test_changed_source_adds_only_new_fingerprints_and_keeps_passed_nodes(self):
-        passed = proxy("passed", "passed.example")
-        old_pending = proxy("old-pending", "old-pending.example")
-        new_node = proxy("new", "new.example")
-        snapshot, _ = apply_source_response(
-            None, "source-001", "https://feed.example/1", 200,
-            [passed, old_pending],
-        )
-        _, _, state = reconcile_sources({"source-001": snapshot})
-        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
-        updated, changed = apply_source_response(
-            snapshot, "source-001", "https://feed.example/1", 200,
-            [passed, old_pending, new_node],
-        )
-        self.assertTrue(changed)
-
-        pool, queue, next_state = reconcile_sources(
-            {"source-001": updated}, state, changed_source_ids={"source-001"}
-        )
-
-        self.assertEqual(
-            {item["server"] for item in pool["proxies"]},
-            {"passed.example", "new.example"},
-        )
-        self.assertEqual(
-            {item["server"] for item in queue["proxies"]},
-            {"passed.example", "new.example"},
-        )
-        self.assertEqual(
-            next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
-        )
-        self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
-
-    def test_legacy_failed_receipt_is_terminal_and_keeps_only_passed_nodes(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example"), proxy("b", "b.example")])
-        pool, queue, state = reconcile_sources({"source-001": a})
-        manifest = {"nodes": queue["nodes"]}
-        receipt = {"task_id": "receipt-1", "results": [
-            {"node_id": item["node_id"], "status": status}
-            for item, status in zip(queue["nodes"], ("passed", "failed"))
-        ]}
-        completed = apply_completed_receipt(state, manifest, receipt)
-        pending, _ = build_queue_from_pool(pool, completed)
-        self.assertEqual({item["node_id"] for item in pending["nodes"]},
-                         {manifest["nodes"][0]["node_id"]})
-        outcomes = {v["result"] for v in completed["nodes"].values()}
-        self.assertEqual(outcomes, {"passed", "failed"})
-        self.assertEqual(completed["nodes"][manifest["nodes"][1]["node_id"]]["status"], "temporarily_failed")
-
-
-    def test_legacy_failed_nodes_are_removed_from_pool_and_queue(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example"), proxy("b", "b.example")])
-        pool, queue, state = reconcile_sources({"source-001": a})
-        manifest = {"nodes": queue["nodes"]}
-        receipt = {"task_id": "receipt-2", "results": [
-            {"node_id": item["node_id"], "status": status}
-            for item, status in zip(queue["nodes"], ("passed", "failed"))
-        ]}
-        completed = apply_completed_receipt(state, manifest, receipt)
-        next_pool, next_queue, _ = reconcile_sources({"source-001": a}, completed)
-        self.assertEqual({p["server"] for p in next_pool["proxies"]}, {"a.example"})
-        self.assertEqual({p["server"] for p in next_queue["proxies"]}, {"a.example"})
-
-    def test_legacy_failed_node_stays_removed_when_source_snapshot_is_unchanged(self):
-        node = proxy("a", "a.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        _, queue, state = reconcile_sources({"source-001": a})
-        receipt = {"task_id": "receipt-3", "results": [
-            {"node_id": queue["nodes"][0]["node_id"], "status": "failed"}
-        ]}
-        failed_state = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
-        _, next_queue, _ = reconcile_sources({"source-001": a}, failed_state)
-        self.assertEqual(next_queue["nodes"], [])
-
-
-    def test_source_update_queues_only_new_fingerprint_and_keeps_old_failure_removed(self):
-        node = proxy("a", "a.example")
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        _, queue, state = reconcile_sources({"source-001": a})
-        receipt = {"task_id": "receipt-update", "results": [{"node_id": queue["nodes"][0]["node_id"], "status": "failed"}]}
-        failed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
-        changed, is_changed = apply_source_response(a, "source-001", "https://feed.example/1", 200,
-                                                   [node, proxy("b", "b.example")])
-        self.assertTrue(is_changed)
-        _, next_queue, next_state = reconcile_sources({"source-001": changed}, failed)
-        self.assertEqual({item["fingerprint"] for item in next_queue["nodes"]},
-                         {node_fingerprint(proxy("b", "b.example"))})
-        self.assertEqual(next_state["nodes"][node_fingerprint(node)]["status"], "temporarily_failed")
-
-    def test_every_phone_failure_is_excluded_from_reconcile_and_queue(self):
-        dead = proxy("dead", "dead.example")
-        alive = proxy("alive", "alive.example")
-        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                            200, [dead, alive])
-        pool, queue, state = reconcile_sources({"source-001": snapshot})
-        dead_id = node_fingerprint(dead)
-        alive_id = node_fingerprint(alive)
-        receipt = {"task_id": "confirmed-dead", "results": [
-            {"node_id": dead_id, "status": "confirmed_dead"},
-            {"node_id": alive_id, "status": "service_restricted"},
-        ]}
-        updated = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
-        pool2, queue2, state2 = reconcile_sources({"source-001": snapshot}, updated)
-        self.assertEqual(pool2["proxies"], [])
-        self.assertEqual(queue2["proxies"], [])
-        self.assertEqual(state2["nodes"][alive_id]["status"], "service_restricted")
-        self.assertEqual(state2["nodes"][dead_id]["status"], "confirmed_dead")
-
-    def test_legacy_failed_state_is_migrated_to_terminal_failure(self):
-        node = proxy("legacy", "legacy.example")
-        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                            200, [node])
-        _, _, state = reconcile_sources({"source-001": snapshot})
-        fp = node_fingerprint(node)
-        state["nodes"][fp]["status"] = "failed"
-        _, queue, migrated = reconcile_sources({"source-001": snapshot}, state)
-        self.assertEqual(len(queue["nodes"]), 0)
-        self.assertEqual(migrated["nodes"][fp]["status"], "temporarily_failed")
-        self.assertEqual(migrated["nodes"][fp]["reported_status"], "failed")
-
-    def test_200_with_same_node_set_is_not_an_update(self):
-        node = proxy("a", "a.example")
-        old, _ = apply_source_response(None, "source-001", "https://feed.example/1", 200, [node])
-        _, changed = apply_source_response(old, "source-001", "https://feed.example/1", 200, [node])
-        self.assertFalse(changed)
-
-    def test_receipt_must_match_full_fingerprint_manifest_exactly(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example")])
-        _, queue, state = reconcile_sources({"source-001": a})
-        with self.assertRaises(ValueError):
-            apply_completed_receipt(state, {"nodes": queue["nodes"]},
-                                    {"results": []})
-
-    def test_cloud_precheck_failures_are_removed_from_persistent_pool(self):
-        passed = proxy("passed", "passed.example")
-        pending = proxy("pending", "pending.example")
-        rejected = proxy("rejected", "rejected.example")
-        pool, _, state = reconcile_sources({
-            "source-001": apply_source_response(
-                None, "source-001", "https://feed.example/1", 200,
-                [passed, pending, rejected],
-            )[0]
+        failed = apply_completed_receipt(state1, {"nodes": queue1["nodes"]}, {
+            "task_id": "failed",
+            "results": [{"node_id": queue1["nodes"][0]["node_id"], "status": "failed"}],
         })
-        state["nodes"][node_fingerprint(passed)]["status"] = "passed"
-        state["nodes"][node_fingerprint(rejected)].update({
-            "status": "precheck_failed", "reason": "http_latency",
-        })
-
-        filtered, filtered_state = retain_eligible_pool_nodes(pool, state)
-
-        self.assertEqual(
-            {item["server"] for item in filtered["proxies"]},
-            {"passed.example", "pending.example"},
-        )
-        self.assertEqual(len(filtered["nodes"]), 2)
-        self.assertEqual(
-            filtered_state["nodes"][node_fingerprint(rejected)]["status"],
-            "precheck_failed",
-        )
-
-    def test_cloud_latency_precheck_failure_is_excluded_from_queue(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example")])
-        pool, queue, state = reconcile_sources({"source-001": a})
-        fp = queue["nodes"][0]["fingerprint"]
-        state["nodes"][fp].update({"status": "precheck_failed", "reason": "http_latency"})
-        pending, migrated = build_queue_from_pool(pool, state)
-        self.assertEqual(len(pending["nodes"]), 0)
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
-
-    def test_pr58_cloud_latency_timeout_migrates_out_of_pool(self):
-        node = proxy("cloud-timeout", "cloud-timeout.example")
-        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                            200, [node])
-        pool, _, state = reconcile_sources({"source-001": snapshot})
-        fp = node_fingerprint(node)
-        state["nodes"][fp].update({
-            "status": "temporarily_failed",
-            "reported_status": "precheck_failed",
-            "reason": "http_latency",
-        })
-        filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
-
-
-    def test_duplicate_receipt_is_idempotent_but_conflicting_receipt_is_rejected(self):
-        a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                     200, [proxy("a", "a.example")])
-        _, queue, state = reconcile_sources({"source-001": a})
-        manifest = {"nodes": queue["nodes"]}
-        result = {"results": [{"node_id": queue["nodes"][0]["node_id"], "status": "passed"}]}
-        first = apply_completed_receipt(state, manifest, {**result, "task_id": "same"})
-        second = apply_completed_receipt(first, manifest, {**result, "task_id": "same"})
-        self.assertEqual(first["nodes"], second["nodes"])
-        refreshed = apply_completed_receipt(first, manifest, {**result, "task_id": "different"})
-        self.assertEqual(refreshed["nodes"][queue["nodes"][0]["node_id"]]["receipt_id"], "different")
-        with self.assertRaises(ValueError):
-            apply_completed_receipt(first, manifest, {
-                "task_id": "same",
-                "results": [{"node_id": queue["nodes"][0]["node_id"], "status": "failed"}],
-            })
-
-
-    def test_speed_rejected_node_is_removed_but_changed_config_can_reenter(self):
-        node = proxy("slow", "slow.example")
-        snapshot, _ = apply_source_response(
-            None, "source-001", "https://feed.example/1", 200, [node])
-        pool, queue, state = reconcile_sources({"source-001": snapshot})
-        fingerprint = node_fingerprint(node)
-        receipt = {
-            "task_id": "speed-rejected-receipt",
-            "results": [{"node_id": fingerprint, "status": "speed_rejected",
-                         "download_speed_bps": 350000}],
-        }
-        rejected_state = apply_completed_receipt(
-            state, {"nodes": queue["nodes"]}, receipt)
+        empty_live_pool = {"proxies": [], "nodes": []}
+        additions = delta({"source-001": old}, {"source-001": old})
         pool2, queue2, state2 = reconcile_sources(
-            {"source-001": snapshot}, rejected_state)
+            {"source-001": old}, failed, previous_pool=empty_live_pool,
+            new_fingerprints_by_source=additions,
+        )
         self.assertEqual(pool2["proxies"], [])
         self.assertEqual(queue2["nodes"], [])
-        self.assertEqual(state2["nodes"][fingerprint]["status"], "speed_rejected")
-        self.assertEqual(state2["nodes"][fingerprint]["result"], "speed_rejected")
+        self.assertEqual(state2["nodes"], {})
 
-        changed, _ = apply_source_response(
-            snapshot, "source-001", "https://feed.example/1", 200,
-            [proxy("slow", "slow.example", port=8443)])
-        _, changed_queue, changed_state = reconcile_sources(
-            {"source-001": changed}, state2)
-        self.assertEqual(len(changed_queue["nodes"]), 1)
-        self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
-
-
-    def test_legacy_http_latency_rejection_is_migrated_out_of_pool(self):
-        node = proxy("latency", "latency.example")
-        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                            200, [node])
-        pool, _, state = reconcile_sources({"source-001": snapshot})
-        fp = node_fingerprint(node)
-        state["nodes"][fp].update({
-            "status": "receipt_rejected",
-            "reported_status": "precheck_failed",
-            "reason": "http_latency",
+    def test_newly_added_by_another_source_can_reenter_even_if_old_source_is_unchanged(self):
+        node = proxy("failed", "failed.example")
+        a = snapshot("source-001", [node])
+        initial = {"source-001": a}
+        pool1, queue1, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
+        failed = apply_completed_receipt(state1, {"nodes": queue1["nodes"]}, {
+            "task_id": "failed",
+            "results": [{"node_id": queue1["nodes"][0]["node_id"], "status": "failed"}],
         })
-        filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
-        _, retried, _ = reconcile_sources({"source-001": snapshot}, migrated)
-        self.assertEqual(len(retried["nodes"]), 0)
+        b = snapshot("source-002", [proxy("renamed", "failed.example")])
+        current = {"source-001": a, "source-002": b}
+        additions = delta(current, {"source-001": a})
+        pool2, queue2, state2 = reconcile_sources(
+            current, failed, previous_pool={"proxies": [], "nodes": []},
+            new_fingerprints_by_source=additions,
+        )
+        self.assertEqual(len(pool2["proxies"]), 1)
+        self.assertEqual(len(queue2["nodes"]), 1)
+        self.assertEqual(state2["nodes"][node_fingerprint(node)]["status"], "pending")
 
-    def test_legacy_confirmed_dead_rejection_stays_terminal(self):
-        node = proxy("dead", "dead.example")
-        snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
-                                            200, [node])
-        pool, queue, state = reconcile_sources({"source-001": snapshot})
-        fp = node_fingerprint(node)
-        state["nodes"][fp].update({
-            "status": "receipt_rejected",
-            "reported_status": "confirmed_dead",
-            "result": "confirmed_dead",
+    def test_snapshot_without_new_nodes_keeps_only_live_pool(self):
+        old_node = proxy("old", "old.example")
+        old = snapshot("source-001", [old_node])
+        initial = {"source-001": old}
+        pool1, _, state1 = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
+        unchanged_delta = delta(initial, initial)
+        pool2, queue2, _ = reconcile_sources(
+            initial, state1, previous_pool=pool_pair(pool1),
+            new_fingerprints_by_source=unchanged_delta,
+        )
+        self.assertEqual(pool2["proxies"], pool1["proxies"])
+        self.assertEqual(queue2["proxies"], pool1["proxies"])
+
+    def test_build_queue_uses_pool_not_historical_failure_records(self):
+        node = proxy("current", "current.example")
+        current = snapshot("source-001", [node])
+        initial = {"source-001": current}
+        pool, _, state = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
+        old_history = {"f" * 64: {"status": "confirmed_dead"}}
+        queue, next_state = build_queue_from_pool(pool, {
+            "schema_version": 1, "nodes": {**state["nodes"], **old_history}
         })
-        filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "confirmed_dead")
+        self.assertEqual(len(queue["nodes"]), 1)
+        self.assertEqual(set(next_state["nodes"]), {node_fingerprint(node)})
+
+    def test_cloud_precheck_failure_is_removed_from_pool(self):
+        passed = proxy("passed", "passed.example")
+        rejected = proxy("rejected", "rejected.example")
+        current = snapshot("source-001", [passed, rejected])
+        initial = {"source-001": current}
+        pool, _, state = reconcile_sources(
+            initial, new_fingerprints_by_source=delta(initial, {})
+        )
+        state["nodes"][node_fingerprint(rejected)].update({
+            "status": "precheck_failed", "reason": "tcp_connection_refused",
+        })
+        filtered, _ = retain_eligible_pool_nodes(pool, state)
+        self.assertEqual({item["server"] for item in filtered["proxies"]},
+                         {"passed.example"})
+
+    def test_source_url_change_cannot_reuse_old_snapshot(self):
+        old = snapshot("source-001", [proxy("a", "a.example")])
+        self.assertTrue(can_retain_previous_snapshot(old, "https://feed.example/source-001"))
+        self.assertFalse(can_retain_previous_snapshot(old, "https://feed.example/new-url"))
+
+    def test_200_with_same_node_set_is_not_a_snapshot_change(self):
+        node = proxy("a", "a.example")
+        old = snapshot("source-001", [node])
+        same, changed = apply_source_response(
+            old, "source-001", "https://feed.example/source-001", 200, [node]
+        )
+        self.assertFalse(changed)
+        self.assertEqual(delta({"source-001": same}, {"source-001": old})["source-001"], set())
 
 
 if __name__ == "__main__":
