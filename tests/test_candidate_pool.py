@@ -96,7 +96,8 @@ class CandidatePoolTests(unittest.TestCase):
             })
             state = json.loads((root / "probe-state.json").read_text())
             self.assertEqual(state["nodes"][node_fingerprint(self.a)]["result"], "passed")
-            self.assertEqual(state["nodes"][node_fingerprint(self.b)]["status"], "temporarily_failed")
+            self.assertNotIn(node_fingerprint(self.b), state["nodes"])
+            self.assertIn(node_fingerprint(c), state["nodes"])
 
 
 if __name__ == "__main__":
