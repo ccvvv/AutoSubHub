@@ -385,25 +385,39 @@ def effective_changed_source_ids(
     return set(changed_source_ids)
 
 
+def snapshot_new_fingerprints(
+    snapshots: dict[str, dict[str, Any]],
+    previous_snapshots: dict[str, dict[str, Any]],
+) -> dict[str, set[str]]:
+    """Return per-source additions by comparing each source with its own snapshot."""
+    additions: dict[str, set[str]] = {}
+    for source_id, snapshot in snapshots.items():
+        current_ids = {node_fingerprint(proxy) for proxy in validate_nodes(snapshot.get("nodes"))}
+        previous = previous_snapshots.get(source_id)
+        previous_ids = (
+            {node_fingerprint(proxy) for proxy in validate_nodes(previous.get("nodes"))}
+            if isinstance(previous, dict) else set()
+        )
+        additions[source_id] = current_ids - previous_ids
+    return additions
+
+
 def reconcile_sources(
     snapshots: dict[str, dict[str, Any]],
     previous_state: dict[str, Any] | None = None,
     generated_at: str | None = None,
     changed_source_ids: set[str] | None = None,
+    previous_pool: dict[str, Any] | None = None,
+    new_fingerprints_by_source: dict[str, set[str]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    """Retain passed fingerprints and newly discovered nodes from changed sources.
+    """Keep the live pool and add only nodes new to an individual source snapshot.
 
-    Unchanged (304 or identical 200) snapshots do not re-import old pending nodes.
-    Passed nodes remain in the pool across source refreshes; genuinely new
-    fingerprints from changed snapshots enter the pool once for phone probing.
-    Terminal phone/cloud failures remain excluded by their recorded fingerprint.
+    Fingerprints are transient identities for deduplication, not historical
+    exclusion records. The current pool is the only existing-node baseline.
+    A node removed from every source leaves the pool and its state; if a later
+    snapshot adds it again, it is eligible again regardless of old receipts.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
-    changed_ids = set(snapshots) if changed_source_ids is None else set(changed_source_ids)
-    unknown_changed = changed_ids - set(snapshots)
-    if unknown_changed:
-        raise ValueError(f"Changed source IDs have no current snapshot: {sorted(unknown_changed)}")
-
     merged: OrderedDict[str, dict[str, Any]] = OrderedDict()
     for source_id in sorted(snapshots):
         snapshot = snapshots[source_id]
@@ -413,48 +427,70 @@ def reconcile_sources(
             fingerprint = node_fingerprint(proxy)
             entry = merged.setdefault(fingerprint, {
                 "proxy": dict(proxy), "sources": [], "source_names": [],
-                "changed_sources": [],
             })
             if source_id not in entry["sources"]:
                 entry["sources"].append(source_id)
-            if source_id in changed_ids and source_id not in entry["changed_sources"]:
-                entry["changed_sources"].append(source_id)
             if proxy["name"] not in entry["source_names"]:
                 entry["source_names"].append(proxy["name"])
+
+    current_ids = set(merged)
+    existing_pool: OrderedDict[str, dict[str, Any]] = OrderedDict()
+    if previous_pool is not None:
+        pool_proxies = previous_pool.get("proxies")
+        pool_nodes = previous_pool.get("nodes")
+        if not isinstance(pool_proxies, list) or not isinstance(pool_nodes, list) or len(pool_proxies) != len(pool_nodes):
+            raise ValueError("Previous pool requires matching proxy and node metadata lists")
+        for proxy, meta in zip(pool_proxies, pool_nodes):
+            if not isinstance(proxy, dict) or not isinstance(meta, dict):
+                raise ValueError("Previous pool contains invalid node metadata")
+            fingerprint = node_fingerprint(proxy)
+            if (meta.get("fingerprint") != fingerprint or meta.get("node_id") != fingerprint
+                    or fingerprint in existing_pool):
+                raise ValueError("Previous pool fingerprint metadata is invalid or duplicated")
+            if fingerprint in current_ids:
+                existing_pool[fingerprint] = dict(proxy)
+
+    if new_fingerprints_by_source is None:
+        new_ids = current_ids if previous_pool is None else set()
+    else:
+        new_ids = set()
+        for source_id, fingerprints in new_fingerprints_by_source.items():
+            if source_id not in snapshots:
+                raise ValueError(f"New-node delta references unknown source: {source_id}")
+            if not isinstance(fingerprints, (set, list, tuple)):
+                raise ValueError(f"Invalid new-node delta for source: {source_id}")
+            source_ids = {
+                node_fingerprint(proxy) for proxy in validate_nodes(snapshots[source_id].get("nodes"))
+            }
+            source_new = set(fingerprints)
+            if not source_new.issubset(source_ids):
+                raise ValueError(f"New-node delta contains nodes absent from source: {source_id}")
+            new_ids.update(source_new)
+
+    selected_ids = list(existing_pool)
+    selected_set = set(selected_ids)
+    for source_id in sorted(snapshots):
+        for proxy in validate_nodes(snapshots[source_id].get("nodes")):
+            fingerprint = node_fingerprint(proxy)
+            if fingerprint in new_ids and fingerprint not in selected_set:
+                selected_ids.append(fingerprint)
+                selected_set.add(fingerprint)
 
     state = previous_state if isinstance(previous_state, dict) else {}
     if state.get("schema_version", 1) != 1 or not isinstance(state.get("nodes", {}), dict):
         raise ValueError("Unsupported probe state schema")
-    state_nodes = {key: dict(value) for key, value in state.get("nodes", {}).items()
-                   if isinstance(value, dict)}
-    current_ids = set(merged)
+    old_state_nodes = {
+        key: dict(value) for key, value in state.get("nodes", {}).items()
+        if isinstance(value, dict)
+    }
 
     proxies: list[dict[str, Any]] = []
     manifest_nodes: list[dict[str, Any]] = []
-    used_names: set[str] = set()
     queue_nodes: list[dict[str, Any]] = []
-    queue_proxies: list[dict[str, Any]] = []
-    for fingerprint, entry in merged.items():
-        existed = fingerprint in state_nodes
-        record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
-        if is_terminal_precheck(record):
-            record["last_seen_at"] = now
-            state_nodes[fingerprint] = record
-            continue
-
-        status = record.get("status")
-        is_already_passed = status in {"completed", "passed"}
-        is_new_from_changed_source = bool(entry["changed_sources"]) and not existed
-        if not is_already_passed and not is_new_from_changed_source:
-            # A previous pending fingerprint is not a successful node. Do not
-            # carry it forward merely because an unchanged snapshot still lists it.
-            if existed and status == "pending":
-                record["status"] = "removed"
-                record["removed_at"] = now
-                record["reason"] = "unchanged_or_existing_fingerprint_not_requeued"
-                state_nodes[fingerprint] = record
-            continue
-
+    used_names: set[str] = set()
+    next_state_nodes: dict[str, dict[str, Any]] = {}
+    for fingerprint in selected_ids:
+        entry = merged[fingerprint]
         proxy = dict(entry["proxy"])
         base_name = str(proxy["name"])
         name = base_name
@@ -474,12 +510,6 @@ def reconcile_sources(
             "sources": entry["sources"],
             "source_names": entry["source_names"],
         })
-        if not is_already_passed:
-            record["status"] = "pending"
-            record["first_seen_at"] = record.get("first_seen_at") or now
-        record["last_seen_at"] = now
-        state_nodes[fingerprint] = record
-        queue_proxies.append(dict(proxy))
         queue_nodes.append({
             "node_id": fingerprint,
             "fingerprint": fingerprint,
@@ -487,24 +517,14 @@ def reconcile_sources(
             "sources": entry["sources"],
         })
 
-    # Retire records that disappeared from every configured source. Failed
-    # history is discarded only after the fingerprint is absent everywhere.
-    for fingerprint, record in list(state_nodes.items()):
-        if fingerprint in current_ids:
-            continue
-        if record.get("status") == "pending":
-            record["status"] = "removed"
-            record["removed_at"] = now
-            state_nodes[fingerprint] = record
-        elif record.get("status") in {
-            "failed", "temporarily_failed", "service_restricted", "test_error",
-            "insufficient_data", "confirmed_dead", "precheck_failed", "speed_rejected",
-            "receipt_rejected", "removed",
-        }:
-            # Once absent from every configured source, this tombstone can no
-            # longer prevent an unchanged snapshot from re-queuing the node.
-            # If it reappears in a future changed snapshot, it is genuinely new.
-            del state_nodes[fingerprint]
+        if fingerprint in existing_pool:
+            record = old_state_nodes.get(fingerprint, {})
+            if not record:
+                record = {"status": "pending", "first_seen_at": now}
+        else:
+            record = {"status": "pending", "first_seen_at": now}
+        record["last_seen_at"] = now
+        next_state_nodes[fingerprint] = record
 
     pool = {
         "schema_version": 1,
@@ -515,12 +535,12 @@ def reconcile_sources(
     queue = {
         "schema_version": 1,
         "generated_at": now,
-        "proxies": queue_proxies,
+        "proxies": [dict(proxy) for proxy in proxies],
         "nodes": queue_nodes,
     }
     next_state = {
         "schema_version": 1,
         "updated_at": now,
-        "nodes": state_nodes,
+        "nodes": next_state_nodes,
     }
     return pool, queue, next_state
