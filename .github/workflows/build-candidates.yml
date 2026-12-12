@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_source_refresh:
+        description: "Fetch all enabled sources without restoring old snapshots, validators, pool state, or candidate baseline."
+        required: false
+        default: false
+        type: boolean
   schedule:
     - cron: "17 */3 * * *"
 
@@ -66,7 +72,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Restore subscription source validator cache
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.full_source_refresh)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
