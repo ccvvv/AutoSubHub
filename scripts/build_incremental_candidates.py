@@ -375,8 +375,12 @@ def main() -> None:
     else:
         state = {"schema_version": 1, "nodes": {}}
 
-    # Existing final nodes are historical completed nodes during the one-time migration.
-    final_ids = builder.load_final_node_fingerprints()
+    # A missing probe-state file marks an intentional clean bootstrap/reset.
+    # In that case, do not import fingerprints from the old official final list:
+    # every node freshly fetched from the configured sources must be eligible
+    # for the new phone-probe queue. Normal incremental builds retain the
+    # legacy-final migration behavior.
+    final_ids = builder.load_final_node_fingerprints() if probe_state_exists else set()
     state_nodes = state.setdefault("nodes", {})
     for fingerprint in final_ids:
         state_nodes.setdefault(fingerprint, {
