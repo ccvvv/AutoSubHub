@@ -137,10 +137,11 @@ def retain_eligible_pool_nodes(
         fingerprint = node_fingerprint(proxy)
         if meta.get("fingerprint") != fingerprint or meta.get("node_id") != fingerprint:
             raise ValueError("Candidate pool metadata fingerprint mismatch")
-        record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
-        state_nodes[fingerprint] = record
-        if is_terminal_precheck(record):
-            continue
+        # Eligibility is determined by the live pool and the current
+        # source-delta/receipt event, never by an old probe-state tombstone.
+        # Historical results remain available in archived receipts for audit.
+        record = state_nodes.get(fingerprint, {})
+        state_nodes[fingerprint] = dict(record) if isinstance(record, dict) else {}
         kept_proxies.append(proxy)
         kept_nodes.append(meta)
     return (
@@ -395,11 +396,13 @@ def build_queue_from_pool(
         fingerprint = meta["fingerprint"]
         proxy = dict(by_fingerprint[fingerprint])
         record = state_nodes.get(fingerprint, {})
-        # Migrate old phone receipt outcomes too: a non-passed result is terminal
-        # for this exact fingerprint, even if it was stored under a legacy status.
         record = normalize_rejected_record(record)
         if is_terminal_precheck(record):
-            continue
+            # This node is present in the live pool, so a historical failure
+            # must not suppress it. Reset only its active lifecycle marker;
+            # receipt archives retain the old result for audit.
+            record = {"status": "pending",
+                      "first_seen_at": record.get("first_seen_at", now)}
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
             name = f"{name} [{fingerprint[:6]}]"
