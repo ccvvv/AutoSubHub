@@ -275,7 +275,7 @@ class SourceSnapshotTests(unittest.TestCase):
         )
         self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
 
-    def test_legacy_failed_receipt_is_terminal_and_keeps_only_passed_nodes(self):
+    def test_queue_rebuild_ignores_old_failure_when_node_is_still_in_live_pool(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example"), proxy("b", "b.example")])
         pool, queue, state = reconcile_sources({"source-001": a})
@@ -287,7 +287,19 @@ class SourceSnapshotTests(unittest.TestCase):
         completed = apply_completed_receipt(state, manifest, receipt)
         pending, _ = build_queue_from_pool(pool, completed)
         self.assertEqual({item["node_id"] for item in pending["nodes"]},
-                         {manifest["nodes"][0]["node_id"]})
+                         {item["node_id"] for item in manifest["nodes"]})
+        self.assertEqual(
+            completed["nodes"][manifest["nodes"][1]["node_id"]]["status"],
+            "temporarily_failed",
+        )
+        self.assertEqual(
+            completed["nodes"][manifest["nodes"][1]["node_id"]]["result"],
+            "failed",
+        )
+        self.assertEqual(
+            completed["nodes"][manifest["nodes"][1]["node_id"]]["status"],
+            "temporarily_failed",
+        )
         outcomes = {v["result"] for v in completed["nodes"].values()}
         self.assertEqual(outcomes, {"passed", "failed"})
         self.assertEqual(completed["nodes"][manifest["nodes"][1]["node_id"]]["status"], "temporarily_failed")
@@ -378,57 +390,58 @@ class SourceSnapshotTests(unittest.TestCase):
             apply_completed_receipt(state, {"nodes": queue["nodes"]},
                                     {"results": []})
 
-    def test_cloud_precheck_failures_are_removed_from_persistent_pool(self):
+    def test_probe_history_does_not_filter_the_live_pool(self):
         passed = proxy("passed", "passed.example")
         pending = proxy("pending", "pending.example")
-        rejected = proxy("rejected", "rejected.example")
+        previously_rejected = proxy("rejected", "rejected.example")
         pool, _, state = reconcile_sources({
             "source-001": apply_source_response(
                 None, "source-001", "https://feed.example/1", 200,
-                [passed, pending, rejected],
+                [passed, pending, previously_rejected],
             )[0]
         })
         state["nodes"][node_fingerprint(passed)]["status"] = "passed"
-        state["nodes"][node_fingerprint(rejected)].update({
+        state["nodes"][node_fingerprint(previously_rejected)].update({
             "status": "precheck_failed", "reason": "http_latency",
         })
 
-        filtered, filtered_state = retain_eligible_pool_nodes(pool, state)
+        retained, retained_state = retain_eligible_pool_nodes(pool, state)
 
         self.assertEqual(
-            {item["server"] for item in filtered["proxies"]},
-            {"passed.example", "pending.example"},
+            {item["server"] for item in retained["proxies"]},
+            {"passed.example", "pending.example", "rejected.example"},
         )
-        self.assertEqual(len(filtered["nodes"]), 2)
+        self.assertEqual(len(retained["nodes"]), 3)
         self.assertEqual(
-            filtered_state["nodes"][node_fingerprint(rejected)]["status"],
+            retained_state["nodes"][node_fingerprint(previously_rejected)]["status"],
             "precheck_failed",
         )
 
-    def test_cloud_latency_precheck_failure_is_excluded_from_queue(self):
+    def test_historical_cloud_failure_does_not_exclude_a_live_pool_node(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example")])
         pool, queue, state = reconcile_sources({"source-001": a})
         fp = queue["nodes"][0]["fingerprint"]
         state["nodes"][fp].update({"status": "precheck_failed", "reason": "http_latency"})
         pending, migrated = build_queue_from_pool(pool, state)
-        self.assertEqual(len(pending["nodes"]), 0)
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
+        self.assertEqual(len(pending["nodes"]), 1)
+        self.assertEqual(pending["nodes"][0]["fingerprint"], fp)
+        self.assertEqual(migrated["nodes"][fp]["status"], "pending")
 
-    def test_pr58_cloud_latency_timeout_migrates_out_of_pool(self):
-        node = proxy("cloud-timeout", "cloud-timeout.example")
+    def test_historical_phone_failure_does_not_exclude_a_live_pool_node(self):
+        node = proxy("phone-failed-before", "phone-failed-before.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
-        pool, _, state = reconcile_sources({"source-001": snapshot})
-        fp = node_fingerprint(node)
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        fp = queue["nodes"][0]["fingerprint"]
         state["nodes"][fp].update({
             "status": "temporarily_failed",
-            "reported_status": "precheck_failed",
-            "reason": "http_latency",
+            "result": "failed",
+            "reported_status": "failed",
         })
-        filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
+        pending, migrated = build_queue_from_pool(pool, state)
+        self.assertEqual([item["fingerprint"] for item in pending["nodes"]], [fp])
+        self.assertEqual(migrated["nodes"][fp]["status"], "pending")
 
 
     def test_duplicate_receipt_is_idempotent_but_conflicting_receipt_is_rejected(self):
@@ -478,7 +491,7 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
 
 
-    def test_legacy_http_latency_rejection_is_migrated_out_of_pool(self):
+    def test_legacy_http_latency_record_does_not_filter_live_pool(self):
         node = proxy("latency", "latency.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
@@ -490,12 +503,13 @@ class SourceSnapshotTests(unittest.TestCase):
             "reason": "http_latency",
         })
         filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "precheck_failed")
-        _, retried, _ = reconcile_sources({"source-001": snapshot}, migrated)
-        self.assertEqual(len(retried["nodes"]), 0)
+        self.assertEqual(filtered["proxies"], [node])
+        self.assertEqual(migrated["nodes"][fp]["status"], "receipt_rejected")
+        pending, rebuilt = build_queue_from_pool(filtered, migrated)
+        self.assertEqual(len(pending["nodes"]), 1)
+        self.assertEqual(rebuilt["nodes"][fp]["status"], "pending")
 
-    def test_legacy_confirmed_dead_rejection_stays_terminal(self):
+    def test_legacy_confirmed_dead_record_does_not_filter_live_pool(self):
         node = proxy("dead", "dead.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
@@ -507,8 +521,11 @@ class SourceSnapshotTests(unittest.TestCase):
             "result": "confirmed_dead",
         })
         filtered, migrated = retain_eligible_pool_nodes(pool, state)
-        self.assertEqual(filtered["proxies"], [])
-        self.assertEqual(migrated["nodes"][fp]["status"], "confirmed_dead")
+        self.assertEqual(filtered["proxies"], [node])
+        self.assertEqual(migrated["nodes"][fp]["status"], "receipt_rejected")
+        pending, rebuilt = build_queue_from_pool(filtered, migrated)
+        self.assertEqual(len(pending["nodes"]), 1)
+        self.assertEqual(rebuilt["nodes"][fp]["status"], "pending")
 
 
 if __name__ == "__main__":
