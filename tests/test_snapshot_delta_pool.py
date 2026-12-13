@@ -106,6 +106,35 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         )
         self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example"])
 
+    def test_old_failed_probe_record_does_not_block_a_new_snapshot_delta(self):
+        # Failed receipt records are not an eligibility blacklist. Once the
+        # failed node has been removed from the live pool, it may re-enter
+        # when it is absent from the previous source snapshot and appears again.
+        failed_node = proxy("returned", "returned.example")
+        previous = snapshot("source-001", "https://feed.example/a", [
+            proxy("other", "other.example")
+        ])
+        current = snapshot("source-001", "https://feed.example/a", [
+            proxy("other", "other.example"), failed_node
+        ])
+        historical_probe_state = {
+            node_fingerprint(failed_node): {
+                "status": "temporarily_failed",
+                "result": "failed",
+                "receipt_id": "old-receipt",
+            }
+        }
+        # The production incremental-pool API deliberately has no probe-state
+        # argument: only source snapshot delta and current pool govern admission.
+        pool, queue = build_incremental_pool(
+            {"source-001": current},
+            {"source-001": previous},
+            {"proxies": []},
+        )
+        self.assertIn(node_fingerprint(failed_node), historical_probe_state)
+        self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example"])
+        self.assertEqual([p["server"] for p in pool["proxies"]], ["returned.example"])
+
     def test_source_url_change_starts_a_new_snapshot_baseline(self):
         old = snapshot("source-001", "https://feed.example/old", [
             proxy("old", "old.example")
