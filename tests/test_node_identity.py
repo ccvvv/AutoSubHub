@@ -2,6 +2,7 @@ import unittest
 
 from build import unique_names
 from scripts.node_identity import node_fingerprint, validate_candidate_identity
+from scripts.build_incremental_candidates import canonicalize_candidate_output
 
 
 class NodeIdentityTests(unittest.TestCase):
@@ -33,6 +34,24 @@ class NodeIdentityTests(unittest.TestCase):
             "Channel : @Daily_Configs", "Channel : @Daily_Configs-2",
         ])
         self.assertEqual(first["name"], "Channel : @Daily_Configs ")
+
+    def test_final_candidate_writer_normalizes_names_and_syncs_manifest(self):
+        first = {"name": "Channel : @Daily_Configs ", "type": "ss", "server": "one.example", "port": 443}
+        second = {"name": "Channel : @Daily_Configs", "type": "ss", "server": "two.example", "port": 443}
+        proxies = [first, second]
+        manifest = [{
+            "node_id": node_fingerprint(proxy),
+            "fingerprint": node_fingerprint(proxy),
+            "name": proxy["name"],
+        } for proxy in proxies]
+        result = canonicalize_candidate_output(proxies, manifest)
+        self.assertEqual([proxy["name"] for proxy in result], [
+            "Channel : @Daily_Configs", "Channel : @Daily_Configs-2",
+        ])
+        self.assertEqual([node["name"] for node in manifest], [
+            proxy["name"] for proxy in result
+        ])
+        self.assertEqual(len({proxy["name"].strip() for proxy in result}), 2)
 
     def test_rejects_short_or_forged_node_id(self):
         proxy = {"name": "node-a", "type": "ss", "server": "example.com", "port": 443}
