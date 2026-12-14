@@ -36,10 +36,10 @@ class PendingCandidatePublicationTests(unittest.TestCase):
             node_fingerprint(self.old_pending): {"status": "passed"},
             node_fingerprint(self.new_pending): {"status": "pending"},
             node_fingerprint(self.passed): {"status": "passed"},
-            node_fingerprint(self.failed): {"status": "pending"},
+            node_fingerprint(self.failed): {"status": "failed"},
         }
         pairs = pending_candidate_pairs(self.pool(), state)
-        self.assertEqual([proxy["name"] for proxy, _ in pairs], ["new-pending", "failed"])
+        self.assertEqual([proxy["name"] for proxy, _ in pairs], ["new-pending"])
 
     def test_rejects_pool_manifest_mismatch(self):
         pool = self.pool()
