@@ -1,6 +1,7 @@
 import unittest
 
-from build import unique_names\nfrom scripts.node_identity import node_fingerprint, validate_candidate_identity
+from build import unique_names
+from scripts.node_identity import node_fingerprint, validate_candidate_identity
 
 
 class NodeIdentityTests(unittest.TestCase):
