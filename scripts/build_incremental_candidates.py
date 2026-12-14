@@ -452,6 +452,11 @@ def main() -> None:
                 "completed_at": now_iso(),
             })
 
+    # Persist the exact same canonical names that were used by the cloud
+    # prefilter. Previously unique_names() was applied only to temporary
+    # Mihomo test copies, while the published YAML/manifest kept raw names.
+    validated = builder.unique_names(validated)
+
     if validated:
         with tempfile.TemporaryDirectory(prefix="autohub-incremental-") as tmp:
             test_path = str(Path(tmp) / "test.yaml")
