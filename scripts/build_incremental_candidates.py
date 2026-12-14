@@ -82,6 +82,26 @@ def canonicalize_candidate_output(
         raise RuntimeError("Final candidate manifest names do not match YAML proxy names")
     return canonical
 
+def pending_candidate_pairs(pool: dict, state_nodes: dict) -> list[tuple[dict, dict]]:
+    """Return every active pool node still awaiting phone verification."""
+    proxies = pool.get("proxies", [])
+    metadata = pool.get("nodes", [])
+    if len(proxies) != len(metadata):
+        raise RuntimeError("Candidate pool proxy/manifest counts do not match")
+    pending = []
+    seen = set()
+    for proxy, meta in zip(proxies, metadata):
+        fingerprint = node_fingerprint(proxy)
+        if meta.get("fingerprint") != fingerprint:
+            raise RuntimeError("Candidate pool manifest fingerprint does not match proxy")
+        if fingerprint in seen:
+            raise RuntimeError("Candidate pool contains duplicate node fingerprints")
+        seen.add(fingerprint)
+        record = state_nodes.get(fingerprint, {})
+        if isinstance(record, dict) and record.get("status") == "pending":
+            pending.append((proxy, meta))
+    return pending
+
 
 def atomic_bytes(path: Path, raw: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -466,7 +486,6 @@ def main() -> None:
     security_summary = classify_nodes(pool["proxies"])
 
     # Run the existing cloud-side safety prefilter only on new snapshot-delta entries.
-    pending_by_fp = {item["fingerprint"]: item for item in queue["nodes"]}
     candidates = queue["proxies"]
     state_nodes = state["nodes"]
     rejected_this_run: set[str] = set()
@@ -574,21 +593,23 @@ def main() -> None:
         "security_summary": security_summary, "nodes": pool["nodes"],
     })
 
-    passed_nodes = [dict(node) for node in validated]
+    # Publish the complete outstanding phone-test queue, not only this run's
+    # newly discovered delta. Existing pending nodes remain eligible across builds;
+    # passed nodes are omitted and failed/precheck-rejected nodes were removed above.
+    pending_pairs = pending_candidate_pairs(pool, state_nodes)
+    passed_nodes = [dict(proxy) for proxy, _ in pending_pairs]
     queue_manifest_nodes = []
-    for node in passed_nodes:
-        fingerprint = node_fingerprint(node)
-        meta = pending_by_fp[fingerprint]
+    for proxy, meta in pending_pairs:
+        fingerprint = node_fingerprint(proxy)
         queue_manifest_nodes.append({
             "node_id": fingerprint,
             "fingerprint": fingerprint,
-            "name": node["name"],
-            "sources": meta["sources"],
-            "security": classify_proxy_security(node),
+            "name": proxy["name"],
+            "sources": meta.get("sources", []),
+            "security": classify_proxy_security(proxy),
         })
     # Enforce name uniqueness at the final serialization boundary, then sync
-    # the manifest by immutable node fingerprint. This protects the published
-    # YAML even if an earlier prefilter path later changes its proxy objects.
+    # the manifest by immutable node fingerprint.
     passed_nodes = canonicalize_candidate_output(passed_nodes, queue_manifest_nodes)
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
@@ -640,7 +661,7 @@ def main() -> None:
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
-        f"new_queue_nodes={len(queue['nodes'])}, cloud_candidates={len(passed_nodes)}"
+        f"new_queue_nodes={len(queue['nodes'])}, pending_phone_candidates={len(passed_nodes)}"
     )
 
 
