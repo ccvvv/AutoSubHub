@@ -60,7 +60,7 @@ def normalize_published_candidate(subscription_path: Path, manifest_path: Path) 
     manifest["generated_at"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
     subscription_path.write_bytes(yaml_bytes)
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return len(normalized)
 
 
