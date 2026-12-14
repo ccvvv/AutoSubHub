@@ -53,6 +53,36 @@ def now_iso() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
 
+def canonicalize_candidate_output(
+    proxies: list[dict], manifest_nodes: list[dict]
+) -> list[dict]:
+    """Canonicalize final YAML names and synchronize the phone manifest by fingerprint."""
+    canonical = builder.unique_names([dict(proxy) for proxy in proxies])
+    names_by_fingerprint = {
+        node_fingerprint(proxy): proxy.get("name", "") for proxy in canonical
+    }
+    if len(names_by_fingerprint) != len(canonical):
+        raise RuntimeError("Final candidate contains duplicate proxy fingerprints")
+    manifest_fingerprints = set()
+    for node in manifest_nodes:
+        fingerprint = node.get("fingerprint")
+        if not isinstance(fingerprint, str) or fingerprint not in names_by_fingerprint:
+            raise RuntimeError("Final candidate manifest does not match proxy fingerprints")
+        if fingerprint in manifest_fingerprints:
+            raise RuntimeError("Final candidate manifest contains duplicate fingerprints")
+        manifest_fingerprints.add(fingerprint)
+        node["name"] = names_by_fingerprint[fingerprint]
+    if manifest_fingerprints != set(names_by_fingerprint):
+        raise RuntimeError("Final candidate YAML and manifest contain different nodes")
+    normalized_names = [str(proxy.get("name") or "").strip() for proxy in canonical]
+    if any(not name for name in normalized_names) or len(set(normalized_names)) != len(normalized_names):
+        raise RuntimeError("Final candidate contains empty or duplicate normalized proxy names")
+    manifest_names = [str(node.get("name") or "").strip() for node in manifest_nodes]
+    if manifest_names != normalized_names:
+        raise RuntimeError("Final candidate manifest names do not match YAML proxy names")
+    return canonical
+
+
 def atomic_bytes(path: Path, raw: bytes) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=str(path.parent))
@@ -556,6 +586,10 @@ def main() -> None:
             "sources": meta["sources"],
             "security": classify_proxy_security(node),
         })
+    # Enforce name uniqueness at the final serialization boundary, then sync
+    # the manifest by immutable node fingerprint. This protects the published
+    # YAML even if an earlier prefilter path later changes its proxy objects.
+    passed_nodes = canonicalize_candidate_output(passed_nodes, queue_manifest_nodes)
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_bytes = atomic_yaml(candidate_path, {"proxies": passed_nodes})
