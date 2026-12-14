@@ -1,0 +1,4749 @@
+{
+  "schema_version": 2,
+  "status": "completed",
+  "task_id": "phone-7484e66c-9fbe-4b8b-8f6a-8a52e6de4757",
+  "created_at": "2026-12-14T13:45:54Z",
+  "completed_at": "2026-12-14T13:45:54Z",
+  "candidate_sha256": "91c698499909b1f5176a7c87997e14aaddb6ae1ac2e74a7832083333db598525",
+  "candidate_commit": "4907757d1594c246964e014984d0f3211b788dc6",
+  "candidate_commits": [
+    "4907757d1594c246964e014984d0f3211b788dc6"
+  ],
+  "candidate_batch_count": 1,
+  "candidate_batch_size": 1000,
+  "queue_candidate_count": 42,
+  "receipt_candidate_count": 42,
+  "candidate_source": "published-subscriptions candidate snapshot",
+  "device": "android",
+  "workers": 20,
+  "min_speed_bps": 500000,
+  "probe_pipeline": [
+    "tcp",
+    "singbox_proxy",
+    "application_sites",
+    "streaming",
+    "download_5mib"
+  ],
+  "service_timeout_seconds": 5,
+  "service_retry_attempts": 1,
+  "streaming_timeout_seconds": 8,
+  "confirmed_dead_requires_control_node": true,
+  "service_urls": {
+    "youtube": "https:\/\/www.youtube.com\/",
+    "telegram": "https:\/\/web.telegram.org\/",
+    "google": "https:\/\/www.google.com\/generate_204",
+    "chatgpt": "https:\/\/chatgpt.com\/",
+    "github": "https:\/\/github.com\/",
+    "wikipedia": "https:\/\/www.wikipedia.org\/",
+    "discord": "https:\/\/discord.com\/",
+    "reddit": "https:\/\/www.reddit.com\/",
+    "x": "https:\/\/x.com\/"
+  },
+  "download_url": "https:\/\/speed.cloudflare.com\/__down?bytes=5242880",
+  "max_download_bytes": 5242880,
+  "streaming_urls": {
+    "netflix": "https:\/\/www.netflix.com\/title\/80018499",
+    "youtube_premium": "https:\/\/www.youtube.com\/premium",
+    "disney_plus": "https:\/\/www.disneyplus.com\/",
+    "bilibili": "https:\/\/api.bilibili.com\/x\/web-interface\/nav",
+    "spotify": "https:\/\/open.spotify.com\/",
+    "tiktok": "https:\/\/www.tiktok.com\/"
+  },
+  "summary": {
+    "tested": 42,
+    "total": 42,
+    "passed": 3,
+    "failed": 39
+  },
+  "results": [
+    {
+      "node_id": "60e12610efaa3199184ad7bcd47a138b1201035479674f1648c8fe38b08273bf",
+      "config_identity": {
+        "name": "🇺🇸 美国 | USA 40",
+        "server": "38.6.222.131",
+        "port": 11008,
+        "type": "hysteria",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 0,
+        "tcp_stage_ms": 0,
+        "total_elapsed_ms": 5048,
+        "total_elapsed_seconds": 5.048,
+        "singbox_proxy_check_ms": 5047,
+        "singbox_proxy_stage_ms": 5048
+      },
+      "tcp_check": {
+        "status": "not_applicable",
+        "endpoint_applicable": false,
+        "endpoint_reason": "udp_or_non_tcp_transport",
+        "elapsed_ms": 0,
+        "error_type": "",
+        "error_message": "udp_or_non_tcp_transport"
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-00",
+        "selected_name": "🇺🇸 美国 | USA 40",
+        "selected_outbound": "node-00000",
+        "runtime_type": "hysteria"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5032
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "2f5d313d6d0665dc022f4e7d07efcd47b9340502263b3b39ae886d747e804fd5",
+      "config_identity": {
+        "name": "[286.9ms +\/-1ms] http-172.64.68.89",
+        "server": "172.64.68.89",
+        "port": 443,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "passed",
+      "download_speed_bps": 618373,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 417,
+        "tcp_stage_ms": 418,
+        "total_elapsed_ms": 27287,
+        "total_elapsed_seconds": 27.287,
+        "singbox_proxy_check_ms": 1804,
+        "singbox_proxy_stage_ms": 1807,
+        "application_checks_ms": 16554,
+        "application_stage_ms": 16554,
+        "download_total_ms": 8478,
+        "download_stage_ms": 8508
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 417,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-01",
+        "selected_name": "[286.9ms +\/-1ms] http-172.64.68.89",
+        "selected_outbound": "node-00001",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1761
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7780,
+          "attempt_count": 1,
+          "total_elapsed_ms": 7784
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7657,
+          "attempt_count": 1,
+          "total_elapsed_ms": 7657
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1083,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1083
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 2627,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 2647,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 8.478505466,
+      "download_check": {
+        "status": "passed",
+        "downloaded_bytes": 5242880,
+        "expected_download_bytes": 5242880,
+        "elapsed_seconds": 8.478505466,
+        "download_speed_bps": 618373,
+        "attempt_count": 1
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "7d2d9ee558196f91933d4fbe129ee33451ea53494edd69e3318a78cf0f38f967",
+      "config_identity": {
+        "name": "[OpenRay] 🇺🇦UA-14",
+        "server": "91.196.163.185",
+        "port": 443,
+        "type": "vless",
+        "cipher": null,
+        "network": "ws",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 1405,
+        "tcp_stage_ms": 1405,
+        "total_elapsed_ms": 6465,
+        "total_elapsed_seconds": 6.465,
+        "singbox_proxy_check_ms": 5060,
+        "singbox_proxy_stage_ms": 5060
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 1405,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-12",
+        "selected_name": "[OpenRay] 🇺🇦UA-14",
+        "selected_outbound": "node-00002",
+        "runtime_type": "vless"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5009
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "020a32a30bd02109403f606bb86b0c5301608341c74abea548eb58b61768cf25",
+      "config_identity": {
+        "name": "❓未知丨yoyapai.com",
+        "server": "202.50.253.72",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 2332,
+        "tcp_stage_ms": 2332,
+        "total_elapsed_ms": 7390,
+        "total_elapsed_seconds": 7.39,
+        "singbox_proxy_check_ms": 5057,
+        "singbox_proxy_stage_ms": 5058
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 2332,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-13",
+        "selected_name": "❓未知丨yoyapai.com",
+        "selected_outbound": "node-00003",
+        "runtime_type": "shadowsocks"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5009
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "65756a1feff680c907466eed39e194c6a2d1a4b5c1735261b3d37891a3ec013f",
+      "config_identity": {
+        "name": "❓未知丨yoyapai.com (7)",
+        "server": "202.50.253.45",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 5305,
+        "tcp_stage_ms": 5309,
+        "total_elapsed_ms": 5309,
+        "total_elapsed_seconds": 5.309
+      },
+      "tcp_check": {
+        "status": "failed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 5305,
+        "error_type": "SocketTimeoutException",
+        "error_message": "failed to connect to \/202.50.253.45 (port 19999) from \/192.168.31.126 (port 52278) after 2500ms"
+      },
+      "failure_stage": "tcp_preflight"
+    },
+    {
+      "node_id": "e2493a796a41302e1fffd2824b76bd5633e350ac8fa7a6bc097fb8944506fb03",
+      "config_identity": {
+        "name": "❓未知丨yoyapai.com (10)",
+        "server": "202.50.253.54",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 322,
+        "tcp_stage_ms": 322,
+        "total_elapsed_ms": 9553,
+        "total_elapsed_seconds": 9.553,
+        "singbox_proxy_check_ms": 9231,
+        "singbox_proxy_stage_ms": 9231
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 322,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-02",
+        "selected_name": "❓未知丨yoyapai.com (10)",
+        "selected_outbound": "node-00004",
+        "runtime_type": "shadowsocks"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout",
+        "elapsed_ms": 9159
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "30abaa59d80f5033fdfffae65a516f0b60cbfbee90b7254dca23dae1c58ffafe",
+      "config_identity": {
+        "name": "🇮🇹[www.v2nodes.com] ss-IT-1619... #2",
+        "server": "202.50.253.81",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 5304,
+        "tcp_stage_ms": 5307,
+        "total_elapsed_ms": 5307,
+        "total_elapsed_seconds": 5.307
+      },
+      "tcp_check": {
+        "status": "failed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 5304,
+        "error_type": "SocketTimeoutException",
+        "error_message": "failed to connect to \/202.50.253.81 (port 19999) from \/192.168.31.126 (port 38708) after 2500ms"
+      },
+      "failure_stage": "tcp_preflight"
+    },
+    {
+      "node_id": "712a67040d3e1e5a6007fbea5d52ba39cfb1b7facc616053bfc120ac3df31988",
+      "config_identity": {
+        "name": "🇺🇸US_5|227KB\/s|R002-260618",
+        "server": "138.199.35.206",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 408,
+        "tcp_stage_ms": 409,
+        "total_elapsed_ms": 150054,
+        "total_elapsed_seconds": 150.054,
+        "singbox_proxy_check_ms": 2324,
+        "singbox_proxy_stage_ms": 2329,
+        "application_checks_ms": 22827,
+        "application_stage_ms": 22827,
+        "download_total_ms": 124469,
+        "download_stage_ms": 124489
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 408,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-17",
+        "selected_name": "🇺🇸US_5|227KB\/s|R002-260618",
+        "selected_outbound": "node-00005",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2274
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4236,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4237
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4828,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4828
+        },
+        "google": {
+          "status": "timeout",
+          "error": "SocketTimeoutException",
+          "error_type": "SocketTimeoutException",
+          "error_message": "Read timed out",
+          "elapsed_ms": 5010,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 5008
+          },
+          "total_elapsed_ms": 10019
+        },
+        "chatgpt": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 33,
+          "elapsed_ms": 3707,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3707
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 4,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "chatgpt"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 2625,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 2648,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "95f78e841f298644e7c0f2e8a54072f37ed3047b9a0aeb9fe92573058bcb9104",
+      "config_identity": {
+        "name": "🇳🇱NL_5|91KB\/s|R002-260618",
+        "server": "84.17.47.125",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 290,
+        "tcp_stage_ms": 290,
+        "total_elapsed_ms": 98470,
+        "total_elapsed_seconds": 98.47,
+        "singbox_proxy_check_ms": 1640,
+        "singbox_proxy_stage_ms": 1643,
+        "application_checks_ms": 11618,
+        "application_stage_ms": 11619,
+        "download_total_ms": 84907,
+        "download_stage_ms": 84918
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 290,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-14",
+        "selected_name": "🇳🇱NL_5|91KB\/s|R002-260618",
+        "selected_outbound": "node-00006",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1630
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5167,
+          "attempt_count": 1,
+          "total_elapsed_ms": 5167
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3636,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3637
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2780,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2781
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 13159,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 13187,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "50a7584c8d6dd56c380443874394af6f127baffec7a4da0db5ce9bb6f60c0760",
+      "config_identity": {
+        "name": "🇮🇹IT_3|1.1MB\/s|A001-260618",
+        "server": "202.50.253.81",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 5306,
+        "tcp_stage_ms": 5306,
+        "total_elapsed_ms": 5306,
+        "total_elapsed_seconds": 5.306
+      },
+      "tcp_check": {
+        "status": "failed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 5306,
+        "error_type": "SocketTimeoutException",
+        "error_message": "failed to connect to \/202.50.253.81 (port 19999) from \/192.168.31.126 (port 38720) after 2500ms"
+      },
+      "failure_stage": "tcp_preflight"
+    },
+    {
+      "node_id": "cb19ea0df20c8f30c86e47ffaa9e9f5f93a455ee993383e8d8a23b075380fbad",
+      "config_identity": {
+        "name": "🇺🇸 美国1",
+        "server": "172.233.129.172",
+        "port": 443,
+        "type": "vless",
+        "cipher": null,
+        "network": "ws",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 1255,
+        "tcp_stage_ms": 1255,
+        "total_elapsed_ms": 6338,
+        "total_elapsed_seconds": 6.338,
+        "singbox_proxy_check_ms": 5081,
+        "singbox_proxy_stage_ms": 5083
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 1255,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-19",
+        "selected_name": "🇺🇸 美国1",
+        "selected_outbound": "node-00007",
+        "runtime_type": "vless"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5013
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "dcdd06e91d1b5938aae2c5cedda996be86ae2d39540ef50c63c3c316c2ed2237",
+      "config_identity": {
+        "name": "🇺🇸 美国3",
+        "server": "172.235.32.253",
+        "port": 443,
+        "type": "vless",
+        "cipher": null,
+        "network": "ws",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 2264,
+        "tcp_stage_ms": 2265,
+        "total_elapsed_ms": 17942,
+        "total_elapsed_seconds": 17.942,
+        "singbox_proxy_check_ms": 1999,
+        "singbox_proxy_stage_ms": 2000,
+        "application_checks_ms": 13677,
+        "application_stage_ms": 13677
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 2264,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-11",
+        "selected_name": "🇺🇸 美国3",
+        "selected_outbound": "node-00008",
+        "runtime_type": "vless"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1969
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5060,
+          "attempt_count": 1,
+          "total_elapsed_ms": 5060
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 6257,
+          "attempt_count": 1,
+          "total_elapsed_ms": 6257
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2326,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2327
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: timeout",
+          "elapsed_ms": 11092
+        },
+        "youtube_premium": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Premium 页面可访问，但页面标记不等于地区\/会员权益验证",
+          "http_status": 200,
+          "elapsed_ms": 15147,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.youtube.com\/premium",
+          "sample_bytes": 200000
+        },
+        "disney_plus": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Disney+ 页面可访问，但未验证地区目录或播放权限",
+          "http_status": 200,
+          "elapsed_ms": 3442,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.disneyplus.com\/",
+          "sample_bytes": 200000
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Bilibili API 非零或无法解析；不能据此判定地区封锁",
+          "http_status": 200,
+          "elapsed_ms": 6095,
+          "content_type": "application\/json; charset=utf-8",
+          "final_url": "https:\/\/api.bilibili.com\/x\/web-interface\/nav",
+          "sample_bytes": 259
+        },
+        "spotify": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Spotify 页面可访问，但未验证地区曲库或播放权限",
+          "http_status": 200,
+          "elapsed_ms": 3430,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/open.spotify.com\/",
+          "sample_bytes": 65536
+        },
+        "tiktok": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "TikTok 页面可访问，但未验证地区内容可用性",
+          "http_status": 200,
+          "elapsed_ms": 5321,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.tiktok.com\/",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 44557,
+      "streaming_verdict": "failed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 6,
+        "stopped_early": false,
+        "passed_count": 0,
+        "status": "failed"
+      },
+      "failure_stage": "streaming",
+      "streaming_note": "六大流媒体均未确认解锁，节点判定失败"
+    },
+    {
+      "node_id": "763238f0e24fffde9f35abc25dd3aabecb4e5339d4dc4843d337f2d204c4a5fa",
+      "config_identity": {
+        "name": "🇯🇵 日本",
+        "server": "45.76.100.165",
+        "port": 443,
+        "type": "vless",
+        "cipher": null,
+        "network": "ws",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 475575,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 406,
+        "tcp_stage_ms": 406,
+        "total_elapsed_ms": 34811,
+        "total_elapsed_seconds": 34.811,
+        "singbox_proxy_check_ms": 5102,
+        "singbox_proxy_stage_ms": 5102,
+        "application_checks_ms": 18266,
+        "application_stage_ms": 18267,
+        "download_total_ms": 11024,
+        "download_stage_ms": 11036
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 406,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-10",
+        "selected_name": "🇯🇵 日本",
+        "selected_outbound": "node-00009",
+        "runtime_type": "vless"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 5066
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7525,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 5009
+          },
+          "total_elapsed_ms": 12535
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4130,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4130
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1568,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1568
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 7820,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/jp-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 7838,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 11.024277392,
+      "download_check": {
+        "status": "passed",
+        "downloaded_bytes": 5242880,
+        "expected_download_bytes": 5242880,
+        "elapsed_seconds": 11.024277392,
+        "download_speed_bps": 475575,
+        "attempt_count": 1
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "2d76c5bca5e6b6257b93f7431d738965e39b63136da3ff58fcaef98adec41311",
+      "config_identity": {
+        "name": "🇺🇸 美国2",
+        "server": "172.236.241.130",
+        "port": 443,
+        "type": "vless",
+        "cipher": null,
+        "network": "ws",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 260,
+        "tcp_stage_ms": 260,
+        "total_elapsed_ms": 232819,
+        "total_elapsed_seconds": 232.819,
+        "singbox_proxy_check_ms": 3224,
+        "singbox_proxy_stage_ms": 3224,
+        "application_checks_ms": 13937,
+        "application_stage_ms": 13938,
+        "download_total_ms": 215385,
+        "download_stage_ms": 215397
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 260,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-15",
+        "selected_name": "🇺🇸 美国2",
+        "selected_outbound": "node-00010",
+        "runtime_type": "vless"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3171
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 9068,
+          "attempt_count": 1,
+          "total_elapsed_ms": 9071
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2082,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2082
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2758,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2758
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 10026,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 10050,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "b56dbc5d5ae7e51254236834601cafdc4ecba063ac344deb456b7d17edf77f75",
+      "config_identity": {
+        "name": "意大利 - 米兰 - 5",
+        "server": "202.50.253.72",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 308,
+        "tcp_stage_ms": 308,
+        "total_elapsed_ms": 5382,
+        "total_elapsed_seconds": 5.382,
+        "singbox_proxy_check_ms": 5074,
+        "singbox_proxy_stage_ms": 5074
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 308,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-18",
+        "selected_name": "意大利 - 米兰 - 5",
+        "selected_outbound": "node-00011",
+        "runtime_type": "shadowsocks"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5008
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "1f07e99f50ddb997ff77c98c50af6b71b03b8b656826ba8a2229682b2ea092b9",
+      "config_identity": {
+        "name": "意大利 - 米兰 - 6",
+        "server": "202.50.253.81",
+        "port": 19999,
+        "type": "ss",
+        "cipher": "aes-256-gcm",
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 3157,
+        "tcp_stage_ms": 3158,
+        "total_elapsed_ms": 8217,
+        "total_elapsed_seconds": 8.217,
+        "singbox_proxy_check_ms": 5059,
+        "singbox_proxy_stage_ms": 5059
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 3157,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-16",
+        "selected_name": "意大利 - 米兰 - 6",
+        "selected_outbound": "node-00012",
+        "runtime_type": "shadowsocks"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketException",
+        "error_message": "Connection reset",
+        "elapsed_ms": 5007
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "dc46a962617750db383457ced5d16539a68fd49a6e2301cba50ffb0c5f6621e1",
+      "config_identity": {
+        "name": "🇷🇴RO_1|535KB\/s",
+        "server": "193.176.84.30",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 405,
+        "tcp_stage_ms": 405,
+        "total_elapsed_ms": 234495,
+        "total_elapsed_seconds": 234.495,
+        "singbox_proxy_check_ms": 3275,
+        "singbox_proxy_stage_ms": 3278,
+        "application_checks_ms": 15189,
+        "application_stage_ms": 15189,
+        "download_total_ms": 215609,
+        "download_stage_ms": 215623
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 405,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-08",
+        "selected_name": "🇷🇴RO_1|535KB\/s",
+        "selected_outbound": "node-00013",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3228
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 8149,
+          "attempt_count": 1,
+          "total_elapsed_ms": 8149
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4593,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4593
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2419,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2419
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 4756,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 4778,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "cd51b3cc2bd76da5ea11f1d08785f94ab0b359936d00dc9f451ff3a86685419e",
+      "config_identity": {
+        "name": "🇺🇸US_4|437KB\/s|P002-260618",
+        "server": "138.199.35.210",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 251,
+        "tcp_stage_ms": 251,
+        "total_elapsed_ms": 244635,
+        "total_elapsed_seconds": 244.635,
+        "singbox_proxy_check_ms": 4218,
+        "singbox_proxy_stage_ms": 4218,
+        "application_checks_ms": 11120,
+        "application_stage_ms": 11120,
+        "download_total_ms": 229032,
+        "download_stage_ms": 229046
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 251,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-09",
+        "selected_name": "🇺🇸US_4|437KB\/s|P002-260618",
+        "selected_outbound": "node-00014",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 4190
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7590,
+          "attempt_count": 1,
+          "total_elapsed_ms": 7593
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1630,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1630
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1870,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1870
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 2745,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 2765,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "baf2f18ca1c2becea4b25af326a7885a56412d16995c21a1d80ade02c6191c9b",
+      "config_identity": {
+        "name": "🇷🇴RO_2|571KB\/s|R002-260618",
+        "server": "193.176.84.32",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 407,
+        "tcp_stage_ms": 407,
+        "total_elapsed_ms": 167416,
+        "total_elapsed_seconds": 167.416,
+        "singbox_proxy_check_ms": 2399,
+        "singbox_proxy_stage_ms": 2399,
+        "application_checks_ms": 15428,
+        "application_stage_ms": 15428,
+        "download_total_ms": 149168,
+        "download_stage_ms": 149182
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 407,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-07",
+        "selected_name": "🇷🇴RO_2|571KB\/s|R002-260618",
+        "selected_outbound": "node-00015",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2373
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 8088,
+          "attempt_count": 1,
+          "total_elapsed_ms": 8089
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4731,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4732
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2575,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2580
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 5380,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 5404,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "8befcd8cfe66814763b225616cef93953f1a722193cb9a87b336e0ba0ec344a4",
+      "config_identity": {
+        "name": "🇳🇱NL_6|336KB\/s|R002-260618",
+        "server": "185.246.153.42",
+        "port": 443,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 402,
+        "tcp_stage_ms": 403,
+        "total_elapsed_ms": 410637,
+        "total_elapsed_seconds": 410.637,
+        "singbox_proxy_check_ms": 7005,
+        "singbox_proxy_stage_ms": 7005,
+        "application_checks_ms": 11107,
+        "application_stage_ms": 11108,
+        "download_total_ms": 392112,
+        "download_stage_ms": 392121
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 402,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-05",
+        "selected_name": "🇳🇱NL_6|336KB\/s|R002-260618",
+        "selected_outbound": "node-00016",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 6969
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4957,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4961
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2816,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2820
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3302,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3303
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 8880,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 8901,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "e33fb6223bc58545ce9f6d78b4e5b2bdca4bc2b11a195314e412d5ea7d6366a9",
+      "config_identity": {
+        "name": "🇳🇱NL_8|321KB\/s|K001-260618",
+        "server": "82.196.9.7",
+        "port": 443,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 330,
+        "tcp_stage_ms": 330,
+        "total_elapsed_ms": 65293,
+        "total_elapsed_seconds": 65.293,
+        "singbox_proxy_check_ms": 5811,
+        "singbox_proxy_stage_ms": 5811,
+        "application_checks_ms": 17185,
+        "application_stage_ms": 17185,
+        "download_total_ms": 41958,
+        "download_stage_ms": 41967
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 330,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-04",
+        "selected_name": "🇳🇱NL_8|321KB\/s|K001-260618",
+        "selected_outbound": "node-00017",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 5780
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 9253,
+          "attempt_count": 1,
+          "total_elapsed_ms": 9253
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3164,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3164
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 4737,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4737
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 9633,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 9658,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "3b41775d9d7e2ef48d80b64c111b87979fc7d3ecdee72906cb011d9546b97a09",
+      "config_identity": {
+        "name": "🇷🇴RO_4|623KB\/s|R002-260618",
+        "server": "193.176.84.36",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 226,
+        "tcp_stage_ms": 226,
+        "total_elapsed_ms": 79403,
+        "total_elapsed_seconds": 79.403,
+        "singbox_proxy_check_ms": 3028,
+        "singbox_proxy_stage_ms": 3054,
+        "application_checks_ms": 19978,
+        "application_stage_ms": 19978,
+        "download_total_ms": 56136,
+        "download_stage_ms": 56145
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 226,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-03",
+        "selected_name": "🇷🇴RO_4|623KB\/s|R002-260618",
+        "selected_outbound": "node-00018",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2999
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7664,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 7768
+          },
+          "total_elapsed_ms": 15434
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2837,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2837
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1680,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1680
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 10546,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 10568,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "186ca94b5f4daa5727dbad6d59d6f416eb743d1538621fa304f9fa5f42fac183",
+      "config_identity": {
+        "name": "🇺🇸US_37|433KB\/s|R002-260618",
+        "server": "138.199.35.200",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 252,
+        "tcp_stage_ms": 252,
+        "total_elapsed_ms": 134929,
+        "total_elapsed_seconds": 134.929,
+        "singbox_proxy_check_ms": 2416,
+        "singbox_proxy_stage_ms": 2421,
+        "application_checks_ms": 14966,
+        "application_stage_ms": 14967,
+        "download_total_ms": 117281,
+        "download_stage_ms": 117289
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 252,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-06",
+        "selected_name": "🇺🇸US_37|433KB\/s|R002-260618",
+        "selected_outbound": "node-00019",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2395
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 10782,
+          "attempt_count": 1,
+          "total_elapsed_ms": 10782
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2153,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2153
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2005,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2005
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 7836,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 7852,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "091d2a8e86f7b31a11585c43c79555efd42583eb52116d14333e2a42ecc32b3b",
+      "config_identity": {
+        "name": "🇷🇴RO_5|631KB\/s|R002-260618",
+        "server": "193.176.84.16",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 1233,
+        "tcp_stage_ms": 1233,
+        "total_elapsed_ms": 147538,
+        "total_elapsed_seconds": 147.538,
+        "singbox_proxy_check_ms": 5219,
+        "singbox_proxy_stage_ms": 5219,
+        "application_checks_ms": 12440,
+        "application_stage_ms": 12440,
+        "download_total_ms": 128635,
+        "download_stage_ms": 128646
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 1233,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-14",
+        "selected_name": "🇷🇴RO_5|631KB\/s|R002-260618",
+        "selected_outbound": "node-00020",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 5209
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 6090,
+          "attempt_count": 1,
+          "total_elapsed_ms": 6095
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4206,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4206
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2117,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2117
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 6402,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 6430,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "7354ec979027efa9d51b56bc1dddca3f8fc496db52599b259373c9bc000487b7",
+      "config_identity": {
+        "name": "🇷🇴RO_6|329KB\/s",
+        "server": "193.176.84.34",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 1396,
+        "tcp_stage_ms": 1396,
+        "total_elapsed_ms": 150809,
+        "total_elapsed_seconds": 150.809,
+        "singbox_proxy_check_ms": 5013,
+        "singbox_proxy_stage_ms": 5013,
+        "application_checks_ms": 18125,
+        "application_stage_ms": 18125,
+        "download_total_ms": 126263,
+        "download_stage_ms": 126275
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 1396,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-01",
+        "selected_name": "🇷🇴RO_6|329KB\/s",
+        "selected_outbound": "node-00021",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 5008
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 10701,
+          "attempt_count": 1,
+          "total_elapsed_ms": 10701
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3009,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3009
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 4388,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4388
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 5682,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 5705,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "a070dbe59d38a16612f5b05f2d3417b8fb001a9afcc14fad71ca7f1699780a06",
+      "config_identity": {
+        "name": "🇷🇴RO_7|127KB\/s",
+        "server": "193.176.84.40",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 302,
+        "tcp_stage_ms": 302,
+        "total_elapsed_ms": 5321,
+        "total_elapsed_seconds": 5.321,
+        "singbox_proxy_check_ms": 5019,
+        "singbox_proxy_stage_ms": 5019
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 302,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-11",
+        "selected_name": "🇷🇴RO_7|127KB\/s",
+        "selected_outbound": "node-00022",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5009
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "1a33049d81fc9c4db42b98460fe2ea9e041ece7ff48f324c38e5e63d95bb9c26",
+      "config_identity": {
+        "name": "🇳🇱NL_32|130KB\/s|K001-260618",
+        "server": "84.17.47.149",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 407,
+        "tcp_stage_ms": 407,
+        "total_elapsed_ms": 29798,
+        "total_elapsed_seconds": 29.798,
+        "singbox_proxy_check_ms": 2985,
+        "singbox_proxy_stage_ms": 2985,
+        "application_checks_ms": 16022,
+        "application_stage_ms": 16023,
+        "download_total_ms": 10376,
+        "download_stage_ms": 10383
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 407,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-17",
+        "selected_name": "🇳🇱NL_32|130KB\/s|K001-260618",
+        "selected_outbound": "node-00023",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2979
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 10285,
+          "attempt_count": 1,
+          "total_elapsed_ms": 10286
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3369,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3369
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2342,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2342
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 12126,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 12152,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "connection_failed",
+        "error_type": "SocketException",
+        "error_message": "Connection reset"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "d241efdf914673d413ec41a445dae14b00b42f7325af63902a5bed22b1a4f02f",
+      "config_identity": {
+        "name": "🇷🇴RO_8|1.0MB\/s|Z001-260618",
+        "server": "193.176.84.21",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 410,
+        "tcp_stage_ms": 410,
+        "total_elapsed_ms": 178282,
+        "total_elapsed_seconds": 178.282,
+        "singbox_proxy_check_ms": 2496,
+        "singbox_proxy_stage_ms": 2496,
+        "application_checks_ms": 16526,
+        "application_stage_ms": 16526,
+        "download_total_ms": 158845,
+        "download_stage_ms": 158850
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 410,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-07",
+        "selected_name": "🇷🇴RO_8|1.0MB\/s|Z001-260618",
+        "selected_outbound": "node-00024",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2487
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 9855,
+          "attempt_count": 1,
+          "total_elapsed_ms": 9855
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3373,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3373
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3271,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3271
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 3986,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 4016,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "ace917acf8446ac40e26fe46caa18aa3608f6d59d04030858c463d7d8c5b23d2",
+      "config_identity": {
+        "name": "🇳🇱NL_50|4.0MB\/s|K001-260618",
+        "server": "84.17.47.148",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 289,
+        "tcp_stage_ms": 289,
+        "total_elapsed_ms": 253686,
+        "total_elapsed_seconds": 253.686,
+        "singbox_proxy_check_ms": 3350,
+        "singbox_proxy_stage_ms": 3350,
+        "application_checks_ms": 23787,
+        "application_stage_ms": 23787,
+        "download_total_ms": 226255,
+        "download_stage_ms": 226260
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 289,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-06",
+        "selected_name": "🇳🇱NL_50|4.0MB\/s|K001-260618",
+        "selected_outbound": "node-00025",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3343
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 8626,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 7244
+          },
+          "total_elapsed_ms": 15875
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5969,
+          "attempt_count": 1,
+          "total_elapsed_ms": 5969
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1922,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1922
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 3529,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 3538,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "a322bc46b8c1e78b3d7ff66f11f6b63f1ffc1d8e6a9782016114e615fed75896",
+      "config_identity": {
+        "name": "🇷🇴RO_9|856KB\/s|R002-260618",
+        "server": "193.176.84.22",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 323,
+        "tcp_stage_ms": 324,
+        "total_elapsed_ms": 22640,
+        "total_elapsed_seconds": 22.64,
+        "singbox_proxy_check_ms": 2240,
+        "singbox_proxy_stage_ms": 2240,
+        "application_checks_ms": 20076,
+        "application_stage_ms": 20076
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 323,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-03",
+        "selected_name": "🇷🇴RO_9|856KB\/s|R002-260618",
+        "selected_outbound": "node-00026",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2231
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 7834,
+          "attempt_count": 1,
+          "total_elapsed_ms": 7835
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2939,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2939
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 4261,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 5011
+          },
+          "total_elapsed_ms": 9273
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: Read timed out",
+          "elapsed_ms": 8011
+        },
+        "youtube_premium": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Premium 页面可访问，但页面标记不等于地区\/会员权益验证",
+          "http_status": 200,
+          "elapsed_ms": 14826,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.youtube.com\/premium?cbrd=1&ucbcb=1",
+          "sample_bytes": 200000
+        },
+        "disney_plus": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: Read timed out",
+          "elapsed_ms": 8012
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Bilibili API 非零或无法解析；不能据此判定地区封锁",
+          "http_status": 200,
+          "elapsed_ms": 2259,
+          "content_type": "application\/json; charset=utf-8",
+          "final_url": "https:\/\/api.bilibili.com\/x\/web-interface\/nav",
+          "sample_bytes": 259
+        },
+        "spotify": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Spotify 页面可访问，但未验证地区曲库或播放权限",
+          "http_status": 200,
+          "elapsed_ms": 1967,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/open.spotify.com\/",
+          "sample_bytes": 65536
+        },
+        "tiktok": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: Read timed out",
+          "elapsed_ms": 8010
+        }
+      },
+      "streaming_elapsed_ms": 43109,
+      "streaming_verdict": "failed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 6,
+        "stopped_early": false,
+        "passed_count": 0,
+        "status": "failed"
+      },
+      "failure_stage": "streaming",
+      "streaming_note": "六大流媒体均未确认解锁，节点判定失败"
+    },
+    {
+      "node_id": "5b523cac2676e0d567ea694932a7078e0af7b231c3326de8968be7f553d8ee2b",
+      "config_identity": {
+        "name": "🇷🇴RO_18|794KB\/s|R002-260618",
+        "server": "193.176.84.19",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 313,
+        "tcp_stage_ms": 314,
+        "total_elapsed_ms": 104499,
+        "total_elapsed_seconds": 104.499,
+        "singbox_proxy_check_ms": 5330,
+        "singbox_proxy_stage_ms": 5330,
+        "application_checks_ms": 18575,
+        "application_stage_ms": 18575,
+        "download_total_ms": 80267,
+        "download_stage_ms": 80280
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 313,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-15",
+        "selected_name": "🇷🇴RO_18|794KB\/s|R002-260618",
+        "selected_outbound": "node-00027",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 5323
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 12414,
+          "attempt_count": 1,
+          "total_elapsed_ms": 12414
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3687,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3687
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2449,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2449
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 10689,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 10714,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "e012a4e53a468492377910e170c12e200d83925d5ab73c30fe57ceab02217aaf",
+      "config_identity": {
+        "name": "🇳🇱NL_94|729KB\/s|P002-260618",
+        "server": "185.140.209.235",
+        "port": 443,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 400,
+        "tcp_stage_ms": 400,
+        "total_elapsed_ms": 245577,
+        "total_elapsed_seconds": 245.577,
+        "singbox_proxy_check_ms": 3732,
+        "singbox_proxy_stage_ms": 3733,
+        "application_checks_ms": 10512,
+        "application_stage_ms": 10512,
+        "download_total_ms": 230921,
+        "download_stage_ms": 230932
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 400,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-08",
+        "selected_name": "🇳🇱NL_94|729KB\/s|P002-260618",
+        "selected_outbound": "node-00028",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3721
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 8203,
+          "attempt_count": 1,
+          "total_elapsed_ms": 8204
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1200,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1200
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1096,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1096
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 5117,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/nl-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 5135,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "affdc6a4119fd11ab84d4c21e8adebb0f20a21b01de345371bfaed3f86ba60eb",
+      "config_identity": {
+        "name": "🇷🇴RO_20|392KB\/s|R002-260618",
+        "server": "193.176.84.35",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 253,
+        "tcp_stage_ms": 253,
+        "total_elapsed_ms": 311199,
+        "total_elapsed_seconds": 311.199,
+        "singbox_proxy_check_ms": 2123,
+        "singbox_proxy_stage_ms": 2123,
+        "application_checks_ms": 20280,
+        "application_stage_ms": 20280,
+        "download_total_ms": 288532,
+        "download_stage_ms": 288543
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 253,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-09",
+        "selected_name": "🇷🇴RO_20|392KB\/s|R002-260618",
+        "selected_outbound": "node-00029",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2119
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 6982,
+          "attempt_count": 1,
+          "total_elapsed_ms": 6983
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4417,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4417
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3850,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 5014
+          },
+          "total_elapsed_ms": 8865
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 7056,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 7073,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "5e933151c169de7c873d0bc8433ea2b09fdf214ebb6de81f80b5587238d16626",
+      "config_identity": {
+        "name": "🇷🇴RO_22|574KB\/s",
+        "server": "193.176.84.20",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 401,
+        "tcp_stage_ms": 401,
+        "total_elapsed_ms": 314905,
+        "total_elapsed_seconds": 314.905,
+        "singbox_proxy_check_ms": 1452,
+        "singbox_proxy_stage_ms": 1452,
+        "application_checks_ms": 18115,
+        "application_stage_ms": 18115,
+        "download_total_ms": 294929,
+        "download_stage_ms": 294937
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 401,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-07",
+        "selected_name": "🇷🇴RO_22|574KB\/s",
+        "selected_outbound": "node-00030",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1435
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 11951,
+          "attempt_count": 1,
+          "total_elapsed_ms": 11952
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 2885,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2885
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3261,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3261
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 4792,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 4804,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "39054f90cbcca64d8f7fda95eab8e35098156c10af6f2de038d6da0483d71e23",
+      "config_identity": {
+        "name": "🇺🇸US_247|407KB\/s|R002-260618",
+        "server": "138.199.35.202",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 247,
+        "tcp_stage_ms": 247,
+        "total_elapsed_ms": 182336,
+        "total_elapsed_seconds": 182.336,
+        "singbox_proxy_check_ms": 4863,
+        "singbox_proxy_stage_ms": 4864,
+        "application_checks_ms": 10293,
+        "application_stage_ms": 10293,
+        "download_total_ms": 166924,
+        "download_stage_ms": 166932
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 247,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-00",
+        "selected_name": "🇺🇸US_247|407KB\/s|R002-260618",
+        "selected_outbound": "node-00031",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 4856
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 4840,
+          "attempt_count": 1,
+          "total_elapsed_ms": 4840
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3284,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3284
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2159,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2159
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 4155,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 4174,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "24ffaf27e85c8f2d2191c416a054e7c360b65678fd8a81e3fb80fe7d91d608a2",
+      "config_identity": {
+        "name": "🇳🇱NL_125|3.6MB\/s|R002-260618",
+        "server": "84.17.47.124",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 288,
+        "tcp_stage_ms": 288,
+        "total_elapsed_ms": 5298,
+        "total_elapsed_seconds": 5.298,
+        "singbox_proxy_check_ms": 5010,
+        "singbox_proxy_stage_ms": 5010
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 288,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-13",
+        "selected_name": "🇳🇱NL_125|3.6MB\/s|R002-260618",
+        "selected_outbound": "node-00032",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "failed",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out",
+        "elapsed_ms": 5004
+      },
+      "failure_stage": "singbox_proxy"
+    },
+    {
+      "node_id": "8c500b61ed4a20c76ea36bed47cdffa1c306923147b633c4b08a1341b998f1a5",
+      "config_identity": {
+        "name": "🇳🇱NL_126|3.4MB\/s|R002-260618",
+        "server": "84.17.47.146",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": true
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 1272,
+        "tcp_stage_ms": 1272,
+        "total_elapsed_ms": 29885,
+        "total_elapsed_seconds": 29.885,
+        "singbox_proxy_check_ms": 3103,
+        "singbox_proxy_stage_ms": 3103,
+        "application_checks_ms": 25509,
+        "application_stage_ms": 25510
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 1272,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-12",
+        "selected_name": "🇳🇱NL_126|3.4MB\/s|R002-260618",
+        "selected_outbound": "node-00033",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3097
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 12956,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "Read timed out",
+            "elapsed_ms": 5011
+          },
+          "total_elapsed_ms": 17967
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3825,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3825
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3700,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3700
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: Read timed out",
+          "elapsed_ms": 8010
+        },
+        "youtube_premium": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Premium 页面可访问，但页面标记不等于地区\/会员权益验证",
+          "http_status": 200,
+          "elapsed_ms": 17531,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.youtube.com\/premium?cbrd=1&ucbcb=1",
+          "sample_bytes": 200000
+        },
+        "disney_plus": {
+          "status": "unknown",
+          "confidence": "low",
+          "detail": "SocketTimeoutException: Read timed out",
+          "elapsed_ms": 8007
+        },
+        "bilibili": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Bilibili API 非零或无法解析；不能据此判定地区封锁",
+          "http_status": 200,
+          "elapsed_ms": 6933,
+          "content_type": "application\/json; charset=utf-8",
+          "final_url": "https:\/\/api.bilibili.com\/x\/web-interface\/nav",
+          "sample_bytes": 259
+        },
+        "spotify": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "Spotify 页面可访问，但未验证地区曲库或播放权限",
+          "http_status": 200,
+          "elapsed_ms": 10875,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/open.spotify.com\/",
+          "sample_bytes": 65536
+        },
+        "tiktok": {
+          "status": "partial",
+          "confidence": "low",
+          "detail": "TikTok 页面可访问，但未验证地区内容可用性",
+          "http_status": 200,
+          "elapsed_ms": 4883,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.tiktok.com\/",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 56257,
+      "streaming_verdict": "failed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 6,
+        "stopped_early": false,
+        "passed_count": 0,
+        "status": "failed"
+      },
+      "failure_stage": "streaming",
+      "streaming_note": "六大流媒体均未确认解锁，节点判定失败"
+    },
+    {
+      "node_id": "e50d3013ea8a8e0d9f3a0490eb92edb77dc720eff88ea5f64c143cb9da1e83fe",
+      "config_identity": {
+        "name": "🇺🇸US_250|400KB\/s|R002-260618",
+        "server": "138.199.35.212",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 246,
+        "tcp_stage_ms": 246,
+        "total_elapsed_ms": 201437,
+        "total_elapsed_seconds": 201.437,
+        "singbox_proxy_check_ms": 1395,
+        "singbox_proxy_stage_ms": 1395,
+        "application_checks_ms": 9420,
+        "application_stage_ms": 9421,
+        "download_total_ms": 190368,
+        "download_stage_ms": 190375
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 246,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-16",
+        "selected_name": "🇺🇸US_250|400KB\/s|R002-260618",
+        "selected_outbound": "node-00034",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1391
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3298,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3298
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3124,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3124
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 2986,
+          "attempt_count": 1,
+          "total_elapsed_ms": 2986
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 2403,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 2418,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "timeout"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "28ad780c78c931372fb3bc0678f631985cf984deff1f7a7f72feb0bba588d118",
+      "config_identity": {
+        "name": "🇫🇷FR_38|591KB\/s|R002-260618",
+        "server": "80.15.99.54",
+        "port": 8090,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 400,
+        "tcp_stage_ms": 400,
+        "total_elapsed_ms": 38877,
+        "total_elapsed_seconds": 38.877,
+        "singbox_proxy_check_ms": 2719,
+        "singbox_proxy_stage_ms": 2719,
+        "application_checks_ms": 25354,
+        "application_stage_ms": 25354,
+        "download_total_ms": 10379,
+        "download_stage_ms": 10404
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 400,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-18",
+        "selected_name": "🇫🇷FR_38|591KB\/s|R002-260618",
+        "selected_outbound": "node-00035",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2714
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 14932,
+          "attempt_count": 1,
+          "total_elapsed_ms": 14932
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 5076,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "tls_failed",
+            "error": "SSLHandshakeException",
+            "error_type": "SSLHandshakeException",
+            "error_message": "Read error: ssl=0xb40000794579e758: Failure in SSL library, usually a protocol error\nerror:10000089:SSL routines:OPENSSL_internal:DECODE_ERROR (external\/boringssl\/src\/ssl\/tls13_client.cc:128 0x78de80b033:0x00000000)",
+            "elapsed_ms": 2012
+          },
+          "total_elapsed_ms": 7089
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3319,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3319
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 5466,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/fr-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 5485,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "80da6bbdb14b334ae2262cf21f7365a9721c783b82e60adb4b2afebbdac1716c",
+      "config_identity": {
+        "name": "🇷🇴RO_26|894KB\/s|R002-260618",
+        "server": "193.176.84.24",
+        "port": 9002,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "failed",
+      "download_speed_bps": 0,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 404,
+        "tcp_stage_ms": 404,
+        "total_elapsed_ms": 57030,
+        "total_elapsed_seconds": 57.03,
+        "singbox_proxy_check_ms": 1341,
+        "singbox_proxy_stage_ms": 1341,
+        "application_checks_ms": 17726,
+        "application_stage_ms": 17726,
+        "download_total_ms": 37550,
+        "download_stage_ms": 37559
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 404,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-19",
+        "selected_name": "🇷🇴RO_26|894KB\/s|R002-260618",
+        "selected_outbound": "node-00036",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 1337
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 11268,
+          "attempt_count": 1,
+          "total_elapsed_ms": 11269
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3263,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3263
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 3182,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3182
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 9073,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/ro-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 9088,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "download_check": {
+        "status": "timeout",
+        "error_type": "SocketTimeoutException",
+        "error_message": "Read timed out"
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "failed"
+      },
+      "failure_stage": "download"
+    },
+    {
+      "node_id": "b2de528b4ce58d740dd9ed3177c5d61dc7fa20240cdd9e5d7c30880887542514",
+      "config_identity": {
+        "name": "❓Other_70|426KB\/s|K001-260618",
+        "server": "172.64.68.89",
+        "port": 443,
+        "type": "http",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "passed",
+      "download_speed_bps": 1182382,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 2275,
+        "tcp_stage_ms": 2275,
+        "total_elapsed_ms": 32348,
+        "total_elapsed_seconds": 32.348,
+        "singbox_proxy_check_ms": 3886,
+        "singbox_proxy_stage_ms": 3886,
+        "application_checks_ms": 21741,
+        "application_stage_ms": 21741,
+        "download_total_ms": 4434,
+        "download_stage_ms": 4446
+      },
+      "tcp_check": {
+        "status": "passed",
+        "endpoint_applicable": true,
+        "endpoint_reason": "",
+        "elapsed_ms": 2275,
+        "error_type": "",
+        "error_message": ""
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-10",
+        "selected_name": "❓Other_70|426KB\/s|K001-260618",
+        "selected_outbound": "node-00037",
+        "runtime_type": "http"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 3873
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 8490,
+          "attempt_count": 1,
+          "total_elapsed_ms": 8491
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3849,
+          "attempt_count": 2,
+          "retry_reason": "first_attempt_timeout",
+          "first_attempt": {
+            "status": "timeout",
+            "error": "SocketTimeoutException",
+            "error_type": "SocketTimeoutException",
+            "error_message": "timeout",
+            "elapsed_ms": 8266
+          },
+          "total_elapsed_ms": 12116
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 1121,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1121
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 4784,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 4797,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.434166717,
+      "download_check": {
+        "status": "passed",
+        "downloaded_bytes": 5242880,
+        "expected_download_bytes": 5242880,
+        "elapsed_seconds": 4.434166717,
+        "download_speed_bps": 1182382,
+        "attempt_count": 1
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "passed"
+      }
+    },
+    {
+      "node_id": "104a943359b0c2e15959f37e810ea98c9bf97d6a01976cf8f885d02b50e910be",
+      "config_identity": {
+        "name": "🇫🇷 法国 | FRA 2",
+        "server": "163.172.117.163",
+        "port": 36699,
+        "type": "hysteria",
+        "cipher": null,
+        "network": "",
+        "chained": false,
+        "password_present": false
+      },
+      "security": {
+        "classification": "unknown",
+        "config_only": true,
+        "live_verified": false
+      },
+      "status": "passed",
+      "download_speed_bps": 1172681,
+      "stage_timings_ms": {
+        "tcp_preflight_ms": 0,
+        "tcp_stage_ms": 0,
+        "total_elapsed_ms": 11390,
+        "total_elapsed_seconds": 11.39,
+        "singbox_proxy_check_ms": 2091,
+        "singbox_proxy_stage_ms": 2092,
+        "application_checks_ms": 4809,
+        "application_stage_ms": 4810,
+        "download_total_ms": 4471,
+        "download_stage_ms": 4488
+      },
+      "tcp_check": {
+        "status": "not_applicable",
+        "endpoint_applicable": false,
+        "endpoint_reason": "udp_or_non_tcp_transport",
+        "elapsed_ms": 0,
+        "error_type": "",
+        "error_message": "udp_or_non_tcp_transport"
+      },
+      "runtime_selection": {
+        "status": "passed",
+        "core": "sing-box",
+        "selector": "probe-selector-17",
+        "selected_name": "🇫🇷 法国 | FRA 2",
+        "selected_outbound": "node-00038",
+        "runtime_type": "hysteria"
+      },
+      "singbox_proxy_check": {
+        "status": "passed",
+        "http_status": 204,
+        "elapsed_ms": 2083
+      },
+      "application_checks": {
+        "youtube": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 2,
+          "content_type": "text\/html; charset=utf-8",
+          "sample_bytes": 1024,
+          "elapsed_ms": 3027,
+          "attempt_count": 1,
+          "total_elapsed_ms": 3027
+        },
+        "telegram": {
+          "status": "passed",
+          "status_code": 200,
+          "redirect_count": 0,
+          "content_type": "text\/html",
+          "sample_bytes": 1024,
+          "elapsed_ms": 1137,
+          "attempt_count": 1,
+          "total_elapsed_ms": 1137
+        },
+        "google": {
+          "status": "passed",
+          "status_code": 204,
+          "redirect_count": 0,
+          "content_type": "",
+          "sample_bytes": 0,
+          "elapsed_ms": 630,
+          "attempt_count": 1,
+          "total_elapsed_ms": 630
+        }
+      },
+      "application_gate": {
+        "required_passes": 3,
+        "total_sites": 9,
+        "tested_count": 3,
+        "stopped_early": true,
+        "passed_count": 3,
+        "passed_services": [
+          "youtube",
+          "telegram",
+          "google"
+        ],
+        "status": "passed"
+      },
+      "streaming_checks": {
+        "netflix": {
+          "status": "yes",
+          "confidence": "medium",
+          "detail": "Netflix 指定测试片目页面包含目标片目 ID；不代表实际播放已验证",
+          "http_status": 200,
+          "elapsed_ms": 2832,
+          "content_type": "text\/html; charset=utf-8",
+          "final_url": "https:\/\/www.netflix.com\/fr-en\/title\/80018499",
+          "sample_bytes": 65536
+        }
+      },
+      "streaming_elapsed_ms": 2842,
+      "streaming_verdict": "passed",
+      "streaming_gate": {
+        "required_yes": 1,
+        "total_services": 6,
+        "tested_count": 1,
+        "stopped_early": true,
+        "passed_count": 1,
+        "status": "passed"
+      },
+      "download_probe_bytes": 5242880,
+      "downloaded_bytes": 5242880,
+      "expected_download_bytes": 5242880,
+      "elapsed_seconds": 4.470847446,
+      "download_check": {
+        "status": "passed",
+        "downloaded_bytes": 5242880,
+        "expected_download_bytes": 5242880,
+        "elapsed_seconds": 4.470847446,
+        "download_speed_bps": 1172681,
+        "attempt_count": 1
+      },
+      "speed_gate": {
+        "minimum_bps": 500000,
+        "status": "passed"
+      }
+    }
+  ]
+}
