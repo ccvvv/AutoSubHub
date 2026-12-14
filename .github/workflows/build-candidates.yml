@@ -152,6 +152,15 @@ jobs:
           fi
           git clone --depth 1 --branch published-subscriptions "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/published
           mkdir -p /tmp/published/candidate
+          normalized_existing=false
+          if [ "${{ steps.generate.outputs.has_candidates }}" != "true" ] \\
+            && [ -s /tmp/published/candidate/subscription.yaml ] \\
+            && [ -s /tmp/published/candidate/manifest.json ]; then
+            python scripts/normalize_published_candidate.py \\
+              /tmp/published/candidate/subscription.yaml \\
+              /tmp/published/candidate/manifest.json
+            normalized_existing=true
+          fi
           # Mirror the active snapshot set exactly. Disabled/deleted sources are
           # removed from the workspace by the builder and must not linger on the data branch.
           rm -rf /tmp/published/source-snapshots
@@ -174,7 +183,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source-snapshots/ source-manifest.json candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json
-          if [ "${{ steps.generate.outputs.has_candidates }}" = "true" ]; then
+          if [ "${{ steps.generate.outputs.has_candidates }}" = "true" ] || [ "$normalized_existing" = "true" ]; then
             git add candidate/subscription.yaml candidate/manifest.json
           fi
           if [ -f candidate/source-cache.json ]; then git add candidate/source-cache.json; fi

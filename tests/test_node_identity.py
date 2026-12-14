@@ -53,6 +53,33 @@ class NodeIdentityTests(unittest.TestCase):
         ])
         self.assertEqual(len({proxy["name"].strip() for proxy in result}), 2)
 
+    def test_normalizes_existing_published_snapshot_without_dropping_nodes(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        import yaml
+        from scripts.normalize_published_candidate import normalize_published_candidate
+
+        proxies = [
+            {"name": "Channel : @Daily_Configs ", "type": "ss", "server": "one.example", "port": 443},
+            {"name": "Channel : @Daily_Configs", "type": "ss", "server": "two.example", "port": 443},
+        ]
+        nodes = []
+        for proxy in proxies:
+            fingerprint = node_fingerprint(proxy)
+            nodes.append({"node_id": fingerprint, "fingerprint": fingerprint, "name": proxy["name"]})
+        with tempfile.TemporaryDirectory() as tmp:
+            subscription = Path(tmp) / "subscription.yaml"
+            manifest = Path(tmp) / "manifest.json"
+            subscription.write_text(yaml.safe_dump({"proxies": proxies}, allow_unicode=True), encoding="utf-8")
+            manifest.write_text(json.dumps({"nodes": nodes}), encoding="utf-8")
+            count = normalize_published_candidate(subscription, manifest)
+            result = yaml.safe_load(subscription.read_text(encoding="utf-8"))["proxies"]
+            result_manifest = json.loads(manifest.read_text(encoding="utf-8"))
+        self.assertEqual(count, 2)
+        self.assertEqual([item["name"] for item in result], ["Channel : @Daily_Configs", "Channel : @Daily_Configs-2"])
+        self.assertEqual([item["name"] for item in result_manifest["nodes"]], [item["name"] for item in result])
+
     def test_rejects_short_or_forged_node_id(self):
         proxy = {"name": "node-a", "type": "ss", "server": "example.com", "port": 443}
         fingerprint = node_fingerprint(proxy)
