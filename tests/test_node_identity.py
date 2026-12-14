@@ -1,5 +1,6 @@
 import unittest
 
+from build import unique_names
 from scripts.node_identity import node_fingerprint, validate_candidate_identity
 
 
@@ -23,6 +24,15 @@ class NodeIdentityTests(unittest.TestCase):
         fingerprint = node_fingerprint(proxy)
         manifest = {"nodes": [{"name": "node-a", "node_id": fingerprint}]}
         self.assertEqual(validate_candidate_identity({"proxies": [proxy]}, manifest)["node-a"], fingerprint)
+
+    def test_unique_names_trims_and_disambiguates_normalized_collisions(self):
+        first = {"name": "Channel : @Daily_Configs ", "type": "ss", "server": "one.example", "port": 443}
+        second = {"name": "Channel : @Daily_Configs", "type": "ss", "server": "two.example", "port": 443}
+        result = unique_names([first, second])
+        self.assertEqual([item["name"] for item in result], [
+            "Channel : @Daily_Configs", "Channel : @Daily_Configs-2",
+        ])
+        self.assertEqual(first["name"], "Channel : @Daily_Configs ")
 
     def test_rejects_short_or_forged_node_id(self):
         proxy = {"name": "node-a", "type": "ss", "server": "example.com", "port": 443}

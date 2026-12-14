@@ -391,10 +391,12 @@ def set_github_output(name: str, value: str) -> None:
 
 
 def unique_names(nodes: list[dict]) -> list[dict]:
+    """Return copied proxies with trimmed, globally unique display names."""
     used, result = set(), []
     for i, source in enumerate(nodes, 1):
         node = dict(source)
-        base = str(node.get("name") or node.get("server") or f"node-{i}")[:55]
+        base = str(node.get("name") or node.get("server") or f"node-{i}").strip()
+        base = (base or f"node-{i}")[:55]
         name, suffix = base, 2
         while name in used:
             name = f"{base[:48]}-{suffix}"
