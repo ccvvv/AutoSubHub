@@ -153,12 +153,8 @@ jobs:
           git clone --depth 1 --branch published-subscriptions "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/published
           mkdir -p /tmp/published/candidate
           normalized_existing=false
-          if [ "${{ steps.generate.outputs.has_candidates }}" != "true" ] \\
-            && [ -s /tmp/published/candidate/subscription.yaml ] \\
-            && [ -s /tmp/published/candidate/manifest.json ]; then
-            python scripts/normalize_published_candidate.py \\
-              /tmp/published/candidate/subscription.yaml \\
-              /tmp/published/candidate/manifest.json
+          if [ "${{ steps.generate.outputs.has_candidates }}" != "true" ] && [ -s /tmp/published/candidate/subscription.yaml ] && [ -s /tmp/published/candidate/manifest.json ]; then
+            python scripts/normalize_published_candidate.py /tmp/published/candidate/subscription.yaml /tmp/published/candidate/manifest.json
             normalized_existing=true
           fi
           # Mirror the active snapshot set exactly. Disabled/deleted sources are
