@@ -1,6 +1,7 @@
 import unittest
 
 # CI also validates generated configs with the pinned official Sing-box 1.14.7 core.
+# The workflow additionally checks the live published final YAML.
 
 from scripts.export_singbox import convert
 
