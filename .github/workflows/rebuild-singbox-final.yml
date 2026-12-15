@@ -1,0 +1,90 @@
+name: Rebuild Sing-box from published Clash final
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/export_singbox.py"
+      - ".github/workflows/rebuild-singbox-final.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: published-subscriptions-writer
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exporter from main
+        uses: actions/checkout@v4
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Fetch current published Clash final
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
+          git -C published fetch --no-tags origin published-subscriptions
+          git -C published checkout -B rebuild-work origin/published-subscriptions
+          test -s published/final/latest.yaml
+
+      - name: Convert all published Clash nodes
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py published/final/latest.yaml /tmp/latest-singbox.json /tmp/latest-singbox-report.json
+          python -m json.tool /tmp/latest-singbox.json >/dev/null
+          python -m json.tool /tmp/latest-singbox-report.json >/dev/null
+          python - <<'PY'
+          import json
+          with open("/tmp/latest-singbox-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          assert report["source_nodes"] > 0, report
+          assert report["exported_nodes"] == report["source_nodes"], report
+          assert report["skipped_nodes"] == 0, report
+          assert report["status"] == "complete", report
+          PY
+
+      - name: Validate with official Sing-box 1.14.7
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.7/sing-box-1.14.7-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          SB="/tmp/sing-box-1.14.7-linux-amd64/sing-box"
+          chmod +x "$SB"
+          "$SB" version
+          "$SB" check -c /tmp/latest-singbox.json
+
+      - name: Publish only Sing-box artifacts
+        run: |
+          set -euo pipefail
+          cd published
+          cp /tmp/latest-singbox.json final/latest-singbox.json
+          cp /tmp/latest-singbox-report.json final/latest-singbox-report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final/latest-singbox.json final/latest-singbox-report.json
+          if git diff --cached --quiet; then
+            echo "Sing-box final is already up to date."
+            exit 0
+          fi
+          git commit -m "Rebuild Sing-box final from published Clash subscription"
+          pushed=false
+          for attempt in 1 2 3; do
+            if git push origin HEAD:published-subscriptions; then
+              pushed=true
+              break
+            fi
+            git fetch origin published-subscriptions
+            git rebase origin/published-subscriptions
+          done
+          if [ "$pushed" != true ]; then
+            echo "Could not publish Sing-box final after three attempts."
+            exit 1
+          fi
