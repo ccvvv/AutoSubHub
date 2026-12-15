@@ -6,6 +6,8 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
@@ -67,6 +69,7 @@ jobs:
           "$SB" check -c /tmp/latest-singbox.json
 
       - name: Publish only Sing-box artifacts
+        if: github.event_name != 'pull_request'
         run: |
           set -euo pipefail
           cd published
