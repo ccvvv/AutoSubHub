@@ -202,10 +202,36 @@ def main():
     else:
         final_outbounds = [direct]
         final_route = "DIRECT"
+    # A complete Android VPN profile needs a TUN inbound.
     result = {
         "log": {"level": "warn"},
+        "dns": {
+            "servers": [{
+                "type": "https",
+                "tag": "remote-dns",
+                "server": "1.1.1.1",
+                "server_port": 443,
+                "path": "/dns-query",
+                "tls": {"enabled": True, "server_name": "cloudflare-dns.com"},
+                "detour": final_route,
+            }],
+            "final": "remote-dns",
+            "strategy": "prefer_ipv4",
+        },
+        "inbounds": [{
+            "type": "tun",
+            "tag": "tun-in",
+            "address": ["172.19.0.1/30"],
+            "auto_route": True,
+            "strict_route": True,
+            "dns_mode": "hijack",
+        }],
         "outbounds": final_outbounds,
-        "route": {"final": final_route, "auto_detect_interface": True},
+        "route": {
+            "rules": [{"protocol": "dns", "action": "hijack-dns"}],
+            "final": final_route,
+            "auto_detect_interface": True,
+        },
     }
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {
