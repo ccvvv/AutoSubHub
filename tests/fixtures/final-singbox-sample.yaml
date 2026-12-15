@@ -1,0 +1,28 @@
+proxies:
+  - name: "HTTP TLS sample"
+    type: http
+    server: http.example.invalid
+    port: 443
+    tls: true
+    skip-cert-verify: true
+    username: ""
+    password: ""
+  - name: "HTTP TLS sample 2"
+    type: http
+    server: http2.example.invalid
+    port: 443
+    tls: true
+    skip-cert-verify: true
+    username: ""
+    password: ""
+  - name: "Hysteria v1 sample"
+    type: hysteria
+    server: hysteria.example.invalid
+    port: 443
+    auth_str: "test-auth"
+    up: 11
+    down: 55
+    protocol: udp
+    sni: bing.com
+    skip-cert-verify: true
+    alpn: [h3]
