@@ -44,7 +44,7 @@ jobs:
           set -euo pipefail
           curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.7/sing-box-1.14.7-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
           tar -xzf /tmp/sing-box.tar.gz -C /tmp
-          SB="$(find /tmp -type f -path '*/sing-box-1.14.7-linux-amd64/sing-box' -print -quit)"
+          SB="/tmp/sing-box-1.14.7-linux-amd64/sing-box"
           test -n "$SB"
           chmod +x "$SB"
           "$SB" version
