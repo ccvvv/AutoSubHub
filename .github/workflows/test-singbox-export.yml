@@ -22,4 +22,4 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml
       - run: python -m py_compile scripts/export_singbox.py
-      - run: python -m unittest tests/test_singbox_export.py -v
+      - run: python -m unittest discover -s tests -p 'test_singbox_export.py' -v
