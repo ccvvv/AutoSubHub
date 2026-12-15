@@ -143,16 +143,22 @@ def main():
             skipped.append({"name": name, "type": node.get("type"), "reason": str(exc)})
 
     node_tags = [item["tag"] for item in outbounds]
-    selector = {"type": "selector", "tag": "手动选择", "outbounds": ["自动选择"] + node_tags}
-    urltest = {
-        "type": "urltest", "tag": "自动选择", "outbounds": node_tags,
-        "url": "https://www.gstatic.com/generate_204", "interval": "3m", "tolerance": 80,
-    }
-    final_outbounds = [selector, urltest] + outbounds + [{"type": "direct", "tag": "DIRECT"}]
+    direct = {"type": "direct", "tag": "DIRECT"}
+    if node_tags:
+        selector = {"type": "selector", "tag": "手动选择", "outbounds": ["自动选择"] + node_tags}
+        urltest = {
+            "type": "urltest", "tag": "自动选择", "outbounds": node_tags,
+            "url": "https://www.gstatic.com/generate_204", "interval": "3m", "tolerance": 80,
+        }
+        final_outbounds = [selector, urltest] + outbounds + [direct]
+        final_route = "手动选择"
+    else:
+        final_outbounds = [direct]
+        final_route = "DIRECT"
     result = {
         "log": {"level": "warn"},
         "outbounds": final_outbounds,
-        "route": {"final": "手动选择", "auto_detect_interface": True},
+        "route": {"final": final_route, "auto_detect_interface": True},
     }
     output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report = {
