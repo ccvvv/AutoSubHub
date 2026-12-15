@@ -85,7 +85,7 @@ jobs:
               and report.get("status") == "complete"
           )
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"complete={'true' if complete else 'false'}\\n")
+              f.write(f"complete={'true' if complete else 'false'}\n")
           if not complete:
               print("Sing-box conversion is incomplete; the previous published JSON will be preserved.")
           PY
