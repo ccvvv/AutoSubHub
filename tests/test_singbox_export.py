@@ -61,6 +61,15 @@ class SingBoxExportTests(unittest.TestCase):
         self.assertTrue(result["tls"]["insecure"])
         self.assertEqual(result["tls"]["alpn"], ["h3"])
 
+    def test_current_final_shape_fixture_has_full_coverage(self):
+        from pathlib import Path
+        import yaml
+        fixture = Path("tests/fixtures/final-singbox-sample.yaml")
+        nodes = yaml.safe_load(fixture.read_text(encoding="utf-8"))["proxies"]
+        converted = [convert(node) for node in nodes]
+        self.assertEqual(len(converted), 3)
+        self.assertEqual([item["type"] for item in converted], ["http", "http", "hysteria"])
+
     def test_unsupported_protocol_is_not_silently_mapped(self):
         with self.assertRaisesRegex(ValueError, "unsupported Clash proxy type"):
             convert({"name": "hysteria2", "type": "hysteria2", "server": "example.com", "port": 443})
