@@ -163,11 +163,11 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         receipt["download_probe_bytes"] = 131072
         receipt["results"] = [
             {"node_id": self.ids["fast-node"], "status": "passed",
-             "download": {"status": "passed", "downloaded_bytes": 131072}},
+             "download_check": {"status": "passed", "downloaded_bytes": 131072, "expected_download_bytes": 131072}},
             {"node_id": self.ids["slow-node"], "status": "passed",
-             "download": {"status": "passed", "downloaded_bytes": 131072}},
+             "download_check": {"status": "passed", "downloaded_bytes": 131072, "expected_download_bytes": 131072}},
             {"node_id": self.ids["failed-node"], "status": "failed",
-             "download": {"status": "failed", "downloaded_bytes": 0}},
+             "download_check": {"status": "failed", "downloaded_bytes": 0, "expected_download_bytes": 131072}},
         ]
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
@@ -181,11 +181,11 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         receipt["download_probe_bytes"] = 131072
         receipt["results"] = [
             {"node_id": self.ids["fast-node"], "status": "passed",
-             "download": {"status": "passed", "downloaded_bytes": 131072}},
+             "download_check": {"status": "passed", "downloaded_bytes": 131072, "expected_download_bytes": 131072}},
             {"node_id": self.ids["slow-node"], "status": "passed",
-             "download": {"status": "failed", "downloaded_bytes": 65536}},
+             "download_check": {"status": "failed", "downloaded_bytes": 65536, "expected_download_bytes": 131072}},
             {"node_id": self.ids["failed-node"], "status": "failed",
-             "download": {"status": "failed", "downloaded_bytes": 0}},
+             "download_check": {"status": "failed", "downloaded_bytes": 0, "expected_download_bytes": 131072}},
         ]
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
