@@ -65,3 +65,12 @@ jobs:
           "$SB" version
           "$SB" check -c /tmp/final-singbox.json
           "$SB" check -c /tmp/current-final-singbox.json
+
+      - name: Upload current Sing-box subscription test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: singbox-subscription-test
+          path: |
+            /tmp/current-final-singbox.json
+            /tmp/current-final-singbox-report.json
+          retention-days: 7
