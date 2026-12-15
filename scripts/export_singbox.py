@@ -23,6 +23,8 @@ def convert(node):
         server_name = node.get("servername") or node.get("sni")
         if server_name:
             tls["server_name"] = server_name
+        if node.get("skip-cert-verify") or node.get("skip_cert_verify"):
+            tls["insecure"] = True
         alpn = node.get("alpn")
         if alpn:
             tls["alpn"] = alpn if isinstance(alpn, list) else [alpn]
@@ -58,6 +60,27 @@ def convert(node):
             base["tls"] = tls
     elif kind == "trojan":
         base.update(type="trojan", password=node.get("password"), tls=tls or {"enabled": True})
+    elif kind == "http":
+        base["type"] = "http"
+        if node.get("username"):
+            base["username"] = node["username"]
+        if node.get("password"):
+            base["password"] = node["password"]
+        if tls:
+            base["tls"] = tls
+    elif kind == "hysteria":
+        base.update(
+            type="hysteria",
+            auth_str=node.get("auth-str") or node.get("auth_str") or "",
+            tls=tls or {"enabled": True},
+        )
+        if node.get("up") is not None:
+            base["up_mbps"] = int(float(node["up"]))
+        if node.get("down") is not None:
+            base["down_mbps"] = int(float(node["down"]))
+        protocol = str(node.get("protocol") or "").lower()
+        if protocol in {"tcp", "udp"}:
+            base["network"] = protocol
     elif kind == "socks5":
         base["type"] = "socks"
         if node.get("username"):
@@ -96,6 +119,8 @@ def convert(node):
         raise ValueError("missing server or port")
     if kind in {"ss", "vmess", "vless", "trojan"} and not base.get("password" if kind == "trojan" else "uuid" if kind in {"vmess", "vless"} else "method"):
         raise ValueError("missing authentication field")
+    if kind == "hysteria" and not base.get("auth_str"):
+        raise ValueError("missing Hysteria auth_str")
     return base
 
 
