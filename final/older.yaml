@@ -4,6 +4,202 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
+- name: 🇺🇸 美国 | USA 40
+  server: 38.6.222.131
+  port: 11008
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  udp: true
+- name: '[286.9ms +/-1ms] http-172.64.68.89'
+  server: 172.64.68.89
+  port: 443
+  type: http
+  tls: true
+  skip-cert-verify: true
+- name: '[OpenRay] 🇺🇦UA-14'
+  type: vless
+  server: 91.196.163.185
+  port: 443
+  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
+  udp: true
+  tls: true
+  servername: uk1.connectsuite.org
+  network: ws
+  ws-opts:
+    path: /cdn-cgi/ws
+    headers:
+      Host: uk1.connectsuite.org
+- type: ss
+  name: ❓未知丨yoyapai.com
+  server: 202.50.253.72
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- type: ss
+  name: ❓未知丨yoyapai.com (7)
+  server: 202.50.253.45
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- type: ss
+  name: ❓未知丨yoyapai.com (10)
+  server: 202.50.253.54
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  udp: true
+  tls: false
+  skip-cert-verify: false
+- cipher: aes-256-gcm
+  name: '🇮🇹[www.v2nodes.com] ss-IT-1619... #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+- name: 🇺🇸US_5|227KB/s|R002-260618
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇳🇱NL_5|91KB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- cipher: aes-256-gcm
+  name: 🇮🇹IT_3|1.1MB/s|A001-260618
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  sub_tag: A001-260618
+  type: ss
+  udp: true
+- name: 🇺🇸 美国1
+  server: 172.233.129.172
+  port: 443
+  type: vless
+  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
+    short-id: 5818adc3
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇺🇸 美国3
+  server: 172.235.32.253
+  port: 443
+  type: vless
+  uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA
+    short-id: ac184496
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇯🇵 日本
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇺🇸 美国2
+  server: 172.236.241.130
+  port: 443
+  type: vless
+  uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs
+    short-id: 51ecfe9e
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- cipher: aes-256-gcm
+  name: 意大利 - 米兰 - 5
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.72
+  type: ss
+  udp: true
+  delay: 574
+- cipher: aes-256-gcm
+  name: 意大利 - 米兰 - 6
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+  udp: true
+  delay: 2218
+- name: 🇷🇴RO_1|535KB/s
+  port: 9002
+  server: 193.176.84.30
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
 - name: 🇺🇸US_4|437KB/s|P002-260618
   password: None
   port: 9002
@@ -13,81 +209,23 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 意大利 - 米兰 - 3
-  server: 202.50.253.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  delay: 607
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 2
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.45
-  type: ss
-  udp: true
-  delay: 575
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 7
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.36
-  type: ss
-  udp: true
-  delay: 573
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 4
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.99
-  type: ss
-  udp: true
-  delay: 1876
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 8
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.90
-  type: ss
-  udp: true
-  delay: 567
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 6
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.81
-  type: ss
-  udp: true
-  delay: 2218
-- cipher: aes-256-gcm
-  name: 意大利 - 米兰 - 5
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.72
-  type: ss
-  udp: true
-  delay: 574
-- name: 🇷🇴RO_1|535KB/s
+- name: 🇷🇴RO_2|571KB/s|R002-260618
   port: 9002
-  server: 193.176.84.30
+  server: 193.176.84.32
   skip-cert-verify: true
   sni: www.bing.com
+  sub_tag: R002-260618
   tls: true
   type: http
   udp: true
-- name: 🇪🇪 爱沙尼亚 | EST
-  server: 196.242.10.27
+- name: 🇳🇱NL_6|336KB/s|R002-260618
   port: 443
-  type: vless
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
+  server: 185.246.153.42
+  skip-cert-verify: true
+  sni: 482c8436a1f7c908b48a1757abb5dd79-3791fb4df2db250b.apache-iv.com
+  sub_tag: R002-260618
   tls: true
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
-  servername: 8d3887t.nl25.h1clayd.shop
-  client-fingerprint: chrome
-  network: tcp
+  type: http
   udp: true
 - name: 🇳🇱NL_8|321KB/s|K001-260618
   password: e4b72b531a2d10900519
@@ -99,18 +237,9 @@ proxies:
   type: http
   username: testuser1
   udp: true
-- name: 🇳🇱NL_6|336KB/s|R002-260618
-  port: 443
-  server: 185.246.153.42
-  skip-cert-verify: true
-  sni: 482c8436a1f7c908b48a1757abb5dd79-3791fb4df2db250b.apache-iv.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇷🇴RO_2|571KB/s|R002-260618
+- name: 🇷🇴RO_4|623KB/s|R002-260618
   port: 9002
-  server: 193.176.84.32
+  server: 193.176.84.36
   skip-cert-verify: true
   sni: www.bing.com
   sub_tag: R002-260618
@@ -128,49 +257,6 @@ proxies:
   udp: true
   username: ''
   x-toolall-mihomo: true
-- cipher: aes-256-gcm
-  name: 🇮🇹IT_6|2.2MB/s|A001-260618
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.99
-  sub_tag: A001-260618
-  type: ss
-  udp: true
-- name: 🇳🇱NL_32|130KB/s|K001-260618
-  password: None
-  port: 9002
-  server: 84.17.47.149
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  username: ''
-  udp: true
-- name: 🇷🇴RO_4|623KB/s|R002-260618
-  port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  sni: www.bing.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇷🇴RO_7|127KB/s
-  port: 9002
-  server: 193.176.84.40
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-- name: 🇷🇴RO_6|329KB/s
-  port: 9002
-  server: 193.176.84.34
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
 - name: 🇷🇴RO_5|631KB/s|R002-260618
   password: ''
   port: 9002
@@ -182,6 +268,40 @@ proxies:
   udp: true
   username: ''
   x-toolall-mihomo: true
+- name: 🇷🇴RO_6|329KB/s
+  port: 9002
+  server: 193.176.84.34
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
+- name: 🇷🇴RO_7|127KB/s
+  port: 9002
+  server: 193.176.84.40
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+  udp: true
+- name: 🇳🇱NL_32|130KB/s|K001-260618
+  password: None
+  port: 9002
+  server: 84.17.47.149
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- name: 🇷🇴RO_8|1.0MB/s|Z001-260618
+  port: 9002
+  server: 193.176.84.21
+  skip-cert-verify: true
+  sub_tag: Z001-260618
+  tls: true
+  type: http
+  udp: true
 - name: 🇳🇱NL_50|4.0MB/s|K001-260618
   password: 'null'
   port: 9002
@@ -192,14 +312,6 @@ proxies:
   type: http
   username: 'null'
   udp: true
-- name: 🇷🇴RO_8|1.0MB/s|Z001-260618
-  port: 9002
-  server: 193.176.84.21
-  skip-cert-verify: true
-  sub_tag: Z001-260618
-  tls: true
-  type: http
-  udp: true
 - name: 🇷🇴RO_9|856KB/s|R002-260618
   port: 9002
   server: 193.176.84.22
@@ -208,9 +320,9 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇷🇴RO_14|699KB/s|R002-260618
+- name: 🇷🇴RO_18|794KB/s|R002-260618
   port: 9002
-  server: 193.176.84.31
+  server: 193.176.84.19
   skip-cert-verify: true
   sni: www.bing.com
   sub_tag: R002-260618
@@ -238,15 +350,6 @@ proxies:
   type: http
   username: 'null'
   udp: true
-- name: 🇷🇴RO_18|794KB/s|R002-260618
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  sni: www.bing.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
 - name: 🇷🇴RO_22|574KB/s
   port: 9002
   server: 193.176.84.20
@@ -266,25 +369,15 @@ proxies:
   type: http
   username: 'null'
   udp: true
-- name: 🇺🇸US_250|400KB/s|R002-260618
-  password: ''
+- name: 🇳🇱NL_125|3.6MB/s|R002-260618
+  password: 'null'
   port: 9002
-  server: 138.199.35.212
+  server: 84.17.47.124
   skip-cert-verify: true
   sub_tag: R002-260618
   tls: true
   type: http
-  udp: true
-  username: ''
-  x-toolall-mihomo: true
-- name: 🇺🇸US_256|114KB/s|R002-260618
-  port: 8090
-  server: 50.184.176.222
-  skip-cert-verify: true
-  sni: 50.184.176.222
-  sub_tag: R002-260618
-  tls: true
-  type: http
+  username: 'null'
   udp: true
 - name: 🇳🇱NL_126|3.4MB/s|R002-260618
   password: 'null'
@@ -296,40 +389,22 @@ proxies:
   type: http
   username: 'null'
   udp: true
-- name: 🇳🇱NL_125|3.6MB/s|R002-260618
-  password: 'null'
+- name: 🇺🇸US_250|400KB/s|R002-260618
+  password: ''
   port: 9002
-  server: 84.17.47.124
+  server: 138.199.35.212
   skip-cert-verify: true
   sub_tag: R002-260618
   tls: true
   type: http
-  username: 'null'
   udp: true
-- name: ❓Other_70|426KB/s|K001-260618
-  password: ''
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
   username: ''
-  udp: true
+  x-toolall-mihomo: true
 - name: 🇫🇷FR_38|591KB/s|R002-260618
   port: 8090
   server: 80.15.99.54
   skip-cert-verify: true
   sni: 80.15.99.54
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇷🇴RO_24|1008KB/s|R002-260618
-  port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  sni: www.bing.com
   sub_tag: R002-260618
   tls: true
   type: http
@@ -342,65 +417,16 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇷🇴RO_27|1.1MB/s|R002-260618
-  password: 'null'
-  port: 9002
-  server: 193.176.84.19
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-- client-fingerprint: chrome
-  encryption: none
-  name: ❓Other_62|104KB/s|A001-260618
-  network: ws
+- name: ❓Other_70|426KB/s|K001-260618
+  password: ''
   port: 443
-  server: 194.147.173.117
-  sub_tag: A001-260618
-  tls: true
-  type: vless
-  udp: true
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  ws-opts:
-    headers:
-      Host: uk1.connectsuite.org
-      User-Agent: Mozilla/5.0 (Windows NT 6.3; WOW64) AppleWebKit/537.36 (KHTML, like
-        Gecko) Chrome/51.0.2704.63 Safari/537.36
-    path: /cdn-cgi/ws
-  xudp: true
-  packet-encoding: xudp
-  servername: uk1.connectsuite.org
-- name: 🇷🇴RO_29|571KB/s
-  port: 9002
-  server: 193.176.84.38
+  server: 172.64.68.89
   skip-cert-verify: true
-  sni: www.bing.com
+  sub_tag: K001-260618
   tls: true
   type: http
+  username: ''
   udp: true
-- cipher: aes-256-gcm
-  name: shadowsocks-1875023048
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.72
-  type: ss
-  udp: true
-- client-fingerprint: firefox
-  flow: xtls-rprx-vision
-  name: vless-2159454645
-  network: raw
-  port: 25360
-  reality-opts:
-    public-key: pOneLCbZEMoNbjX2nPkckxRb0xRCH2IbFB7VW3iOc1k
-    short-id: 4a32765e4de4cfc9
-  server: 109.66.98.222
-  servername: bd09cbr.nl10.hopnode.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 53a44f0c-a480-4042-802c-92e796ed77c9
 - name: 🇫🇷 法国 | FRA 2
   server: 163.172.117.163
   port: 36699
@@ -415,105 +441,52 @@ proxies:
   alpn:
   - h3
   udp: true
-- cipher: aes-256-gcm
-  name: shadowsocks-1875022975
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.81
-  type: ss
-  udp: true
-- cipher: aes-256-gcm
-  name: shadowsocks-1875023031
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.99
-  type: ss
-  udp: true
-- name: 🇮🇹 意大利 | ITA 8
-  server: 202.50.253.36
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇳🇿NZ新西兰 9.1MB/s
-  type: ss
-  server: 202.50.253.63
-  port: 19999
-  cipher: aes-256-gcm
-  alterId: 0
-  tls: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  skip-cert-verify: true
-- name: 🇳🇿NZ新西兰2 7.9MB/s
-  type: ss
-  server: 202.50.253.54
-  port: 19999
-  cipher: aes-256-gcm
-  alterId: 0
-  tls: true
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  skip-cert-verify: true
-- name: '@Nexus_Panell چنل تلگرام'
-  type: ss
-  server: 202.50.253.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇺🇸US_4|437KB/s|P002-260618
-  - 意大利 - 米兰 - 3
-  - 意大利 - 米兰 - 2
-  - 意大利 - 米兰 - 7
-  - 意大利 - 米兰 - 4
-  - 意大利 - 米兰 - 8
-  - 意大利 - 米兰 - 6
+  - 🇺🇸 美国 | USA 40
+  - '[286.9ms +/-1ms] http-172.64.68.89'
+  - '[OpenRay] 🇺🇦UA-14'
+  - ❓未知丨yoyapai.com
+  - ❓未知丨yoyapai.com (7)
+  - ❓未知丨yoyapai.com (10)
+  - '🇮🇹[www.v2nodes.com] ss-IT-1619... #2'
+  - 🇺🇸US_5|227KB/s|R002-260618
+  - 🇳🇱NL_5|91KB/s|R002-260618
+  - 🇮🇹IT_3|1.1MB/s|A001-260618
+  - 🇺🇸 美国1
+  - 🇺🇸 美国3
+  - 🇯🇵 日本
+  - 🇺🇸 美国2
   - 意大利 - 米兰 - 5
+  - 意大利 - 米兰 - 6
   - 🇷🇴RO_1|535KB/s
-  - 🇪🇪 爱沙尼亚 | EST
-  - 🇳🇱NL_8|321KB/s|K001-260618
-  - 🇳🇱NL_6|336KB/s|R002-260618
+  - 🇺🇸US_4|437KB/s|P002-260618
   - 🇷🇴RO_2|571KB/s|R002-260618
-  - 🇺🇸US_37|433KB/s|R002-260618
-  - 🇮🇹IT_6|2.2MB/s|A001-260618
-  - 🇳🇱NL_32|130KB/s|K001-260618
+  - 🇳🇱NL_6|336KB/s|R002-260618
+  - 🇳🇱NL_8|321KB/s|K001-260618
   - 🇷🇴RO_4|623KB/s|R002-260618
-  - 🇷🇴RO_7|127KB/s
-  - 🇷🇴RO_6|329KB/s
+  - 🇺🇸US_37|433KB/s|R002-260618
   - 🇷🇴RO_5|631KB/s|R002-260618
-  - 🇳🇱NL_50|4.0MB/s|K001-260618
+  - 🇷🇴RO_6|329KB/s
+  - 🇷🇴RO_7|127KB/s
+  - 🇳🇱NL_32|130KB/s|K001-260618
   - 🇷🇴RO_8|1.0MB/s|Z001-260618
+  - 🇳🇱NL_50|4.0MB/s|K001-260618
   - 🇷🇴RO_9|856KB/s|R002-260618
-  - 🇷🇴RO_14|699KB/s|R002-260618
+  - 🇷🇴RO_18|794KB/s|R002-260618
   - 🇳🇱NL_94|729KB/s|P002-260618
   - 🇷🇴RO_20|392KB/s|R002-260618
-  - 🇷🇴RO_18|794KB/s|R002-260618
   - 🇷🇴RO_22|574KB/s
   - 🇺🇸US_247|407KB/s|R002-260618
-  - 🇺🇸US_250|400KB/s|R002-260618
-  - 🇺🇸US_256|114KB/s|R002-260618
-  - 🇳🇱NL_126|3.4MB/s|R002-260618
   - 🇳🇱NL_125|3.6MB/s|R002-260618
-  - ❓Other_70|426KB/s|K001-260618
+  - 🇳🇱NL_126|3.4MB/s|R002-260618
+  - 🇺🇸US_250|400KB/s|R002-260618
   - 🇫🇷FR_38|591KB/s|R002-260618
-  - 🇷🇴RO_24|1008KB/s|R002-260618
   - 🇷🇴RO_26|894KB/s|R002-260618
-  - 🇷🇴RO_27|1.1MB/s|R002-260618
-  - ❓Other_62|104KB/s|A001-260618
-  - 🇷🇴RO_29|571KB/s
-  - shadowsocks-1875023048
-  - vless-2159454645
+  - ❓Other_70|426KB/s|K001-260618
   - 🇫🇷 法国 | FRA 2
-  - shadowsocks-1875022975
-  - shadowsocks-1875023031
-  - 🇮🇹 意大利 | ITA 8
-  - 🇳🇿NZ新西兰 9.1MB/s
-  - 🇳🇿NZ新西兰2 7.9MB/s
-  - '@Nexus_Panell چنل تلگرام'
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -521,54 +494,47 @@ proxy-groups:
   type: select
   proxies:
   - AUTO
-  - 🇺🇸US_4|437KB/s|P002-260618
-  - 意大利 - 米兰 - 3
-  - 意大利 - 米兰 - 2
-  - 意大利 - 米兰 - 7
-  - 意大利 - 米兰 - 4
-  - 意大利 - 米兰 - 8
-  - 意大利 - 米兰 - 6
+  - 🇺🇸 美国 | USA 40
+  - '[286.9ms +/-1ms] http-172.64.68.89'
+  - '[OpenRay] 🇺🇦UA-14'
+  - ❓未知丨yoyapai.com
+  - ❓未知丨yoyapai.com (7)
+  - ❓未知丨yoyapai.com (10)
+  - '🇮🇹[www.v2nodes.com] ss-IT-1619... #2'
+  - 🇺🇸US_5|227KB/s|R002-260618
+  - 🇳🇱NL_5|91KB/s|R002-260618
+  - 🇮🇹IT_3|1.1MB/s|A001-260618
+  - 🇺🇸 美国1
+  - 🇺🇸 美国3
+  - 🇯🇵 日本
+  - 🇺🇸 美国2
   - 意大利 - 米兰 - 5
+  - 意大利 - 米兰 - 6
   - 🇷🇴RO_1|535KB/s
-  - 🇪🇪 爱沙尼亚 | EST
-  - 🇳🇱NL_8|321KB/s|K001-260618
-  - 🇳🇱NL_6|336KB/s|R002-260618
+  - 🇺🇸US_4|437KB/s|P002-260618
   - 🇷🇴RO_2|571KB/s|R002-260618
-  - 🇺🇸US_37|433KB/s|R002-260618
-  - 🇮🇹IT_6|2.2MB/s|A001-260618
-  - 🇳🇱NL_32|130KB/s|K001-260618
+  - 🇳🇱NL_6|336KB/s|R002-260618
+  - 🇳🇱NL_8|321KB/s|K001-260618
   - 🇷🇴RO_4|623KB/s|R002-260618
-  - 🇷🇴RO_7|127KB/s
-  - 🇷🇴RO_6|329KB/s
+  - 🇺🇸US_37|433KB/s|R002-260618
   - 🇷🇴RO_5|631KB/s|R002-260618
-  - 🇳🇱NL_50|4.0MB/s|K001-260618
+  - 🇷🇴RO_6|329KB/s
+  - 🇷🇴RO_7|127KB/s
+  - 🇳🇱NL_32|130KB/s|K001-260618
   - 🇷🇴RO_8|1.0MB/s|Z001-260618
+  - 🇳🇱NL_50|4.0MB/s|K001-260618
   - 🇷🇴RO_9|856KB/s|R002-260618
-  - 🇷🇴RO_14|699KB/s|R002-260618
+  - 🇷🇴RO_18|794KB/s|R002-260618
   - 🇳🇱NL_94|729KB/s|P002-260618
   - 🇷🇴RO_20|392KB/s|R002-260618
-  - 🇷🇴RO_18|794KB/s|R002-260618
   - 🇷🇴RO_22|574KB/s
   - 🇺🇸US_247|407KB/s|R002-260618
-  - 🇺🇸US_250|400KB/s|R002-260618
-  - 🇺🇸US_256|114KB/s|R002-260618
-  - 🇳🇱NL_126|3.4MB/s|R002-260618
   - 🇳🇱NL_125|3.6MB/s|R002-260618
-  - ❓Other_70|426KB/s|K001-260618
+  - 🇳🇱NL_126|3.4MB/s|R002-260618
+  - 🇺🇸US_250|400KB/s|R002-260618
   - 🇫🇷FR_38|591KB/s|R002-260618
-  - 🇷🇴RO_24|1008KB/s|R002-260618
   - 🇷🇴RO_26|894KB/s|R002-260618
-  - 🇷🇴RO_27|1.1MB/s|R002-260618
-  - ❓Other_62|104KB/s|A001-260618
-  - 🇷🇴RO_29|571KB/s
-  - shadowsocks-1875023048
-  - vless-2159454645
+  - ❓Other_70|426KB/s|K001-260618
   - 🇫🇷 法国 | FRA 2
-  - shadowsocks-1875022975
-  - shadowsocks-1875023031
-  - 🇮🇹 意大利 | ITA 8
-  - 🇳🇿NZ新西兰 9.1MB/s
-  - 🇳🇿NZ新西兰2 7.9MB/s
-  - '@Nexus_Panell چنل تلگرام'
 rules:
 - MATCH,手动选择
