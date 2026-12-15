@@ -77,15 +77,18 @@ for item in results:
     # In that mode, require the bounded download probe itself to complete;
     # never infer download success from a missing speed measurement.
     if receipt.get("download_speed_gate_enabled") is False:
-        download = item.get("download")
+        download = item.get("download_check")
         expected_bytes = receipt.get("download_probe_bytes")
+        actual_bytes = download.get("downloaded_bytes") if isinstance(download, dict) else None
+        reported_expected = download.get("expected_download_bytes") if isinstance(download, dict) else None
         download_ok = (
             isinstance(download, dict)
             and download.get("status") == "passed"
-            and type(download.get("downloaded_bytes")) is int
+            and type(actual_bytes) is int
             and type(expected_bytes) is int
             and expected_bytes > 0
-            and download.get("downloaded_bytes") >= expected_bytes
+            and actual_bytes >= expected_bytes
+            and (reported_expected is None or reported_expected == expected_bytes)
         )
         if status == "passed" and download_ok:
             included_ids.add(node_id)
