@@ -1,0 +1,63 @@
+name: Publish separate Sing-box subscription
+
+on:
+  push:
+    branches: [published-subscriptions]
+    paths:
+      - "final/latest.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: singbox-subscription-publisher
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exporter from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Read current final subscription
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
+          git -C published fetch --no-tags origin published-subscriptions
+          git -C published show origin/published-subscriptions:final/latest.yaml > final.yaml
+          test -s final.yaml
+
+      - name: Convert and report
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py final.yaml final-singbox.json final-singbox-report.json
+          python -m json.tool final-singbox.json >/dev/null
+          python -m json.tool final-singbox-report.json >/dev/null
+
+      - name: Publish Sing-box output without touching Clash YAML
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd published
+          git checkout -B singbox-publish origin/published-subscriptions
+          cp ../final-singbox.json final/latest-singbox.json
+          cp ../final-singbox-report.json final/latest-singbox-report.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final/latest-singbox.json final/latest-singbox-report.json
+          if git diff --cached --quiet; then
+            echo "Sing-box output is unchanged."
+            exit 0
+          fi
+          git commit -m "Publish separate Sing-box subscription"
+          git push origin HEAD:published-subscriptions
