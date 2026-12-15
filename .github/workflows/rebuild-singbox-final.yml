@@ -6,6 +6,8 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  push:
+    branches: ["ops/rebuild-singbox-after-pr89"]
   pull_request:
     branches: [main]
 
