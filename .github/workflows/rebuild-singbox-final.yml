@@ -48,6 +48,12 @@ jobs:
           assert report["exported_nodes"] == report["source_nodes"], report
           assert report["skipped_nodes"] == 0, report
           assert report["status"] == "complete", report
+          with open("/tmp/latest-singbox.json", encoding="utf-8") as f:
+              config = json.load(f)
+          assert any(item.get("type") == "tun" for item in config.get("inbounds", [])), "missing TUN inbound"
+          assert config.get("dns", {}).get("servers"), "missing DNS servers"
+          assert config.get("route", {}).get("rules"), "missing DNS hijack route"
+          assert config.get("route", {}).get("final") in {item.get("tag") for item in config.get("outbounds", [])}, "invalid final outbound"
           PY
 
       - name: Validate with official Sing-box 1.14.7
