@@ -157,6 +157,42 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(len(final["proxies"]), 1)
 
 
+    def test_128k_receipt_without_speed_publishes_completed_downloads(self):
+        receipt = dict(self.base_receipt)
+        receipt["download_speed_gate_enabled"] = False
+        receipt["download_probe_bytes"] = 131072
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "download": {"status": "passed", "downloaded_bytes": 131072}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "download": {"status": "passed", "downloaded_bytes": 131072}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "download": {"status": "failed", "downloaded_bytes": 0}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["fast-node", "slow-node"])
+
+    def test_128k_receipt_rejects_incomplete_download_even_if_status_passed(self):
+        receipt = dict(self.base_receipt)
+        receipt["download_speed_gate_enabled"] = False
+        receipt["download_probe_bytes"] = 131072
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "download": {"status": "passed", "downloaded_bytes": 131072}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "download": {"status": "failed", "downloaded_bytes": 65536}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "download": {"status": "failed", "downloaded_bytes": 0}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["fast-node"])
+
     def test_passed_node_below_minimum_download_speed_is_excluded(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]

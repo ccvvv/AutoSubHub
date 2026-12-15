@@ -73,15 +73,32 @@ for item in results:
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
     speed = item.get("download_speed_bps")
-    high_speed = (
-        isinstance(speed, (int, float)) and not isinstance(speed, bool)
-        and speed >= MIN_DOWNLOAD_SPEED_BPS
-        and item.get("speed_category") != "rejected"
-    )
-    # Strict retention policy: only an explicitly passed node with a measured
-    # transfer at or above 500 KB/s may enter the published subscription.
-    if status == "passed" and high_speed:
-        included_ids.add(node_id)
+    # New 128 KiB receipts explicitly disable the historical speed gate.
+    # In that mode, require the bounded download probe itself to complete;
+    # never infer download success from a missing speed measurement.
+    if receipt.get("download_speed_gate_enabled") is False:
+        download = item.get("download")
+        expected_bytes = receipt.get("download_probe_bytes")
+        download_ok = (
+            isinstance(download, dict)
+            and download.get("status") == "passed"
+            and type(download.get("downloaded_bytes")) is int
+            and type(expected_bytes) is int
+            and expected_bytes > 0
+            and download.get("downloaded_bytes") >= expected_bytes
+        )
+        if status == "passed" and download_ok:
+            included_ids.add(node_id)
+    else:
+        # Backward compatibility: receipts created before the explicit
+        # 128 KiB/no-speed policy retain the historical measured-speed gate.
+        high_speed = (
+            isinstance(speed, (int, float)) and not isinstance(speed, bool)
+            and speed >= MIN_DOWNLOAD_SPEED_BPS
+            and item.get("speed_category") != "rejected"
+        )
+        if status == "passed" and high_speed:
+            included_ids.add(node_id)
 
 if seen != set(id_to_name):
     missing = len(set(id_to_name) - seen)
@@ -103,7 +120,7 @@ if not final_nodes:
     print("No candidate nodes met the high-speed retention threshold; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
-# Publish only nodes that passed the phone lifecycle gate and measured >= 500 KB/s.
+# Publish only nodes that passed the phone lifecycle gate and the configured download gate.
 # Keep original node names and the standard selection groups; do not expose speed categories.
 published_nodes = final_nodes
 node_names = [node["name"] for node in published_nodes]
@@ -137,4 +154,4 @@ if output_path:
 
 
 
-print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; published_high_speed={len(published_nodes)}, rejected_or_not_high_speed={len(proxies)-len(published_nodes)}; publication requires passed status and >= {HIGH_SPEED_BPS} B/s")
+print(f"Phone receipt accepted: {len(published_nodes)}/{len(proxies)} nodes; rejected_or_not_eligible={len(proxies)-len(published_nodes)}")
