@@ -1,0 +1,31 @@
+name: Dispatch candidate build after source updates
+
+on:
+  push:
+    branches: [subscription-sources]
+
+permissions:
+  contents: write
+
+jobs:
+  dispatch-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch candidate builder on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          status="$(curl -sS -o /tmp/dispatch-response.txt -w '%{http_code}' \
+            -X POST "https://api.github.com/repos/${GITHUB_REPOSITORY}/dispatches" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            -H "Content-Type: application/json" \
+            -d '{"event_type":"subscription-sources-updated"}')"
+          if [ "$status" != "204" ]; then
+            echo "repository_dispatch failed with HTTP $status:"
+            cat /tmp/dispatch-response.txt
+            exit 1
+          fi
+          echo "Successfully dispatched candidate build."
