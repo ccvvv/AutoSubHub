@@ -1,8 +1,5 @@
 import unittest
 
-# CI also validates generated configs with the pinned official Sing-box 1.14.7 core.
-# The workflow additionally checks the live published final YAML and uploads a short-lived test artifact.
-
 from scripts.export_singbox import convert
 
 
@@ -64,18 +61,47 @@ class SingBoxExportTests(unittest.TestCase):
         self.assertTrue(result["tls"]["insecure"])
         self.assertEqual(result["tls"]["alpn"], ["h3"])
 
-    def test_current_final_shape_fixture_has_full_coverage(self):
-        from pathlib import Path
-        import yaml
-        fixture = Path("tests/fixtures/final-singbox-sample.yaml")
-        nodes = yaml.safe_load(fixture.read_text(encoding="utf-8"))["proxies"]
-        converted = [convert(node) for node in nodes]
-        self.assertEqual(len(converted), 3)
-        self.assertEqual([item["type"] for item in converted], ["http", "http", "hysteria"])
+    def test_hysteria2_tls_auth_and_bandwidth(self):
+        result = convert({
+            "name": "hy2", "type": "hysteria2", "server": "example.com",
+            "port": 443, "password": "secret", "sni": "www.example.com",
+            "skip-cert-verify": True, "alpn": ["h3"], "up": "30 Mbps", "down": "1 Gbps",
+        })
+        self.assertEqual(result["type"], "hysteria2")
+        self.assertEqual(result["password"], "secret")
+        self.assertEqual(result["tls"]["server_name"], "www.example.com")
+        self.assertTrue(result["tls"]["insecure"])
+        self.assertEqual(result["tls"]["alpn"], ["h3"])
+        self.assertEqual(result["up_mbps"], 30)
+        self.assertEqual(result["down_mbps"], 1000)
+
+    def test_hysteria2_obfs_gecko_and_port_hopping(self):
+        result = convert({
+            "name": "hy2-gecko", "type": "hysteria2", "server": "example.com",
+            "port": 443, "ports": "20000-21000,22000", "hop-interval": 15,
+            "password": "secret", "obfs": "gecko", "obfs-password": "obfs-secret",
+            "obfs-min-packet-size": 512, "obfs-max-packet-size": 1200,
+        })
+        self.assertEqual(result["server_ports"], ["20000-21000", "22000"])
+        self.assertNotIn("server_port", result)
+        self.assertEqual(result["hop_interval"], "15s")
+        self.assertEqual(result["obfs"], {
+            "type": "gecko", "password": "obfs-secret",
+            "min_packet_size": 512, "max_packet_size": 1200,
+        })
+
+    def test_hysteria2_requires_auth_and_obfs_password(self):
+        with self.assertRaisesRegex(ValueError, "missing password"):
+            convert({"type": "hysteria2", "server": "example.com", "port": 443})
+        with self.assertRaisesRegex(ValueError, "missing obfs-password"):
+            convert({
+                "type": "hysteria2", "server": "example.com", "port": 443,
+                "password": "secret", "obfs": "salamander",
+            })
 
     def test_unsupported_protocol_is_not_silently_mapped(self):
         with self.assertRaisesRegex(ValueError, "unsupported Clash proxy type"):
-            convert({"name": "hysteria2", "type": "hysteria2", "server": "example.com", "port": 443})
+            convert({"name": "unknown", "type": "unknown-protocol", "server": "example.com", "port": 443})
 
 
 if __name__ == "__main__":

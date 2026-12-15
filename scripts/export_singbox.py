@@ -4,10 +4,25 @@
 Unsupported Clash proxy types are reported explicitly and never affect the Clash output.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
 import yaml
+
+
+def _mbps(value):
+    """Parse Mihomo bandwidth values such as 30, '30 Mbps', or '1 Gbps'."""
+    match = re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*(gbps|mbps|kbps)?\s*", str(value), re.I)
+    if not match:
+        raise ValueError(f"invalid bandwidth value: {value}")
+    amount = float(match.group(1))
+    unit = (match.group(2) or "mbps").lower()
+    if unit == "gbps":
+        amount *= 1000
+    elif unit == "kbps":
+        amount /= 1000
+    return max(1, int(amount))
 
 
 def convert(node):
@@ -18,7 +33,7 @@ def convert(node):
         "server_port": int(node["port"]),
     }
     tls = None
-    if node.get("tls") or kind in {"trojan", "anytls"}:
+    if node.get("tls") or kind in {"trojan", "anytls", "hysteria2"}:
         tls = {"enabled": True}
         server_name = node.get("servername") or node.get("sni")
         if server_name:
@@ -45,7 +60,6 @@ def convert(node):
     if kind == "ss":
         base.update(type="shadowsocks", method=node.get("cipher"), password=node.get("password"))
         if node.get("plugin"):
-            # Plugin option syntax differs between Clash and Sing-box; do not guess.
             raise ValueError("Shadowsocks plugin requires explicit compatibility mapping")
     elif kind == "vmess":
         base.update(type="vmess", uuid=node.get("uuid"), security=node.get("cipher") or "auto",
@@ -75,12 +89,45 @@ def convert(node):
             tls=tls or {"enabled": True},
         )
         if node.get("up") is not None:
-            base["up_mbps"] = int(float(node["up"]))
+            base["up_mbps"] = _mbps(node["up"])
         if node.get("down") is not None:
-            base["down_mbps"] = int(float(node["down"]))
+            base["down_mbps"] = _mbps(node["down"])
         protocol = str(node.get("protocol") or "").lower()
         if protocol in {"tcp", "udp"}:
             base["network"] = protocol
+    elif kind == "hysteria2":
+        password = node.get("password")
+        if not password:
+            raise ValueError("Hysteria2 is missing password")
+        base.update(type="hysteria2", password=password, tls=tls or {"enabled": True})
+        if node.get("up") is not None:
+            base["up_mbps"] = _mbps(node["up"])
+        if node.get("down") is not None:
+            base["down_mbps"] = _mbps(node["down"])
+        obfs_type = str(node.get("obfs") or "").strip().lower()
+        if obfs_type:
+            if obfs_type not in {"salamander", "gecko"}:
+                raise ValueError(f"unsupported Hysteria2 obfs type: {obfs_type}")
+            obfs_password = node.get("obfs-password") or node.get("obfs_password")
+            if not obfs_password:
+                raise ValueError("Hysteria2 obfs is missing obfs-password")
+            obfs = {"type": obfs_type, "password": obfs_password}
+            if obfs_type == "gecko":
+                if node.get("obfs-min-packet-size") is not None:
+                    obfs["min_packet_size"] = int(node["obfs-min-packet-size"])
+                if node.get("obfs-max-packet-size") is not None:
+                    obfs["max_packet_size"] = int(node["obfs-max-packet-size"])
+            base["obfs"] = obfs
+        ports = node.get("ports")
+        if ports:
+            base.pop("server_port", None)
+            base["server_ports"] = [part.strip() for part in str(ports).split(",") if part.strip()]
+            if not base["server_ports"]:
+                raise ValueError("Hysteria2 ports is empty")
+        if node.get("hop-interval") is not None:
+            interval = int(node["hop-interval"])
+            if interval > 0:
+                base["hop_interval"] = f"{interval}s"
     elif kind == "socks5":
         base["type"] = "socks"
         if node.get("username"):
@@ -114,7 +161,7 @@ def convert(node):
     elif network in {"h2", "http"}:
         raise ValueError(f"transport {network} is not mapped yet")
 
-    required = ("server", "server_port")
+    required = ("server",) if kind == "hysteria2" and node.get("ports") else ("server", "server_port")
     if any(not base.get(key) for key in required):
         raise ValueError("missing server or port")
     if kind in {"ss", "vmess", "vless", "trojan"} and not base.get("password" if kind == "trojan" else "uuid" if kind in {"vmess", "vless"} else "method"):
