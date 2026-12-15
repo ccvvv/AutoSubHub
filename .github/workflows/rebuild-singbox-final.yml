@@ -1,6 +1,8 @@
 name: Rebuild Sing-box from published Clash final
 
 on:
+  push:
+    branches: [ops/rebuild-singbox-now]
   workflow_run:
     workflows: ["Finalize phone-tested subscription"]
     types: [completed]
