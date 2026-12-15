@@ -1,0 +1,76 @@
+name: Validate Sing-box exporter
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/export_singbox.py"
+      - "tests/test_singbox_export.py"
+      - "tests/fixtures/final-singbox-sample.yaml"
+      - ".github/workflows/finalize-phone-receipt.yml"
+      - ".github/workflows/test-singbox-export.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python -m py_compile scripts/export_singbox.py
+      - run: python -m unittest discover -s tests -p 'test_singbox_export.py' -v
+
+      - name: Build sanitized final subscription sample
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py tests/fixtures/final-singbox-sample.yaml /tmp/final-singbox.json /tmp/final-singbox-report.json
+          python -m json.tool /tmp/final-singbox.json >/dev/null
+          python -m json.tool /tmp/final-singbox-report.json >/dev/null
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/final-singbox-report.json", encoding="utf-8"))
+          assert report["source_nodes"] == 3, report
+          assert report["exported_nodes"] == 3, report
+          assert report["skipped_nodes"] == 0, report
+          PY
+
+      - name: Convert current published final subscription
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml" -o /tmp/current-final.yaml
+          python scripts/export_singbox.py /tmp/current-final.yaml /tmp/current-final-singbox.json /tmp/current-final-singbox-report.json
+          python -m json.tool /tmp/current-final-singbox.json >/dev/null
+          python -m json.tool /tmp/current-final-singbox-report.json >/dev/null
+          python - <<'PY'
+          import json
+          report = json.load(open("/tmp/current-final-singbox-report.json", encoding="utf-8"))
+          assert report["source_nodes"] > 0, report
+          assert report["exported_nodes"] > 0, report
+          assert report["skipped_nodes"] == 0, report
+          PY
+
+      - name: Validate with official Sing-box 1.14.7 core
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.7/sing-box-1.14.7-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          SB="/tmp/sing-box-1.14.7-linux-amd64/sing-box"
+          test -n "$SB"
+          chmod +x "$SB"
+          "$SB" version
+          "$SB" check -c /tmp/final-singbox.json
+          "$SB" check -c /tmp/current-final-singbox.json
+
+      - name: Upload current Sing-box subscription test artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: singbox-subscription-test
+          path: |
+            /tmp/current-final-singbox.json
+            /tmp/current-final-singbox-report.json
+          retention-days: 7

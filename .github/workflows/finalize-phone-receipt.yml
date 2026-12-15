@@ -66,6 +66,30 @@ jobs:
           set -euo pipefail
           python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml
 
+      - name: Export and assess Sing-box final subscription
+        id: singbox
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py incoming/final.yaml incoming/final-singbox.json incoming/final-singbox-report.json
+          python -m json.tool incoming/final-singbox.json >/dev/null
+          python -m json.tool incoming/final-singbox-report.json >/dev/null
+          python - <<'PY'
+          import json, os
+          with open("incoming/final-singbox-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          complete = (
+              report.get("source_nodes", 0) > 0
+              and report.get("exported_nodes", 0) == report.get("source_nodes", -1)
+              and report.get("skipped_nodes", 0) == 0
+              and report.get("status") == "complete"
+          )
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"complete={'true' if complete else 'false'}\n")
+          if not complete:
+              print("Sing-box conversion is incomplete; the previous published JSON will be preserved.")
+          PY
+
       - name: Publish final versions without overwriting concurrent data
         if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
@@ -76,6 +100,13 @@ jobs:
           if [ -f final/previous.yaml ]; then cp final/previous.yaml final/older.yaml; fi
           if [ -f final/latest.yaml ]; then cp final/latest.yaml final/previous.yaml; fi
           cp ../incoming/final.yaml final/latest.yaml
+          cp ../incoming/final-singbox-report.json final/latest-singbox-report.json
+          if [ "${{ steps.singbox.outputs.complete }}" = "true" ]; then
+            cp ../incoming/final-singbox.json final/latest-singbox.json
+            echo "Published complete Sing-box subscription."
+          else
+            echo "Preserved previous final/latest-singbox.json because this conversion was incomplete."
+          fi
           rm -f final/latest-v2raytun.txt
           python ../scripts/update_lifecycle.py final/latest.yaml lifecycle.json
           git config user.name "github-actions[bot]"
