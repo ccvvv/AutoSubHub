@@ -1,0 +1,25 @@
+name: Validate Sing-box exporter
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/export_singbox.py"
+      - "tests/test_singbox_export.py"
+      - ".github/workflows/publish-singbox.yml"
+      - ".github/workflows/test-singbox-export.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - run: python -m py_compile scripts/export_singbox.py
+      - run: python -m unittest tests/test_singbox_export.py -v
