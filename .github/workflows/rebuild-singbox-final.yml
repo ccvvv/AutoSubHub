@@ -1,11 +1,10 @@
 name: Rebuild Sing-box from published Clash final
 
 on:
-  push:
+  workflow_run:
+    workflows: ["Finalize phone-tested subscription"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "scripts/export_singbox.py"
-      - ".github/workflows/rebuild-singbox-final.yml"
   workflow_dispatch:
 
 permissions:
