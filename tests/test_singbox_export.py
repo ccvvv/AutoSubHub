@@ -34,6 +34,33 @@ class SingBoxExportTests(unittest.TestCase):
         })
         self.assertEqual(result["tls"]["server_name"], "example.com")
 
+    def test_http_tls_and_empty_auth(self):
+        result = convert({
+            "name": "http-tls", "type": "http", "server": "example.com",
+            "port": 443, "tls": True, "skip-cert-verify": True,
+            "username": "", "password": "",
+        })
+        self.assertEqual(result["type"], "http")
+        self.assertTrue(result["tls"]["enabled"])
+        self.assertTrue(result["tls"]["insecure"])
+        self.assertNotIn("username", result)
+
+    def test_legacy_hysteria(self):
+        result = convert({
+            "name": "hysteria-v1", "type": "hysteria", "server": "example.com",
+            "port": 443, "auth_str": "auth-secret", "up": 11, "down": 55,
+            "protocol": "udp", "sni": "bing.com", "tls": True,
+            "skip-cert-verify": True, "alpn": ["h3"],
+        })
+        self.assertEqual(result["type"], "hysteria")
+        self.assertEqual(result["auth_str"], "auth-secret")
+        self.assertEqual(result["up_mbps"], 11)
+        self.assertEqual(result["down_mbps"], 55)
+        self.assertEqual(result["network"], "udp")
+        self.assertEqual(result["tls"]["server_name"], "bing.com")
+        self.assertTrue(result["tls"]["insecure"])
+        self.assertEqual(result["tls"]["alpn"], ["h3"])
+
     def test_unsupported_protocol_is_not_silently_mapped(self):
         with self.assertRaisesRegex(ValueError, "unsupported Clash proxy type"):
             convert({"name": "hysteria2", "type": "hysteria2", "server": "example.com", "port": 443})
