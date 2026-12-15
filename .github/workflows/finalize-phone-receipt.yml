@@ -66,6 +66,14 @@ jobs:
           set -euo pipefail
           python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml
 
+      - name: Export separate Sing-box final subscription
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py incoming/final.yaml incoming/final-singbox.json incoming/final-singbox-report.json
+          python -m json.tool incoming/final-singbox.json >/dev/null
+          python -m json.tool incoming/final-singbox-report.json >/dev/null
+
       - name: Publish final versions without overwriting concurrent data
         if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
@@ -76,6 +84,8 @@ jobs:
           if [ -f final/previous.yaml ]; then cp final/previous.yaml final/older.yaml; fi
           if [ -f final/latest.yaml ]; then cp final/latest.yaml final/previous.yaml; fi
           cp ../incoming/final.yaml final/latest.yaml
+          cp ../incoming/final-singbox.json final/latest-singbox.json
+          cp ../incoming/final-singbox-report.json final/latest-singbox-report.json
           rm -f final/latest-v2raytun.txt
           python ../scripts/update_lifecycle.py final/latest.yaml lifecycle.json
           git config user.name "github-actions[bot]"
