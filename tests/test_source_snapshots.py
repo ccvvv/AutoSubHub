@@ -493,7 +493,7 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertNotEqual(changed_queue["nodes"][0]["fingerprint"], fingerprint)
 
 
-    def test_legacy_http_latency_record_does_not_filter_live_pool(self):
+    def test_legacy_http_latency_record_is_not_requeued(self):
         node = proxy("latency", "latency.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
@@ -511,7 +511,7 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(pending["nodes"], [])
         self.assertEqual(rebuilt["nodes"][fp]["status"], "precheck_failed")
 
-    def test_legacy_confirmed_dead_record_does_not_filter_live_pool):
+    def test_legacy_confirmed_dead_record_is_not_requeued(self):
         node = proxy("dead", "dead.example")
         snapshot, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                             200, [node])
