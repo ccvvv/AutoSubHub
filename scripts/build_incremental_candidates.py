@@ -22,8 +22,8 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, build_incremental_pool, node_fingerprint, url_fingerprint,
-    can_retain_previous_snapshot,
+    apply_source_response, build_incremental_pool, build_queue_from_pool,
+    node_fingerprint, url_fingerprint, can_retain_previous_snapshot,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -574,25 +574,22 @@ def main() -> None:
         "security_summary": security_summary, "nodes": pool["nodes"],
     })
 
-    passed_nodes = [dict(node) for node in validated]
-    queue_manifest_nodes = []
-    for node in passed_nodes:
-        fingerprint = node_fingerprint(node)
-        meta = pending_by_fp[fingerprint]
-        queue_manifest_nodes.append({
-            "node_id": fingerprint,
-            "fingerprint": fingerprint,
-            "name": node["name"],
-            "sources": meta["sources"],
-            "security": classify_proxy_security(node),
-        })
+    # Rebuild the complete phone queue from the persistent pool. New snapshot
+    # additions have already passed the cloud prefilter above; older pending
+    # nodes were prefiltered in their original build and must not be lost merely
+    # because their source snapshots are unchanged. Passed/terminal nodes are
+    # excluded by build_queue_from_pool().
+    pending_queue, state = build_queue_from_pool(pool, state, generated_at=now_iso())
+    state_nodes = state["nodes"]
+    candidate_proxies = [dict(node) for node in pending_queue["proxies"]]
+    queue_manifest_nodes = [dict(item) for item in pending_queue["nodes"]]
+
     # Enforce name uniqueness at the final serialization boundary, then sync
-    # the manifest by immutable node fingerprint. This protects the published
-    # YAML even if an earlier prefilter path later changes its proxy objects.
-    passed_nodes = canonicalize_candidate_output(passed_nodes, queue_manifest_nodes)
+    # the manifest by immutable node fingerprint.
+    candidate_proxies = canonicalize_candidate_output(candidate_proxies, queue_manifest_nodes)
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
-    candidate_bytes = atomic_yaml(candidate_path, {"proxies": passed_nodes})
+    candidate_bytes = atomic_yaml(candidate_path, {"proxies": candidate_proxies})
     snapshot_delta = build_snapshot_delta(
         queue_manifest_nodes, Path("previous-candidate-manifest.json")
     )
@@ -609,9 +606,9 @@ def main() -> None:
 
     os.makedirs("candidates", exist_ok=True)
     with open(os.getenv("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as output:
-        output.write(f"has_candidates={'true' if passed_nodes else 'false'}\n")
-        output.write("has_source_updates=true\n")
-        output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\n")
+        output.write(f"has_candidates={'true' if candidate_proxies else 'false'}\\n")
+        output.write("has_source_updates=true\\n")
+        output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\\n")
 
     status_counts = {}
     for record in state_nodes.values():
