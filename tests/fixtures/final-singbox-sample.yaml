@@ -26,3 +26,17 @@ proxies:
     sni: bing.com
     skip-cert-verify: true
     alpn: [h3]
+
+  - name: "VMess HTTP transport sample"
+    type: vmess
+    server: vmess-http.example.invalid
+    port: 52056
+    uuid: "00000000-0000-0000-0000-000000000001"
+    cipher: auto
+    alterId: 0
+    tls: false
+    network: http
+    http-opts:
+      method: GET
+      path:
+        - /ABCDE
