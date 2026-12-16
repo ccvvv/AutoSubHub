@@ -427,6 +427,12 @@ def main() -> None:
     if pool_manifest_path.is_file():
         existing_pool_manifest = json.loads(pool_manifest_path.read_text(encoding="utf-8"))
         existing_pool_nodes = existing_pool_manifest.get("nodes", [])
+        # Preserve the previous persistent-pool baseline before overwriting it.
+        # The phone candidate manifest may previously have contained only a
+        # source delta, so it is not a valid baseline for total-pool change counts.
+        atomic_json(Path("previous-pool-manifest.json"), {
+            "schema_version": 1, "nodes": existing_pool_nodes,
+        })
     else:
         existing_pool_nodes = []
 
@@ -596,7 +602,7 @@ def main() -> None:
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_bytes = atomic_yaml(candidate_path, {"proxies": candidate_proxies})
     snapshot_delta = build_snapshot_delta(
-        queue_manifest_nodes, Path("previous-candidate-manifest.json")
+        queue_manifest_nodes, Path("previous-pool-manifest.json")
     )
     candidate_manifest = {
         "schema_version": 1,
