@@ -158,8 +158,34 @@ def convert(node):
             if headers:
                 transport["headers"] = headers
         base["transport"] = transport
-    elif network in {"h2", "http"}:
-        raise ValueError(f"transport {network} is not mapped yet")
+    elif network == "http":
+        # Mihomo's VMess HTTP transport maps to sing-box's V2Ray HTTP transport.
+        # Mihomo permits a list of paths; sing-box accepts one path, so retain
+        # the first configured path (the current published nodes use one path).
+        opts = node.get("http-opts") or {}
+        raw_path = opts.get("path") or ["/"]
+        if isinstance(raw_path, list):
+            path = next((str(item) for item in raw_path if item), "/")
+        else:
+            path = str(raw_path) or "/"
+        transport = {
+            "type": "http",
+            "path": path,
+            "method": str(opts.get("method") or "GET").upper(),
+        }
+        headers = dict(opts.get("headers") or {})
+        host = None
+        for key in list(headers):
+            if str(key).lower() == "host":
+                host = headers.pop(key)
+                break
+        if host:
+            transport["host"] = host if isinstance(host, list) else [str(host)]
+        if headers:
+            transport["headers"] = headers
+        base["transport"] = transport
+    elif network == "h2":
+        raise ValueError("transport h2 is not mapped yet")
 
     required = ("server",) if kind == "hysteria2" and node.get("ports") else ("server", "server_port")
     if any(not base.get(key) for key in required):

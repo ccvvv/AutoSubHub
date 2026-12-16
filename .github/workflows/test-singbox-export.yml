@@ -34,8 +34,8 @@ jobs:
           python - <<'PY'
           import json
           report = json.load(open("/tmp/final-singbox-report.json", encoding="utf-8"))
-          assert report["source_nodes"] == 3, report
-          assert report["exported_nodes"] == 3, report
+          assert report["source_nodes"] == 4, report
+          assert report["exported_nodes"] == 4, report
           assert report["skipped_nodes"] == 0, report
           PY
 
