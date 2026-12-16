@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build only the newly discovered phone-probe queue from per-source snapshots."""
+"""Build the complete pending phone-probe queue from the persistent pool."""
 from __future__ import annotations
 
 import hashlib
@@ -466,7 +466,6 @@ def main() -> None:
     security_summary = classify_nodes(pool["proxies"])
 
     # Run the existing cloud-side safety prefilter only on new snapshot-delta entries.
-    pending_by_fp = {item["fingerprint"]: item for item in queue["nodes"]}
     candidates = queue["proxies"]
     state_nodes = state["nodes"]
     rejected_this_run: set[str] = set()
@@ -637,7 +636,7 @@ def main() -> None:
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
-        f"new_queue_nodes={len(queue['nodes'])}, cloud_candidates={len(passed_nodes)}"
+        f"new_snapshot_nodes={len(queue['nodes'])}, pending_phone_queue={len(candidate_proxies)}"
     )
 
 
