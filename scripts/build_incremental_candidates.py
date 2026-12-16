@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the complete pending phone-probe queue from the persistent pool."""
+"""Build the complete phone candidate snapshot from the persistent pool."""
 from __future__ import annotations
 
 import hashlib
@@ -573,15 +573,21 @@ def main() -> None:
         "security_summary": security_summary, "nodes": pool["nodes"],
     })
 
-    # Rebuild the complete phone queue from the persistent pool. New snapshot
-    # additions have already passed the cloud prefilter above; older pending
-    # nodes were prefiltered in their original build and must not be lost merely
-    # because their source snapshots are unchanged. Passed/terminal nodes are
-    # excluded by build_queue_from_pool().
-    pending_queue, state = build_queue_from_pool(pool, state, generated_at=now_iso())
+    # Rebuild the complete phone candidate snapshot from the persistent pool.
+    # New snapshot additions have passed the cloud prefilter above; existing
+    # pool nodes must remain represented even when their source snapshots are
+    # unchanged. This preserves the established receipt/pool lifecycle semantics.
+    phone_queue, state = build_queue_from_pool(pool, state, generated_at=now_iso())
     state_nodes = state["nodes"]
-    candidate_proxies = [dict(node) for node in pending_queue["proxies"]]
-    queue_manifest_nodes = [dict(item) for item in pending_queue["nodes"]]
+    candidate_proxies = [dict(node) for node in phone_queue["proxies"]]
+    queue_manifest_nodes = [dict(item) for item in phone_queue["nodes"]]
+    security_by_fingerprint = {
+        item["fingerprint"]: item.get("security") for item in pool["nodes"]
+    }
+    for item in queue_manifest_nodes:
+        security = security_by_fingerprint.get(item["fingerprint"])
+        if security is not None:
+            item["security"] = security
 
     # Enforce name uniqueness at the final serialization boundary, then sync
     # the manifest by immutable node fingerprint.
@@ -636,7 +642,7 @@ def main() -> None:
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
-        f"new_snapshot_nodes={len(queue['nodes'])}, pending_phone_queue={len(candidate_proxies)}"
+        f"new_snapshot_nodes={len(queue['nodes'])}, published_pool_snapshot={len(candidate_proxies)}"
     )
 
 
