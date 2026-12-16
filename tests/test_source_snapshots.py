@@ -2,7 +2,8 @@ import unittest
 
 from scripts.source_snapshots import (
     apply_source_response, effective_changed_source_ids, reconcile_sources, node_fingerprint,
-    build_queue_from_pool, apply_completed_receipt, can_retain_previous_snapshot,
+    build_queue_from_pool, build_incremental_pool, apply_completed_receipt,
+    can_retain_previous_snapshot,
     retain_eligible_pool_nodes, compact_inactive_node_history,
 )
 
@@ -274,6 +275,40 @@ class SourceSnapshotTests(unittest.TestCase):
             next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
         )
         self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
+
+    def test_full_pool_queue_is_larger_than_source_delta(self):
+        old_pending = proxy("old-pending", "old-pending.example")
+        old_passed = proxy("old-passed", "old-passed.example")
+        new_node = proxy("new", "new.example")
+        url = "https://feed.example/1"
+        previous, _ = apply_source_response(
+            None, "source-001", url, 200, [old_pending, old_passed])
+        current, _ = apply_source_response(
+            previous, "source-001", url, 200,
+            [old_pending, old_passed, new_node])
+        existing = [old_pending, old_passed]
+        existing_nodes = [{
+            "node_id": node_fingerprint(item),
+            "fingerprint": node_fingerprint(item),
+            "name": item["name"],
+            "sources": ["source-001"],
+        } for item in existing]
+        pool, delta = build_incremental_pool(
+            {"source-001": current}, {"source-001": previous},
+            {"proxies": existing}, existing_nodes=existing_nodes,
+        )
+        self.assertEqual([item["server"] for item in delta["proxies"]],
+                         ["new.example"])
+        state = {"schema_version": 1, "nodes": {
+            node_fingerprint(old_pending): {"status": "pending"},
+            node_fingerprint(old_passed): {"status": "passed"},
+            node_fingerprint(new_node): {"status": "pending"},
+        }}
+        full_queue, _ = build_queue_from_pool(pool, state)
+        self.assertEqual(
+            {item["server"] for item in full_queue["proxies"]},
+            {"old-pending.example", "old-passed.example", "new.example"},
+        )
 
     def test_queue_rebuild_ignores_old_failure_when_node_is_still_in_live_pool(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",

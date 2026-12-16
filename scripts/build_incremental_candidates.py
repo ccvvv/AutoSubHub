@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build only the newly discovered phone-probe queue from per-source snapshots."""
+"""Build the complete phone candidate snapshot from the persistent pool."""
 from __future__ import annotations
 
 import hashlib
@@ -22,8 +22,8 @@ from scripts.subscription_sources import load_subscription_sources
 import build as builder
 from scripts.source_cache import load_cache, empty_cache, conditional_headers, record_response, save_cache
 from scripts.source_snapshots import (
-    apply_source_response, build_incremental_pool, node_fingerprint, url_fingerprint,
-    can_retain_previous_snapshot,
+    apply_source_response, build_incremental_pool, build_queue_from_pool,
+    node_fingerprint, url_fingerprint, can_retain_previous_snapshot,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -466,7 +466,6 @@ def main() -> None:
     security_summary = classify_nodes(pool["proxies"])
 
     # Run the existing cloud-side safety prefilter only on new snapshot-delta entries.
-    pending_by_fp = {item["fingerprint"]: item for item in queue["nodes"]}
     candidates = queue["proxies"]
     state_nodes = state["nodes"]
     rejected_this_run: set[str] = set()
@@ -574,25 +573,28 @@ def main() -> None:
         "security_summary": security_summary, "nodes": pool["nodes"],
     })
 
-    passed_nodes = [dict(node) for node in validated]
-    queue_manifest_nodes = []
-    for node in passed_nodes:
-        fingerprint = node_fingerprint(node)
-        meta = pending_by_fp[fingerprint]
-        queue_manifest_nodes.append({
-            "node_id": fingerprint,
-            "fingerprint": fingerprint,
-            "name": node["name"],
-            "sources": meta["sources"],
-            "security": classify_proxy_security(node),
-        })
+    # Rebuild the complete phone candidate snapshot from the persistent pool.
+    # New snapshot additions have passed the cloud prefilter above; existing
+    # pool nodes must remain represented even when their source snapshots are
+    # unchanged. This preserves the established receipt/pool lifecycle semantics.
+    phone_queue, state = build_queue_from_pool(pool, state, generated_at=now_iso())
+    state_nodes = state["nodes"]
+    candidate_proxies = [dict(node) for node in phone_queue["proxies"]]
+    queue_manifest_nodes = [dict(item) for item in phone_queue["nodes"]]
+    security_by_fingerprint = {
+        item["fingerprint"]: item.get("security") for item in pool["nodes"]
+    }
+    for item in queue_manifest_nodes:
+        security = security_by_fingerprint.get(item["fingerprint"])
+        if security is not None:
+            item["security"] = security
+
     # Enforce name uniqueness at the final serialization boundary, then sync
-    # the manifest by immutable node fingerprint. This protects the published
-    # YAML even if an earlier prefilter path later changes its proxy objects.
-    passed_nodes = canonicalize_candidate_output(passed_nodes, queue_manifest_nodes)
+    # the manifest by immutable node fingerprint.
+    candidate_proxies = canonicalize_candidate_output(candidate_proxies, queue_manifest_nodes)
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
-    candidate_bytes = atomic_yaml(candidate_path, {"proxies": passed_nodes})
+    candidate_bytes = atomic_yaml(candidate_path, {"proxies": candidate_proxies})
     snapshot_delta = build_snapshot_delta(
         queue_manifest_nodes, Path("previous-candidate-manifest.json")
     )
@@ -609,7 +611,7 @@ def main() -> None:
 
     os.makedirs("candidates", exist_ok=True)
     with open(os.getenv("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as output:
-        output.write(f"has_candidates={'true' if passed_nodes else 'false'}\n")
+        output.write(f"has_candidates={'true' if candidate_proxies else 'false'}\n")
         output.write("has_source_updates=true\n")
         output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\n")
 
@@ -640,7 +642,7 @@ def main() -> None:
     print(
         f"Incremental build complete: source_groups={len(fetched)}, "
         f"source_failures_retained={len(failures)}, pool_nodes={len(pool['proxies'])}, "
-        f"new_queue_nodes={len(queue['nodes'])}, cloud_candidates={len(passed_nodes)}"
+        f"new_snapshot_nodes={len(queue['nodes'])}, published_pool_snapshot={len(candidate_proxies)}"
     )
 
 
