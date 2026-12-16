@@ -606,9 +606,9 @@ def main() -> None:
 
     os.makedirs("candidates", exist_ok=True)
     with open(os.getenv("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as output:
-        output.write(f"has_candidates={'true' if candidate_proxies else 'false'}\\n")
-        output.write("has_source_updates=true\\n")
-        output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\\n")
+        output.write(f"has_candidates={'true' if candidate_proxies else 'false'}\n")
+        output.write("has_source_updates=true\n")
+        output.write(f"has_cache_updates={'true' if cache_changed else 'false'}\n")
 
     status_counts = {}
     for record in state_nodes.values():
