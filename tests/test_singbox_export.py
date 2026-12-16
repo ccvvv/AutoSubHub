@@ -99,6 +99,36 @@ class SingBoxExportTests(unittest.TestCase):
                 "password": "secret", "obfs": "salamander",
             })
 
+    def test_vmess_http_transport(self):
+        result = convert({
+            "name": "vmess-http", "type": "vmess", "server": "example.com",
+            "port": 52056, "uuid": "00000000-0000-0000-0000-000000000001",
+            "cipher": "auto", "alterId": 0, "tls": False, "network": "http",
+            "http-opts": {
+                "method": "GET",
+                "path": ["/ABCDE", "/fallback"],
+                "headers": {"Host": ["cdn.example.com"], "X-Test": "ok"},
+            },
+        })
+        self.assertEqual(result["type"], "vmess")
+        self.assertEqual(result["transport"], {
+            "type": "http",
+            "path": "/ABCDE",
+            "method": "GET",
+            "host": ["cdn.example.com"],
+            "headers": {"X-Test": "ok"},
+        })
+
+    def test_vmess_http_transport_defaults(self):
+        result = convert({
+            "name": "vmess-http-default", "type": "vmess", "server": "example.com",
+            "port": 80, "uuid": "00000000-0000-0000-0000-000000000001",
+            "network": "http",
+        })
+        self.assertEqual(result["transport"], {
+            "type": "http", "path": "/", "method": "GET",
+        })
+
     def test_unsupported_protocol_is_not_silently_mapped(self):
         with self.assertRaisesRegex(ValueError, "unsupported Clash proxy type"):
             convert({"name": "unknown", "type": "unknown-protocol", "server": "example.com", "port": 443})
