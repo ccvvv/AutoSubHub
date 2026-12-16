@@ -395,22 +395,14 @@ def build_queue_from_pool(
     for meta in nodes:
         fingerprint = meta["fingerprint"]
         proxy = dict(by_fingerprint[fingerprint])
-        record = normalize_rejected_record(state_nodes.get(fingerprint, {}))
-
-        # The persistent pool contains both passed nodes and nodes still awaiting
-        # a phone probe. Only pending (or never-recorded legacy) nodes belong in
-        # the phone queue. Never turn a completed result or a failure tombstone
-        # back into pending merely because its proxy is still present in the pool.
-        status = record.get("status")
-        if status in {"passed", "completed"} or is_terminal_precheck(record) or status == "removed":
-            record["last_seen_at"] = now
-            state_nodes[fingerprint] = record
-            continue
-        if status not in {None, "pending"}:
-            record["last_seen_at"] = now
-            state_nodes[fingerprint] = record
-            continue
-
+        record = state_nodes.get(fingerprint, {})
+        record = normalize_rejected_record(record)
+        if is_terminal_precheck(record):
+            # This node is present in the live pool, so a historical failure
+            # must not suppress it. Reset only its active lifecycle marker;
+            # receipt archives retain the old result for audit.
+            record = {"status": "pending",
+                      "first_seen_at": record.get("first_seen_at", now)}
         name = str(meta.get("name") or proxy.get("name") or fingerprint[:12])
         if name in used_names:
             name = f"{name} [{fingerprint[:6]}]"
@@ -424,9 +416,17 @@ def build_queue_from_pool(
             "fingerprint": fingerprint,
             "name": name,
             "sources": list(meta.get("sources") or []),
-            **({"security": meta["security"]} if "security" in meta else {}),
         })
-        record["status"] = "pending"
+        if record.get("status") == "failed":
+            record["status"] = "temporarily_failed"
+            if record.get("result") == "failed":
+                record["reported_status"] = "failed"
+                record["result"] = "temporarily_failed"
+        if record.get("status") not in {
+            "passed", "completed", "temporarily_failed", "service_restricted",
+            "test_error", "insufficient_data", "speed_rejected",
+        }:
+            record["status"] = "pending"
         record["last_seen_at"] = now
         record.setdefault("first_seen_at", now)
         state_nodes[fingerprint] = record
