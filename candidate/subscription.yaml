@@ -42,39 +42,11 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   auth_str: dongtaiwang.com
-  down: 55
-  name: 🇺🇸 美国 | USA 8
-  port: 20022
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  udp: true
-  up: 11
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
   down: 20
   name: 🇺🇸 美国 | USA 11
   port: 20022
   protocol: udp
   server: 137.175.82.42
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  udp: true
-  up: 20
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 20
-  name: 🇺🇸 美国 | USA 22
-  port: 20022
-  protocol: udp
-  server: 137.175.82.43
   skip-cert-verify: true
   sni: bing.com
   type: hysteria
@@ -269,16 +241,6 @@ proxies:
   sni: www.bing.com
   tls: true
   type: http
-  udp: true
-- name: 🇳🇱NL_52|760KB/s|K001-260618
-  password: 'null'
-  port: 9002
-  server: 84.17.47.148
-  skip-cert-verify: true
-  sub_tag: K001-260618
-  tls: true
-  type: http
-  username: 'null'
   udp: true
 - name: 🇷🇴RO_10|1.0MB/s
   port: 9002
@@ -1451,34 +1413,6 @@ proxies:
   alpn:
   - h3
   tfo: false
-- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_44dc4b90'
-  server: 137.175.82.41
-  port: 20022
-  type: hysteria
-  up: 11 Mbps
-  up-speed: 11
-  down: 55 Mbps
-  down-speed: 55
-  auth-str: dongtaiwang.com
-  auth: ZG9uZ3RhaXdhbmcuY29t
-  skip-cert-verify: true
-  alpn:
-  - h3
-  tfo: false
-- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_d1abc945'
-  server: 137.175.82.42
-  port: 20022
-  type: hysteria
-  up: 20 Mbps
-  up-speed: 20
-  down: 20 Mbps
-  down-speed: 20
-  auth-str: dongtaiwang.com
-  auth: ZG9uZ3RhaXdhbmcuY29t
-  skip-cert-verify: true
-  alpn:
-  - h3
-  tfo: false
 - name: '[HTTPS] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_6624eea7'
   server: 202.85.53.25
   port: 443
@@ -1700,13 +1634,6 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: '[424.4ms +/-4ms] 4FreeIran-980fa79e9b'
-  server: 34.24.25.1
-  port: 443
-  type: hysteria2
-  password: 8dOHZ13sx33R1/PQbhTK/w==
-  sni: bing.com
-  skip-cert-verify: true
 - name: 🇯🇵 [551.4ms +/-10ms] vless-2069911775
   server: 139.162.91.182
   port: 443
@@ -2045,18 +1972,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 20 Mbps
-- client-fingerprint: chrome
-  name: 芬兰_新地区_01 [425e75]
-  port: 443
-  reality-opts:
-    public-key: 9e1s10bsHZ6Vj7yNyMOvwi0M-94A8REhBIOke_zJFRY
-    short-id: 'e1fe01eaac657173'
-  server: 164.5.225.144
-  servername: 55661dt.nl9.hopnode.icu
-  tls: true
-  type: vless
-  udp: true
-  uuid: 1921f41b-3860-4a73-93c1-2d89e7b44b0b
 - alterId: 0
   cipher: auto
   name: vmess-2170486972
@@ -2081,7 +1996,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me
+- name: JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil
   type: vless
   server: 172.105.197.24
   port: 443
@@ -2280,22 +2195,6 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 892
-- name: 新加坡 - 新加坡 - 1
-  server: 43.160.158.197
-  type: ss
-  country: 🇨🇳CN
-  port: 18888
-  password: 4b6bc6ca5a8dc860
-  cipher: chacha20-ietf-poly1305
-  delay: 197
-- name: 以色列 - 特拉维夫 - 1
-  server: 79.176.255.9
-  type: ss
-  country: 🇮🇱IL
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  delay: 604
 - name: ❓Other_1|120KB/s|R002-260618
   password: 'null'
   port: 9002
@@ -2383,21 +2282,6 @@ proxies:
   network: raw
   port: 1270
   server: 178.93.212.80
-  skip-cert-verify: false
-  sub_tag: A004-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
-  name: 🇨🇦CA_16|123KB/s|A004-260618
-  network: raw
-  port: 11371
-  server: 178.93.212.222
   skip-cert-verify: false
   sub_tag: A004-260618
   tls: true
@@ -2525,27 +2409,6 @@ proxies:
   ws-opts:
     path: /ws
     headers: {}
-- name: 🇺🇸 [259.9ms +/-3ms] shadowsocks-2172055613
-  server: 199.189.85.67
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇬🇧 [359.4ms +/-0ms] vless-2171542096
-  server: 176.126.194.7
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: 'd4b7e8c1a9f2b3e5'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
 - name: 🇯🇵 [476.5ms +/-2ms] vless-2041509429
   server: 172.105.197.24
   port: 443
@@ -2689,13 +2552,6 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: '[613.6ms +/-0ms] 🇮🇱IL-🚀@VPNine1'
-  server: 79.176.255.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - alterId: 0
   cipher: auto
   name: vmess-2172707213
@@ -2780,18 +2636,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: vmess-2172650406
-  network: tcp
-  port: 1270
-  server: 172.111.36.149
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - name: 🇨🇦 加拿大 | CAN
   server: 178.93.212.170
   port: 1270
@@ -2802,12 +2646,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   servername: xmfhlpy.com
-- name: 🇨🇭 瑞士 | CHE 2
-  server: 82.153.233.45
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇩🇪 德国 | DEU
   server: 64.204.147.124
   port: 52014
@@ -2821,142 +2659,6 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
-- name: 🇩🇪 德国 | DEU 2
-  server: 82.153.62.35
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇩🇪 德国 | DEU 3
-  server: 158.173.140.209
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇩🇪 德国 | DEU 4
-  server: 82.153.62.88
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: 'd4b7e8c1a9f2b3e5'
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-- name: 🇩🇪 德国 | DEU 5
-  server: 152.233.20.225
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇩🇪 德国 | DEU 6
-  server: 79.127.141.119
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇮🇪 爱尔兰 | IRL
-  server: 149.34.243.244
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇹🇲 TM_1999
-  server: 212.60.154.15
-  port: 11371
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 美国 | USA 5
-  server: 172.111.36.149
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇺🇸 美国 | USA 19
-  server: 82.153.62.115
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: 'd4b7e8c1a9f2b3e5'
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-- name: 🇺🇸 美国 | USA 22 [563ae9]
-  server: 62.169.132.209
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-- name: 🇿🇦 南非 | ZAF
-  server: 217.217.207.8
-  port: 1270
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  tls: true
-  skip-cert-verify: true
-  servername: xmfhlpy.com
-- name: 🇩🇰 丹麦_121623031 L25
-  type: ss
-  server: 158.173.140.209
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇸🇬 新加坡_121623373 L1
-  type: ss
-  server: 43.160.158.197
-  port: 18888
-  cipher: chacha20-ietf-poly1305
-  password: 4b6bc6ca5a8dc860
-  udp: true
-- name: 🇬🇧 英国_121623398 M63
-  type: ss
-  server: 82.153.233.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇳🇱 荷兰_121623591 L28
-  type: ss
-  server: 62.169.132.209
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇦🇪 阿联酋_121623003 M52
   type: ss
   server: 151.242.31.171
@@ -3020,7 +2722,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   network: tcp
-- name: 'Igareck Node 010 | 🇺🇸 United States， Los Angeles | 🌐 | '
+- name: Igareck Node 010 | 🇺🇸 United States， Los Angeles | 🌐 | [BL]
   type: vless
   server: 87.86.208.16
   port: 52014
@@ -3033,7 +2735,8 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   network: tcp
-- name: Igareck Node 011 | 🇺🇸 United States， Newark (Central Bu
+- name: Igareck Node 011 | 🇺🇸 United States， Newark (Central Business District) |
+    [BL]
   type: vless
   server: cloud-de04.dynv6.net
   port: 8443
@@ -6484,7 +6187,7 @@ proxies:
   - http/1.1
   - h3
   client-fingerprint: chrome
-- name: 🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | 🌐 | [BL]
+- name: 🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | 🌐 | [BL] [cae533]
   type: vless
   server: 144.31.63.56
   port: 8444
@@ -6497,7 +6200,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '565fe1'
-- name: 🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | 🌐-2
+- name: 🇩🇪 Germany, Frankfurt am Main (Innenstadt I) | 🌐 | [BL] [218f9f]
   type: vless
   server: 45.145.56.45
   port: 443
@@ -6884,7 +6587,7 @@ proxies:
     path: /7ee5caea-99d1-4789-b554-bd60eca242a3
     headers:
       Host: cdn7.salamfox.ir
-- name: 🇬🇧 United Kingdom, Stretford (Trafford Park) | [BL] [c8
+- name: 🇬🇧 United Kingdom, Stretford (Trafford Park) | [BL] [c8b922]
   type: vless
   server: cdn7.salamfox.ir
   port: 443
@@ -7168,7 +6871,7 @@ proxies:
   alpn:
   - h2
   client-fingerprint: chrome
-- name: '🇺🇸 United States, Newark (Central Business District) | '
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [ad636c]
   type: vless
   server: 4cbbbbt.nl28.hopnode.icu
   port: 443
@@ -7180,7 +6883,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'fa70d1e471ada5da'
-- name: 🇺🇸 United States, Newark (Central Business Distr-2
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [b1e181]
   type: vless
   server: 39fa1bx.nl28.hopnode.icu
   port: 443
@@ -7192,7 +6895,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'a4c729a66fc5a530'
-- name: 🇺🇸 United States, Newark (Central Business Distr-3
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [dbfc52]
   type: vless
   server: 64fcdag.nl28.hopnode.icu
   port: 443
@@ -27439,7 +27142,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'd4b7e8c1a9f2b3e5'
-- name: 🇺🇸 United States, Newark (Central Business Distr-4
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [692b9f]
   type: vless
   server: cloud-de04.dynv6.net
   port: 8443
@@ -32622,7 +32325,7 @@ proxies:
     path: /?ed=2560
     headers:
       Host: misaka.cndyw.ggff.net
-- name: DE | 153.56.229.15 | [OpenRay] 🇸🇰SK-21 | https://t.me/d
+- name: DE | 153.56.229.15 | [OpenRay] 🇸🇰SK-21 | https://t.me/danhiil
   type: vless
   server: 196.245.153.103
   port: 443
@@ -32636,7 +32339,7 @@ proxies:
     short-id: '217d9020b82aa769'
   flow: xtls-rprx-vision
   packet-encoding: xudp
-- name: US | 38.76.150.25 | [OpenRay] 🇺🇸US-451 | https://t.me/d
+- name: US | 38.76.150.25 | [OpenRay] 🇺🇸US-451 | https://t.me/danhiil
   type: vless
   server: 38.76.150.25
   port: 443
@@ -32674,21 +32377,21 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   flow: xtls-rprx-vision
-- name: 'AT | 152.53.1.57 | 🇦🇹 Join+Telegram: 🇦🇹 | https://t.me/'
+- name: 'AT | 152.53.1.57 | 🇦🇹 Join+Telegram: 🇦🇹 | https://t.me/danhiil'
   type: ss
   server: 152.53.1.57
   port: 8388
   cipher: chacha20-ietf-poly1305
   password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
   udp: true
-- name: US | 169.197.140.247 | [OpenRay] 🇺🇸US-901 | https://t.m
+- name: US | 169.197.140.247 | [OpenRay] 🇺🇸US-901 | https://t.me/danhiil
   type: ss
   server: 169.197.140.247
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: JP | 158.101.158.101 | [OpenRay] 🇯🇵JP-35 | https://t.me
+- name: JP | 158.101.158.101 | [OpenRay] 🇯🇵JP-35 | https://t.me/danhiil
   type: vless
   server: 45.129.8.204
   port: 443
@@ -32718,7 +32421,7 @@ proxies:
   cipher: chacha20-ietf-poly1305
   password: k1dBOmOB4oqi7Ump37a1bQ
   udp: true
-- name: PL | 95.85.255.179 | 🆔soskeynet 🔒 VL-GRPC-N/A 🇵🇱 PL dow
+- name: PL | 95.85.255.179 | 🆔soskeynet 🔒 VL-GRPC-N/A 🇵🇱 PL down | https://t.me/danhiil
   type: vless
   server: 144.31.171.1
   port: 443
@@ -32730,7 +32433,7 @@ proxies:
   - http/1.1
   network: grpc
   grpc-opts: {}
-- name: JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/
+- name: JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil
   type: vless
   server: 139.162.91.235
   port: 443
@@ -32745,7 +32448,7 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: DE | 82.158.120.47 | [OpenRay] 🇺🇸US-869 | https://t.me/
+- name: DE | 82.158.120.47 | [OpenRay] 🇺🇸US-869 | https://t.me/danhiil
   type: vless
   server: 45.8.146.172
   port: 443
@@ -32758,14 +32461,14 @@ proxies:
     public-key: RPpZBgbYec03gpZKXBxGFfUnyufczcEsMwi_OFXCiDg
     short-id: 'f78bf48629ccc913'
   flow: xtls-rprx-vision
-- name: AU | 87.121.33.206 | AU 🇦🇺 | E3D0D7 | https://t.me/danh
+- name: AU | 87.121.33.206 | AU 🇦🇺 | E3D0D7 | https://t.me/danhiil
   type: trojan
   server: inviting-serval.otter826.click
   port: 443
   password: UX82473651
   udp: true
   sni: inviting-serval.otter826.click
-- name: JP | 158.101.158.101 | [OpenRay] 🇺🇸US-636 | https://t.m
+- name: JP | 158.101.158.101 | [OpenRay] 🇺🇸US-636 | https://t.me/danhiil
   type: vless
   server: 154.40.59.238
   port: 443
@@ -32779,7 +32482,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: JP | 158.101.158.101 | [OpenRay] 🌐XX-871 | https://t.me
+- name: JP | 158.101.158.101 | [OpenRay] 🌐XX-871 | https://t.me/danhiil
   type: vless
   server: 23.144.124.76
   port: 443
@@ -32793,7 +32496,7 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: US | 104.224.153.188 | [OpenRay] 🌐XX-1425 | https://t.m
+- name: US | 104.224.153.188 | [OpenRay] 🌐XX-1425 | https://t.me/danhiil
   type: vless
   server: us-lax-01.822997.xyz
   port: 50011
@@ -32805,7 +32508,7 @@ proxies:
   reality-opts:
     public-key: Rp_7l9tOYUCXu5L1G2W1c7mEplnW-lF6J17iHApdJyQ
     short-id: '5a237761'
-- name: JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danh
+- name: JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil
   type: vless
   server: 45.76.100.165
   port: 443
@@ -32822,7 +32525,7 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: US | 38.121.43.108 | [OpenRay] 🇺🇸US-415 | https://t.me/
+- name: US | 38.121.43.108 | [OpenRay] 🇺🇸US-415 | https://t.me/danhiil
   type: vless
   server: 38.121.43.108
   port: 52014
@@ -32835,7 +32538,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   flow: xtls-rprx-vision
-- name: LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/d
+- name: LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil
   type: vless
   server: 109.66.98.76
   port: 443
@@ -32882,7 +32585,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   flow: xtls-rprx-vision
-- name: TJ | 186.241.190.135 | [OpenRay] 🇧🇷BR-127 | https://t.m
+- name: TJ | 186.241.190.135 | [OpenRay] 🇧🇷BR-127 | https://t.me/danhiil
   type: vless
   server: 186.241.190.7
   port: 52014
@@ -32895,7 +32598,7 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   flow: xtls-rprx-vision
-- name: JP | 8.209.221.90 | 🏳[openproxylist.com] ss | https://t
+- name: JP | 8.209.221.90 | 🏳[openproxylist.com] ss | https://t.me/danhiil
   type: ss
   server: 8.209.221.90
   port: 5555
@@ -34098,7 +33801,7 @@ proxies:
     path: /vless/
     headers:
       Host: google.com
-- name: 👉🆔@v2ray_configs_pool📡🇫🇮®️Finland©️Helsinki🅿️ping:56.99
+- name: 👉🆔@v2ray_configs_pool📡🇫🇮®️Finland©️Helsinki🅿️ping:56.99ms
   type: vless
   server: w6.homestorage.online
   port: 443
@@ -37286,7 +36989,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '1b2a3f'
-- name: TELEGRAM-MARAMBASHI_MARAMBASHI_MARAMBASHI_MARAMBASHI_MA
+- name: TELEGRAM-MARAMBASHI_MARAMBASHI_MARAMBASHI_MARAMBASHI_MARAMBASHI?ed=2048#[25150]
   type: vless
   server: 104.26.14.85
   port: 8443
