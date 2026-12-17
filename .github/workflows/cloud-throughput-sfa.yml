@@ -93,8 +93,10 @@ jobs:
           assert report["test"]["url_test_expected_http_status"] == 204
           assert report["url_test_passed_nodes"] + report["url_test_failed_nodes"] == report["convertible_nodes"]
           PY
-          python -m json.tool /tmp/best-singbox.json >/dev/null
-          /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-singbox.json
+          if [ -s /tmp/best-singbox.json ]; then
+            python -m json.tool /tmp/best-singbox.json >/dev/null
+            /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-singbox.json
+          fi
 
       - name: Publish single Best smart sing-box subscription and report
         if: steps.receipt.outputs.eligible == 'true'
@@ -118,8 +120,7 @@ jobs:
             git rm -f final/best-singbox.json || true
           fi
           git rm -f final/sfa-smart-auto.json final/best.yaml || true
-          git config user.name
- "github-actions[bot]"
+          git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
