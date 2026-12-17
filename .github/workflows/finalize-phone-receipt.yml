@@ -191,7 +191,7 @@ jobs:
             fi
           fi
           python - "$receipt_sha" "$RECEIPT_COMMIT" "$upload_epoch" ../incoming/receipt.json "$archive_path" "receipts/processed/${receipt_sha}.json" <<'PYCODE'
-          import json, sys
+          import json, os, sys
           from datetime import datetime, timezone
           from zoneinfo import ZoneInfo
           receipt_sha, receipt_commit, upload_epoch, receipt_path, archive_path, ledger_path = sys.argv[1:]
