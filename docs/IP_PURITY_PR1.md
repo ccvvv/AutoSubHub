@@ -1,11 +1,38 @@
-# IP purity PR1 — Sing-box only
+# IP reputation PR1 — Sing-box only
 
-PR1 performs an isolated one-shot scan against the currently published `final/latest-singbox.json`, using Sing-box 1.14.9 (not Mihomo).
+PR1 performs an isolated one-shot scan against the currently published \`final/latest-singbox.json\`, using Sing-box 1.14.9 (not Mihomo).
 
-For each published node outbound, the scanner selects that outbound through Sing-box's Clash-compatible selector API, then requests `https://api.ipify.org?format=json` through the local Sing-box mixed inbound. Only the actual public egress IP returned through that tunnel is sent to the IP reputation lookup. A configured server address is never substituted.
+For each published node outbound, the scanner selects that outbound through the Sing-box Clash-compatible selector API, then requests \`https://api.ipify.org?format=json\` through the local Sing-box mixed inbound. Only the actual public egress IP returned through that tunnel is sent to reputation providers. A configured node server address is never substituted.
 
-The report is an independent GitHub Actions artifact. No node is removed or modified; no receipt, candidate pool, or subscription is changed. Nodes whose egress IP cannot be established remain in the report as `unknown`.
+## Independent reputation providers
 
-The initial provider is ip-api.com batch lookup. Its proxy/VPN/Tor and hosting/mobile flags are risk indicators, not a comprehensive abuse blacklist or a guarantee of account-login acceptance. Duplicate egress IPs are queried once per run and their results are shared among nodes using that IP.
+The report retains each provider's raw response separately and never averages provider-native scores:
 
-The one-shot workflow runs on PR1 branch updates and stores its report as an Actions artifact. PR2 and subscription integration are explicitly out of scope.
+- ip-api.com: proxy/VPN/Tor and hosting/mobile classification.
+- AbuseIPDB: abuse confidence score and recent report history.
+- IPQualityScore: fraud score and proxy/VPN/Tor signals.
+- Scamalytics: proprietary fraud score and risk classification.
+- IPinfo: VPN, proxy, Tor, relay and hosting flags.
+- MaxMind minFraud Insights: anonymizer and hosting-provider signals.
+
+Optional API credentials are read only from GitHub Actions secrets:
+
+| Secret | Provider |
+| --- | --- |
+| \`ABUSEIPDB_API_KEY\` | AbuseIPDB |
+| \`IPQUALITYSCORE_API_KEY\` | IPQualityScore |
+| \`SCAMALYTICS_USERNAME\` and \`SCAMALYTICS_API_KEY\` | Scamalytics |
+| \`IPINFO_TOKEN\` | IPinfo |
+| \`MAXMIND_ACCOUNT_ID\` and \`MAXMIND_LICENSE_KEY\` | MaxMind |
+
+ip-api.com runs without a key. Providers without credentials are marked \`skipped_no_credentials\`; they are never treated as clean. Some providers require a paid plan or have limited free/test quotas. Configure only credentials for plans that permit automated lookups.
+
+## Conservative interpretation
+
+Provider-native scores are kept as-is and are not numerically averaged because their scales and definitions differ. A provider's explicit anonymizer/abuse flag is retained as an independent signal. Two or more independent signals produce \`severe\`; one signal produces \`moderate\`; hosting alone is not treated as proof of abuse. A node is labeled \`low\` only when at least three configured providers return usable results without a risk signal; otherwise insufficient coverage remains \`unknown\`.
+
+This is an IP reputation assessment, not a guarantee that a website will accept a login or connection. Phone-side five-site HTTPS checks remain a separate availability signal and are not replaced by reputation lookups.
+
+## Safety and data flow
+
+The report is an independent GitHub Actions artifact. No node is removed or modified; no receipt, candidate pool, or subscription is changed. Nodes whose actual egress IP cannot be established remain in the report as \`unknown\`. Duplicate egress IPs are queried once per run and results are shared among nodes using that IP. Provider errors and missing credentials are recorded per provider.
