@@ -2,7 +2,7 @@ name: Cloud 10 MiB throughput and SFA smart selection
 
 on:
   workflow_run:
-    workflows: ["Finalize phone-tested subscription"]
+    workflows: ["Finalize phone-tested subscription", "Trigger phone receipt finalization"]
     types: [completed]
   workflow_dispatch:
 
