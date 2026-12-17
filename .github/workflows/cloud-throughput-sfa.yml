@@ -1,0 +1,134 @@
+name: Cloud 10 MiB throughput and SFA smart selection
+
+on:
+  workflow_run:
+    workflows: ["Finalize phone-tested subscription"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: published-subscriptions-writer
+  cancel-in-progress: false
+
+jobs:
+  throughput:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout AutoSubHub code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check that this finalizer run actually processed a phone receipt
+        id: receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
+          git -C published fetch --no-tags origin published-subscriptions
+          git -C published checkout -B throughput-work origin/published-subscriptions
+          if [ ! -s published/receipts/processed/latest.json ]; then
+            echo "No processed receipt ledger; skipping cloud throughput test."
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          python - "$FINALIZER_RUN_ID" <<'PY'
+          import json, os, sys
+          with open("published/receipts/processed/latest.json", encoding="utf-8") as f:
+              ledger = json.load(f)
+          eligible = str(ledger.get("processed_workflow_run_id", "")) == sys.argv[1]
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write(f"eligible={'true' if eligible else 'false'}\n")
+          print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
+          PY
+          if [ ! -s published/final/latest.yaml ]; then
+            echo "No phone-approved final subscription; skipping."
+            echo "eligible=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Python dependency
+        if: steps.receipt.outputs.eligible == 'true'
+        run: pip install pyyaml
+
+      - name: Install official Sing-box 1.14.9
+        if: steps.receipt.outputs.eligible == 'true'
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          echo "/tmp/sing-box-1.14.9-linux-amd64" >> "$GITHUB_PATH"
+          chmod +x /tmp/sing-box-1.14.9-linux-amd64/sing-box
+          /tmp/sing-box-1.14.9-linux-amd64/sing-box version
+
+      - name: Run parallel 10 MiB throughput tests on phone-approved nodes
+        if: steps.receipt.outputs.eligible == 'true'
+        run: |
+          set -euo pipefail
+          python scripts/cloud_throughput_test.py \
+            published/final/latest.yaml \
+            /tmp/sfa-smart-auto.json \
+            /tmp/sfa-throughput-report.json \
+            --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
+            --workers 20 --timeout 3 --retries 1 --top-n 30
+          python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
+          if [ -s /tmp/sfa-smart-auto.json ]; then
+            python -m json.tool /tmp/sfa-smart-auto.json >/dev/null
+            /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/sfa-smart-auto.json
+          fi
+
+      - name: Publish independent SFA smart subscription and report
+        if: steps.receipt.outputs.eligible == 'true'
+        run: |
+          set -euo pipefail
+          cd published
+          cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
+          if [ -s /tmp/sfa-smart-auto.json ]; then
+            cp /tmp/sfa-smart-auto.json final/sfa-smart-auto.json
+          else
+            echo "No node completed the 10 MiB test within the timeout; preserving the previous SFA smart subscription."
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final/sfa-throughput-report.json
+          if [ -s /tmp/sfa-smart-auto.json ]; then
+            git add final/sfa-smart-auto.json
+          fi
+          if git diff --cached --quiet; then
+            echo "SFA smart selection artifacts are unchanged."
+            exit 0
+          fi
+          git commit -m "Publish cloud throughput-ranked SFA smart subscription"
+          pushed=false
+          for attempt in 1 2 3; do
+            if git push origin HEAD:published-subscriptions; then
+              pushed=true
+              break
+            fi
+            git fetch origin published-subscriptions
+            if ! git rebase origin/published-subscriptions; then
+              git rebase --abort || true
+              echo "Concurrent data-branch update; cloud throughput report remains available in this run."
+              exit 1
+            fi
+          done
+          if [ "$pushed" != true ]; then
+            echo "Could not publish SFA smart selection artifacts after three attempts."
+            exit 1
+          fi
+
+      - name: Upload test report artifact
+        if: always() && steps.receipt.outputs.eligible == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-throughput-sfa-selection
+          path: |
+            /tmp/sfa-throughput-report.json
+            /tmp/sfa-smart-auto.json
+          if-no-files-found: ignore
+          retention-days: 14
