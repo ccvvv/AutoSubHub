@@ -198,13 +198,6 @@ def probe_node(node: dict, outbound: dict, binary: str, port: int,
                     process.wait(timeout=2)
 
 
-def build_best_yaml(source: dict, passed: list[tuple[dict, dict]]) -> dict:
-    """Return a Clash subscription containing only cloud-download-passing nodes."""
-    result = dict(source)
-    result["proxies"] = [node for node, _ in passed]
-    return result
-
-
 def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
     # Input is already sorted by cloud throughput. Keep every passing node for
     # manual choice, while the automatic URLTest group is restricted to the
@@ -247,7 +240,6 @@ def main() -> None:
     parser.add_argument("final_yaml")
     parser.add_argument("output_json")
     parser.add_argument("report_json")
-    parser.add_argument("best_yaml")
     parser.add_argument("--sing-box", required=True)
     parser.add_argument("--workers", type=int, default=20)
     parser.add_argument("--timeout", type=float, default=10.0)
@@ -308,11 +300,7 @@ def main() -> None:
     if ranked:
         config = build_sfa_config(ranked, args.top_n)
         output_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        best_yaml = build_best_yaml(source, ranked)
-        Path(args.best_yaml).write_text(
-            yaml.safe_dump(best_yaml, allow_unicode=True, sort_keys=False),
-            encoding="utf-8",
-        )
+
 
     report = {
         "schema_version": 1,
