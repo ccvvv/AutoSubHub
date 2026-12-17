@@ -1,0 +1,1180 @@
+{
+  "log": {
+    "level": "warn"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "remote-dns",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "path": "/dns-query",
+        "tls": {
+          "enabled": true,
+          "server_name": "cloudflare-dns.com"
+        },
+        "detour": "手动选择"
+      }
+    ],
+    "final": "remote-dns",
+    "strategy": "prefer_ipv4"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": [
+        "172.19.0.1/30"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "dns_mode": "hijack"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "手动选择",
+      "outbounds": [
+        "自动选择",
+        "🇫🇷FR_34|3.1MB/s|K001-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_628285b8",
+        "🇩🇪DE_2|1.5MB/s",
+        "US_speednode_0027",
+        "vmess-2170194600",
+        "🇨🇦CA_12|119KB/s|A004-260618",
+        "加拿大 - 多伦多 - 12",
+        "🇫🇷FR_41|5.8MB/s|K001-260618",
+        "vmess-2170116058",
+        "vmess-2170064748",
+        "vmess-2170064736",
+        "🇺🇸US_30|287KB/s|R002-260618",
+        "🇺🇸 [326.5ms +/-2ms] vless-2041509423",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_c5f6d8b6",
+        "🇺🇸 [340.4ms +/-3ms] vless-1957612323",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_8eaf267d",
+        "🇺🇸US_143|427KB/s|R002-260618",
+        "🇺🇸 [337.2ms +/-2ms] vless-1963746585",
+        "🇺🇸US_1|429KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_7b64c972",
+        "🇺🇸US_100|104KB/s|R002-260618",
+        "🇺🇸US_145|431KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_6572aef9",
+        "🇺🇸US_61|137KB/s|R002-260618",
+        "🇺🇸US_27|161KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_46bdd773",
+        "🇦🇪 阿联酋_121623003 M52",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_cf54b49d",
+        "🇳🇱NL_45|2.6MB/s|R002-260618",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_25479245",
+        "NL_speednode_0020",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_5a16ef58",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_bbfb300b",
+        "🇳🇱NL_29|2.8MB/s|K001-260618",
+        "NL_speednode_0018",
+        "🇩🇪DE_3|3.1MB/s|K001-260618",
+        "🇫🇷FR_20|4.5MB/s|K001-260618",
+        "🇳🇱NL_19|3.9MB/s|R002-260618",
+        "DK_speednode_0004",
+        "🇳🇱NL_94|3.1MB/s|R002-260618",
+        "🇳🇱NL_62|4.0MB/s|K001-260618",
+        "🇳🇱NL_81|3.9MB/s|K001-260618",
+        "🇳🇱NL_93|955KB/s|R002-260618",
+        "[HTTPS] D🔴🇩🇪hos[🤖💬🔮🧩]_dokng.com_c22c6176",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_b3a7e3c2",
+        "🇺🇸 [362.4ms +/-1ms] vless-2085040240",
+        "🇷🇴RO_23|735KB/s|R002-260618",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_5c9e48b2",
+        "🇷🇴RO_13|770KB/s",
+        "LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil",
+        "JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil",
+        "🇯🇵 [476.5ms +/-2ms] vless-2041509429",
+        "🇯🇵 [481.6ms +/-21ms] vless-2069911775",
+        "🇯🇵 [549.5ms +/-1ms] vless-2097913302",
+        "🇷🇴RO_3|535KB/s|R002-260618",
+        "JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil",
+        "JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil",
+        "🇯🇵 [477.0ms +/-1ms] vless-2107276048",
+        "🇯🇵 [551.4ms +/-10ms] vless-2069911775",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_f944395e",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_59f9b547",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_64fcd71b",
+        "🇳🇱NL_26|678KB/s|P002-260618",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_cb1e1fae",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_350885e5",
+        "❓Other_4|116KB/s|R002-260618",
+        "🇷🇴RO_14|903KB/s|R002-260618",
+        "🇨🇦 加拿大 | CAN",
+        "🇷🇴RO_12|313KB/s",
+        "🇷🇴RO_9|600KB/s",
+        "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_caa83497",
+        "❓Other_5|172KB/s",
+        "🇷🇴RO_4|104KB/s|R002-260618"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "自动选择",
+      "outbounds": [
+        "🇫🇷FR_34|3.1MB/s|K001-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_628285b8",
+        "🇩🇪DE_2|1.5MB/s",
+        "US_speednode_0027",
+        "vmess-2170194600",
+        "🇨🇦CA_12|119KB/s|A004-260618",
+        "加拿大 - 多伦多 - 12",
+        "🇫🇷FR_41|5.8MB/s|K001-260618",
+        "vmess-2170116058",
+        "vmess-2170064748",
+        "vmess-2170064736",
+        "🇺🇸US_30|287KB/s|R002-260618",
+        "🇺🇸 [326.5ms +/-2ms] vless-2041509423",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_c5f6d8b6",
+        "🇺🇸 [340.4ms +/-3ms] vless-1957612323",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_8eaf267d",
+        "🇺🇸US_143|427KB/s|R002-260618",
+        "🇺🇸 [337.2ms +/-2ms] vless-1963746585",
+        "🇺🇸US_1|429KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_7b64c972",
+        "🇺🇸US_100|104KB/s|R002-260618",
+        "🇺🇸US_145|431KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_6572aef9",
+        "🇺🇸US_61|137KB/s|R002-260618",
+        "🇺🇸US_27|161KB/s|R002-260618",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_46bdd773",
+        "🇦🇪 阿联酋_121623003 M52",
+        "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_cf54b49d",
+        "🇳🇱NL_45|2.6MB/s|R002-260618",
+        "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_25479245"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m",
+      "tolerance": 80
+    },
+    {
+      "tag": "🇫🇷FR_34|3.1MB/s|K001-260618",
+      "server": "172.64.69.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_628285b8",
+      "server": "172.64.69.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇩🇪DE_2|1.5MB/s",
+      "server": "172.64.68.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "US_speednode_0027",
+      "server": "172.64.69.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "vmess-2170194600",
+      "server": "178.93.212.168",
+      "server_port": 11371,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "🇨🇦CA_12|119KB/s|A004-260618",
+      "server": "178.93.212.123",
+      "server_port": 11371,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "加拿大 - 多伦多 - 12",
+      "server": "178.93.212.96",
+      "server_port": 11371,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "🇫🇷FR_41|5.8MB/s|K001-260618",
+      "server": "172.64.68.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "vmess-2170116058",
+      "server": "178.93.212.170",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "vmess-2170064748",
+      "server": "178.93.212.96",
+      "server_port": 11371,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "vmess-2170064736",
+      "server": "178.93.212.168",
+      "server_port": 11371,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "🇺🇸US_30|287KB/s|R002-260618",
+      "server": "138.199.35.201",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸 [326.5ms +/-2ms] vless-2041509423",
+      "server": "172.235.32.253",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "62fe4c8e-2620-478c-9c39-3d4e12848ff4",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA",
+          "short_id": "ac184496"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_c5f6d8b6",
+      "server": "138.199.35.196",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸 [340.4ms +/-3ms] vless-1957612323",
+      "server": "172.233.129.172",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "40a4b915-5e6f-4316-9bb1-e899f30608e3",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4",
+          "short_id": "5818adc3"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_8eaf267d",
+      "server": "138.199.35.195",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_143|427KB/s|R002-260618",
+      "server": "138.199.35.202",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.202",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸 [337.2ms +/-2ms] vless-1963746585",
+      "server": "172.236.241.130",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "21117a67-21c2-4e2a-ba8f-bc49e23b0ae8",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs",
+          "short_id": "51ecfe9e"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
+      }
+    },
+    {
+      "tag": "🇺🇸US_1|429KB/s|R002-260618",
+      "server": "138.199.35.206",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_7b64c972",
+      "server": "138.199.35.212",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_100|104KB/s|R002-260618",
+      "server": "138.199.35.195",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.195",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_145|431KB/s|R002-260618",
+      "server": "138.199.35.212",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_6572aef9",
+      "server": "138.199.35.197",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_61|137KB/s|R002-260618",
+      "server": "138.199.35.200",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_27|161KB/s|R002-260618",
+      "server": "138.199.35.217",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.217",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_46bdd773",
+      "server": "138.199.35.210",
+      "server_port": 9002,
+      "type": "http",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇦🇪 阿联酋_121623003 M52",
+      "server": "151.242.31.171",
+      "server_port": 19999,
+      "type": "shadowsocks",
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4="
+    },
+    {
+      "tag": "[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_cf54b49d",
+      "server": "138.199.35.206",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_45|2.6MB/s|R002-260618",
+      "server": "51.159.225.197",
+      "server_port": 19362,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "51.159.225.197",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_25479245",
+      "server": "84.17.47.123",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "NL_speednode_0020",
+      "server": "84.17.47.123",
+      "server_port": 9002,
+      "type": "http",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_5a16ef58",
+      "server": "84.17.47.123",
+      "server_port": 9002,
+      "type": "http",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_bbfb300b",
+      "server": "84.17.47.150",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_29|2.8MB/s|K001-260618",
+      "server": "82.196.9.7",
+      "server_port": 443,
+      "type": "http",
+      "username": "testuser1",
+      "password": "e4b72b531a2d10900519",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "NL_speednode_0018",
+      "server": "84.17.47.147",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇩🇪DE_3|3.1MB/s|K001-260618",
+      "server": "213.109.163.119",
+      "server_port": 443,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇫🇷FR_20|4.5MB/s|K001-260618",
+      "server": "87.98.174.157",
+      "server_port": 6103,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_19|3.9MB/s|R002-260618",
+      "server": "82.196.9.7",
+      "server_port": 443,
+      "type": "http",
+      "username": "testuser1",
+      "password": "e4b72b531a2d10900519",
+      "tls": {
+        "enabled": true,
+        "server_name": "52c40907.acsnet.co"
+      }
+    },
+    {
+      "tag": "DK_speednode_0004",
+      "server": "158.173.154.1",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_94|3.1MB/s|R002-260618",
+      "server": "84.17.47.146",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_62|4.0MB/s|K001-260618",
+      "server": "84.17.47.124",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_81|3.9MB/s|K001-260618",
+      "server": "84.17.47.123",
+      "server_port": 9002,
+      "type": "http",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_93|955KB/s|R002-260618",
+      "server": "84.17.47.124",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇩🇪hos[🤖💬🔮🧩]_dokng.com_c22c6176",
+      "server": "213.109.163.119",
+      "server_port": 443,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_b3a7e3c2",
+      "server": "84.17.47.125",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸 [362.4ms +/-1ms] vless-2085040240",
+      "server": "172.235.51.71",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "3c17ead6-201a-4fba-8246-6327b911a1be",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8",
+          "short_id": "4bf84b30"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
+      }
+    },
+    {
+      "tag": "🇷🇴RO_23|735KB/s|R002-260618",
+      "server": "193.176.84.25",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_5c9e48b2",
+      "server": "193.176.84.23",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇷🇴RO_13|770KB/s",
+      "server": "193.176.84.25",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil",
+      "server": "109.66.98.76",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "98ee4378-7ea1-4578-ba6d-c3bbe1d615bb",
+      "tls": {
+        "enabled": true,
+        "server_name": "ac41bet.lt1.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "6vRaxW5wgYF3lA90j71X9OWWIkLyCb7FgVz7NaitQmI",
+          "short_id": "392a64e80208ccbf"
+        }
+      }
+    },
+    {
+      "tag": "JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil",
+      "server": "45.76.100.165",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
+          "short_id": "9dde1fdb"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇯🇵 [476.5ms +/-2ms] vless-2041509429",
+      "server": "172.105.197.24",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "81f4e114-5a60-41b5-9038-8d742380c84f",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms",
+          "short_id": "772bef67"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇯🇵 [481.6ms +/-21ms] vless-2069911775",
+      "server": "139.162.91.182",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b4ec7f6b-b41e-4018-9f76-19204e138db9",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU",
+          "short_id": "db1a5f5e"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇯🇵 [549.5ms +/-1ms] vless-2097913302",
+      "server": "139.162.91.235",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "df11261b-e25e-4dd5-8f41-752e00d53f00",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ",
+          "short_id": "04bc2d25"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇷🇴RO_3|535KB/s|R002-260618",
+      "server": "193.176.84.22",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil",
+      "server": "172.105.197.24",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "81f4e114-5a60-41b5-9038-8d742380c84f",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms",
+          "short_id": "772bef67"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil",
+      "server": "139.162.91.235",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "df11261b-e25e-4dd5-8f41-752e00d53f00",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ",
+          "short_id": "04bc2d25"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
+      }
+    },
+    {
+      "tag": "🇯🇵 [477.0ms +/-1ms] vless-2107276048",
+      "server": "139.162.91.209",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "3bab6a50-6e9e-49b7-b3cb-35a8b698c99e",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c",
+          "short_id": "83fcd6d1"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇯🇵 [551.4ms +/-10ms] vless-2069911775",
+      "server": "139.162.91.182",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "b4ec7f6b-b41e-4018-9f76-19204e138db9",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU",
+          "short_id": "db1a5f5e"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_f944395e",
+      "server": "193.176.84.40",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_59f9b547",
+      "server": "193.176.84.33",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_64fcd71b",
+      "server": "185.140.209.235",
+      "server_port": 443,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇳🇱NL_26|678KB/s|P002-260618",
+      "server": "185.140.209.235",
+      "server_port": 443,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_cb1e1fae",
+      "server": "193.176.84.33",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_350885e5",
+      "server": "193.176.84.31",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "❓Other_4|116KB/s|R002-260618",
+      "server": "193.176.84.32",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇷🇴RO_14|903KB/s|R002-260618",
+      "server": "193.176.84.31",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇨🇦 加拿大 | CAN",
+      "server": "178.93.212.170",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇷🇴RO_12|313KB/s",
+      "server": "193.176.84.21",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇷🇴RO_9|600KB/s",
+      "server": "193.176.84.23",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_caa83497",
+      "server": "193.176.84.23",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "❓Other_5|172KB/s",
+      "server": "193.176.84.35",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇷🇴RO_4|104KB/s|R002-260618",
+      "server": "193.176.84.31",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "DIRECT"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      }
+    ],
+    "final": "手动选择",
+    "auto_detect_interface": true
+  }
+}
