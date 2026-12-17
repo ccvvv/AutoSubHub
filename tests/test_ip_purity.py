@@ -6,8 +6,8 @@ from unittest.mock import Mock, patch
 
 from scripts.ip_purity import (
     classify_providers, load_nodes, lookup_all, query_abuseipdb,
-    query_ip_api, query_ipinfo, query_ipqualityscore, query_maxmind,
-    query_scamalytics, run,
+    query_ip_api, query_ip_api_batch, query_ipinfo, query_ipqualityscore,
+    query_maxmind, query_scamalytics, run,
 )
 
 
@@ -39,6 +39,45 @@ class IpPurityTests(unittest.TestCase):
         self.assertEqual(result["abuseipdb"]["status"], "skipped_no_credentials")
         self.assertEqual(result["maxmind"]["status"], "skipped_no_credentials")
 
+    def test_ipqs_http_200_invalid_key_is_not_success(self):
+        session = Mock()
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "success": False, "message": "Invalid or unauthorized key."
+        }
+        session.get.return_value = response
+        with self.assertRaisesRegex(ValueError, "Invalid or unauthorized"):
+            query_ipqualityscore("1.1.1.1", session, "invalid")
+
+    def test_scamalytics_application_error_is_not_success(self):
+        session = Mock()
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "scamalytics": {"status": "error", "error": "invalid account"}
+        }
+        session.get.return_value = response
+        with self.assertRaisesRegex(ValueError, "invalid account"):
+            query_scamalytics("1.1.1.1", session, "user", "key", "eu")
+
+    def test_ip_api_batches_up_to_100(self):
+        session = Mock()
+        response1, response2 = Mock(), Mock()
+        response1.json.return_value = [
+            {"status": "success", "query": f"192.0.2.{i}", "proxy": False}
+            for i in range(1, 101)
+        ]
+        response2.json.return_value = [
+            {"status": "success", "query": "198.51.100.1", "proxy": True}
+        ]
+        session.post.side_effect = [response1, response2]
+        result = query_ip_api_batch(
+            [f"192.0.2.{i}" for i in range(1, 101)] + ["198.51.100.1"], session
+        )
+        self.assertEqual(len(result), 101)
+        self.assertEqual(session.post.call_count, 2)
+
     def test_invalid_or_missing_exit_ip_is_retained(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "nodes.json"
@@ -52,7 +91,7 @@ class IpPurityTests(unittest.TestCase):
             self.assertEqual(loaded[1]["exit_ip"], "")
             self.assertEqual(loaded[2]["exit_ip"], "")
 
-    def test_ip_api_batch_shape(self):
+    def test_ip_api_batch_single_lookup_shape(self):
         session = Mock()
         response = Mock()
         response.json.return_value = [{"status": "success", "query": "1.1.1.1"}]
@@ -61,13 +100,13 @@ class IpPurityTests(unittest.TestCase):
         self.assertEqual(result["query"], "1.1.1.1")
         session.post.assert_called_once()
 
-    def test_each_paid_provider_uses_expected_transport(self):
+    def test_abuseipdb_expected_transport(self):
         session = Mock()
         response = Mock()
+        response.ok = True
         response.json.return_value = {"data": {"abuseConfidenceScore": 0}}
         session.get.return_value = response
         self.assertEqual(query_abuseipdb("1.1.1.1", session, "key")["abuseConfidenceScore"], 0)
-        session.get.assert_called()
 
     def test_report_retains_all_nodes_without_deleting(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -76,7 +115,9 @@ class IpPurityTests(unittest.TestCase):
                 {"node_id": "a", "exit_ip": ""},
                 {"node_id": "b", "exit_ip": "1.1.1.1"},
             ]}))
-            with patch("scripts.ip_purity.lookup_all", return_value={
+            with patch("scripts.ip_purity.query_ip_api_batch", return_value={
+                "1.1.1.1": {"status": "ok", "data": {"status": "success"}}
+            }), patch("scripts.ip_purity.lookup_all", return_value={
                 "ip_api": {"status": "ok", "data": {"status": "success"}},
                 "abuseipdb": {"status": "skipped_no_credentials"},
             }):
@@ -84,6 +125,7 @@ class IpPurityTests(unittest.TestCase):
             self.assertEqual(report["nodes_checked"], 2)
             self.assertEqual(len(report["results"]), 2)
             self.assertEqual(report["results"][0]["level"], "unknown")
+            self.assertEqual(report["ip_api_batch"]["request_count"], 1)
 
 
 if __name__ == "__main__":
