@@ -5,6 +5,7 @@ from scripts.source_snapshots import (
     build_queue_from_pool, build_incremental_pool, apply_completed_receipt,
     can_retain_previous_snapshot,
     retain_eligible_pool_nodes, compact_inactive_node_history,
+    retain_passed_and_new_pool_nodes,
 )
 
 
@@ -275,6 +276,37 @@ class SourceSnapshotTests(unittest.TestCase):
             next_state["nodes"][node_fingerprint(old_pending)]["status"], "removed"
         )
         self.assertEqual(next_state["nodes"][node_fingerprint(new_node)]["status"], "pending")
+
+    def test_published_pool_keeps_only_passed_and_current_source_delta(self):
+        passed = proxy("passed", "passed.example")
+        old_pending = proxy("old-pending", "old-pending.example")
+        old_failed = proxy("old-failed", "old-failed.example")
+        new_node = proxy("new", "new.example")
+        proxies = [passed, old_pending, old_failed, new_node]
+        nodes = [{
+            "node_id": node_fingerprint(item),
+            "fingerprint": node_fingerprint(item),
+            "name": item["name"],
+            "sources": ["source-001"],
+        } for item in proxies]
+        state = {"schema_version": 1, "nodes": {
+            node_fingerprint(passed): {"status": "passed"},
+            node_fingerprint(old_pending): {"status": "pending"},
+            node_fingerprint(old_failed): {"status": "temporarily_failed"},
+            node_fingerprint(new_node): {"status": "pending"},
+        }}
+
+        filtered = retain_passed_and_new_pool_nodes(
+            {"proxies": proxies, "nodes": nodes},
+            state,
+            {node_fingerprint(new_node)},
+        )
+
+        self.assertEqual(
+            {item["server"] for item in filtered["proxies"]},
+            {"passed.example", "new.example"},
+        )
+        self.assertEqual(len(filtered["nodes"]), 2)
 
     def test_full_pool_queue_is_larger_than_source_delta(self):
         old_pending = proxy("old-pending", "old-pending.example")

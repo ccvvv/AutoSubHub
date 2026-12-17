@@ -150,6 +150,42 @@ def retain_eligible_pool_nodes(
     )
 
 
+def retain_passed_and_new_pool_nodes(
+    pool: dict[str, Any],
+    probe_state: dict[str, Any],
+    new_node_ids: set[str],
+) -> dict[str, Any]:
+    """Keep only phone-passed nodes and additions from the current source delta."""
+    proxies = pool.get("proxies")
+    nodes = pool.get("nodes")
+    if not isinstance(proxies, list) or not isinstance(nodes, list) or len(proxies) != len(nodes):
+        raise ValueError("Candidate pool requires matching proxy and node metadata lists")
+    state_nodes = probe_state.get("nodes", {})
+    if not isinstance(state_nodes, dict):
+        raise ValueError("Probe state requires a nodes object")
+    eligible_ids = set(new_node_ids)
+    eligible_ids.update(
+        fingerprint for fingerprint, record in state_nodes.items()
+        if isinstance(record, dict) and record.get("status") == "passed"
+    )
+    kept_proxies: list[dict[str, Any]] = []
+    kept_nodes: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for proxy, meta in zip(proxies, nodes):
+        if not isinstance(proxy, dict) or not isinstance(meta, dict):
+            raise ValueError("Candidate pool contains invalid proxy metadata")
+        fingerprint = node_fingerprint(proxy)
+        if meta.get("fingerprint") != fingerprint or meta.get("node_id") != fingerprint:
+            raise ValueError("Candidate pool metadata fingerprint mismatch")
+        if fingerprint in seen:
+            raise ValueError("Candidate pool contains duplicate node fingerprints")
+        seen.add(fingerprint)
+        if fingerprint in eligible_ids:
+            kept_proxies.append(proxy)
+            kept_nodes.append(meta)
+    return {**pool, "proxies": kept_proxies, "nodes": kept_nodes}
+
+
 def can_retain_previous_snapshot(previous: dict[str, Any] | None, url: str) -> bool:
     """Only reuse a failed source's snapshot when its configured URL is unchanged."""
     return (isinstance(previous, dict)
