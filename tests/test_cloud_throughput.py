@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from scripts.cloud_throughput_test import build_sfa_config, make_probe_config
+from scripts.cloud_throughput_test import build_best_yaml, build_sfa_config, make_probe_config
 
 
 class CloudThroughputTests(unittest.TestCase):
@@ -24,6 +24,16 @@ class CloudThroughputTests(unittest.TestCase):
         self.assertEqual(selector["outbounds"], ["自动选择", "fast", "medium", "slow"])
         self.assertEqual(urltest["outbounds"], ["fast", "medium"])
         self.assertEqual(config["route"]["final"], "手动选择")
+
+    def test_best_yaml_contains_only_cloud_passed_nodes_in_rank_order(self):
+        source = {"proxies": [{"name": "fast"}, {"name": "failed"}, {"name": "medium"}], "proxy-groups": []}
+        passed = [
+            ({"name": "fast"}, {"type": "vless", "tag": "fast"}),
+            ({"name": "medium"}, {"type": "vless", "tag": "medium"}),
+        ]
+        result = build_best_yaml(source, passed)
+        self.assertEqual([node["name"] for node in result["proxies"]], ["fast", "medium"])
+        self.assertEqual(result["proxy-groups"], [])
 
     def test_config_is_json_serializable(self):
         config = build_sfa_config([

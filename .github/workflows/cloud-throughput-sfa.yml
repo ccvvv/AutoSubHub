@@ -82,15 +82,24 @@ jobs:
             published/final/latest.yaml \
             /tmp/sfa-smart-auto.json \
             /tmp/sfa-throughput-report.json \
+            /tmp/best.yaml \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
             --workers 20 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
+          if [ -s /tmp/best.yaml ]; then
+            python - <<'PY'
+          import yaml
+          with open("/tmp/best.yaml", encoding="utf-8") as f:
+              best = yaml.safe_load(f) or {}
+          assert isinstance(best.get("proxies"), list) and best["proxies"], "best subscription must contain passed nodes only"
+          PY
+          fi
           if [ -s /tmp/sfa-smart-auto.json ]; then
             python -m json.tool /tmp/sfa-smart-auto.json >/dev/null
             /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/sfa-smart-auto.json
           fi
 
-      - name: Publish independent SFA smart subscription and report
+      - name: Publish best subscriptions, SFA smart subscription, and report
         if: steps.receipt.outputs.eligible == 'true'
         env:
           RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
@@ -105,23 +114,25 @@ jobs:
           fi
           git checkout -B publish-work origin/published-subscriptions
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
-          if [ -s /tmp/sfa-smart-auto.json ]; then
+          if [ -s /tmp/sfa-smart-auto.json ] && [ -s /tmp/best.yaml ]; then
             cp /tmp/sfa-smart-auto.json final/sfa-smart-auto.json
+            cp /tmp/sfa-smart-auto.json final/best-singbox.json
+            cp /tmp/best.yaml final/best.yaml
           else
-            echo "No node completed the 10 MiB test within the timeout; removing any stale SFA smart subscription."
-            git rm -f final/sfa-smart-auto.json || true
+            echo "No node completed the 10 MiB test; removing stale best and SFA subscriptions."
+            git rm -f final/sfa-smart-auto.json final/best-singbox.json final/best.yaml || true
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add final/sfa-throughput-report.json
-          if [ -s /tmp/sfa-smart-auto.json ]; then
-            git add final/sfa-smart-auto.json
+          if [ -s /tmp/sfa-smart-auto.json ] && [ -s /tmp/best.yaml ]; then
+            git add final/sfa-smart-auto.json final/best-singbox.json final/best.yaml
           fi
           if git diff --cached --quiet; then
             echo "SFA smart selection artifacts are unchanged."
             exit 0
           fi
-          git commit -m "Publish cloud throughput-ranked SFA smart subscription"
+          git commit -m "Publish cloud-tested best subscriptions and SFA smart selection"
           pushed=false
           for attempt in 1 2 3; do
             if git push origin HEAD:published-subscriptions; then
@@ -153,5 +164,6 @@ jobs:
           path: |
             /tmp/sfa-throughput-report.json
             /tmp/sfa-smart-auto.json
+            /tmp/best.yaml
           if-no-files-found: ignore
           retention-days: 14
