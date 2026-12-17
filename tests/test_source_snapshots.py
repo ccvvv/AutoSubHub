@@ -5,6 +5,7 @@ from scripts.source_snapshots import (
     build_queue_from_pool, build_incremental_pool, apply_completed_receipt,
     can_retain_previous_snapshot,
     retain_eligible_pool_nodes, compact_inactive_node_history,
+    retain_passed_and_new_pool_nodes,
 )
 
 
