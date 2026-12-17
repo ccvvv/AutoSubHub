@@ -214,7 +214,7 @@ def main() -> int:
         "nodes_with_public_exit_ip": sum(bool(x["exit_ip"]) for x in discovered),
         "nodes_without_exit_ip": sum(not bool(x["exit_ip"]) for x in discovered),
     }
-    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
                                  encoding="utf-8")
     print(json.dumps({"nodes_attempted": len(discovered),
                       "egress_probe": report["egress_probe"],
