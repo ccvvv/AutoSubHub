@@ -17,7 +17,7 @@ from urllib.parse import quote
 
 import requests
 
-from scripts.ip_purity import run as build_purity_report
+from ip_purity import run as build_purity_report
 
 SECRET = "autosubhub-ip-purity-pr1"
 USER_AGENT = "AutoSubHub-IP-Purity-Scanner/1.0"
