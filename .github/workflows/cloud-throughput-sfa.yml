@@ -43,16 +43,17 @@ jobs:
           import json, os
           with open("published/receipts/processed/latest.json", encoding="utf-8") as f:
               ledger = json.load(f)
-          latest_run_id = str(ledger.get("processed_workflow_run_id", ""))
+          processed_run_id = str(ledger.get("processed_workflow_run_id", ""))
+          receipt_key = processed_run_id or str(ledger.get("receipt_sha256", "")) or str(ledger.get("candidate_commit", ""))
           if os.environ["EVENT_NAME"] == "workflow_dispatch":
-              eligible = bool(latest_run_id)
+              eligible = ledger.get("status") == "processed" and bool(receipt_key)
               print("Manual run: testing the current published final subscription.")
           else:
-              eligible = latest_run_id == os.environ["FINALIZER_RUN_ID"]
+              eligible = processed_run_id == os.environ["FINALIZER_RUN_ID"]
               print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
               f.write(f"eligible={'true' if eligible else 'false'}\n")
-              f.write(f"finalizer_run_id={latest_run_id}\n")
+              f.write(f"receipt_key={receipt_key}\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
@@ -92,13 +93,13 @@ jobs:
       - name: Publish independent SFA smart subscription and report
         if: steps.receipt.outputs.eligible == 'true'
         env:
-          FINALIZER_RUN_ID: ${{ steps.receipt.outputs.finalizer_run_id }}
+          RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
         run: |
           set -euo pipefail
           cd published
           git fetch origin published-subscriptions
-          current_run_id="$(git show origin/published-subscriptions:receipts/processed/latest.json | python -c 'import json,sys; print(json.load(sys.stdin).get("processed_workflow_run_id", ""))')"
-          if [ "$current_run_id" != "$FINALIZER_RUN_ID" ]; then
+          current_receipt_key="$(git show origin/published-subscriptions:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("processed_workflow_run_id") or d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
+          if [ "$current_receipt_key" != "$RECEIPT_KEY" ]; then
             echo "A newer phone receipt has been processed; skipping stale throughput results."
             exit 0
           fi
@@ -133,8 +134,8 @@ jobs:
               echo "Concurrent data-branch update; cloud throughput report remains available in this run."
               exit 1
             fi
-            current_run_id="$(git show HEAD:receipts/processed/latest.json | python -c 'import json,sys; print(json.load(sys.stdin).get("processed_workflow_run_id", ""))')"
-            if [ "$current_run_id" != "$FINALIZER_RUN_ID" ]; then
+            current_receipt_key="$(git show HEAD:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("processed_workflow_run_id") or d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
+            if [ "$current_receipt_key" != "$RECEIPT_KEY" ]; then
               echo "A newer phone receipt arrived during publish; aborting stale throughput results."
               exit 0
             fi
