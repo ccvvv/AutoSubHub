@@ -155,6 +155,7 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     # Prefer the latest published snapshot on the data branch. The receipt sidecar
     # can be older when the phone finishes after the cloud has already refreshed.
     published_manifest_path = pool_path.parent / "manifest.json"
+    published_manifest = {}
     if published_manifest_path.is_file():
         try:
             published_manifest = json.loads(published_manifest_path.read_text(encoding="utf-8"))
@@ -178,11 +179,38 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
         "removed_count": len(previous_ids - next_ids),
         "net_change": len(next_ids) - len(previous_ids),
     }
+    # Preserve the source-delta cohort from the latest published manifest.
+    # Receipt processing may shrink that cohort, but must not turn the
+    # persistent-pool size into the phone's displayed "passed + new" count.
+    previous_display = (
+        published_manifest.get("pool_display", {})
+        if isinstance(published_manifest, dict) else {}
+    )
+    previous_added_ids = previous_display.get("added_node_ids", [])
+    if not isinstance(previous_added_ids, list):
+        previous_added_ids = []
+    passed_ids = {
+        fingerprint for fingerprint, record in completed_state.get("nodes", {}).items()
+        if isinstance(record, dict) and record.get("status") == "passed"
+        and fingerprint in next_ids
+    }
+    added_ids = {
+        fingerprint for fingerprint in previous_added_ids
+        if isinstance(fingerprint, str) and fingerprint in next_ids
+        and fingerprint not in passed_ids
+    }
+    pool_display = {
+        "passed_count": len(passed_ids),
+        "added_count": len(added_ids),
+        "display_total": len(passed_ids) + len(added_ids),
+        "added_node_ids": sorted(added_ids),
+    }
     next_manifest = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
         "snapshot_delta": snapshot_delta,
+        "pool_display": pool_display,
         "nodes": queue["nodes"],
     }
     # All validation and derived outputs are complete before any live file changes.
