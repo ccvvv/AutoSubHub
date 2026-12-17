@@ -59,13 +59,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: NL_speednode_0017
-  port: 9002
-  server: 84.17.47.125
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
 - name: NL_speednode_0018
   password: 'null'
   port: 9002
@@ -125,15 +118,6 @@ proxies:
   type: http
   username: testuser1
   udp: true
-- name: 🇳🇱NL_22|3.5MB/s
-  password: 'null'
-  port: 9002
-  server: 84.17.47.123
-  skip-cert-verify: true
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
 - name: 🇳🇱NL_26|678KB/s|P002-260618
   password: 'null'
   port: 443
@@ -181,28 +165,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇷🇴RO_2|933KB/s|R002-260618
-  password: 'null'
-  port: 9002
-  server: 193.176.84.35
-  skip-cert-verify: true
-  sni: 193.176.84.35
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-- name: 🇩🇪DE_20|3.5MB/s|R002-260618
-  password: 'null'
-  port: 9002
-  server: 158.173.154.4
-  skip-cert-verify: true
-  sni: 158.173.154.4
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
 - name: 🇳🇱NL_45|2.6MB/s|R002-260618
   password: 'null'
   port: 19362
@@ -213,15 +175,6 @@ proxies:
   tls: true
   type: http
   username: 'null'
-  udp: true
-- name: 🇷🇴RO_5|621KB/s|R002-260618
-  port: 9002
-  server: 193.176.84.36
-  skip-cert-verify: true
-  sni: www.bing.com
-  sub_tag: R002-260618
-  tls: true
-  type: http
   udp: true
 - name: 🇺🇸US_61|137KB/s|R002-260618
   password: ''
@@ -237,14 +190,6 @@ proxies:
 - name: 🇷🇴RO_9|600KB/s
   port: 9002
   server: 193.176.84.23
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
-- name: 🇷🇴RO_10|1.0MB/s
-  port: 9002
-  server: 193.176.84.33
   skip-cert-verify: true
   sni: www.bing.com
   tls: true
@@ -388,16 +333,6 @@ proxies:
   udp: true
   username: ''
   x-toolall-mihomo: true
-- name: ❓Other_66|160KB/s|R002-260618
-  password: 'null'
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
 - name: 🇷🇴RO_22|67KB/s|R002-260618
   port: 9002
   server: 193.176.84.34
@@ -424,30 +359,6 @@ proxies:
   type: http
   username: ''
   udp: true
-- name: 🇺🇸US_164|83KB/s|R002-260618
-  port: 443
-  server: 137.175.22.41
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: ❓Other_106|114KB/s|R002-260618
-  port: 443
-  server: 202.85.53.25
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇸🇬SG_48|227KB/s|R002-260618
-  port: 443
-  server: 154.26.138.236
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
 - name: 🇺🇸US_214|428KB/s|R002-260618
   password: None
   port: 9002
@@ -458,447 +369,6 @@ proxies:
   type: http
   username: 'null'
   udp: true
-- name: 🇫🇷FR_115|3.5MB/s|R002-260618
-  port: 443
-  server: 82.64.255.151
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_216|290KB/s|R002-260618
-  port: 9002
-  server: 138.199.35.196
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_217|444KB/s|R002-260618
-  password: None
-  port: 9002
-  server: 138.199.35.206
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-- name: 🇺🇸US_219|274KB/s|R002-260618
-  password: 'null'
-  port: 9002
-  server: 138.199.35.207
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-- name: 🇮🇱IL_1|807KB/s|R002-260618
-  port: 443
-  server: 62.90.77.30
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_230|91KB/s|R002-260618
-  password: 'null'
-  port: 443
-  server: 38.28.193.188
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  username: 'null'
-  udp: true
-- name: '[306.4ms +/-0ms] http-172.64.69.89'
-  server: 172.64.69.89
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-- name: 🇺🇸 [380.7ms +/-0ms] vless-2085040240
-  server: 172.235.51.71
-  port: 443
-  type: vless
-  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8
-    short-id: '4bf84b30'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
-- name: 🇺🇸 [446.1ms +/-5ms] vless-2041509434
-  server: 172.236.241.130
-  port: 443
-  type: vless
-  uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs
-    short-id: '51ecfe9e'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇺🇸 [501.0ms +/-2ms] vless-2041509439
-  server: 172.233.129.172
-  port: 443
-  type: vless
-  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
-    short-id: '5818adc3'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇺🇸 [438.0ms +/-3ms] vless-2041509421
-  server: 172.235.50.209
-  port: 443
-  type: vless
-  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU
-    short-id: '0c2ca327'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇯🇵 [589.5ms +/-62ms] vless-2041509429
-  server: 172.105.197.24
-  port: 443
-  type: vless
-  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
-    short-id: '772bef67'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇯🇵 [566.5ms +/-1ms] vless-2121156906
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: '0c0c806b'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
-- name: 🇯🇵 [555.6ms +/-3ms] vless-2097913302
-  server: 139.162.91.235
-  port: 443
-  type: vless
-  uuid: df11261b-e25e-4dd5-8f41-752e00d53f00
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ
-    short-id: '04bc2d25'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: '[524.0ms +/-2ms] http-84.17.47.148'
-  server: 84.17.47.148
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-- name: '[526.8ms +/-4ms] http-84.17.47.123'
-  server: 84.17.47.123
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-- name: '[531.0ms +/-6ms] http-84.17.47.124'
-  server: 84.17.47.124
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-- name: 🇯🇵 [575.5ms +/-85ms] vless-2107276048
-  server: 139.162.91.209
-  port: 443
-  type: vless
-  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
-    short-id: '83fcd6d1'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: '[617.9ms +/-29ms] http-87.98.174.157'
-  server: 87.98.174.157
-  port: 6103
-  type: http
-  tls: true
-  skip-cert-verify: true
-- name: 🇺🇸 美国1|@ripaojiedian
-  server: 172.233.129.172
-  port: 443
-  type: vless
-  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
-    short-id: '5818adc3'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇯🇵 日本4|@ripaojiedian
-  server: 172.105.197.24
-  port: 443
-  type: vless
-  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
-    short-id: '772bef67'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇯🇵 日本1|@ripaojiedian
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: '9dde1fdb'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇺🇸 美国2|@ripaojiedian
-  server: 172.236.241.130
-  port: 443
-  type: vless
-  uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs
-    short-id: '51ecfe9e'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇯🇵 日本2|@ripaojiedian
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: '0c0c806b'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇯🇵 日本5|@ripaojiedian
-  server: 139.162.91.209
-  port: 443
-  type: vless
-  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
-    short-id: '83fcd6d1'
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇳🇱NL_10|209KB/s|R002-260618 [206e55a559c1]
-  password: 'null'
-  port: 9002
-  server: 84.17.47.126
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_5|293KB/s|P002-260618 [c3059253814a]
-  password: 'null'
-  port: 9002
-  server: 138.199.35.198
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_4|338KB/s [cf879bee4e97]
-  password: ''
-  port: 9002
-  server: 138.199.35.196
-  skip-cert-verify: true
-  tls: true
-  type: http
-  udp: true
-  username: ''
-- name: 🇳🇱NL_9|276KB/s|P002-260618 [e4e8d92b2a08]
-  password: 'null'
-  port: 443
-  server: 5.255.118.82
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- name: 🇺🇸US_15|84KB/s|R002-260618 [ea1befc94c60]
-  port: 443
-  server: 137.175.22.84
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: 🇺🇸US_3|175KB/s|R002-260618 [edefc1e55ed7]
-  password: 'null'
-  port: 9002
-  server: 138.199.35.214
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: 'null'
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '55'
-  name: 🇫🇷_FR_法国_IPV4
-  password: dongtaiwang.com
-  port: 36699
-  server: 163.172.117.163
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '11'
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  down: '55'
-  name: 🇺🇸_US_美国_IPV4 [b85ca1]
-  password: github.com/Alvin9999-newpac/fanqiang
-  port: 22335
-  server: 198.200.57.142
-  servername: bing.com
-  skip-cert-verify: true
-  sni: bing.com
-  tls: true
-  type: hysteria
-  up: '11'
 - alpn:
   - h3
   auth-str: github.com/Alvin9999-newpac/fanqiang
@@ -911,52 +381,10 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 法国_法兰西岛_01
-  port: 36699
-  protocol: udp
-  server: 163.172.117.163
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_628285b8'
   server: 172.64.69.89
   port: 443
   type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_d16eb79e'
-  server: 172.64.68.89
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_38cc86cb'
-  server: 138.199.35.215
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_76cb9d7b'
-  server: 193.176.84.35
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_0dc67707'
-  server: 84.17.47.147
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
   tls: true
   skip-cert-verify: true
   tfo: false
@@ -993,13 +421,6 @@ proxies:
   type: http
   username: 'null'
   password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_86fd6822'
-  server: 84.17.47.125
-  port: 9002
-  type: http
   tls: true
   skip-cert-verify: true
   tfo: false
@@ -1051,13 +472,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   tfo: false
-- name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_4b2bbcd9'
-  server: 193.176.84.24
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_c5f6d8b6'
   server: 138.199.35.196
   port: 9002
@@ -1067,15 +481,6 @@ proxies:
   tfo: false
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_8eaf267d'
   server: 138.199.35.195
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_053b7adc'
-  server: 193.176.84.19
   port: 9002
   type: http
   username: 'null'
@@ -1118,15 +523,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_e4b57af8'
-  server: 138.199.35.217
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
 - name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_c562dcb3'
   server: 193.176.84.27
   port: 9002
@@ -1136,30 +532,6 @@ proxies:
   tfo: false
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_7b64c972'
   server: 138.199.35.212
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_28e3d54a'
-  server: 84.17.47.148
-  port: 9002
-  type: http
-  password: None
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_46ec9132'
-  server: 138.199.35.202
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_bac6945f'
-  server: 193.176.84.21
   port: 9002
   type: http
   tls: true
@@ -1181,20 +553,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩🎵]_dokng.com_cc9cfe69'
-  server: 138.199.35.200
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_53793297'
-  server: 138.199.35.207
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
 - name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_59f9b547'
   server: 193.176.84.33
   port: 9002
@@ -1211,13 +569,6 @@ proxies:
   tfo: false
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_6572aef9'
   server: 138.199.35.197
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_0096a463'
-  server: 138.199.35.201
   port: 9002
   type: http
   tls: true
@@ -1255,15 +606,6 @@ proxies:
   tls: true
   skip-cert-verify: true
   tfo: false
-- name: '[HTTPS] D🔴🇵🇱hos[🤖💬🔮🧩]_dokng.com_a813cd34'
-  server: 151.115.54.133
-  port: 443
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
 - name: '[HTTPS] D🔴🇺🇸hos[🤖💬🧩📺]_dokng.com_4e5e3974'
   server: 138.199.35.198
   port: 9002
@@ -1288,31 +630,6 @@ proxies:
   alpn:
   - h3
   tfo: false
-- name: '[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_f4205fb0'
-  server: 84.17.47.148
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_0ac84e71'
-  server: 193.176.84.30
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[HTTPS] D🔴🇩🇪hos[🤖💬🎮✈️]_dokng.com_3efa793c'
-  server: 158.173.154.5
-  port: 9002
-  type: http
-  username: 'null'
-  password: 'null'
-  tls: true
-  skip-cert-verify: true
-  tfo: false
 - name: '[HTTPS] D🔴🇷🇴hos[🤖💬🔮🎮]_dokng.com_cf95381b'
   server: 193.176.84.27
   port: 9002
@@ -1321,20 +638,6 @@ proxies:
   password: 'null'
   tls: true
   skip-cert-verify: true
-  tfo: false
-- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_8bff8738'
-  server: 198.200.57.142
-  port: 22335
-  type: hysteria
-  up: 11 Mbps
-  up-speed: 11
-  down: 55 Mbps
-  down-speed: 55
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth: Z2l0aHViLmNvbS9BbHZpbjk5OTktbmV3cGFjL2ZhbnFpYW5n
-  skip-cert-verify: true
-  alpn:
-  - h3
   tfo: false
 - name: '[HTTPS] D🔴🇳🇱hos[🤖💬🔮🧩]_dokng.com_64fcd71b'
   server: 185.140.209.235
@@ -1387,28 +690,6 @@ proxies:
   down-speed: 55
   auth-str: dongtaiwang.com
   auth: ZG9uZ3RhaXdhbmcuY29t
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-  tfo: false
-- name: '[HTTPS] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_6624eea7'
-  server: 202.85.53.25
-  port: 443
-  type: http
-  tls: true
-  skip-cert-verify: true
-  tfo: false
-- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_ea4aa699'
-  server: 198.200.57.142
-  port: 22335
-  type: hysteria
-  up: 11 Mbps
-  up-speed: 11
-  down: 55 Mbps
-  down-speed: 55
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth: Z2l0aHViLmNvbS9BbHZpbjk5OTktbmV3cGFjL2ZhbnFpYW5n
   sni: bing.com
   skip-cert-verify: true
   alpn:
@@ -1480,14 +761,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: ❓Other_26|207KB/s|R002-260618
-  port: 9002
-  server: 158.173.154.1
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
 - name: 🇷🇴RO_4|104KB/s|R002-260618
   password: 'null'
   port: 9002
@@ -1511,15 +784,6 @@ proxies:
   port: 9002
   server: 193.176.84.24
   skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-- name: ❓Other_90|92KB/s|R002-260618
-  port: 443
-  server: 38.28.185.224
-  skip-cert-verify: true
-  sni: 38.28.185.224
   sub_tag: R002-260618
   tls: true
   type: http
@@ -1563,24 +827,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- name: 🇺🇸 [377.5ms +/-1ms] vless-2121156917
-  server: 172.235.50.209
-  port: 443
-  type: vless
-  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  skip-cert-verify: true
-  reality-opts:
-    public-key: eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU
-    short-id: '0c2ca327'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
 - name: 🇯🇵 [537.9ms +/-1ms] vless-2041509420
   server: 139.162.91.137
   port: 443
@@ -2086,32 +1332,6 @@ proxies:
   delay: 898
 - alterId: 0
   cipher: auto
-  name: 加拿大 - 多伦多 - 3
-  network: tcp
-  port: 11371
-  server: 178.93.212.159
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 2920
-- alterId: 0
-  cipher: auto
-  name: 加拿大 - 多伦多 - 4
-  network: tcp
-  port: 11371
-  server: 178.93.212.69
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 883
-- alterId: 0
-  cipher: auto
   name: 加拿大 - 多伦多 - 5
   network: raw
   port: 1270
@@ -2123,32 +1343,6 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 1147
-- alterId: 0
-  cipher: auto
-  name: 加拿大 - 多伦多 - 6
-  network: tcp
-  port: 11371
-  server: 178.93.212.78
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 1829
-- alterId: 0
-  cipher: auto
-  name: 加拿大 - 多伦多 - 9
-  network: tcp
-  port: 1270
-  server: 178.93.212.98
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  delay: 892
 - name: ❓Other_1|120KB/s|R002-260618
   password: 'null'
   port: 9002
@@ -2328,24 +1522,6 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: '[343.4ms +/-0ms] vless-2041509421'
-  server: 172.235.50.209
-  port: 443
-  type: vless
-  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU
-    short-id: '0c2ca327'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
 - name: 🇺🇸 [362.4ms +/-1ms] vless-2085040240
   server: 172.235.51.71
   port: 443
@@ -2416,60 +1592,6 @@ proxies:
   ws-opts:
     path: /ws
     headers: {}
-- name: 🇯🇵 [495.5ms +/-4ms] vless-2097913337
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: '9dde1fdb'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇯🇵 [478.5ms +/-0ms] vless-2107276051
-  server: 45.63.127.213
-  port: 443
-  type: vless
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
-    short-id: 'b68f7194'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- name: 🇯🇵 [535.9ms +/-2ms] vless-2050889348
-  server: 139.162.91.247
-  port: 443
-  type: vless
-  uuid: 8cfdacf8-e781-42f0-9872-8d1d22469de5
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: _gFFckW3h8hFfllawgec9U2PDBeLJeCK_Jgk1S5tgC8
-    short-id: '536d7739'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
 - name: 🇯🇵 [549.5ms +/-1ms] vless-2097913302
   server: 139.162.91.235
   port: 443
@@ -2574,18 +1696,6 @@ proxies:
   server: 173.232.182.123
   servername: xmfhlpy.com
   skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: vmess-2172268264
-  network: raw
-  port: 1270
-  server: 178.93.212.116
-  servername: xmfhlpy.com
-  skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
