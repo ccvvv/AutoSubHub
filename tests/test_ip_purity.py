@@ -19,7 +19,7 @@ class IpPurityTests(unittest.TestCase):
     def test_failed_lookup_is_unknown(self):
         self.assertEqual(classify({"status": "fail"})["level"], "unknown")
 
-    def test_invalid_or_missing_exit_ip_is_not_queried(self):
+    def test_invalid_or_missing_exit_ip_is_retained_as_unknown_input(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "nodes.json"
             path.write_text(json.dumps({"nodes": [
@@ -27,7 +27,10 @@ class IpPurityTests(unittest.TestCase):
                 {"name": "missing", "exit_ip": ""},
                 {"name": "hostname-is-not-an-ip", "exit_ip": "example.com"},
             ]}))
-            self.assertEqual(len(load_nodes(path)), 1)
+            loaded = load_nodes(path)
+            self.assertEqual(len(loaded), 3)
+            self.assertEqual(loaded[1]["exit_ip"], "")
+            self.assertEqual(loaded[2]["exit_ip"], "")
 
     def test_batch_api_shape(self):
         session = Mock()
