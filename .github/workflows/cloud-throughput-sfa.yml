@@ -9,7 +9,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: published-subscriptions-writer
+  group: published-subscriptions-sfa-writer
   cancel-in-progress: false
 
 jobs:
@@ -83,9 +83,18 @@ jobs:
 
       - name: Publish independent SFA smart subscription and report
         if: steps.receipt.outputs.eligible == 'true'
+        env:
+          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
           cd published
+          git fetch origin published-subscriptions
+          current_run_id="$(git show origin/published-subscriptions:receipts/processed/latest.json | python -c 'import json,sys; print(json.load(sys.stdin).get("processed_workflow_run_id", ""))')"
+          if [ "$current_run_id" != "$FINALIZER_RUN_ID" ]; then
+            echo "A newer phone receipt has been processed; skipping stale throughput results."
+            exit 0
+          fi
+          git checkout -B publish-work origin/published-subscriptions
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
           if [ -s /tmp/sfa-smart-auto.json ]; then
             cp /tmp/sfa-smart-auto.json final/sfa-smart-auto.json
@@ -115,6 +124,11 @@ jobs:
               git rebase --abort || true
               echo "Concurrent data-branch update; cloud throughput report remains available in this run."
               exit 1
+            fi
+            current_run_id="$(git show HEAD:receipts/processed/latest.json | python -c 'import json,sys; print(json.load(sys.stdin).get("processed_workflow_run_id", ""))')"
+            if [ "$current_run_id" != "$FINALIZER_RUN_ID" ]; then
+              echo "A newer phone receipt arrived during publish; aborting stale throughput results."
+              exit 0
             fi
           done
           if [ "$pushed" != true ]; then
