@@ -211,6 +211,7 @@ jobs:
               "uploaded_at": uploaded_at.isoformat(),
               "archive_path": archive_path,
               "processed_at": datetime.now(timezone.utc).isoformat(),
+              "processed_workflow_run_id": os.getenv("GITHUB_RUN_ID"),
           }
           encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
           with open(ledger_path, "w", encoding="utf-8") as f:
