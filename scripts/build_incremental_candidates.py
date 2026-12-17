@@ -24,6 +24,7 @@ from scripts.source_cache import load_cache, empty_cache, conditional_headers, r
 from scripts.source_snapshots import (
     apply_source_response, build_incremental_pool, build_queue_from_pool,
     node_fingerprint, url_fingerprint, can_retain_previous_snapshot,
+    retain_passed_and_new_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 
@@ -550,15 +551,14 @@ def main() -> None:
             "completed_at": now_iso(),
         })
 
-    # Only failures found in this build are removed. Historical state never
-    # filters nodes that are already in the pool or newly reintroduced by a
-    # changed source snapshot.
-    kept_pairs = [
-        (proxy, meta) for proxy, meta in zip(pool["proxies"], pool["nodes"])
-        if node_fingerprint(proxy) not in rejected_this_run
-    ]
-    pool["proxies"] = [proxy for proxy, _ in kept_pairs]
-    pool["nodes"] = [meta for _, meta in kept_pairs]
+    # Keep only nodes that have passed on the phone, plus surviving additions
+    # from this build's source delta. This also cleans legacy pending entries
+    # that were retained by earlier full-pool queue builds.
+    current_new_ids = {
+        item["fingerprint"] for item in queue["nodes"]
+        if isinstance(item, dict) and item.get("fingerprint") not in rejected_this_run
+    }
+    pool = retain_passed_and_new_pool_nodes(pool, state, current_new_ids)
     active_ids = {node_fingerprint(proxy) for proxy in pool["proxies"]}
     state["nodes"] = {
         fingerprint: record for fingerprint, record in state_nodes.items()
