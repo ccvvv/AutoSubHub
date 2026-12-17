@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ip-purity-pr1-real-scan
+  cancel-in-progress: true
+
 jobs:
   scan-published-singbox-nodes:
     runs-on: ubuntu-latest
@@ -43,7 +47,8 @@ jobs:
           python scripts/scan_published_ip_purity.py \
             --input published/final/latest-singbox.json \
             --output ip-purity-report.json \
-            --sing-box ./sing-box
+            --sing-box ./sing-box \
+            --workers 8
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@v4
