@@ -604,12 +604,34 @@ def main() -> None:
     snapshot_delta = build_snapshot_delta(
         queue_manifest_nodes, Path("previous-pool-manifest.json")
     )
+    # Phone display count is intentionally independent of the persistent pool
+    # size: count previously phone-passed nodes plus this build's source-delta
+    # nodes. Keep the source-delta IDs so receipt processing can preserve this
+    # display meaning when it refreshes the manifest later.
+    candidate_ids = {item["fingerprint"] for item in queue_manifest_nodes}
+    passed_ids = {
+        fingerprint for fingerprint, record in state_nodes.items()
+        if isinstance(record, dict) and record.get("status") == "passed"
+        and fingerprint in candidate_ids
+    }
+    source_delta_ids = {
+        item["fingerprint"] for item in queue["nodes"]
+        if isinstance(item, dict) and item.get("fingerprint") in candidate_ids
+    }
+    display_added_ids = source_delta_ids - passed_ids
+    pool_display = {
+        "passed_count": len(passed_ids),
+        "added_count": len(display_added_ids),
+        "display_total": len(passed_ids) + len(display_added_ids),
+        "added_node_ids": sorted(display_added_ids),
+    }
     candidate_manifest = {
         "schema_version": 1,
         "generated_at": now_iso(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
         "security_summary": security_summary,
         "snapshot_delta": snapshot_delta,
+        "pool_display": pool_display,
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
