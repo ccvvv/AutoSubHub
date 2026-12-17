@@ -76,7 +76,7 @@ def load_nodes(path: Path) -> list[dict[str, Any]]:
         try:
             ipaddress.ip_address(ip)
         except ValueError:
-            continue
+            ip = ""
         cleaned.append({
             "node_id": item.get("node_id"),
             "name": item.get("name"),
@@ -98,7 +98,7 @@ def query_batch(ips: list[str], session: requests.Session | None = None) -> list
 
 def run(input_path: Path, output_path: Path) -> dict[str, Any]:
     nodes = load_nodes(input_path)
-    unique_ips = list(dict.fromkeys(node["exit_ip"] for node in nodes))
+    unique_ips = list(dict.fromkeys(node["exit_ip"] for node in nodes if node["exit_ip"]))
     lookup: dict[str, dict[str, Any]] = {}
     for offset in range(0, len(unique_ips), 100):
         batch_ips = unique_ips[offset:offset + 100]
@@ -111,9 +111,14 @@ def run(input_path: Path, output_path: Path) -> dict[str, Any]:
                               "reasons": [f"查询不可用：{type(exc).__name__}"]}
     results = []
     for node in nodes:
-        results.append({**node, **lookup.get(node["exit_ip"], {
-            "level": "unknown", "score": None, "reasons": ["没有查询结果"]
-        })})
+        if not node["exit_ip"]:
+            result = {"level": "unknown", "score": None,
+                      "reasons": ["未能通过节点代理取得有效公网出口 IP"]}
+        else:
+            result = lookup.get(node["exit_ip"], {
+                "level": "unknown", "score": None, "reasons": ["没有查询结果"]
+            })
+        results.append({**node, **result})
     counts = {level: sum(item["level"] == level for item in results)
               for level in ("low", "moderate", "severe", "unknown")}
     report = {
