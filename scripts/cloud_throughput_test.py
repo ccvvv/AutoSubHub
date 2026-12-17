@@ -101,7 +101,7 @@ def download_once(port: int, timeout: float) -> dict:
 
 
 def probe_node(node: dict, outbound: dict, binary: str, port: int,
-               timeout: float, retries: int) -> dict:
+               timeout: float) -> dict:
     name = str(node.get("name") or outbound.get("tag") or "(unnamed)")
     attempts = 0
     last = {"passed": False, "downloaded_bytes": 0, "elapsed_seconds": 0,
@@ -126,10 +126,8 @@ def probe_node(node: dict, outbound: dict, binary: str, port: int,
                         "attempts": 0, "downloaded_bytes": 0, "elapsed_seconds": 0,
                         "speed_bps": 0, "reason": "sing_box_start_failed: " + detail,
                     }
-                for attempts in range(1, retries + 2):
-                    last = download_once(port, timeout)
-                    if last["passed"]:
-                        break
+                attempts = 1
+                last = download_once(port, timeout)
                 return {
                     "name": name, "tag": outbound["tag"],
                     "status": "passed" if last["passed"] else "failed",
@@ -193,8 +191,7 @@ def main() -> None:
     parser.add_argument("report_json")
     parser.add_argument("--sing-box", required=True)
     parser.add_argument("--workers", type=int, default=20)
-    parser.add_argument("--timeout", type=float, default=3.0)
-    parser.add_argument("--retries", type=int, default=1, help="retries after the first attempt")
+    parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--top-n", type=int, default=30)
     args = parser.parse_args()
 
@@ -219,14 +216,14 @@ def main() -> None:
     results = []
     print(
         f"Cloud throughput test: phone-approved={len(nodes)}, convertible={len(jobs)}, "
-        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, retries={args.retries}"
+        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, retries=0"
     )
 
     def run_one(item):
         node, outbound = item
         port = ports.get()
         try:
-            return probe_node(node, outbound, args.sing_box, port, args.timeout, args.retries)
+            return probe_node(node, outbound, args.sing_box, port, args.timeout)
         finally:
             ports.put(port)
 
@@ -259,8 +256,9 @@ def main() -> None:
         "test": {
             "download_url": DOWNLOAD_URL,
             "download_bytes": DOWNLOAD_BYTES,
-            "timeout_seconds_per_attempt": args.timeout,
-            "retries_after_first_attempt": args.retries,
+            "timeout_seconds": args.timeout,
+            "retries_after_first_attempt": 0,
+            "attempts_per_node": 1,
             "workers": args.workers,
         },
         "phone_approved_nodes": len(nodes),
