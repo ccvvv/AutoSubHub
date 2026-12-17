@@ -91,7 +91,8 @@ jobs:
           if [ -s /tmp/sfa-smart-auto.json ]; then
             cp /tmp/sfa-smart-auto.json final/sfa-smart-auto.json
           else
-            echo "No node completed the 10 MiB test within the timeout; preserving the previous SFA smart subscription."
+            echo "No node completed the 10 MiB test within the timeout; removing any stale SFA smart subscription."
+            git rm -f final/sfa-smart-auto.json || true
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
