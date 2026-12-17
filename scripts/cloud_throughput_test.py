@@ -83,14 +83,14 @@ def url_test_once(port: int, timeout: float) -> dict:
         "--connect-timeout", str(timeout), "--max-time", str(timeout),
         "--proxy", f"socks5h://127.0.0.1:{port}",
         "--output", os.devnull,
-        "--write-out", "%{time_starttransfer}\\t%{http_code}",
+        "--write-out", "%{time_starttransfer}\t%{http_code}",
         URL_TEST_URL,
     ]
     started = time.monotonic()
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout + 1)
         elapsed = max(time.monotonic() - started, 0.000001)
-        fields = (result.stdout or "").strip().split("\\t")
+        fields = (result.stdout or "").strip().split("\t")
         response_seconds = float(fields[0]) if fields and fields[0] else elapsed
         status = int(fields[1]) if len(fields) > 1 and fields[1] else 0
         passed = result.returncode == 0 and status == 204
