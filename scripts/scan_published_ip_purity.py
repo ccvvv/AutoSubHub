@@ -170,10 +170,18 @@ def main() -> int:
                 process.kill()
                 process.wait(timeout=5)
 
-    input_path = temp_path / "egress-input.json"
-    input_path.write_text(json.dumps({"nodes": discovered}, ensure_ascii=False, indent=2),
-                          encoding="utf-8")
-    report = build_purity_report(input_path, Path(args.output))
+    # The Sing-box temp directory is already removed here. Keep the intermediate
+    # egress list in a separate short-lived file for reputation processing.
+    fd, input_name = tempfile.mkstemp(prefix="autosubhub-egress-input-", suffix=".json")
+    os.close(fd)
+    input_path = Path(input_name)
+    try:
+        input_path.write_text(json.dumps({"nodes": discovered}, ensure_ascii=False, indent=2),
+                              encoding="utf-8")
+        report = build_purity_report(input_path, Path(args.output))
+    finally:
+        input_path.unlink(missing_ok=True)
+
     report["source_subscription"] = args.input
     report["egress_probe"] = {
         "engine": "Sing-box 1.14.9",
@@ -182,7 +190,7 @@ def main() -> int:
         "nodes_with_public_exit_ip": sum(bool(x["exit_ip"]) for x in discovered),
         "nodes_without_exit_ip": sum(not bool(x["exit_ip"]) for x in discovered),
     }
-    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n",
+    Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
                                  encoding="utf-8")
     print(json.dumps({"nodes_attempted": len(discovered),
                       "egress_probe": report["egress_probe"],
