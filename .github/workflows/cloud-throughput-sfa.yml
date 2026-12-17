@@ -2,7 +2,7 @@ name: Cloud 10 MiB throughput and SFA smart selection
 
 on:
   workflow_run:
-    workflows: ["Finalize phone-tested subscription"]
+    workflows: ["Finalize phone-tested subscription", "Trigger phone receipt finalization"]
     types: [completed]
   workflow_dispatch:
 
@@ -52,8 +52,8 @@ jobs:
               eligible = processed_run_id == os.environ["FINALIZER_RUN_ID"]
               print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"eligible={'true' if eligible else 'false'}\n")
-              f.write(f"receipt_key={receipt_key}\n")
+              f.write(f"eligible={'true' if eligible else 'false'}\\n")
+              f.write(f"receipt_key={receipt_key}\\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
@@ -78,11 +78,11 @@ jobs:
         if: steps.receipt.outputs.eligible == 'true'
         run: |
           set -euo pipefail
-          python scripts/cloud_throughput_test.py \
-            published/final/latest.yaml \
-            /tmp/best-singbox.json \
-            /tmp/sfa-throughput-report.json \
-            --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
+          python scripts/cloud_throughput_test.py \\
+            published/final/latest.yaml \\
+            /tmp/best-singbox.json \\
+            /tmp/sfa-throughput-report.json \\
+            --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \\
             --workers 20 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           python - <<'PY'
