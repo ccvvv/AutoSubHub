@@ -74,7 +74,7 @@ jobs:
             /tmp/sfa-smart-auto.json \
             /tmp/sfa-throughput-report.json \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
-            --workers 20 --timeout 3 --retries 1 --top-n 30
+            --workers 20 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           if [ -s /tmp/sfa-smart-auto.json ]; then
             python -m json.tool /tmp/sfa-smart-auto.json >/dev/null
