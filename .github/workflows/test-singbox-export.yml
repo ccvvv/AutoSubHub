@@ -44,6 +44,31 @@ jobs:
           assert report["skipped_nodes"] == 0, report
           PY
 
+      - name: Build a cloud-ranked SFA smart-selection fixture
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, yaml
+          from pathlib import Path
+          from scripts.export_singbox import convert
+          from scripts.cloud_throughput_test import build_sfa_config
+          sample = yaml.safe_load(Path("tests/fixtures/final-singbox-sample.yaml").read_text(encoding="utf-8"))
+          ranked = [(node, convert(node)) for node in sample.get("proxies", [])]
+          config = build_sfa_config(ranked, top_n=3)
+          Path("/tmp/sfa-smart-test.json").write_text(json.dumps(config, ensure_ascii=False, indent=2), encoding="utf-8")
+          PY
+          python -m json.tool /tmp/sfa-smart-test.json >/dev/null
+
+      - name: Validate SFA smart-selection profile with Sing-box 1.14.9
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz" -o /tmp/sing-box-1.14.9.tar.gz
+          tar -xzf /tmp/sing-box-1.14.9.tar.gz -C /tmp
+          SB="/tmp/sing-box-1.14.9-linux-amd64/sing-box"
+          chmod +x "$SB"
+          "$SB" version
+          "$SB" check -c /tmp/sfa-smart-test.json
+
       - name: Convert current published final subscription
         run: |
           set -euo pipefail
