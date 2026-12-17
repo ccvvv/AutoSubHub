@@ -1,32 +1,48 @@
 {
-  "checked_at": "2026-12-17T14:14:24.461026+00:00",
-  "etag": "W/\"05503986a643bb295c72be10a3492367caead7223202d8c718844406da6a1d1d\"",
-  "fetched_at": "2026-12-17T14:11:54.736067+00:00",
+  "checked_at": "2026-12-17T19:44:20.205236+00:00",
+  "etag": "W/\"43910b062a0a2678ae57e1e32c63c84b957c046f8353fc4a433373ae57e02a21\"",
+  "fetched_at": "2026-12-17T19:44:20.205236+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "乌克兰 V2CROSS.COM",
-      "port": 1270,
-      "server": "178.93.212.71",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
+      "name": "美国+麻省理工学院",
+      "network": "ws",
+      "port": 80,
+      "server": "aisplay.ais.co.th",
+      "type": "vless",
       "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+      "uuid": "1c5c61e1-af38-4424-a445-fe0f607de15c",
+      "ws-opts": {
+        "headers": {
+          "Host": "ds6fb3q8fg3nh.cloudfront.net"
+        },
+        "path": "/put"
+      }
     },
     {
-      "client-fingerprint": "chrome",
-      "name": "日本+东京Amazon数据中心",
-      "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
-      "port": 20003,
-      "server": "sclass-c2.catcat321.com",
-      "servername": "hk.catxstar.com",
-      "tls": true,
-      "type": "trojan",
+      "cipher": "aes-256-gcm",
+      "name": "新西兰+V2CROSS.COM",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.54",
+      "type": "ss",
       "udp": true
+    },
+    {
+      "client-fingerprint": "random",
+      "name": "以色列+V2CROSS.COM",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "2ca59bdc5121f921"
+      },
+      "server": "76574ct.nl8.h1clayd.click",
+      "servername": "76574ct.nl8.h1clayd.click",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
     },
     {
       "alterId": 0,
@@ -41,11 +57,20 @@
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
+      "cipher": "aes-256-gcm",
+      "name": "新西兰+V2CROSS.COM",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.72",
+      "type": "ss",
+      "udp": true
+    },
+    {
       "alterId": 0,
       "cipher": "auto",
       "name": "乌克兰 V2CROSS.COM",
-      "port": 1270,
-      "server": "178.93.212.125",
+      "port": 11371,
+      "server": "178.93.212.150",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -57,7 +82,7 @@
       "cipher": "auto",
       "name": "乌克兰 V2CROSS.COM",
       "port": 11371,
-      "server": "178.93.212.123",
+      "server": "178.93.212.114",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -67,9 +92,59 @@
     {
       "alterId": 0,
       "cipher": "auto",
+      "name": "新西兰 V2CROSS.COM",
+      "port": 11371,
+      "server": "202.50.253.33",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "client-fingerprint": "random",
+      "flow": "xtls-rprx-vision",
+      "name": "新西兰+V2CROSS.COM",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "202.50.253.106",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
       "name": "乌克兰 V2CROSS.COM",
       "port": 11371,
-      "server": "178.93.212.24",
+      "server": "178.93.212.132",
+      "servername": "xmfhlpy.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "name": "日本+东京Amazon数据中心",
+      "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
+      "port": 20003,
+      "server": "sclass-c2.catcat321.com",
+      "servername": "hk.catxstar.com",
+      "tls": true,
+      "type": "trojan",
+      "udp": true
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "乌克兰 V2CROSS.COM",
+      "port": 11371,
+      "server": "178.93.212.159",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -92,11 +167,20 @@
       }
     },
     {
+      "cipher": "aes-256-gcm",
+      "name": "新西兰+V2CROSS.COM",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "202.50.253.27",
+      "type": "ss",
+      "udp": true
+    },
+    {
       "alterId": 0,
       "cipher": "auto",
       "name": "乌克兰 V2CROSS.COM",
-      "port": 11371,
-      "server": "178.93.212.159",
+      "port": 1270,
+      "server": "178.93.212.233",
       "servername": "xmfhlpy.com",
       "tls": true,
       "type": "vmess",
@@ -104,19 +188,7 @@
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "新西兰 V2CROSS.COM",
-      "port": 11371,
-      "server": "202.50.253.33",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "client-fingerprint": "safari",
+      "client-fingerprint": "firefox",
       "name": "以色列+V2CROSS.COM",
       "port": 443,
       "reality-opts": {
@@ -129,75 +201,6 @@
       "type": "vless",
       "udp": true,
       "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "乌克兰 V2CROSS.COM",
-      "port": 11371,
-      "server": "178.93.212.69",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "新西兰+V2CROSS.COM",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.54",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "乌克兰 V2CROSS.COM",
-      "port": 11371,
-      "server": "178.93.212.78",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "乌克兰 V2CROSS.COM",
-      "port": 1270,
-      "server": "178.93.212.143",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "德国+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "3c32e1d148f1b29c"
-      },
-      "server": "212.2.39.52",
-      "servername": "8d3887t.nl25.h1clayd.shop",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb"
-    },
-    {
-      "cipher": "aes-256-gcm",
-      "name": "新西兰+V2CROSS.COM",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "202.50.253.18",
-      "type": "ss",
-      "udp": true
     }
   ],
   "schema_version": 1,
