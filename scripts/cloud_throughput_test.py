@@ -73,14 +73,14 @@ def download_once(port: int, timeout: float) -> dict:
         "--connect-timeout", str(timeout), "--max-time", str(timeout),
         "--proxy", f"socks5h://127.0.0.1:{port}",
         "--output", os.devnull,
-        "--write-out", "%{size_download}\\t%{time_total}\\t%{http_code}",
+        "--write-out", "%{size_download}\t%{time_total}\t%{http_code}",
         DOWNLOAD_URL,
     ]
     started = time.monotonic()
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=timeout + 1)
         elapsed = max(time.monotonic() - started, 0.000001)
-        fields = (result.stdout or "").strip().split("\\t")
+        fields = (result.stdout or "").strip().split("\t")
         downloaded = int(float(fields[0])) if fields and fields[0] else 0
         reported_elapsed = float(fields[1]) if len(fields) > 1 and fields[1] else elapsed
         status = int(fields[2]) if len(fields) > 2 and fields[2] else 0
@@ -251,7 +251,7 @@ def main() -> None:
     output_path = Path(args.output_json)
     if ranked:
         config = build_sfa_config(ranked, args.top_n)
-        output_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        output_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     report = {
         "schema_version": 1,
@@ -273,7 +273,7 @@ def main() -> None:
         "conversion_skipped": skipped,
     }
     Path(args.report_json).write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     print(
         f"Cloud throughput summary: phone-approved={len(nodes)}, passed={len(ranked)}, "
