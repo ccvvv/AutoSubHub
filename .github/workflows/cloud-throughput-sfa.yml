@@ -80,9 +80,8 @@ jobs:
           set -euo pipefail
           python scripts/cloud_throughput_test.py \
             published/final/latest.yaml \
-            /tmp/sfa-smart-auto.json \
+            /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
-            /tmp/best.yaml \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
             --workers 20 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
@@ -94,20 +93,10 @@ jobs:
           assert report["test"]["url_test_expected_http_status"] == 204
           assert report["url_test_passed_nodes"] + report["url_test_failed_nodes"] == report["convertible_nodes"]
           PY
-          if [ -s /tmp/best.yaml ]; then
-            python - <<'PY'
-          import yaml
-          with open("/tmp/best.yaml", encoding="utf-8") as f:
-              best = yaml.safe_load(f) or {}
-          assert isinstance(best.get("proxies"), list) and best["proxies"], "best subscription must contain passed nodes only"
-          PY
-          fi
-          if [ -s /tmp/sfa-smart-auto.json ]; then
-            python -m json.tool /tmp/sfa-smart-auto.json >/dev/null
-            /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/sfa-smart-auto.json
-          fi
+          python -m json.tool /tmp/best-singbox.json >/dev/null
+          /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-singbox.json
 
-      - name: Publish best subscriptions, SFA smart subscription, and report
+      - name: Publish single Best smart sing-box subscription and report
         if: steps.receipt.outputs.eligible == 'true'
         env:
           RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
@@ -122,19 +111,19 @@ jobs:
           fi
           git checkout -B publish-work origin/published-subscriptions
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
-          if [ -s /tmp/sfa-smart-auto.json ] && [ -s /tmp/best.yaml ]; then
-            cp /tmp/sfa-smart-auto.json final/sfa-smart-auto.json
-            cp /tmp/sfa-smart-auto.json final/best-singbox.json
-            cp /tmp/best.yaml final/best.yaml
+          if [ -s /tmp/best-singbox.json ]; then
+            cp /tmp/best-singbox.json final/best-singbox.json
           else
-            echo "No node completed the 10 MiB test; removing stale best and SFA subscriptions."
-            git rm -f final/sfa-smart-auto.json final/best-singbox.json final/best.yaml || true
+            echo "No node passed both tests; removing stale Best smart subscription."
+            git rm -f final/best-singbox.json || true
           fi
-          git config user.name "github-actions[bot]"
+          git rm -f final/sfa-smart-auto.json final/best.yaml || true
+          git config user.name
+ "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add final/sfa-throughput-report.json
-          if [ -s /tmp/sfa-smart-auto.json ] && [ -s /tmp/best.yaml ]; then
-            git add final/sfa-smart-auto.json final/best-singbox.json final/best.yaml
+          if [ -s /tmp/best-singbox.json ]; then
+            git add final/best-singbox.json
           fi
           if git diff --cached --quiet; then
             echo "SFA smart selection artifacts are unchanged."
@@ -160,7 +149,7 @@ jobs:
             fi
           done
           if [ "$pushed" != true ]; then
-            echo "Could not publish SFA smart selection artifacts after three attempts."
+            echo "Could not publish Best smart subscription after three attempts."
             exit 1
           fi
 
@@ -171,7 +160,6 @@ jobs:
           name: cloud-throughput-sfa-selection
           path: |
             /tmp/sfa-throughput-report.json
-            /tmp/sfa-smart-auto.json
-            /tmp/best.yaml
+            /tmp/best-singbox.json
           if-no-files-found: ignore
           retention-days: 14
