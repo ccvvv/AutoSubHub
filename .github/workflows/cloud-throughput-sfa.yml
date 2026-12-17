@@ -51,8 +51,8 @@ jobs:
               eligible = latest_run_id == os.environ["FINALIZER_RUN_ID"]
               print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"eligible={'true' if eligible else 'false'}\\n")
-              f.write(f"finalizer_run_id={latest_run_id}\\n")
+              f.write(f"eligible={'true' if eligible else 'false'}\n")
+              f.write(f"finalizer_run_id={latest_run_id}\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
