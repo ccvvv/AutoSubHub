@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "scripts/export_singbox.py"
+      - "scripts/cloud_throughput_test.py"
+      - "tests/test_cloud_throughput.py"
+      - ".github/workflows/cloud-throughput-sfa.yml"
       - "tests/test_singbox_export.py"
       - "tests/fixtures/final-singbox-sample.yaml"
       - ".github/workflows/finalize-phone-receipt.yml"
@@ -24,6 +27,8 @@ jobs:
       - run: pip install pyyaml
       - run: python -m py_compile scripts/export_singbox.py
       - run: python -m unittest discover -s tests -p 'test_singbox_export.py' -v
+      - run: python -m py_compile scripts/cloud_throughput_test.py
+      - run: python -m unittest discover -s tests -p 'test_cloud_throughput.py' -v
 
       - name: Build sanitized final subscription sample
         run: |
