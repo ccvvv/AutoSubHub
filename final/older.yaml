@@ -138,20 +138,6 @@ proxies:
   alpn:
   - h3
   udp: true
-- name: 🇸🇪 瑞典 | SWE
-  server: 109.66.98.59
-  port: 443
-  type: vless
-  uuid: 6f5d3854-6509-4f10-8518-5df553058f2c
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: I3ALv4oChZj_wthG7-kTV7kwT8E2pvWen0mDgdRXFhc
-    short-id: 174f04d72624a174
-  servername: e9cc2et.se-p1.hopnode.icu
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
 - name: 🇩🇪DE_3|3.1MB/s|K001-260618
   password: 'null'
   port: 443
@@ -726,12 +712,6 @@ proxies:
   type: http
   tls: true
   skip-cert-verify: true
-- name: '[582.0ms +/-3ms] http-158.173.154.5'
-  server: 158.173.154.5
-  port: 9002
-  type: http
-  tls: true
-  skip-cert-verify: true
 - name: 🇯🇵 [575.5ms +/-85ms] vless-2107276048
   server: 139.162.91.209
   port: 443
@@ -876,19 +856,6 @@ proxies:
     headers:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
-  udp: true
-- name: 🇳🇱 荷兰 | NLD 4 [52623b]
-  server: 212.2.39.52
-  port: 443
-  type: vless
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  tls: true
-  reality-opts:
-    public-key: U7ImjCYEBT1tWOuNwz06qezlLVXsXDkcwVUKfIwV6BM
-    short-id: 3c32e1d148f1b29c
-  servername: 8d3887t.nl25.h1clayd.shop
-  client-fingerprint: chrome
-  network: tcp
   udp: true
 - name: 🇳🇱NL_10|209KB/s|R002-260618 [206e55a559c1]
   password: 'null'
@@ -1551,12 +1518,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11 Mbps
-- name: 🇯🇵 日本 | JPN 2 [9d8865]
-  server: 163.8.44.9
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
 - name: 🇳🇱 荷兰 | NLD 5 [98aa91]
   server: 79.182.72.116
   port: 443
@@ -1772,18 +1733,6 @@ proxies:
       Host: itunes.apple.com
 - alterId: 0
   cipher: auto
-  name: vmess-2170095574
-  network: tcp
-  port: 1270
-  server: 151.247.44.17
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: vmess-2170095584
   network: tcp
   port: 1270
@@ -1904,18 +1853,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: vmess-2170486263
-  network: tcp
-  port: 1270
-  server: 151.247.44.17
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: vmess-2170064712
   network: tcp
   port: 1270
@@ -1992,18 +1929,6 @@ proxies:
   network: tcp
   port: 11371
   server: 178.93.212.132
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: vmess-2170116062
-  network: tcp
-  port: 11371
-  server: 178.93.212.114
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
@@ -2089,18 +2014,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
-  name: vmess-2170194628
-  network: raw
-  port: 1270
-  server: 151.247.44.17
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -2372,27 +2285,6 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   delay: 892
-- cipher: aes-256-gcm
-  name: 日本 - 东京 - 1
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 163.8.44.9
-  type: ss
-  udp: true
-  delay: 785
-- name: 日本 - Chiyoda City - 2
-  server: 116.206.92.180
-  type: vmess
-  country: 🇨🇳CN
-  port: 443
-  uuid: a7e26545-0fb8-4d50-94bc-3740d57a33e8
-  alterId: 0
-  cipher: auto
-  network: tcp
-  http-opts: {}
-  h2-opts: {}
-  skip-cert-verify: true
-  delay: 514
 - name: 新加坡 - 新加坡 - 1
   server: 43.160.158.197
   type: ss
@@ -2409,43 +2301,674 @@ proxies:
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
   delay: 604
-- name: end-gfw-kr64-VLESS [a00cf2]
-  type: vless
-  server: 3.35.18.65
-  port: 443
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  network: tcp
+- name: ❓Other_1|120KB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 84.17.47.125
+  skip-cert-verify: true
+  sub_tag: R002-260618
   tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_27|161KB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  sni: 138.199.35.217
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_11|163KB/s|A004-260618
+  network: tcp
+  port: 11371
+  server: 178.93.212.105
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_12|119KB/s|A004-260618
+  network: tcp
+  port: 11371
+  server: 178.93.212.123
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_13|145KB/s|A004-260618
+  network: tcp
+  port: 1270
+  server: 178.93.212.161
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_14|109KB/s|A004-260618
+  network: raw
+  port: 11371
+  server: 178.93.212.114
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_15|250KB/s|A004-260618
+  network: raw
+  port: 1270
+  server: 178.93.212.80
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_16|123KB/s|A004-260618
+  network: raw
+  port: 11371
+  server: 178.93.212.222
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: 🇨🇦CA_17|423KB/s|A004-260618
+  network: raw
+  port: 11371
+  server: 178.93.212.159
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- alterId: 0
+  cipher: auto
+  name: ❓Other_43|158KB/s|A004-260618
+  network: raw
+  port: 11371
+  server: 178.93.212.78
+  skip-cert-verify: false
+  sub_tag: A004-260618
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+  packet-encoding: xudp
+  servername: xmfhlpy.com
+- name: 🇺🇸 [326.5ms +/-2ms] vless-2041509423
+  server: 172.235.32.253
+  port: 443
+  type: vless
+  uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA
+    short-id: ac184496
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇺🇸 [337.2ms +/-2ms] vless-1963746585
+  server: 172.236.241.130
+  port: 443
+  type: vless
+  uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs
+    short-id: 51ecfe9e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers: {}
+- name: 🇺🇸 [340.4ms +/-3ms] vless-1957612323
+  server: 172.233.129.172
+  port: 443
+  type: vless
+  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4
+    short-id: 5818adc3
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: '[343.4ms +/-0ms] vless-2041509421'
+  server: 172.235.50.209
+  port: 443
+  type: vless
+  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU
+    short-id: 0c2ca327
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇺🇸 [362.4ms +/-1ms] vless-2085040240
+  server: 172.235.51.71
+  port: 443
+  type: vless
+  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8
+    short-id: 4bf84b30
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers: {}
+- name: 🇺🇸 [259.9ms +/-3ms] shadowsocks-2172055613
+  server: 199.189.85.67
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇬🇧 [359.4ms +/-0ms] vless-2171542096
+  server: 176.126.194.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
   flow: xtls-rprx-vision
-  servername: 3-35-18-166.sslip.io
-  client-fingerprint: chrome
+  tls: true
+  servername: cloudflare.com
   reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
     support-x25519mlkem768: true
-- name: end-gfw-kr64-HY2 [56db22]
-  type: hysteria2
-  server: 3.35.18.65
+  client-fingerprint: chrome
+- name: 🇯🇵 [476.5ms +/-2ms] vless-2041509429
+  server: 172.105.197.24
   port: 443
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  sni: www.bing.com
-  skip-cert-verify: true
-  fingerprint: 896186feb20cb7403187a45ff3bd5ddc8bfbdd419d779d55d786189d36731a69
-- name: end-gfw-kr64-SS [59c6a3]
+  type: vless
+  uuid: 81f4e114-5a60-41b5-9038-8d742380c84f
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: EfNOl6-YAuW-WSg7Op-1YOqKZV9emIuLwH8YPhzc7ms
+    short-id: 772bef67
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [477.0ms +/-1ms] vless-2107276048
+  server: 139.162.91.209
+  port: 443
+  type: vless
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c
+    short-id: 83fcd6d1
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [498.5ms +/-1ms] vless-2121156906
+  server: 139.162.91.137
+  port: 443
+  type: vless
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
+    short-id: 0c0c806b
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers: {}
+- name: 🇯🇵 [495.5ms +/-4ms] vless-2097913337
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
+    short-id: 9dde1fdb
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [478.5ms +/-0ms] vless-2107276051
+  server: 45.63.127.213
+  port: 443
+  type: vless
+  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA
+    short-id: b68f7194
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [535.9ms +/-2ms] vless-2050889348
+  server: 139.162.91.247
+  port: 443
+  type: vless
+  uuid: 8cfdacf8-e781-42f0-9872-8d1d22469de5
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: _gFFckW3h8hFfllawgec9U2PDBeLJeCK_Jgk1S5tgC8
+    short-id: 536d7739
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [549.5ms +/-1ms] vless-2097913302
+  server: 139.162.91.235
+  port: 443
+  type: vless
+  uuid: df11261b-e25e-4dd5-8f41-752e00d53f00
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: HiRJjG4A3cKRjmd2bfWtnU0Z32DzWxsytqFc88pCsDQ
+    short-id: 04bc2d25
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: 🇯🇵 [481.6ms +/-21ms] vless-2069911775
+  server: 139.162.91.182
+  port: 443
+  type: vless
+  uuid: b4ec7f6b-b41e-4018-9f76-19204e138db9
+  udp: true
+  tls: true
+  servername: itunes.apple.com
+  reality-opts:
+    public-key: k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU
+    short-id: db1a5f5e
+    support-x25519mlkem768: true
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- name: '[613.6ms +/-0ms] 🇮🇱IL-🚀@VPNine1'
+  server: 79.176.255.9
+  port: 19999
   type: ss
-  server: 3.35.18.65
-  port: 8443
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- alterId: 0
+  cipher: auto
+  name: vmess-2172707213
+  network: tcp
+  port: 11371
+  server: 173.232.182.168
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2170194600
+  network: raw
+  port: 11371
+  server: 178.93.212.168
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2170194545
+  network: raw
+  port: 11371
+  server: 178.93.212.159
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2170486980
+  network: tcp
+  port: 11371
+  server: 178.93.212.195
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2170487015
+  network: tcp
+  port: 1270
+  server: 178.93.212.143
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2172268276
+  network: tcp
+  port: 11371
+  server: 173.232.182.123
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2172268264
+  network: raw
+  port: 1270
+  server: 178.93.212.116
+  servername: xmfhlpy.com
+  skip-cert-verify: false
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: vmess-2172650406
+  network: tcp
+  port: 1270
+  server: 172.111.36.149
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇨🇦 加拿大 | CAN
+  server: 178.93.212.170
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇨🇭 瑞士 | CHE 2
+  server: 82.153.233.45
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 德国 | DEU
+  server: 64.204.147.124
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+- name: 🇩🇪 德国 | DEU 2
+  server: 82.153.62.35
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇩🇪 德国 | DEU 3
+  server: 158.173.140.209
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇩🇪 德国 | DEU 4
+  server: 82.153.62.88
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+- name: 🇩🇪 德国 | DEU 5
+  server: 152.233.20.225
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇩🇪 德国 | DEU 6
+  server: 79.127.141.119
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇮🇪 爱尔兰 | IRL
+  server: 149.34.243.244
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇹🇲 TM_1999
+  server: 212.60.154.15
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 美国 | USA 5
+  server: 172.111.36.149
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇺🇸 美国 | USA 19
+  server: 82.153.62.115
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+- name: 🇺🇸 美国 | USA 22 [563ae9]
+  server: 62.169.132.209
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇿🇦 南非 | ZAF
+  server: 217.217.207.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇩🇰 丹麦_121623031 L25
+  type: ss
+  server: 158.173.140.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 新加坡_121623373 L1
+  type: ss
+  server: 43.160.158.197
+  port: 18888
   cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  password: 4b6bc6ca5a8dc860
   udp: true
-- name: SOCKS5 [fb4ce8]
-  type: socks5
-  server: 103.184.113.236
-  port: 62000
+- name: 🇬🇧 英国_121623398 M63
+  type: ss
+  server: 82.153.233.45
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-  username: qT46DZLv
-  password: jHsK2gqs
+- name: 🇳🇱 荷兰_121623591 L28
+  type: ss
+  server: 62.169.132.209
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇦🇪 阿联酋_121623003 M52
+  type: ss
+  server: 151.242.31.171
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
@@ -2463,7 +2986,6 @@ proxy-groups:
   - NL_speednode_0020
   - RO_speednode_0024
   - ProxyPool | 🇫🇷 法国 | FRA
-  - 🇸🇪 瑞典 | SWE
   - 🇩🇪DE_3|3.1MB/s|K001-260618
   - 🇳🇱NL_19|3.9MB/s|R002-260618
   - 🇳🇱NL_22|3.5MB/s
@@ -2519,7 +3041,6 @@ proxy-groups:
   - '[524.0ms +/-2ms] http-84.17.47.148'
   - '[526.8ms +/-4ms] http-84.17.47.123'
   - '[531.0ms +/-6ms] http-84.17.47.124'
-  - '[582.0ms +/-3ms] http-158.173.154.5'
   - 🇯🇵 [575.5ms +/-85ms] vless-2107276048
   - '[617.9ms +/-29ms] http-87.98.174.157'
   - 🇺🇸 美国1|@ripaojiedian
@@ -2528,7 +3049,6 @@ proxy-groups:
   - 🇺🇸 美国2|@ripaojiedian
   - 🇯🇵 日本2|@ripaojiedian
   - 🇯🇵 日本5|@ripaojiedian
-  - 🇳🇱 荷兰 | NLD 4 [52623b]
   - 🇳🇱NL_10|209KB/s|R002-260618 [206e55a559c1]
   - 🇺🇸US_5|293KB/s|P002-260618 [c3059253814a]
   - 🇺🇸US_4|338KB/s [cf879bee4e97]
@@ -2600,7 +3120,6 @@ proxy-groups:
   - '[HTTPS] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_6624eea7'
   - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_ea4aa699'
   - 'https://a*******9.com #2 [fa5e79]'
-  - 🇯🇵 日本 | JPN 2 [9d8865]
   - 🇳🇱 荷兰 | NLD 5 [98aa91]
   - ❓Other_4|116KB/s|R002-260618
   - ❓Other_5|172KB/s
@@ -2620,7 +3139,6 @@ proxy-groups:
   - 🇯🇵 [537.9ms +/-1ms] vless-2041509420
   - '[424.4ms +/-4ms] 4FreeIran-980fa79e9b'
   - 🇯🇵 [551.4ms +/-10ms] vless-2069911775
-  - vmess-2170095574
   - vmess-2170095584
   - vmess-2170064736
   - vmess-2170116064
@@ -2631,7 +3149,6 @@ proxy-groups:
   - vmess-2170064743
   - vmess-2170240982
   - vmess-2170194585
-  - vmess-2170486263
   - vmess-2170064712
   - vmess-2170064748
   - vmess-2170064750
@@ -2639,14 +3156,12 @@ proxy-groups:
   - vmess-2170194580
   - vmess-2170194573
   - vmess-2170240989
-  - vmess-2170116062
   - 🇺🇸US_1|429KB/s|R002-260618
   - 🇷🇴RO_2|188KB/s|R002-260618
   - ❓Other_86|125KB/s|A004-260618
   - ❓Other_87|103KB/s|A004-260618
   - 🇨🇦CA_13|769KB/s|A004-260618
   - 🇨🇦CA_14|141KB/s|A004-260618
-  - vmess-2170194628
   - 美国_加州_02
   - 美国_加州_04
   - 美国_加州_05
@@ -2668,14 +3183,61 @@ proxy-groups:
   - 加拿大 - 多伦多 - 5
   - 加拿大 - 多伦多 - 6
   - 加拿大 - 多伦多 - 9
-  - 日本 - 东京 - 1
-  - 日本 - Chiyoda City - 2
   - 新加坡 - 新加坡 - 1
   - 以色列 - 特拉维夫 - 1
-  - end-gfw-kr64-VLESS [a00cf2]
-  - end-gfw-kr64-HY2 [56db22]
-  - end-gfw-kr64-SS [59c6a3]
-  - SOCKS5 [fb4ce8]
+  - ❓Other_1|120KB/s|R002-260618
+  - 🇺🇸US_27|161KB/s|R002-260618
+  - 🇨🇦CA_11|163KB/s|A004-260618
+  - 🇨🇦CA_12|119KB/s|A004-260618
+  - 🇨🇦CA_13|145KB/s|A004-260618
+  - 🇨🇦CA_14|109KB/s|A004-260618
+  - 🇨🇦CA_15|250KB/s|A004-260618
+  - 🇨🇦CA_16|123KB/s|A004-260618
+  - 🇨🇦CA_17|423KB/s|A004-260618
+  - ❓Other_43|158KB/s|A004-260618
+  - 🇺🇸 [326.5ms +/-2ms] vless-2041509423
+  - 🇺🇸 [337.2ms +/-2ms] vless-1963746585
+  - 🇺🇸 [340.4ms +/-3ms] vless-1957612323
+  - '[343.4ms +/-0ms] vless-2041509421'
+  - 🇺🇸 [362.4ms +/-1ms] vless-2085040240
+  - 🇺🇸 [259.9ms +/-3ms] shadowsocks-2172055613
+  - 🇬🇧 [359.4ms +/-0ms] vless-2171542096
+  - 🇯🇵 [476.5ms +/-2ms] vless-2041509429
+  - 🇯🇵 [477.0ms +/-1ms] vless-2107276048
+  - 🇯🇵 [498.5ms +/-1ms] vless-2121156906
+  - 🇯🇵 [495.5ms +/-4ms] vless-2097913337
+  - 🇯🇵 [478.5ms +/-0ms] vless-2107276051
+  - 🇯🇵 [535.9ms +/-2ms] vless-2050889348
+  - 🇯🇵 [549.5ms +/-1ms] vless-2097913302
+  - 🇯🇵 [481.6ms +/-21ms] vless-2069911775
+  - '[613.6ms +/-0ms] 🇮🇱IL-🚀@VPNine1'
+  - vmess-2172707213
+  - vmess-2170194600
+  - vmess-2170194545
+  - vmess-2170486980
+  - vmess-2170487015
+  - vmess-2172268276
+  - vmess-2172268264
+  - vmess-2172650406
+  - 🇨🇦 加拿大 | CAN
+  - 🇨🇭 瑞士 | CHE 2
+  - 🇩🇪 德国 | DEU
+  - 🇩🇪 德国 | DEU 2
+  - 🇩🇪 德国 | DEU 3
+  - 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 5
+  - 🇩🇪 德国 | DEU 6
+  - 🇮🇪 爱尔兰 | IRL
+  - 🇹🇲 TM_1999
+  - 🇺🇸 美国 | USA 5
+  - 🇺🇸 美国 | USA 19
+  - 🇺🇸 美国 | USA 22 [563ae9]
+  - 🇿🇦 南非 | ZAF
+  - 🇩🇰 丹麦_121623031 L25
+  - 🇸🇬 新加坡_121623373 L1
+  - 🇬🇧 英国_121623398 M63
+  - 🇳🇱 荷兰_121623591 L28
+  - 🇦🇪 阿联酋_121623003 M52
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -2696,7 +3258,6 @@ proxy-groups:
   - NL_speednode_0020
   - RO_speednode_0024
   - ProxyPool | 🇫🇷 法国 | FRA
-  - 🇸🇪 瑞典 | SWE
   - 🇩🇪DE_3|3.1MB/s|K001-260618
   - 🇳🇱NL_19|3.9MB/s|R002-260618
   - 🇳🇱NL_22|3.5MB/s
@@ -2752,7 +3313,6 @@ proxy-groups:
   - '[524.0ms +/-2ms] http-84.17.47.148'
   - '[526.8ms +/-4ms] http-84.17.47.123'
   - '[531.0ms +/-6ms] http-84.17.47.124'
-  - '[582.0ms +/-3ms] http-158.173.154.5'
   - 🇯🇵 [575.5ms +/-85ms] vless-2107276048
   - '[617.9ms +/-29ms] http-87.98.174.157'
   - 🇺🇸 美国1|@ripaojiedian
@@ -2761,7 +3321,6 @@ proxy-groups:
   - 🇺🇸 美国2|@ripaojiedian
   - 🇯🇵 日本2|@ripaojiedian
   - 🇯🇵 日本5|@ripaojiedian
-  - 🇳🇱 荷兰 | NLD 4 [52623b]
   - 🇳🇱NL_10|209KB/s|R002-260618 [206e55a559c1]
   - 🇺🇸US_5|293KB/s|P002-260618 [c3059253814a]
   - 🇺🇸US_4|338KB/s [cf879bee4e97]
@@ -2833,7 +3392,6 @@ proxy-groups:
   - '[HTTPS] D🔴🇭🇰hos[🧩🎵🎮✈️]_dokng.com_6624eea7'
   - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_ea4aa699'
   - 'https://a*******9.com #2 [fa5e79]'
-  - 🇯🇵 日本 | JPN 2 [9d8865]
   - 🇳🇱 荷兰 | NLD 5 [98aa91]
   - ❓Other_4|116KB/s|R002-260618
   - ❓Other_5|172KB/s
@@ -2853,7 +3411,6 @@ proxy-groups:
   - 🇯🇵 [537.9ms +/-1ms] vless-2041509420
   - '[424.4ms +/-4ms] 4FreeIran-980fa79e9b'
   - 🇯🇵 [551.4ms +/-10ms] vless-2069911775
-  - vmess-2170095574
   - vmess-2170095584
   - vmess-2170064736
   - vmess-2170116064
@@ -2864,7 +3421,6 @@ proxy-groups:
   - vmess-2170064743
   - vmess-2170240982
   - vmess-2170194585
-  - vmess-2170486263
   - vmess-2170064712
   - vmess-2170064748
   - vmess-2170064750
@@ -2872,14 +3428,12 @@ proxy-groups:
   - vmess-2170194580
   - vmess-2170194573
   - vmess-2170240989
-  - vmess-2170116062
   - 🇺🇸US_1|429KB/s|R002-260618
   - 🇷🇴RO_2|188KB/s|R002-260618
   - ❓Other_86|125KB/s|A004-260618
   - ❓Other_87|103KB/s|A004-260618
   - 🇨🇦CA_13|769KB/s|A004-260618
   - 🇨🇦CA_14|141KB/s|A004-260618
-  - vmess-2170194628
   - 美国_加州_02
   - 美国_加州_04
   - 美国_加州_05
@@ -2901,13 +3455,60 @@ proxy-groups:
   - 加拿大 - 多伦多 - 5
   - 加拿大 - 多伦多 - 6
   - 加拿大 - 多伦多 - 9
-  - 日本 - 东京 - 1
-  - 日本 - Chiyoda City - 2
   - 新加坡 - 新加坡 - 1
   - 以色列 - 特拉维夫 - 1
-  - end-gfw-kr64-VLESS [a00cf2]
-  - end-gfw-kr64-HY2 [56db22]
-  - end-gfw-kr64-SS [59c6a3]
-  - SOCKS5 [fb4ce8]
+  - ❓Other_1|120KB/s|R002-260618
+  - 🇺🇸US_27|161KB/s|R002-260618
+  - 🇨🇦CA_11|163KB/s|A004-260618
+  - 🇨🇦CA_12|119KB/s|A004-260618
+  - 🇨🇦CA_13|145KB/s|A004-260618
+  - 🇨🇦CA_14|109KB/s|A004-260618
+  - 🇨🇦CA_15|250KB/s|A004-260618
+  - 🇨🇦CA_16|123KB/s|A004-260618
+  - 🇨🇦CA_17|423KB/s|A004-260618
+  - ❓Other_43|158KB/s|A004-260618
+  - 🇺🇸 [326.5ms +/-2ms] vless-2041509423
+  - 🇺🇸 [337.2ms +/-2ms] vless-1963746585
+  - 🇺🇸 [340.4ms +/-3ms] vless-1957612323
+  - '[343.4ms +/-0ms] vless-2041509421'
+  - 🇺🇸 [362.4ms +/-1ms] vless-2085040240
+  - 🇺🇸 [259.9ms +/-3ms] shadowsocks-2172055613
+  - 🇬🇧 [359.4ms +/-0ms] vless-2171542096
+  - 🇯🇵 [476.5ms +/-2ms] vless-2041509429
+  - 🇯🇵 [477.0ms +/-1ms] vless-2107276048
+  - 🇯🇵 [498.5ms +/-1ms] vless-2121156906
+  - 🇯🇵 [495.5ms +/-4ms] vless-2097913337
+  - 🇯🇵 [478.5ms +/-0ms] vless-2107276051
+  - 🇯🇵 [535.9ms +/-2ms] vless-2050889348
+  - 🇯🇵 [549.5ms +/-1ms] vless-2097913302
+  - 🇯🇵 [481.6ms +/-21ms] vless-2069911775
+  - '[613.6ms +/-0ms] 🇮🇱IL-🚀@VPNine1'
+  - vmess-2172707213
+  - vmess-2170194600
+  - vmess-2170194545
+  - vmess-2170486980
+  - vmess-2170487015
+  - vmess-2172268276
+  - vmess-2172268264
+  - vmess-2172650406
+  - 🇨🇦 加拿大 | CAN
+  - 🇨🇭 瑞士 | CHE 2
+  - 🇩🇪 德国 | DEU
+  - 🇩🇪 德国 | DEU 2
+  - 🇩🇪 德国 | DEU 3
+  - 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 5
+  - 🇩🇪 德国 | DEU 6
+  - 🇮🇪 爱尔兰 | IRL
+  - 🇹🇲 TM_1999
+  - 🇺🇸 美国 | USA 5
+  - 🇺🇸 美国 | USA 19
+  - 🇺🇸 美国 | USA 22 [563ae9]
+  - 🇿🇦 南非 | ZAF
+  - 🇩🇰 丹麦_121623031 L25
+  - 🇸🇬 新加坡_121623373 L1
+  - 🇬🇧 英国_121623398 M63
+  - 🇳🇱 荷兰_121623591 L28
+  - 🇦🇪 阿联酋_121623003 M52
 rules:
 - MATCH,手动选择
