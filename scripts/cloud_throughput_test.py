@@ -13,12 +13,20 @@ import os
 import queue
 import socket
 import subprocess
+import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 import yaml
+
+# When this file is executed as `python scripts/cloud_throughput_test.py`,
+# Python puts scripts/ (not the repository root) on sys.path. Add the root so
+# the shared exporter can be imported both as a CLI script and as a test module.
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from scripts.export_singbox import convert
 
