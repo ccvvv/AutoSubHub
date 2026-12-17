@@ -39,14 +39,20 @@ jobs:
             echo "eligible=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          python - "$FINALIZER_RUN_ID" <<'PY'
-          import json, os, sys
+          python - <<'PY'
+          import json, os
           with open("published/receipts/processed/latest.json", encoding="utf-8") as f:
               ledger = json.load(f)
-          eligible = str(ledger.get("processed_workflow_run_id", "")) == sys.argv[1]
+          latest_run_id = str(ledger.get("processed_workflow_run_id", ""))
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              eligible = bool(latest_run_id)
+              print("Manual run: testing the current published final subscription.")
+          else:
+              eligible = latest_run_id == os.environ["FINALIZER_RUN_ID"]
+              print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"eligible={'true' if eligible else 'false'}\n")
-          print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
+              f.write(f"eligible={'true' if eligible else 'false'}\\n")
+              f.write(f"finalizer_run_id={latest_run_id}\\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
