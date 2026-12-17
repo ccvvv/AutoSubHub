@@ -1,40 +1,11 @@
-# IP purity PR1 (report-only)
+# IP purity PR1 — Sing-box only
 
-This branch adds an isolated IP reputation scanner. It does not connect to node
-endpoints, does not modify the existing probe pipeline, does not publish
-subscriptions, and never removes nodes.
+PR1 performs an isolated one-shot scan against the currently published `final/latest-singbox.json`, using Sing-box 1.14.9 (not Mihomo).
 
-## Input requirement
+For each published node outbound, the scanner selects that outbound through Sing-box's Clash-compatible selector API, then requests `https://api.ipify.org?format=json` through the local Sing-box mixed inbound. Only the actual public egress IP returned through that tunnel is sent to the IP reputation lookup. A configured server address is never substituted.
 
-The scanner must receive the **actual egress IP observed while traffic is sent
-through each node's proxy tunnel**. A node's configured server address is not
-its egress IP and must not be substituted.
+The report is an independent GitHub Actions artifact. No node is removed or modified; no receipt, candidate pool, or subscription is changed. Nodes whose egress IP cannot be established remain in the report as `unknown`.
 
-Input JSON format:
+The initial provider is ip-api.com batch lookup. Its proxy/VPN/Tor and hosting/mobile flags are risk indicators, not a comprehensive abuse blacklist or a guarantee of account-login acceptance. Duplicate egress IPs are queried once per run and their results are shared among nodes using that IP.
 
-```json
-{
-  "nodes": [
-    {"node_id": "stable-node-fingerprint", "name": "node label", "exit_ip": "203.0.113.10"}
-  ]
-}
-```
-
-Rows without a valid literal IP are skipped. Unique IPs are queried in batches
-of at most 100. Results are written to a separate JSON report.
-
-## Current signal limitations
-
-The first provider is ip-api.com batch lookup. It reports proxy/VPN/Tor and
-hosting/mobile classifications, not a comprehensive abuse/blacklist history
-and not whether a particular site will allow account login. A hosting-only IP
-is marked moderate; a proxy/VPN/Tor flag is marked severe. Lookup failures are
-unknown. These are risk indicators, not guarantees.
-
-## One-shot run
-
-After a JSON input file containing real egress IPs is placed at
-`operations/ip-purity-input.json`, run the GitHub Actions workflow
-`IP purity PR1 one-shot scan` manually on this branch. The report is uploaded
-as the `ip-purity-report` artifact. No PR2 or subscription integration is
-included.
+The one-shot workflow runs on PR1 branch updates and stores its report as an Actions artifact. PR2 and subscription integration are explicitly out of scope.
