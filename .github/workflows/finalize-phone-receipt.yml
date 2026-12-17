@@ -191,7 +191,7 @@ jobs:
             fi
           fi
           python - "$receipt_sha" "$RECEIPT_COMMIT" "$upload_epoch" ../incoming/receipt.json "$archive_path" "receipts/processed/${receipt_sha}.json" <<'PYCODE'
-          import json, sys
+          import json, os, sys
           from datetime import datetime, timezone
           from zoneinfo import ZoneInfo
           receipt_sha, receipt_commit, upload_epoch, receipt_path, archive_path, ledger_path = sys.argv[1:]
@@ -211,6 +211,7 @@ jobs:
               "uploaded_at": uploaded_at.isoformat(),
               "archive_path": archive_path,
               "processed_at": datetime.now(timezone.utc).isoformat(),
+              "processed_workflow_run_id": os.getenv("GITHUB_RUN_ID"),
           }
           encoded = json.dumps(record, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
           with open(ledger_path, "w", encoding="utf-8") as f:
