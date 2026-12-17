@@ -318,6 +318,11 @@ def main() -> None:
         "schema_version": 1,
         "status": "complete" if not skipped else "partial",
         "test": {
+            "url_test_url": URL_TEST_URL,
+            "url_test_method": "HEAD",
+            "url_test_expected_http_status": 204,
+            "url_test_timing": "time_to_response_headers_ms",
+            "url_test_timeout_seconds": args.timeout,
             "download_url": DOWNLOAD_URL,
             "download_bytes": DOWNLOAD_BYTES,
             "timeout_seconds": args.timeout,
