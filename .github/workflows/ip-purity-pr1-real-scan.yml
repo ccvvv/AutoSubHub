@@ -42,7 +42,16 @@ jobs:
           install "$(find . -type f -name sing-box | head -n 1)" ./sing-box
           chmod +x ./sing-box
           ./sing-box version
-      - name: Run one-shot real egress and reputation scan
+      - name: Run one-shot real egress and multi-provider reputation scan
+        env:
+          ABUSEIPDB_API_KEY: \${{ secrets.ABUSEIPDB_API_KEY }}
+          IPQUALITYSCORE_API_KEY: \${{ secrets.IPQUALITYSCORE_API_KEY }}
+          SCAMALYTICS_USERNAME: \${{ secrets.SCAMALYTICS_USERNAME }}
+          SCAMALYTICS_API_KEY: \${{ secrets.SCAMALYTICS_API_KEY }}
+          SCAMALYTICS_API_NODE: eu
+          IPINFO_TOKEN: \${{ secrets.IPINFO_TOKEN }}
+          MAXMIND_ACCOUNT_ID: \${{ secrets.MAXMIND_ACCOUNT_ID }}
+          MAXMIND_LICENSE_KEY: \${{ secrets.MAXMIND_LICENSE_KEY }}
         run: |
           python scripts/scan_published_ip_purity.py \
             --input published/final/latest-singbox.json \
