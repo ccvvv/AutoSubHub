@@ -625,6 +625,11 @@ def main() -> None:
         "display_total": len(passed_ids) + len(display_added_ids),
         "added_node_ids": sorted(display_added_ids),
     }
+    if len(candidate_proxies) != pool_display["display_total"]:
+        raise RuntimeError(
+            "Phone candidate count does not match passed-plus-new display count: "
+            f"yaml={len(candidate_proxies)}, display={pool_display['display_total']}"
+        )
     candidate_manifest = {
         "schema_version": 1,
         "generated_at": now_iso(),
