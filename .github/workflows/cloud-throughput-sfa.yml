@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
-          FINALIZER_RUN_ID: ${{ steps.receipt.outputs.finalizer_run_id }}
+          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
@@ -86,7 +86,7 @@ jobs:
       - name: Publish independent SFA smart subscription and report
         if: steps.receipt.outputs.eligible == 'true'
         env:
-          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
+          FINALIZER_RUN_ID: ${{ steps.receipt.outputs.finalizer_run_id }}
         run: |
           set -euo pipefail
           cd published
