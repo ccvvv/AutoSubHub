@@ -1,7 +1,9 @@
 import json
 import unittest
+from unittest.mock import patch
+from subprocess import CompletedProcess
 
-from scripts.cloud_throughput_test import build_best_yaml, build_sfa_config, make_probe_config
+from scripts.cloud_throughput_test import URL_TEST_URL, build_best_yaml, build_sfa_config, make_probe_config, url_test_once
 
 
 class CloudThroughputTests(unittest.TestCase):
@@ -11,6 +13,24 @@ class CloudThroughputTests(unittest.TestCase):
         self.assertEqual(config["route"]["final"], "node-a")
         self.assertEqual(config["dns"]["servers"][0]["detour"], "node-a")
         self.assertEqual(config["inbounds"][0]["listen_port"], 23000)
+
+    @patch("scripts.cloud_throughput_test.subprocess.run")
+    def test_husi_style_url_test_uses_head_and_requires_http_204(self, run):
+        run.return_value = CompletedProcess([], 0, "0.123\\t204", "")
+        result = url_test_once(23000, 10)
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["http_status"], 204)
+        self.assertEqual(result["response_time_ms"], 123.0)
+        command = run.call_args.args[0]
+        self.assertIn("--head", command)
+        self.assertEqual(command[-1], URL_TEST_URL)
+
+    @patch("scripts.cloud_throughput_test.subprocess.run")
+    def test_url_test_rejects_non_204_status(self, run):
+        run.return_value = CompletedProcess([], 0, "0.250\\t200", "")
+        result = url_test_once(23000, 10)
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["http_status"], 200)
 
     def test_sfa_config_uses_cloud_top_speed_candidates_for_local_urltest(self):
         passed = [

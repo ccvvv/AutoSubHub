@@ -74,7 +74,7 @@ jobs:
           chmod +x /tmp/sing-box-1.14.9-linux-amd64/sing-box
           /tmp/sing-box-1.14.9-linux-amd64/sing-box version
 
-      - name: Run parallel 10 MiB throughput tests on phone-approved nodes
+      - name: Run husi-style HTTPS URL test, then 10 MiB throughput test on phone-approved nodes
         if: steps.receipt.outputs.eligible == 'true'
         run: |
           set -euo pipefail
@@ -86,6 +86,14 @@ jobs:
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
             --workers 20 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
+          python - <<'PY'
+          import json
+          with open("/tmp/sfa-throughput-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          assert report["test"]["url_test_method"] == "HEAD"
+          assert report["test"]["url_test_expected_http_status"] == 204
+          assert report["url_test_passed_nodes"] + report["url_test_failed_nodes"] == report["convertible_nodes"]
+          PY
           if [ -s /tmp/best.yaml ]; then
             python - <<'PY'
           import yaml

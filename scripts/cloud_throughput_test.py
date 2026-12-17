@@ -30,6 +30,7 @@ if str(REPOSITORY_ROOT) not in sys.path:
 
 from scripts.export_singbox import convert
 
+URL_TEST_URL = "https://www.gstatic.com/generate_204"
 DOWNLOAD_URL = "https://speed.cloudflare.com/__down?bytes=10485760"
 DOWNLOAD_BYTES = 10 * 1024 * 1024
 DNS_SERVER = {
@@ -73,6 +74,35 @@ def wait_for_listener(process: subprocess.Popen, port: int, timeout: float = 8.0
         except OSError:
             time.sleep(0.1)
     return False
+
+
+def url_test_once(port: int, timeout: float) -> dict:
+    """Measure a sing-box-style HTTPS HEAD probe through the tested proxy."""
+    command = [
+        "curl", "--silent", "--show-error", "--head", "--location",
+        "--connect-timeout", str(timeout), "--max-time", str(timeout),
+        "--proxy", f"socks5h://127.0.0.1:{port}",
+        "--output", os.devnull,
+        "--write-out", "%{time_starttransfer}\t%{http_code}",
+        URL_TEST_URL,
+    ]
+    started = time.monotonic()
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout + 1)
+        elapsed = max(time.monotonic() - started, 0.000001)
+        fields = (result.stdout or "").strip().split("\t")
+        response_seconds = float(fields[0]) if fields and fields[0] else elapsed
+        status = int(fields[1]) if len(fields) > 1 and fields[1] else 0
+        passed = result.returncode == 0 and status == 204
+        return {
+            "passed": passed,
+            "response_time_ms": round(response_seconds * 1000, 2),
+            "http_status": status,
+            "reason": "" if passed else (result.stderr.strip()[-500:] or f"http_status_{status}_curl_exit_{result.returncode}"),
+        }
+    except subprocess.TimeoutExpired:
+        return {"passed": False, "response_time_ms": round(timeout * 1000, 2),
+                "http_status": 0, "reason": "url_test_timeout"}
 
 
 def download_once(port: int, timeout: float) -> dict:
@@ -134,12 +164,25 @@ def probe_node(node: dict, outbound: dict, binary: str, port: int,
                         "attempts": 0, "downloaded_bytes": 0, "elapsed_seconds": 0,
                         "speed_bps": 0, "reason": "sing_box_start_failed: " + detail,
                     }
+                url_test = url_test_once(port, timeout)
+                if not url_test["passed"]:
+                    return {
+                        "name": name, "tag": outbound["tag"], "status": "failed",
+                        "attempts": 0, "url_test_passed": False,
+                        "url_test_response_time_ms": url_test["response_time_ms"],
+                        "url_test_http_status": url_test["http_status"],
+                        "url_test_reason": url_test["reason"],
+                        "downloaded_bytes": 0, "elapsed_seconds": 0, "speed_bps": 0,
+                        "reason": "url_test_failed: " + url_test["reason"],
+                    }
                 attempts = 1
                 last = download_once(port, timeout)
                 return {
                     "name": name, "tag": outbound["tag"],
                     "status": "passed" if last["passed"] else "failed",
-                    "attempts": attempts,
+                    "attempts": attempts, "url_test_passed": True,
+                    "url_test_response_time_ms": url_test["response_time_ms"],
+                    "url_test_http_status": url_test["http_status"],
                     "downloaded_bytes": last["downloaded_bytes"],
                     "elapsed_seconds": last["elapsed_seconds"],
                     "speed_bps": last["speed_bps"],
@@ -275,6 +318,11 @@ def main() -> None:
         "schema_version": 1,
         "status": "complete" if not skipped else "partial",
         "test": {
+            "url_test_url": URL_TEST_URL,
+            "url_test_method": "HEAD",
+            "url_test_expected_http_status": 204,
+            "url_test_timing": "time_to_response_headers_ms",
+            "url_test_timeout_seconds": args.timeout,
             "download_url": DOWNLOAD_URL,
             "download_bytes": DOWNLOAD_BYTES,
             "timeout_seconds": args.timeout,
@@ -284,6 +332,8 @@ def main() -> None:
         },
         "phone_approved_nodes": len(nodes),
         "convertible_nodes": len(jobs),
+        "url_test_passed_nodes": sum(1 for item in results if item.get("url_test_passed")),
+        "url_test_failed_nodes": sum(1 for item in results if not item.get("url_test_passed")),
         "cloud_passed_nodes": len(ranked),
         "cloud_failed_nodes": len(results) - len(ranked),
         "conversion_skipped_nodes": len(skipped),
