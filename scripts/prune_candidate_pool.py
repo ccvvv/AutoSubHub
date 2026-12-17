@@ -155,6 +155,7 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     # Prefer the latest published snapshot on the data branch. The receipt sidecar
     # can be older when the phone finishes after the cloud has already refreshed.
     published_manifest_path = pool_path.parent / "manifest.json"
+    published_manifest: dict[str, Any] = {}
     if published_manifest_path.is_file():
         try:
             published_manifest = json.loads(published_manifest_path.read_text(encoding="utf-8"))
