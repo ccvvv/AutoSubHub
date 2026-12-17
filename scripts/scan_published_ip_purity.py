@@ -57,6 +57,9 @@ def make_worker_config(source: dict, api_port: int, mixed_port: int) -> dict:
         "listen": "127.0.0.1",
         "listen_port": mixed_port,
     }]
+    for server in cfg.get("dns", {}).get("servers", []):
+        if server.get("detour") == "手动选择":
+            server["detour"] = "purity-selector"
     cfg["route"] = {
         "rules": [{"protocol": "dns", "action": "hijack-dns"}],
         "final": "purity-selector",
