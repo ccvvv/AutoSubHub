@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ["Finalize phone-tested subscription"]
     types: [completed]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,7 +15,7 @@ concurrency:
 
 jobs:
   throughput:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AutoSubHub code
@@ -26,7 +27,8 @@ jobs:
         id: receipt
         env:
           GH_TOKEN: ${{ github.token }}
-          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
+          EVENT_NAME: ${{ github.event_name }}
+          FINALIZER_RUN_ID: ${{ steps.receipt.outputs.finalizer_run_id }}
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
