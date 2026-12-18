@@ -318,16 +318,6 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: Igareck Node 085 | 🇺🇸 United States， Redwood City | [BL]
-  type: vmess
-  server: 76.9.109.69
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: Igareck Node 089 | 🇺🇸 United States， Redwood City | [BL]
   type: vmess
   server: 178.93.212.134
@@ -359,16 +349,6 @@ proxies:
   tls: true
   servername: xmfhlpy.com
   client-fingerprint: chrome
-- name: Igareck Node 096 | 🇺🇸 United States， Redwood City | [BL]
-  type: vmess
-  server: 178.93.212.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: Igareck Node 108 | 🇺🇸 United States， Washington D.C. | [BL]
   type: vmess
   server: 151.242.31.6
@@ -2883,14 +2863,6 @@ proxies:
   sub_tag: B006-260618
   type: ss
   udp: true
-- name: 🇷🇴RO_1|226KB/s
-  port: 9002
-  server: 193.176.84.34
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
 - cipher: aes-256-cfb
   name: 🇪🇸ES_3|582KB/s|B007-260618
   password: XPtzA9sCug3SPR4c
@@ -3009,14 +2981,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xinxuanx.duckdns.org
-- name: 🇷🇴RO_5|227KB/s
-  port: 9002
-  server: 193.176.84.25
-  skip-cert-verify: true
-  sni: www.bing.com
-  tls: true
-  type: http
-  udp: true
 - name: 🇨🇿CZ_1|320KB/s|K001-260618
   password: None
   port: 9443
@@ -6993,24 +6957,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 [430.4ms +/-0ms] 4FreeIran-484be4c6dd
-  server: 172.235.32.253
-  port: 443
-  type: vless
-  uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA
-    short-id: 'ac184496'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
 - name: '[399.6ms +/-4ms] 4Nika-ff567b9b28'
   server: 82.153.62.72
   port: 19999
@@ -7027,13 +6973,6 @@ proxies:
   udp: true
 - name: '[386.6ms +/-3ms] 4Jadi-bb888b0f5d'
   server: 82.153.62.18
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[507.0ms +/-5ms] 4Sarina-b4dfd78021'
-  server: 93.177.115.27
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -7155,13 +7094,6 @@ proxies:
     path: /
     headers:
       Host: free.nadun.store
-- name: '[511.8ms +/-10ms] 4Sarina-2db03f1ebe'
-  server: 64.204.147.81
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: '[799.9ms +/-3ms] vless-2172048703'
   server: 104.18.20.69
   port: 8080
@@ -7312,13 +7244,6 @@ proxies:
   udp: true
 - name: '[520.6ms +/-5ms] 4Nika-cb00d8c5e2'
   server: 151.247.88.27
-  port: 19999
-  type: ss
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: '[423.8ms +/-1ms] 4Mohsen-a810ace77f'
-  server: 188.191.111.19
   port: 19999
   type: ss
   cipher: aes-256-gcm
@@ -7835,20 +7760,6 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: 'd4b7e8c1a9f2b3e5'
   server: 38.83.113.73
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: vless-2179118280
-  network: tcp
-  port: 52014
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: 'd4b7e8c1a9f2b3e5'
-  server: 178.93.212.187
   servername: cloudflare.com
   tls: true
   type: vless
@@ -8384,18 +8295,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: vmess-2170064743
-  network: tcp
-  port: 1270
-  server: 178.93.212.116
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: vmess-2179945444
   network: tcp
   port: 1270
@@ -8414,18 +8313,6 @@ proxies:
   server: 178.93.212.35
   servername: xmfhlpy.com
   skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: vmess-2170116048
-  network: tcp
-  port: 1270
-  server: 178.93.212.161
-  servername: xmfhlpy.com
-  skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
@@ -9526,18 +9413,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: vmess-2170194585
-  network: raw
-  port: 1270
-  server: 178.93.212.152
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: vmess-2180531810
   network: tcp
   port: 1270
@@ -9590,18 +9465,6 @@ proxies:
   network: raw
   port: 1270
   server: 172.111.38.246
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: vmess-2178360056
-  network: tcp
-  port: 1270
-  server: 169.197.140.227
   servername: xmfhlpy.com
   skip-cert-verify: false
   tls: true
@@ -9844,13 +9707,6 @@ proxies:
 - name: 🇺🇦 乌克兰_121818118 M63
   type: ss
   server: 178.94.237.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇦 乌克兰_121818122 M52
-  type: ss
-  server: 178.93.212.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -10437,23 +10293,9 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184727 H71
-  type: ss
-  server: 38.64.138.241
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184728 L0
   type: ss
   server: 172.111.36.42
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184729 M63
-  type: ss
-  server: 40.27.216.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -10549,13 +10391,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184745 M60
-  type: ss
-  server: 172.111.36.5
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184746 H
   type: ss
   server: 38.22.17.176
@@ -10608,13 +10443,6 @@ proxies:
 - name: 🇺🇸 美国_1218184754 H76
   type: ss
   server: 172.111.38.112
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184755 M63
-  type: ss
-  server: 40.27.216.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11130,13 +10958,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184846 M63
-  type: ss
-  server: 69.33.238.27
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184847 H75
   type: ss
   server: 142.202.49.105
@@ -11165,13 +10986,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184851 L0
-  type: ss
-  server: 67.220.71.172
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184853 M56
   type: ss
   server: 162.251.60.30
@@ -11189,13 +11003,6 @@ proxies:
 - name: 🇺🇸 美国_1218184858 L0
   type: ss
   server: 67.220.67.85
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184860 L0
-  type: ss
-  server: 38.22.17.235
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11231,13 +11038,6 @@ proxies:
 - name: 🇺🇸 美国_1218184867 M62
   type: ss
   server: 79.110.53.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184870 L0
-  type: ss
-  server: 38.128.66.242
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11284,13 +11084,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184878 H89
-  type: ss
-  server: 84.20.18.99
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184879 H72
   type: ss
   server: 169.197.141.189
@@ -11301,13 +11094,6 @@ proxies:
 - name: 🇺🇸 美国_1218184880 L38
   type: ss
   server: 216.106.178.241
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184881 L33
-  type: ss
-  server: 38.128.66.176
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11494,13 +11280,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184920 M66
-  type: ss
-  server: 38.128.66.190
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184922 M52
   type: ss
   server: 76.9.109.81
@@ -11515,23 +11294,9 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184924 M63
-  type: ss
-  server: 40.27.216.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218184925 L0
   type: ss
   server: 23.175.144.181
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184927 M65
-  type: ss
-  server: 169.197.142.84
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11546,13 +11311,6 @@ proxies:
 - name: 🇺🇸 美国_1218184929 L0
   type: ss
   server: 37.120.147.10
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218184930 M63
-  type: ss
-  server: 40.27.216.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11760,13 +11518,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218184999 M59
-  type: ss
-  server: 216.106.183.140
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218185000 M63
   type: ss
   server: 69.33.238.9
@@ -11858,20 +11609,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218185018 M52
-  type: ss
-  server: 68.67.199.144
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218185019 L0
-  type: ss
-  server: 142.202.48.81
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218185020 L0
   type: ss
   server: 169.197.141.96
@@ -11910,13 +11647,6 @@ proxies:
 - name: 🇺🇸 美国_1218185028 M53
   type: ss
   server: 67.220.95.127
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218185030 H96
-  type: ss
-  server: 95.173.217.118
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -11991,23 +11721,9 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇺🇸 美国_1218185041 L0
-  type: ss
-  server: 167.88.61.111
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇺🇸 美国_1218185042 H76
   type: ss
   server: 208.110.71.35
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218185044 M64
-  type: ss
-  server: 142.202.48.28
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -12071,13 +11787,6 @@ proxies:
 - name: 🇺🇸 美国_1218185056 H87
   type: ss
   server: 38.91.106.13
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 🇺🇸 美国_1218185057 M57
-  type: ss
-  server: 169.197.141.94
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -12509,13 +12218,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 🇪🇸 西班牙_121818003 M52
-  type: ss
-  server: 93.177.115.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
 - name: 🇪🇸 西班牙_121818059 M63
   type: ss
   server: 217.216.246.9
@@ -12687,16 +12389,6 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: 🇺🇸 United States, Los Angeles | [BL] [ab6747]
-  type: vmess
-  server: 173.232.182.150
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 🌐 Anycast-IP | 🇨🇦 🇫🇮 | [BL]
   type: trojan
   server: 104.19.173.68
@@ -14064,29 +13756,10 @@ proxies:
   server: 145.220.227.18
   port: 1080
   udp: true
-- name: SOCKS5 [0d06ef]
-  type: socks5
-  server: 178.237.2.123
-  port: 1080
-  udp: true
 - name: HTTP [5ad0a5]
   type: http
   server: 31.214.245.238
   port: 8085
-- name: SOCKS5 [2aed2b]
-  type: socks5
-  server: 89.230.243.11
-  port: 1080
-  udp: true
-- name: HTTP [ccbf65]
-  type: http
-  server: 116.204.166.49
-  port: 8080
-- name: SOCKS5 [57256c]
-  type: socks5
-  server: 31.13.239.6
-  port: 1080
-  udp: true
 - name: SOCKS5 [8f7df1]
   type: socks5
   server: 62.162.199.120
@@ -14125,10 +13798,6 @@ proxies:
   server: 79.98.32.17
   port: 1080
   udp: true
-- name: HTTP [028177]
-  type: http
-  server: 103.176.97.24
-  port: 8082
 - name: HTTP [01d481]
   type: http
   server: 204.13.153.61
@@ -14143,18 +13812,10 @@ proxies:
   server: 113.176.118.150
   port: 1080
   udp: true
-- name: HTTP [b762c5]
-  type: http
-  server: 179.1.221.26
-  port: 3128
 - name: HTTP [b6168f]
   type: http
   server: 157.66.2.100
   port: 1111
-- name: HTTP [9b40be]
-  type: http
-  server: 45.198.11.183
-  port: 9191
 - name: HTTP [66a310]
   type: http
   server: 101.255.119.25
@@ -14171,10 +13832,6 @@ proxies:
   type: http
   server: 112.198.132.107
   port: 8082
-- name: HTTP [c11892]
-  type: http
-  server: 103.48.68.66
-  port: 84
 - name: HTTP [85ead2]
   type: http
   server: 49.213.43.6
@@ -14184,10 +13841,6 @@ proxies:
   server: 103.239.52.100
   port: 1080
   udp: true
-- name: HTTP [fde999]
-  type: http
-  server: 165.101.25.186
-  port: 8080
 - name: HTTP [52c1e2]
   type: http
   server: 43.251.205.146
@@ -14245,11 +13898,6 @@ proxies:
   server: 118.69.71.241
   port: 1080
   udp: true
-- name: SOCKS5 [ff141b]
-  type: socks5
-  server: 190.218.74.74
-  port: 1080
-  udp: true
 - name: SOCKS5 [9a9066]
   type: socks5
   server: 95.64.183.46
@@ -14286,20 +13934,10 @@ proxies:
   type: http
   server: 1.10.248.248
   port: 8080
-- name: SOCKS5 [a024cf]
-  type: socks5
-  server: 45.207.198.253
-  port: 1080
-  udp: true
 - name: HTTP [97f7a7]
   type: http
   server: 103.245.96.161
   port: 3214
-- name: SOCKS5 [355bd5]
-  type: socks5
-  server: 194.180.158.62
-  port: 1080
-  udp: true
 - name: HTTP [1ddffe]
   type: http
   server: 13.203.208.22
@@ -14327,13 +13965,6 @@ proxies:
   server: 103.248.47.230
   port: 1080
   udp: true
-- name: SOCKS5 [f2a4e8]
-  type: socks5
-  server: 185.145.99.41
-  port: 1080
-  udp: true
-  username: test123
-  password: test123
 - name: HTTP [c0dd87]
   type: http
   server: 206.135.80.194
@@ -14363,10 +13994,6 @@ proxies:
   server: 8.40.19.133
   port: 1080
   udp: true
-- name: HTTP [6391b2]
-  type: http
-  server: 190.93.229.49
-  port: 18080
 - name: HTTP [a8744c]
   type: http
   server: 190.97.226.89
@@ -14395,10 +14022,6 @@ proxies:
   udp: true
   username: rnt2L4XO
   password: KT5hiU8o
-- name: HTTP [7c8aca]
-  type: http
-  server: 103.76.107.13
-  port: 8080
 - name: HTTP [284b49]
   type: http
   server: 136.239.193.140
@@ -14427,11 +14050,6 @@ proxies:
   type: socks5
   server: 172.80.125.107
   port: 20122
-  udp: true
-- name: SOCKS5 [03ce50]
-  type: socks5
-  server: 104.222.245.100
-  port: 20023
   udp: true
 - name: SOCKS5 [15e008]
   type: socks5
@@ -14500,10 +14118,6 @@ proxies:
   server: 148.230.146.98
   port: 1080
   udp: true
-- name: HTTP [989ae5]
-  type: http
-  server: 222.167.236.151
-  port: 8080
 - name: SOCKS5 [978ef7]
   type: socks5
   server: 41.72.197.222
@@ -14538,13 +14152,6 @@ proxies:
   server: 83.237.213.34
   port: 1080
   udp: true
-- name: SOCKS5 [5786d7]
-  type: socks5
-  server: 104.168.249.36
-  port: 1080
-  udp: true
-  username: test123
-  password: test123
 - name: SOCKS5 [418266]
   type: socks5
   server: 212.220.113.31
@@ -14568,19 +14175,10 @@ proxies:
   type: http
   server: 103.156.57.251
   port: 8090
-- name: HTTP [cc76d7]
-  type: http
-  server: 185.129.0.78
-  port: 8080
 - name: HTTP [92ac44]
   type: http
   server: 217.160.98.224
   port: 3128
-- name: SOCKS5 [d1d3a5]
-  type: socks5
-  server: 124.41.231.181
-  port: 1080
-  udp: true
 - name: SOCKS5 [b96235]
   type: socks5
   server: 47.247.130.230
@@ -14620,10 +14218,6 @@ proxies:
   type: http
   server: 3.21.247.154
   port: 28670
-- name: HTTP [4f6f2a]
-  type: http
-  server: 163.227.248.51
-  port: 8818
 - name: HTTP [6cae1f]
   type: http
   server: 2.188.229.150
@@ -14653,20 +14247,11 @@ proxies:
   type: http
   server: 128.140.113.110
   port: 5678
-- name: SOCKS5 [749de1]
-  type: socks5
-  server: 178.213.42.122
-  port: 1080
-  udp: true
 - name: SOCKS5 [5c3a32]
   type: socks5
   server: 102.211.145.179
   port: 1080
   udp: true
-- name: HTTP [40ffb0]
-  type: http
-  server: 116.80.96.100
-  port: 3172
 - name: SOCKS5 [40e758]
   type: socks5
   server: 105.224.81.184
@@ -14685,36 +14270,14 @@ proxies:
   server: 95.31.52.151
   port: 1080
   udp: true
-- name: HTTP [96b4a1]
-  type: http
-  server: 192.232.48.66
-  port: 8181
 - name: HTTP [df9b0b]
   type: http
   server: 180.190.222.136
   port: 8082
-- name: SOCKS5 [4abbed]
-  type: socks5
-  server: 80.98.239.126
-  port: 1080
-  udp: true
-- name: HTTP [967bc6]
-  type: http
-  server: 103.122.1.61
-  port: 8181
 - name: HTTP [64f542]
   type: http
   server: 103.94.250.22
   port: 8080
-- name: SOCKS5 [909c9d]
-  type: socks5
-  server: 221.176.85.230
-  port: 1080
-  udp: true
-- name: HTTP [ce5b7d]
-  type: http
-  server: 103.156.16.237
-  port: 8090
 - name: SOCKS5 [4484cb]
   type: socks5
   server: 89.33.93.134
@@ -14728,14 +14291,6 @@ proxies:
   type: http
   server: 45.123.142.84
   port: 1111
-- name: HTTP [50e958]
-  type: http
-  server: 103.150.115.186
-  port: 8080
-- name: HTTP [dfa55d]
-  type: http
-  server: 103.176.96.242
-  port: 8090
 - name: HTTP [8897be]
   type: http
   server: 103.176.97.208
@@ -14758,10 +14313,6 @@ proxies:
   server: 69.87.200.101
   port: 20990
   udp: true
-- name: HTTP [56b086]
-  type: http
-  server: 181.174.231.26
-  port: 999
 - name: HTTP [010e9b]
   type: http
   server: 91.224.77.229
@@ -14812,22 +14363,10 @@ proxies:
   type: http
   server: 161.22.33.185
   port: 999
-- name: HTTP [a59281]
-  type: http
-  server: 177.234.217.45
-  port: 999
 - name: HTTP [890db8]
   type: http
   server: 79.106.79.154
   port: 8989
-- name: HTTP [639b4d]
-  type: http
-  server: 103.85.56.101
-  port: 8080
-- name: HTTP [080f56]
-  type: http
-  server: 103.122.0.52
-  port: 8181
 - name: HTTP [628208]
   type: http
   server: 160.22.22.68
@@ -14878,22 +14417,10 @@ proxies:
   type: http
   server: 45.174.248.54
   port: 999
-- name: HTTP [2790f0]
-  type: http
-  server: 103.132.54.18
-  port: 8080
-- name: HTTP [adcfd0]
-  type: http
-  server: 45.190.86.19
-  port: 999
 - name: HTTP [0b3c72]
   type: http
   server: 185.238.238.169
   port: 58080
-- name: HTTP [ce5116]
-  type: http
-  server: 180.191.122.190
-  port: 8181
 - name: HTTP [635ac5]
   type: http
   server: 103.173.140.131
@@ -14950,18 +14477,10 @@ proxies:
   type: http
   server: 103.158.237.90
   port: 8080
-- name: HTTP [84b9db]
-  type: http
-  server: 181.205.204.19
-  port: 999
 - name: HTTP [45979a]
   type: http
   server: 182.52.136.68
   port: 80
-- name: HTTP [e32b24]
-  type: http
-  server: 185.238.238.165
-  port: 58080
 - name: HTTP [e705c5]
   type: http
   server: 182.253.10.20
@@ -14969,10 +14488,6 @@ proxies:
 - name: HTTP [dbbcec]
   type: http
   server: 49.0.26.97
-  port: 8080
-- name: HTTP [6b09d5]
-  type: http
-  server: 124.121.6.222
   port: 8080
 - name: HTTP [269f4a]
   type: http
@@ -14991,10 +14506,6 @@ proxies:
   type: http
   server: 160.191.12.215
   port: 8080
-- name: HTTP [10eacd]
-  type: http
-  server: 82.41.42.140
-  port: 8181
 - name: HTTP [85e451]
   type: http
   server: 45.179.246.65
@@ -15045,19 +14556,10 @@ proxies:
   type: http
   server: 79.98.32.147
   port: 8080
-- name: HTTP [d51773]
-  type: http
-  server: 116.80.96.224
-  port: 3172
 - name: HTTP [b9e817]
   type: http
   server: 116.80.93.161
   port: 3172
-- name: SOCKS5 [b58486]
-  type: socks5
-  server: 47.247.130.62
-  port: 1080
-  udp: true
 - name: HTTP [145106]
   type: http
   server: 103.174.23.121
@@ -15098,14 +14600,6 @@ proxies:
   type: http
   server: 129.203.131.251
   port: 8118
-- name: HTTP [4fe98a]
-  type: http
-  server: 103.46.8.61
-  port: 8080
-- name: HTTP [f52b9c]
-  type: http
-  server: 103.48.68.170
-  port: 83
 - name: HTTP [674324]
   type: http
   server: 103.180.123.229
@@ -15165,14 +14659,6 @@ proxies:
   type: http
   server: 103.156.233.57
   port: 8080
-- name: HTTP [02a3f3]
-  type: http
-  server: 203.175.103.25
-  port: 3125
-- name: HTTP [efe87e]
-  type: http
-  server: 103.217.179.216
-  port: 8080
 - name: SOCKS5 [51f552]
   type: socks5
   server: 69.87.202.6
@@ -15186,10 +14672,6 @@ proxies:
   type: http
   server: 201.139.115.206
   port: 8082
-- name: HTTP [762604]
-  type: http
-  server: 160.25.155.85
-  port: 8080
 - name: HTTP [e6095a]
   type: http
   server: 103.39.51.233
@@ -15204,11 +14686,6 @@ proxies:
   server: 144.168.118.5
   port: 20043
   udp: true
-- name: SOCKS5 [d9c201]
-  type: socks5
-  server: 203.189.151.98
-  port: 1080
-  udp: true
 - name: HTTP [308fee]
   type: http
   server: 148.230.17.249
@@ -15218,10 +14695,6 @@ proxies:
   server: 144.168.115.214
   port: 20144
   udp: true
-- name: HTTP [8828f2]
-  type: http
-  server: 160.202.146.48
-  port: 8080
 - name: SOCKS5 [dccdf0]
   type: socks5
   server: 144.168.118.11
@@ -15232,15 +14705,6 @@ proxies:
   server: 118.174.196.205
   port: 1080
   udp: true
-- name: HTTP [64b6b6]
-  type: http
-  server: 124.6.168.26
-  port: 8282
-- name: SOCKS5 [728c46]
-  type: socks5
-  server: 104.222.239.114
-  port: 20133
-  udp: true
 - name: SOCKS5 [ab96e4]
   type: socks5
   server: 1.1.180.176
@@ -15250,11 +14714,6 @@ proxies:
   type: http
   server: 103.190.62.137
   port: 3125
-- name: SOCKS5 [5f77fb]
-  type: socks5
-  server: 172.80.122.55
-  port: 20171
-  udp: true
 - name: HTTP [b28a45]
   type: http
   server: 195.62.50.98
@@ -15299,11 +14758,6 @@ proxies:
   server: 103.81.110.190
   port: 1080
   udp: true
-- name: SOCKS5 [60b6bc]
-  type: socks5
-  server: 216.51.177.106
-  port: 1080
-  udp: true
 - name: HTTP [615a81]
   type: http
   server: 103.105.76.10
@@ -15329,11 +14783,6 @@ proxies:
   type: http
   server: 160.22.65.129
   port: 4004
-- name: SOCKS5 [8d576f]
-  type: socks5
-  server: 213.109.69.84
-  port: 1080
-  udp: true
 - name: HTTP [fde60d]
   type: http
   server: 103.156.15.55
@@ -15366,18 +14815,10 @@ proxies:
   server: 188.17.153.86
   port: 11080
   udp: true
-- name: HTTP [3728ad]
-  type: http
-  server: 103.178.171.113
-  port: 8181
 - name: HTTP [77c2df]
   type: http
   server: 112.203.220.216
   port: 8082
-- name: HTTP [1cfb51]
-  type: http
-  server: 36.50.92.164
-  port: 8080
 - name: SOCKS5 [b8670c]
   type: socks5
   server: 187.84.13.160
@@ -15395,10 +14836,6 @@ proxies:
   type: http
   server: 103.204.46.2
   port: 8090
-- name: HTTP [ae81b5]
-  type: http
-  server: 163.52.18.236
-  port: 8087
 - name: HTTP [c3a1bd]
   type: http
   server: 23.185.192.66
@@ -15427,15 +14864,6 @@ proxies:
 - name: SOCKS5 [a92ab0]
   type: socks5
   server: 82.160.138.224
-  port: 1080
-  udp: true
-- name: HTTP [bc154e]
-  type: http
-  server: 110.49.53.69
-  port: 8081
-- name: SOCKS5 [b46d37]
-  type: socks5
-  server: 148.230.175.77
   port: 1080
   udp: true
 - name: HTTP [0b1e2d]
@@ -15481,10 +14909,6 @@ proxies:
   type: http
   server: 103.172.70.153
   port: 9191
-- name: HTTP [8074e1]
-  type: http
-  server: 177.234.217.44
-  port: 999
 - name: SOCKS5 [8285ed]
   type: socks5
   server: 89.43.133.56
@@ -15494,28 +14918,10 @@ proxies:
   type: http
   server: 138.99.176.139
   port: 999
-- name: SOCKS5 [840933]
-  type: socks5
-  server: 179.253.66.78
-  port: 1080
-  udp: true
-- name: HTTP [06e3e8]
-  type: http
-  server: 103.134.220.90
-  port: 3125
-- name: HTTP [b01396]
-  type: http
-  server: 103.176.96.84
-  port: 8082
 - name: HTTP [898c82]
   type: http
   server: 43.248.213.236
   port: 8080
-- name: SOCKS5 [02124e]
-  type: socks5
-  server: 47.107.242.205
-  port: 10808
-  udp: true
 - name: HTTP [d7df05]
   type: http
   server: 36.91.207.49
@@ -15541,14 +14947,6 @@ proxies:
   type: http
   server: 157.66.16.38
   port: 8070
-- name: HTTP [f9f012]
-  type: http
-  server: 109.224.242.98
-  port: 8080
-- name: HTTP [da47c2]
-  type: http
-  server: 175.106.13.114
-  port: 8080
 - name: HTTP [258eaa]
   type: http
   server: 38.123.213.136
@@ -15628,10 +15026,6 @@ proxies:
   server: 172.80.117.43
   port: 20124
   udp: true
-- name: HTTP [e215d1]
-  type: http
-  server: 180.191.233.230
-  port: 8080
 - name: SOCKS5 [c9d463]
   type: socks5
   server: 104.222.245.109
@@ -15644,10 +15038,6 @@ proxies:
 - name: HTTP [6e4d96]
   type: http
   server: 139.5.75.83
-  port: 8080
-- name: HTTP [9f8fde]
-  type: http
-  server: 103.156.16.227
   port: 8080
 - name: HTTP [6220d7]
   type: http
@@ -15684,10 +15074,6 @@ proxies:
   server: 103.103.146.149
   port: 7080
   udp: true
-- name: HTTP [71ccc3]
-  type: http
-  server: 157.10.156.155
-  port: 1111
 - name: SOCKS5 [af3613]
   type: socks5
   server: 91.144.9.131
@@ -15710,14 +15096,6 @@ proxies:
   type: http
   server: 103.172.120.102
   port: 8097
-- name: HTTP [46bf39]
-  type: http
-  server: 144.79.136.157
-  port: 8181
-- name: HTTP [6bec70]
-  type: http
-  server: 103.139.99.246
-  port: 8080
 - name: HTTP [ae71c7]
   type: http
   server: 193.33.157.24
@@ -15735,10 +15113,6 @@ proxies:
   type: http
   server: 131.221.43.162
   port: 4040
-- name: HTTP [d65389]
-  type: http
-  server: 181.62.249.189
-  port: 8081
 - name: HTTP [875756]
   type: http
   server: 41.139.201.211
@@ -15769,10 +15143,6 @@ proxies:
   server: 178.253.99.241
   port: 1080
   udp: true
-- name: HTTP [41018d]
-  type: http
-  server: 45.198.11.175
-  port: 9191
 - name: SOCKS5 [94c68e]
   type: socks5
   server: 77.92.222.171
@@ -15782,10 +15152,6 @@ proxies:
   type: http
   server: 201.7.31.45
   port: 8080
-- name: HTTP [69cb83]
-  type: http
-  server: 181.225.75.99
-  port: 4040
 - name: HTTP [70e924]
   type: http
   server: 199.38.169.219
@@ -15812,10 +15178,6 @@ proxies:
   type: http
   server: 103.226.0.234
   port: 8080
-- name: HTTP [ffd719]
-  type: http
-  server: 103.155.196.83
-  port: 8082
 - name: HTTP [94bc14]
   type: http
   server: 125.209.80.146
@@ -15828,10 +15190,6 @@ proxies:
   type: http
   server: 103.162.106.50
   port: 8080
-- name: HTTP [b5b692]
-  type: http
-  server: 186.208.81.214
-  port: 3129
 - name: SOCKS5 [5c9ef8]
   type: socks5
   server: 148.230.240.83
@@ -15841,10 +15199,6 @@ proxies:
   type: http
   server: 196.0.111.194
   port: 34638
-- name: HTTP [c714b9]
-  type: http
-  server: 103.165.156.134
-  port: 8888
 - name: HTTP [faa77f]
   type: http
   server: 103.217.224.29
@@ -15876,10 +15230,6 @@ proxies:
   server: 221.10.151.38
   port: 1080
   udp: true
-- name: HTTP [8dd559]
-  type: http
-  server: 202.164.220.226
-  port: 1111
 - name: HTTP [8421f5]
   type: http
   server: 165.101.231.65
@@ -15900,11 +15250,6 @@ proxies:
   type: http
   server: 103.31.232.33
   port: 3125
-- name: SOCKS5 [12c311]
-  type: socks5
-  server: 110.93.205.254
-  port: 1080
-  udp: true
 - name: HTTP [90b8e1]
   type: http
   server: 181.78.195.136
@@ -15959,26 +15304,14 @@ proxies:
   type: http
   server: 193.43.140.101
   port: 8080
-- name: HTTP [f05928]
-  type: http
-  server: 103.255.109.166
-  port: 8082
 - name: HTTP [2b98a1]
   type: http
   server: 8.243.69.144
   port: 999
-- name: HTTP [762c07]
-  type: http
-  server: 102.213.179.113
-  port: 8080
 - name: HTTP [1f296e]
   type: http
   server: 103.184.54.171
   port: 8080
-- name: HTTP [0aee97]
-  type: http
-  server: 190.43.92.37
-  port: 3128
 - name: HTTP [a5ad0b]
   type: http
   server: 131.221.43.249
@@ -15995,23 +15328,10 @@ proxies:
   type: http
   server: 103.38.104.164
   port: 7777
-- name: HTTP [56a76a]
-  type: http
-  server: 194.150.68.101
-  port: 6010
-- name: HTTP [7907b2]
-  type: http
-  server: 139.135.65.158
-  port: 8082
 - name: HTTP [224a65]
   type: http
   server: 213.217.33.6
   port: 8080
-- name: SOCKS5 [2f9c5c]
-  type: socks5
-  server: 31.14.20.246
-  port: 1080
-  udp: true
 - name: HTTP [1eb22b]
   type: http
   server: 101.255.32.43
@@ -16065,10 +15385,6 @@ proxies:
   server: 104.222.242.137
   port: 20089
   udp: true
-- name: HTTP [81b52c]
-  type: http
-  server: 160.22.206.29
-  port: 8082
 - name: SOCKS5 [e91a77]
   type: socks5
   server: 104.222.245.109
@@ -16112,31 +15428,15 @@ proxies:
   server: 104.222.242.137
   port: 20136
   udp: true
-- name: HTTP [243311]
-  type: http
-  server: 160.22.198.10
-  port: 8082
 - name: SOCKS5 [89138d]
   type: socks5
   server: 70.190.151.206
   port: 1080
   udp: true
-- name: HTTP [beed61]
-  type: http
-  server: 185.8.148.81
-  port: 8085
-- name: HTTP [784541]
-  type: http
-  server: 14.224.183.185
-  port: 8080
 - name: HTTP [d11dc4]
   type: http
   server: 157.20.204.25
   port: 3125
-- name: HTTP [98f848]
-  type: http
-  server: 186.22.246.60
-  port: 3128
 - name: HTTP [b4fb0c]
   type: http
   server: 113.192.12.227
@@ -16178,32 +15478,14 @@ proxies:
   type: http
   server: 103.231.236.217
   port: 8182
-- name: HTTP [1d7908]
-  type: http
-  server: 103.189.97.38
-  port: 1080
-- name: SOCKS5 [45c2a9]
-  type: socks5
-  server: 160.119.151.50
-  port: 1080
-  udp: true
 - name: HTTP [caedc5]
   type: http
   server: 103.125.15.53
   port: 8080
-- name: SOCKS5 [a2fb0c]
-  type: socks5
-  server: 27.110.158.162
-  port: 1080
-  udp: true
 - name: HTTP [f0bda1]
   type: http
   server: 113.160.130.82
   port: 443
-- name: HTTP [583ccd]
-  type: http
-  server: 160.22.223.11
-  port: 8097
 - name: HTTP [e0b3a7]
   type: http
   server: 151.241.86.129
@@ -16260,10 +15542,6 @@ proxies:
   server: 188.190.249.9
   port: 1080
   udp: true
-- name: HTTP [cc2b57]
-  type: http
-  server: 103.171.254.26
-  port: 8080
 - name: HTTP [70695d]
   type: http
   server: 181.224.175.240
@@ -16280,11 +15558,6 @@ proxies:
   type: http
   server: 202.58.77.7
   port: 7777
-- name: SOCKS5 [a42ca8]
-  type: socks5
-  server: 101.0.5.106
-  port: 1080
-  udp: true
 - name: HTTP [3b0173]
   type: http
   server: 36.64.18.91
@@ -16349,23 +15622,10 @@ proxies:
   type: http
   server: 45.168.239.59
   port: 999
-- name: HTTP [1aee47]
-  type: http
-  server: 196.251.210.99
-  port: 8081
-- name: SOCKS5 [5d843b]
-  type: socks5
-  server: 103.85.159.201
-  port: 1080
-  udp: true
 - name: HTTP [373632]
   type: http
   server: 115.178.55.221
   port: 8080
-- name: HTTP [f329e4]
-  type: http
-  server: 103.187.226.52
-  port: 8082
 - name: HTTP [c9948e]
   type: http
   server: 103.22.99.26
@@ -16374,10 +15634,6 @@ proxies:
   type: http
   server: 190.61.43.122
   port: 8080
-- name: HTTP [9046ac]
-  type: http
-  server: 202.138.242.31
-  port: 9090
 - name: HTTP [b86c2f]
   type: http
   server: 190.97.234.180
@@ -16394,10 +15650,6 @@ proxies:
   type: http
   server: 89.135.59.77
   port: 8090
-- name: HTTP [62dc99]
-  type: http
-  server: 103.134.220.49
-  port: 1111
 - name: HTTP [277d82]
   type: http
   server: 181.191.227.146
@@ -16438,10 +15690,6 @@ proxies:
   type: http
   server: 41.93.63.66
   port: 8080
-- name: HTTP [6d875c]
-  type: http
-  server: 116.80.96.102
-  port: 3172
 - name: HTTP [8e3d16]
   type: http
   server: 179.48.80.9
@@ -16450,14 +15698,6 @@ proxies:
   type: http
   server: 103.76.151.129
   port: 8181
-- name: HTTP [4983f4]
-  type: http
-  server: 180.180.217.52
-  port: 80
-- name: HTTP [76594a]
-  type: http
-  server: 117.203.166.161
-  port: 8080
 - name: HTTP [6191d1]
   type: http
   server: 196.216.132.35
@@ -16481,10 +15721,6 @@ proxies:
   server: 104.222.239.115
   port: 20074
   udp: true
-- name: HTTP [90c9b2]
-  type: http
-  server: 182.160.101.54
-  port: 3128
 - name: HTTP [83f8e6]
   type: http
   server: 45.168.236.54
@@ -16511,10 +15747,6 @@ proxies:
   type: http
   server: 45.6.224.76
   port: 1256
-- name: HTTP [b3fd82]
-  type: http
-  server: 202.154.19.201
-  port: 8090
 - name: SOCKS5 [52b3f4]
   type: socks5
   server: 144.168.115.219
@@ -16532,10 +15764,6 @@ proxies:
   type: http
   server: 103.114.25.81
   port: 8088
-- name: HTTP [3d8faf]
-  type: http
-  server: 103.66.62.187
-  port: 8080
 - name: HTTP [3b6ea9]
   type: http
   server: 185.166.24.221
@@ -16548,14 +15776,6 @@ proxies:
   type: http
   server: 45.174.248.43
   port: 999
-- name: HTTP [778683]
-  type: http
-  server: 188.132.249.103
-  port: 8080
-- name: HTTP [b44816]
-  type: http
-  server: 103.169.53.145
-  port: 8080
 - name: HTTP [9af73b]
   type: http
   server: 103.48.71.54
@@ -16590,10 +15810,6 @@ proxies:
   type: http
   server: 45.4.202.144
   port: 999
-- name: HTTP [7f0221]
-  type: http
-  server: 103.150.12.175
-  port: 8080
 - name: HTTP [08f52c]
   type: http
   server: 103.171.255.108
@@ -16631,10 +15847,6 @@ proxies:
   type: http
   server: 154.18.255.27
   port: 1111
-- name: HTTP [10fcc5]
-  type: http
-  server: 66.253.75.128
-  port: 999
 - name: HTTP [d0de6c]
   type: http
   server: 79.98.34.36
@@ -16655,14 +15867,6 @@ proxies:
   type: http
   server: 103.157.78.102
   port: 8080
-- name: HTTP [b2363d]
-  type: http
-  server: 102.209.18.96
-  port: 8080
-- name: HTTP [37805f]
-  type: http
-  server: 126.209.3.199
-  port: 5050
 - name: SOCKS5 [829d19]
   type: socks5
   server: 31.128.185.48
@@ -16696,10 +15900,6 @@ proxies:
   type: http
   server: 31.58.57.74
   port: 1111
-- name: HTTP [9f84ea]
-  type: http
-  server: 41.78.170.178
-  port: 8040
 - name: SOCKS5 [56db30]
   type: socks5
   server: 62.162.199.114
@@ -16726,10 +15926,6 @@ proxies:
   type: http
   server: 45.198.20.192
   port: 3125
-- name: HTTP [d03699]
-  type: http
-  server: 210.87.125.58
-  port: 1080
 - name: HTTP [6cdfac]
   type: http
   server: 83.229.73.113
@@ -16750,10 +15946,6 @@ proxies:
   type: http
   server: 103.174.122.120
   port: 8080
-- name: HTTP [0e379a]
-  type: http
-  server: 201.77.108.156
-  port: 999
 - name: HTTP [210d0f]
   type: http
   server: 64.204.90.177
@@ -16762,14 +15954,6 @@ proxies:
   type: http
   server: 143.208.152.62
   port: 3180
-- name: HTTP [b64d17]
-  type: http
-  server: 115.127.69.169
-  port: 11211
-- name: HTTP [e04738]
-  type: http
-  server: 160.25.54.25
-  port: 7777
 - name: HTTP [4c9b36]
   type: http
   server: 82.41.42.229
@@ -16787,10 +15971,6 @@ proxies:
   type: http
   server: 43.245.249.22
   port: 7878
-- name: HTTP [d90681]
-  type: http
-  server: 103.39.70.5
-  port: 8181
 - name: HTTP [0f8d5f]
   type: http
   server: 210.79.146.107
@@ -16799,15 +15979,6 @@ proxies:
   type: http
   server: 14.225.240.23
   port: 8562
-- name: HTTP [5e8908]
-  type: http
-  server: 190.116.183.178
-  port: 999
-- name: SOCKS5 [a78191]
-  type: socks5
-  server: 183.81.51.219
-  port: 1080
-  udp: true
 - name: HTTP [c5902a]
   type: http
   server: 38.183.146.25
@@ -16824,10 +15995,6 @@ proxies:
   type: http
   server: 202.58.66.88
   port: 5678
-- name: HTTP [392f5d]
-  type: http
-  server: 103.67.46.221
-  port: 8080
 - name: SOCKS5 [252f56]
   type: socks5
   server: 69.87.200.101
@@ -16869,11 +16036,6 @@ proxies:
   type: http
   server: 180.191.100.135
   port: 8082
-- name: SOCKS5 [4dace6]
-  type: socks5
-  server: 104.222.242.132
-  port: 20003
-  udp: true
 - name: HTTP [811f18]
   type: http
   server: 103.23.98.162
@@ -16906,27 +16068,14 @@ proxies:
   type: http
   server: 138.59.10.112
   port: 999
-- name: SOCKS5 [11dd41]
-  type: socks5
-  server: 36.92.193.99
-  port: 1080
-  udp: true
 - name: HTTP [e65fc8]
   type: http
   server: 103.174.214.65
   port: 8080
-- name: HTTP [e18e4b]
-  type: http
-  server: 91.191.228.126
-  port: 3128
 - name: HTTP [1269f3]
   type: http
   server: 121.101.131.234
   port: 8090
-- name: HTTP [7d9092]
-  type: http
-  server: 103.155.64.198
-  port: 8080
 - name: HTTP [badfc1]
   type: http
   server: 103.46.11.82
@@ -16935,10 +16084,6 @@ proxies:
   type: http
   server: 181.78.74.39
   port: 999
-- name: HTTP [c6a117]
-  type: http
-  server: 2.26.76.106
-  port: 3128
 - name: HTTP [de292c]
   type: http
   server: 188.165.249.131
@@ -16984,10 +16129,6 @@ proxies:
   type: http
   server: 113.192.12.225
   port: 8080
-- name: HTTP [29b0db]
-  type: http
-  server: 103.147.77.66
-  port: 8080
 - name: HTTP [103cb8]
   type: http
   server: 210.4.73.190
@@ -17008,10 +16149,6 @@ proxies:
   type: http
   server: 139.255.33.243
   port: 3128
-- name: HTTP [a772a5]
-  type: http
-  server: 190.242.46.51
-  port: 999
 - name: HTTP [5254f9]
   type: http
   server: 186.194.160.122
@@ -17059,10 +16196,6 @@ proxies:
   server: 144.168.125.135
   port: 20171
   udp: true
-- name: HTTP [7bf421]
-  type: http
-  server: 75.102.134.205
-  port: 8080
 - name: HTTP [4198de]
   type: http
   server: 103.169.186.159
@@ -17092,23 +16225,10 @@ proxies:
   type: http
   server: 216.49.115.7
   port: 8080
-- name: SOCKS5 [863d04]
-  type: socks5
-  server: 45.150.33.190
-  port: 11143
-  udp: true
-- name: HTTP [59b6b1]
-  type: http
-  server: 103.246.109.114
-  port: 8080
 - name: HTTP [d47d0b]
   type: http
   server: 201.150.148.225
   port: 8080
-- name: HTTP [e86adc]
-  type: http
-  server: 38.41.0.60
-  port: 11201
 - name: HTTP [69eba5]
   type: http
   server: 191.97.16.12
@@ -17159,10 +16279,6 @@ proxies:
   server: 195.13.182.212
   port: 8080
   udp: true
-- name: HTTP [88394d]
-  type: http
-  server: 38.183.146.97
-  port: 8090
 - name: HTTP [399820]
   type: http
   server: 103.187.86.10
@@ -17223,10 +16339,6 @@ proxies:
   type: http
   server: 190.60.58.236
   port: 999
-- name: HTTP [fcdc5c]
-  type: http
-  server: 103.175.237.36
-  port: 8080
 - name: HTTP [1c1fba]
   type: http
   server: 222.127.76.123
@@ -17249,10 +16361,6 @@ proxies:
   server: 154.72.202.230
   port: 1080
   udp: true
-- name: HTTP [66cfae]
-  type: http
-  server: 103.166.153.234
-  port: 8080
 - name: HTTP [fdb40b]
   type: http
   server: 115.178.55.163
@@ -17274,10 +16382,6 @@ proxies:
   type: http
   server: 103.41.247.34
   port: 8080
-- name: HTTP [84b175]
-  type: http
-  server: 177.93.44.218
-  port: 999
 - name: SOCKS5 [144f2e]
   type: socks5
   server: 144.168.118.5
@@ -17297,10 +16401,6 @@ proxies:
   type: http
   server: 161.22.33.72
   port: 999
-- name: HTTP [76a120]
-  type: http
-  server: 45.190.13.17
-  port: 999
 - name: HTTP [6d4432]
   type: http
   server: 181.48.39.89
@@ -17314,10 +16414,6 @@ proxies:
   server: 69.87.204.50
   port: 20047
   udp: true
-- name: HTTP [a43d45]
-  type: http
-  server: 160.191.130.131
-  port: 8080
 - name: HTTP [47f84a]
   type: http
   server: 177.23.156.0
@@ -17326,10 +16422,6 @@ proxies:
   type: http
   server: 103.154.52.5
   port: 1111
-- name: HTTP [df6109]
-  type: http
-  server: 163.61.187.18
-  port: 7777
 - name: HTTP [9a6446]
   type: http
   server: 103.155.197.183
@@ -17363,10 +16455,6 @@ proxies:
   type: http
   server: 101.51.131.47
   port: 8080
-- name: HTTP [ceed4a]
-  type: http
-  server: 36.50.112.174
-  port: 8070
 - name: SOCKS5 [4b459c]
   type: socks5
   server: 172.80.122.53
@@ -17376,10 +16464,6 @@ proxies:
   type: http
   server: 96.9.229.25
   port: 8118
-- name: HTTP [0fbbb2]
-  type: http
-  server: 103.125.174.151
-  port: 1111
 - name: HTTP [497e24]
   type: http
   server: 201.4.69.21
@@ -17402,18 +16486,10 @@ proxies:
   type: http
   server: 45.174.243.160
   port: 999
-- name: HTTP [f0e701]
-  type: http
-  server: 125.27.192.162
-  port: 8081
 - name: HTTP [4f852a]
   type: http
   server: 103.172.17.14
   port: 8080
-- name: HTTP [4aeda5]
-  type: http
-  server: 36.66.54.26
-  port: 3128
 - name: SOCKS5 [26d8fa]
   type: socks5
   server: 201.4.68.80
@@ -17427,10 +16503,6 @@ proxies:
   type: http
   server: 103.239.253.66
   port: 8080
-- name: HTTP [732141]
-  type: http
-  server: 103.193.145.87
-  port: 1111
 - name: HTTP [70089c]
   type: http
   server: 49.147.67.230
@@ -17535,18 +16607,6 @@ proxies:
     path: /tsghdws
     headers:
       Host: octopusss4.com
-- name: 🇫🇷
-  type: vless
-  server: 194.226.169.36
-  port: 443
-  uuid: fae3277c-0541-4ae9-bbbb-8247453ea652
-  udp: true
-  tls: true
-  servername: yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: 'b8aa'
 - name: 🏳️
   type: vless
   server: 5.152.223.193
@@ -17908,19 +16968,6 @@ proxies:
     path: /
     headers:
       Host: max-gb1.global.ssl.fastly.net
-- name: 🇦🇺
-  type: vless
-  server: 51.161.199.124
-  port: 443
-  uuid: da222922-fbd5-4a7f-9c8a-9ba0cc49b527
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: suetinklerartglass.co.uk
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ''
-    short-id: '0f4d3210977f51a5'
 - name: ⚡ [8152d7]
   type: vless
   server: 85.192.49.141
@@ -18320,15 +17367,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '868419504747f6de'
-- name: 🇬🇪76318
-  type: vless
-  server: 72.56.59.223
-  port: 22231
-  uuid: afcac633-0e1a-46c3-bef2-cc01cc0097c8
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: r1.mizulina.top
 - name: 🇺🇸 [809a34]
   type: vless
   server: m247-fi-01.live
@@ -18718,20 +17756,6 @@ proxies:
     path: /ed=250
     headers:
       Host: alman.lorqina.ir
-- name: '@irconfiig'
-  type: vless
-  server: 173.245.59.1
-  port: 443
-  uuid: cf39fab0-bb85-42cb-9945-2ad69d78e575
-  udp: true
-  tls: true
-  servername: rubifen.adaspoloandco.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /GOrbEh
-    headers:
-      Host: rubifen.adaspoloandco.com
 - name: VLESS [4ec61e]
   type: vless
   server: 192.0.54.140
@@ -19168,18 +18192,6 @@ proxies:
     path: /proxyip=dc844a1f.tp15333.ip.090227.xyz
     headers:
       Host: nbhhh.mrcool.kdns.fr
-- name: تو
-  type: vless
-  server: 15.204.97.219
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  reality-opts:
-    public-key: ''
-    short-id: '01'
 - name: '🇺🇸 美国 | USA #1'
   type: vless
   server: 104.18.35.86
@@ -19253,19 +18265,6 @@ proxies:
   servername: fuck.rkn
   reality-opts:
     public-key: ''
-- name: Tel@MARAMBASHI
-  type: vless
-  server: 45.90.59.15
-  port: 443
-  uuid: 3950b45e-740d-4dca-ac95-505ec8534592
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '19253fae84102271'
 - name: 🇺🇸244804
   type: vless
   server: 216.219.92.181
@@ -19363,17 +18362,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'fd55b698ee8c3629'
-- name: 📶61@oneclickvpnkeys
-  type: vless
-  server: 163.172.214.188
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
 - name: 🏳[openproxylist.com] [c8d4ef]
   type: vless
   server: 177.1.192.72
@@ -19483,18 +18471,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: TunService
-- name: '@V2ray_confiig'
-  type: vless
-  server: 82.118.19.153
-  port: 443
-  uuid: adcaa148-7c66-4282-a81a-99ec8afa029d
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  reality-opts:
-    public-key: ''
-    short-id: '670ed9f350bd8ee0'
 - name: VLESS [786a6e]
   type: vless
   server: 45.195.137.75
@@ -19588,19 +18564,6 @@ proxies:
     path: /
     headers:
       Host: srv10.perfectbulk.info
-- name: 🇳🇱[openproxylist.com]
-  type: vless
-  server: 199.232.78.159
-  port: 443
-  uuid: b813cbc9-dc15-4348-9765-b99dc76d4422
-  udp: true
-  tls: true
-  servername: default.ssl.fastly.net
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: pan1.global.ssl.fastly.net
 - name: VLESS [75ff1c]
   type: vless
   server: 144.31.1.83
@@ -19614,19 +18577,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'abbcd128'
-- name: 🇸🇪
-  type: vless
-  server: 2.26.124.85
-  port: 443
-  uuid: 30dab345-4de9-4b70-ad9f-8ebd5c66686f
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cdn.jsdelivr.net
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ''
-    short-id: '26f7082dd0e36ca1'
 - name: 🇺🇸233162
   type: vless
   server: leviko-de9982.shopingggg.ir
@@ -19724,18 +18674,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 7acacc2cc9d3
-- name: VLESS [9ddafe]
-  type: vless
-  server: 45.194.71.82
-  port: 8443
-  uuid: 66e314b8-8bc2-4958-974d-c183329faf05
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: storage.yandex.net
-  reality-opts:
-    public-key: ''
-    short-id: '764f497dda21c4fc'
 - name: 🇦🇱AL-🚀@VPNine1
   type: vless
   server: 45.82.13.20
@@ -19776,29 +18714,6 @@ proxies:
   tls: true
   servername: cdn3-25.vk-cdnvideo.com
   client-fingerprint: chrome
-- name: VLESS [78a260]
-  type: vless
-  server: ov-france1.09vpn.com
-  port: 80
-  uuid: f5c47e9c-914a-4a91-a81e-a5a77bc10fc1
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vless/
-- name: '@meliproxyy [6f3786]'
-  type: vless
-  server: 31.57.190.15
-  port: 443
-  uuid: d342d11e-d224-4463-b982-532309285094
-  udp: true
-  tls: true
-  servername: ccc.010304.xyz
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: ccc.010304.xyz
 - name: '@filembad [d87f51]'
   type: vless
   server: 188.114.97.6
@@ -19861,17 +18776,6 @@ proxies:
     path: /tsghdws
     headers:
       Host: octopusss4.com
-- name: 🇫🇮 [7139ba]
-  type: vless
-  server: meowfin.nethcloud.top
-  port: 443
-  uuid: a34b5e88-cf0d-4c01-8199-2d1002d3c787
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.wikihow.com
-  reality-opts:
-    public-key: ''
 - name: VLESS [e504f7]
   type: vless
   server: 88.151.197.213
@@ -20071,17 +18975,6 @@ proxies:
   client-fingerprint: chrome
   reality-opts:
     public-key: ''
-- name: 🆔ar14n24b 🔒 VL-TCP- ❔ XX 87ms
-  type: vless
-  server: 51.77.217.70
-  port: 2053
-  uuid: bf16ee0c-8b3c-41e4-ab3a-8b48033c404e
-  udp: true
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: ''
-    short-id: 'bfe58beb41f1d09f'
 - name: 🔵@chillguy_vpn [e71a5d]
   type: vless
   server: nl.riotvpn.eu
@@ -20204,18 +19097,6 @@ proxies:
   tls: true
   servername: 6b128932-v4.cervantes.org.uk
   client-fingerprint: chrome
-- name: VLESS [d9fa31]
-  type: vless
-  server: 109.236.57.68
-  port: 443
-  uuid: ff19693c-11f3-4df9-8713-79a85a5ca090
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: sellflow.org
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ''
 - name: 🆔ar14n24b 🔓 VL-TCP-N/A ❔ XX 91ms
   type: vless
   server: xinxuanx.duckdns.org
@@ -20368,19 +19249,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: ''
-- name: '@meliproxyy [573f70]'
-  type: vless
-  server: de-fra-2.opentun.net
-  port: 443
-  uuid: faf1e445-794c-4c2d-8838-ccd886c99e8b
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.bing.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: 'be7988e8'
 - name: 🇹🇷 [7866a4]
   type: vless
   server: 45.195.137.66
@@ -20591,19 +19459,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '545df9caf95f7cd8'
-- name: 🇺🇸US-🚀@VPNine1 [164ab6]
-  type: vless
-  server: 207.244.243.12
-  port: 443
-  uuid: a33f9fb8-51bb-46d0-8d3a-6b54fdc15943
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: 'd5f348390b201e86'
 - name: '[72155]'
   type: vless
   server: 151.101.108.223
@@ -20675,19 +19530,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '0fce982486ad9e62'
-- name: '@VPsave [013628]'
-  type: vless
-  server: 195.206.235.202
-  port: 443
-  uuid: 4201786b-d99b-4147-a5f0-20d47acddb81
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 4935e4t.de25.h1clayd.click
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '6976d670818644cc'
 - name: '[92130]'
   type: vless
   server: 74.161.152.237
@@ -20701,15 +19543,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '0123456789abcdef'
-- name: 🇳🇱243879
-  type: vless
-  server: 2.27.243.120
-  port: 443
-  uuid: 05b8bddf-ff28-4504-b12a-33df21f52319
-  udp: true
-  tls: true
-  servername: germanyhetz.onlineblog.ir
-  client-fingerprint: chrome
 - name: VLESS [31aba9]
   type: vless
   server: 37.252.17.192
@@ -20793,19 +19626,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '48050fab'
-- name: VLESS [c5a9f6]
-  type: vless
-  server: ww13.levikogjgfdd.ir
-  port: 23576
-  uuid: 48ff2b70-e180-582f-8866-d9a2edeed5f5
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: fuck.rkn
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '01'
 - name: '@GozargahAzad|🇸🇬'
   type: vless
   server: 43.163.112.174
@@ -20926,19 +19746,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: neurex
-- name: 🇺🇸 [6d6d96]
-  type: vless
-  server: 151.80.147.30
-  port: 443
-  uuid: a1750ade-801f-4e3e-a5d2-de825771205d
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: speedtest.net
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '42b395462da31c0e'
 - name: 🇩🇪
   type: vless
   server: 46.4.162.63
@@ -21050,18 +19857,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'a712c20c9ae9fc24'
-- name: '@filembad [bad55a]'
-  type: vless
-  server: 87.58.153.39
-  port: 8443
-  uuid: 785923c4-0b40-43b4-8506-523e31578d21
-  udp: true
-  tls: true
-  servername: amp-api-edge.apps.apple.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '5dea88'
 - name: '@v2rayconfigamir'
   type: vless
   server: 45.206.0.68
@@ -21122,19 +19917,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
-- name: '@meliproxyy [4e327c]'
-  type: vless
-  server: po.jojerangi.tr
-  port: 8443
-  uuid: a0472a60-1ad5-5287-0cf5-161f18fc938a
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: yahoo.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: 'bd'
 - name: VLESS [d4c38b]
   type: vless
   server: 89.105.208.116
@@ -21319,20 +20101,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '8ec792bfd725be8a'
-- name: 🇨🇦
-  type: vless
-  server: 159.65.51.189
-  port: 443
-  uuid: d342d11e-d224-4463-b982-532309285094
-  udp: true
-  tls: true
-  servername: ccc.010304.xyz
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: ccc.010304.xyz
 - name: '[ [0bea3d]'
   type: vless
   server: 172.64.52.97
@@ -21359,17 +20127,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'd051f678212f9d54'
-- name: 📤71@oneclickvpnkeys
-  type: vless
-  server: 82.24.145.123
-  port: 443
-  uuid: 98ee4378-7ea1-4578-ba6d-c3bbe1d615bb
-  udp: true
-  tls: true
-  servername: ac41bet.lt1.hopnode.icu
-  reality-opts:
-    public-key: ''
-    short-id: '392a64e80208ccbf'
 - name: 🇩🇪DE_1|1.9MB/s
   type: vless
   server: hikvision-plus.com
@@ -21459,21 +20216,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '024cb34cd3e0da90'
-- name: '@filembad [e2ab99]'
-  type: vless
-  server: uk.lizardshop.org
-  port: 2053
-  uuid: 527561c6-bed1-44c5-8404-f322fbf7ced2
-  udp: true
-  tls: true
-  servername: play.google.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '6ba85179e30d4fc2'
-  network: grpc
-  grpc-opts:
-    grpc-service-name: xyz
 - name: '@tootffarangi🍓'
   type: vless
   server: 104.26.4.2
@@ -21537,17 +20279,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'bbc68cec8bb8d2e3'
-- name: 🔵@chillguy_vpn [d53241]
-  type: vless
-  server: 144.31.171.20
-  port: 443
-  uuid: 743064d5-f1d6-4c04-bc2d-280eb047a750
-  udp: true
-  tls: true
-  servername: pl2.omgcloud.ru
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
 - name: VLESS [dd47fd]
   type: vless
   server: store18.vevluma.ir
@@ -21561,19 +20292,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '4844fb0c077b20b7'
-- name: VLESS [28ec7a]
-  type: vless
-  server: 185.155.97.241
-  port: 443
-  uuid: 0b9bcbc1-b289-4a64-86fa-a5b731b65384
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: web.max.ru
-  client-fingerprint: qq
-  reality-opts:
-    public-key: ''
-    short-id: '15aa18f971da1f81'
 - name: '@meliproxyy [578d35]'
   type: vless
   server: 79.182.72.146
@@ -21743,15 +20461,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '39f91686f6377b'
-- name: 🇺🇸 [29619f]
-  type: vless
-  server: 46.229.243.75
-  port: 8443
-  uuid: 931729a8-3c20-4841-89a1-f18dc9ce0a6f
-  udp: true
-  tls: true
-  servername: cdn7-39.vk-cdnvideo.com
-  client-fingerprint: chrome
 - name: 🇷🇺220091
   type: vless
   server: linen.filnex.baby
@@ -21766,15 +20475,6 @@ proxies:
   network: ws
   ws-opts:
     path: /api/de2/stream
-- name: 🆔configfa 🔓 VL-GRPC-N/A ❔ XX 118ms
-  type: vless
-  server: 151.115.164.131
-  port: 8880
-  uuid: 8dc7722c-2767-4eea-a28b-2f8daacc07e3
-  udp: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
 - name: VLESS [41eed6]
   type: vless
   server: 64.176.24.232
@@ -21823,15 +20523,6 @@ proxies:
     path: /ws?ed
     headers:
       Host: com.hozheen.ir
-- name: 🇷🇺112742
-  type: vless
-  server: 168.222.140.205
-  port: 2200
-  uuid: d4aad26f-70b6-4411-8517-17f7b4281886
-  udp: true
-  network: ws
-  ws-opts:
-    path: /v1
 - name: 🆔ar14n24b 🔒 VL-TCP- ❔ XX 160ms
   type: vless
   server: 153.56.229.45
@@ -21855,39 +20546,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'ba2a3dce62b99092'
-- name: '@GozargahAzad|🇮🇹'
-  type: vless
-  server: sca12.myfymain.com
-  port: 8880
-  uuid: 8dc7722c-2767-4eea-a28b-2f8daacc07e3
-  udp: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
-- name: 🏳️ [102e03]
-  type: vless
-  server: 149.33.19.143
-  port: 443
-  uuid: 81dae76a-3ce4-4c5f-a5a4-ef67e4490cd6
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: zvukipro.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ''
-    short-id: 'fd55b698ee8c3629'
-- name: VLESS [fe9751]
-  type: vless
-  server: 172.64.150.43
-  port: 2052
-  uuid: 5744e593-1cc8-48fa-b8ca-57cd494fe35b
-  udp: true
-  network: ws
-  ws-opts:
-    path: /rain1226
-    headers:
-      Host: eu02.123450908.xyz
 - name: VLESS [8f0a35]
   type: vless
   server: 104.21.34.106
@@ -21999,35 +20657,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'bec997b2f7'
-- name: 🇩🇪 [3ad7fd]
-  type: vless
-  server: jdvymxi.cvewfjg.shop
-  port: 443
-  uuid: 711c018e-2692-4aa8-93f3-544d83fcd16c
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '7a76f3c4b9dd'
-- name: 10409@proxy_online_net
-  type: vless
-  server: nl5.hap-plus.ru
-  port: 8443
-  uuid: 05d7a479-a099-40cf-aecf-41aa934767b0
-  udp: true
-  tls: true
-  servername: nl5.hap-plus.ru
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /api/v1/events
-    headers:
-      Host: nl5.hap-plus.ru
 - name: VLESS [1a9ab6]
   type: vless
   server: freenl.aiage.work
@@ -22147,18 +20776,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'c56d4f1c'
-- name: 🇳🇱[openproxylist.com] [af6bc2]
-  type: vless
-  server: 196.196.148.85
-  port: 443
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  udp: true
-  tls: true
-  servername: 5d0319t.nl7.h1clayd.click
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '361d0dd59c70516f'
 - name: VLESS [3b62e3]
   type: vless
   server: 54.251.9.130
@@ -22276,19 +20893,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '5b555442d5975d6b'
-- name: '@hex_proxy'
-  type: vless
-  server: staging.lastilhame.monster
-  port: 443
-  uuid: 317bc783-340f-453c-afb5-b6bf637c0b23
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.tradingview.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: 'fc994ae7eb10'
 - name: 🇷🇺 俄罗斯 | RUS 4
   type: vless
   server: 201.51.12.98
@@ -22302,15 +20906,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: mobile.api.Event
-- name: کانال
-  type: vless
-  server: 188.220.67.140
-  port: 2087
-  uuid: 90da514d-8888-4a53-912e-ac2981c8c6ee
-  udp: true
-  network: ws
-  ws-opts:
-    path: /8f2690e2d016
 - name: filembad-231
   type: vless
   server: nl4.levikogjgfdd.ir
@@ -22335,19 +20930,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'fd'
-- name: 🇺🇸 [fd4325]
-  type: vless
-  server: 51.250.103.104
-  port: 443
-  uuid: bc30aa8f-4cba-438b-9a15-0c592e8fd2ec
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cdp.x5.ru
-  client-fingerprint: safari
-  reality-opts:
-    public-key: ''
-    short-id: '8ec792bfd725be8a'
 - name: VLESS [ba7820]
   type: vless
   server: 45.195.137.95
@@ -22473,22 +21055,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '65e2b88e9a71f2e9'
-- name: 🇨🇦57683
-  type: vless
-  server: 188.114.97.6
-  port: 8443
-  uuid: 9ec1469c-1b8b-4109-b8e9-020800af8ec9
-  udp: true
-  tls: true
-  servername: argoovpn.imanaghapour.ir
-  alpn:
-  - http/1.1
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: argoovpn.imanaghapour.ir
 - name: VLESS [a9653d]
   type: vless
   server: us10.zuoai.cf
@@ -22584,12 +21150,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '8ec792bfd725be8a'
-- name: EPODONIOS [bdc4b4]
-  type: vless
-  server: 104.243.33.154
-  port: 45299
-  uuid: 261f011c-e97a-4d72-b596-e6329b50b47b
-  udp: true
 - name: 🇫🇮 [123ff7]
   type: vless
   server: 201.58.176.19
@@ -22853,30 +21413,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '0eb1ded4765e4bf4'
-- name: '@VPsave [37ab0f]'
-  type: vless
-  server: 83.243.86.215
-  port: 8443
-  uuid: c53ea5e9-ed8b-4990-805d-7f1d6451426c
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: durov.sky-vault.top
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '3cbc3d737fb9c4af'
-- name: ⚡ [e352ac]
-  type: vless
-  server: 144.31.171.12
-  port: 443
-  uuid: 9c26c094-b48e-4be7-9c91-f960daace09a
-  udp: true
-  tls: true
-  servername: pl2.omgcloud.ru
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
 - name: VLESS [5a297a]
   type: vless
   server: 204.168.234.22
@@ -23106,12 +21642,6 @@ proxies:
     path: /fp=chrome
     headers:
       Host: ccc.010304.xyz
-- name: 🇺🇸 [3c416b]
-  type: vless
-  server: tr.shopsvip.xyz
-  port: 443
-  uuid: 5ad5c592-1425-4e9f-975c-f06f3ef9f27e
-  udp: true
 - name: 🇷🇺230415
   type: vless
   server: 92.246.138.161
@@ -23136,15 +21666,6 @@ proxies:
     path: /TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER,TELEGRAM_NUFiLTER?ed
     headers:
       Host: pan21.global.ssl.fastly.net
-- name: VLESS [5c96c4]
-  type: vless
-  server: sca13.myfymain.com
-  port: 8880
-  uuid: 8dc7722c-2767-4eea-a28b-2f8daacc07e3
-  udp: true
-  network: grpc
-  grpc-opts:
-    grpc-service-name: ''
 - name: VLESS [a07967]
   type: vless
   server: 72.56.36.96
@@ -23172,17 +21693,6 @@ proxies:
   network: ws
   ws-opts:
     path: /api/de1/stream
-- name: '@meliproxyy [cac672]'
-  type: vless
-  server: 84.75.64.154
-  port: 443
-  uuid: 2d6b68d0-8376-4338-8225-db1c8226a6eb
-  udp: true
-  tls: true
-  servername: 8d3887t.nl25.h1clayd.shop
-  reality-opts:
-    public-key: ''
-    short-id: '3c32e1d148f1b29c'
 - name: VLESS [bef816]
   type: vless
   server: 31.58.50.200
@@ -23195,18 +21705,6 @@ proxies:
   client-fingerprint: firefox
   reality-opts:
     public-key: ''
-- name: '@filembad [74889b]'
-  type: vless
-  server: 66.70.179.198
-  port: 2053
-  uuid: dc620cd6-a9d8-4a0f-8f18-006b895db77e
-  udp: true
-  tls: true
-  servername: www.cloudflare.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '83f8317a948bb769'
 - name: VLESS [c70fe4]
   type: vless
   server: 193.23.195.37
@@ -23390,20 +21888,6 @@ proxies:
     path: /vpn-wss/fluxor/59011/
     headers:
       Host: fdghyt.com
-- name: VLESS [acb011]
-  type: vless
-  server: 104.21.62.234
-  port: 443
-  uuid: a90c264d-3853-4eef-9a3d-628b2d02d15e
-  udp: true
-  tls: true
-  servername: 5-M19.sudaN-parK.ccwU.cC
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /CjBjB9sn5pCvaSwScc
-    headers:
-      Host: 5-M19.sUdaN-PArK.ccWu.CC
 - name: '@vmesskhodam'
   type: vless
   server: z9.asamping.ir
@@ -23476,17 +21960,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '6976d670818644cc'
-- name: 🇩🇪[openproxylist.com] [6bede2]
-  type: vless
-  server: 57.129.41.216
-  port: 80
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
-  udp: true
-  network: ws
-  ws-opts:
-    path: /vless/
-    headers:
-      Host: ov-germany1.09vpn.com
 - name: 🇸🇬 [2a8a7d]
   type: vless
   server: 47.130.167.253
@@ -23515,19 +21988,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'ae003b493b7cb759'
-- name: 🇮🇱
-  type: vless
-  server: 6eceedt.tr2.safetunn.shop
-  port: 443
-  uuid: 45e66283-51ea-4184-8104-bef27b73b989
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: 6eceedt.tr2.safetunn.shop
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: ''
-    short-id: '35743ad235e9b7aa'
 - name: VLESS [2eddee]
   type: vless
   server: 108.162.194.135
@@ -23541,15 +22001,6 @@ proxies:
     path: /
     headers:
       Host: nbhhh.mrcool.kdns.fr
-- name: VLESS [9fecda]
-  type: vless
-  server: 184.107.106.68
-  port: 443
-  uuid: 716426fa-bcb7-4eb9-b460-36399ebf740d
-  udp: true
-  tls: true
-  servername: lizca2.footballfantasyforum.com
-  client-fingerprint: qq
 - name: ⚡ [90b980]
   type: vless
   server: 178.172.227.124
@@ -23591,18 +22042,6 @@ proxies:
   port: 8080
   uuid: 6bceb548-d9b6-461f-8e37-a5a7fbcdc2c8
   udp: true
-- name: 🔵@chillguy_vpn [d6f557]
-  type: vless
-  server: 83.243.86.189
-  port: 443
-  uuid: cd78f948-69a7-43e6-b1b3-fa09eba50d5d
-  udp: true
-  tls: true
-  servername: www.tradingview.com
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '3d6eb45b18abfd6a'
 - name: 🇺🇸US-🚀@VPNine1 [54f6eb]
   type: vless
   server: 199.232.78.159
@@ -23616,20 +22055,6 @@ proxies:
     path: /
     headers:
       Host: pannn1.global.ssl.fastly.net
-- name: 🆔surfboardv2ray 🔒 VL-WS-N/A ❔ XX 6ms
-  type: vless
-  server: 162.159.38.119
-  port: 443
-  uuid: 8ad6f598-cd8d-4fca-848e-05fc9be15ff3
-  udp: true
-  tls: true
-  servername: deicl.redstone-vex.sbs
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /sea
-    headers:
-      Host: deicl.redstone-vex.sbs
 - name: '[72162]'
   type: vless
   server: sca32.myfymain.com
@@ -23778,20 +22203,6 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'b1174b48b937c151'
-- name: VLESS [b10961]
-  type: vless
-  server: 185.18.250.252
-  port: 443
-  uuid: fc965ad9-bdd7-4815-ad71-b39ec5972dc1
-  udp: true
-  tls: true
-  servername: octopusss4.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /tsghdws
-    headers:
-      Host: octopusss4.com
 - name: ⚡ [0ae6b1]
   type: vless
   server: 45.151.30.127
@@ -23935,36 +22346,6 @@ proxies:
     path: /tyxyws
     headers:
       Host: jp3.yohototo.top
-- name: '@VPsave [dc8f4c]'
-  type: vless
-  server: 150.241.79.124
-  port: 443
-  uuid: 1fe01c8a-ab37-4e95-bbfc-95d4a608931e
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: de1.waspnest.space
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: ''
-    short-id: '5212dad2aa9723d7'
-- name: 新西兰+V2CROSS.COM
-  type: ss
-  server: 202.50.253.18
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 希腊 V2CROSS.COM
-  type: vmess
-  server: 185.155.103.6
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 丹麦+V2CROSS.COM
   type: ss
   server: 158.173.6.9
@@ -23975,13 +22356,6 @@ proxies:
 - name: 新西兰+V2CROSS.COM [4313ce]
   type: ss
   server: 202.50.253.45
-  port: 19999
-  cipher: aes-256-gcm
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  udp: true
-- name: 新西兰+V2CROSS.COM [c9d115]
-  type: ss
-  server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -24013,26 +22387,6 @@ proxies:
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: 乌克兰 V2CROSS.COM
-  type: vmess
-  server: 178.93.212.116
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: 乌克兰 V2CROSS.COM [b3cb9c]
-  type: vmess
-  server: 178.93.212.132
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
 - name: 美国+联合航空通信网络(北部通用)
   type: ss
   server: 76.9.109.18
