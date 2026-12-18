@@ -3,7 +3,10 @@ import unittest
 from unittest.mock import patch
 from subprocess import CompletedProcess
 
-from scripts.cloud_throughput_test import (URL_TEST_URL, build_sfa_config, make_probe_config,\n                                           url_test_once, validate_best_subscription)
+from scripts.cloud_throughput_test import (
+    URL_TEST_URL, build_sfa_config, make_probe_config,
+    url_test_once, validate_best_subscription,
+)
 
 
 class CloudThroughputTests(unittest.TestCase):
