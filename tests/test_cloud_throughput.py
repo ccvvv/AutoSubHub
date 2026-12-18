@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from subprocess import CompletedProcess
 
-from scripts.cloud_throughput_test import URL_TEST_URL, build_sfa_config, make_probe_config, url_test_once
+from scripts.cloud_throughput_test import (URL_TEST_URL, build_sfa_config, make_probe_config,\n                                           url_test_once, validate_best_subscription)
 
 
 class CloudThroughputTests(unittest.TestCase):
@@ -44,6 +44,26 @@ class CloudThroughputTests(unittest.TestCase):
         self.assertEqual(selector["outbounds"], ["自动选择", "fast", "medium", "slow"])
         self.assertEqual(urltest["outbounds"], ["fast", "medium"])
         self.assertEqual(config["route"]["final"], "手动选择")
+
+    def test_automatic_candidates_must_be_subset_of_manual_nodes(self):
+        config = build_sfa_config([
+            ({"name": "fast"}, {"type": "vless", "tag": "fast"}),
+            ({"name": "medium"}, {"type": "vless", "tag": "medium"}),
+            ({"name": "slow"}, {"type": "vless", "tag": "slow"}),
+        ], top_n=2)
+        selector = next(x for x in config["outbounds"] if x.get("tag") == "自动选择")
+        selector["outbounds"].append("not-in-manual")
+        with self.assertRaisesRegex(ValueError, "not all present in manual selector"):
+            validate_best_subscription(config)
+
+    def test_validator_rejects_duplicate_selector_members(self):
+        config = build_sfa_config([
+            ({"name": "fast"}, {"type": "vless", "tag": "fast"}),
+        ])
+        selector = next(x for x in config["outbounds"] if x.get("tag") == "自动选择")
+        selector["outbounds"].append("fast")
+        with self.assertRaisesRegex(ValueError, "duplicate candidates"):
+            validate_best_subscription(config)
 
     def test_config_is_json_serializable(self):
         config = build_sfa_config([
