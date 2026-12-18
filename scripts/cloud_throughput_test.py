@@ -241,7 +241,7 @@ def main() -> None:
     parser.add_argument("output_json")
     parser.add_argument("report_json")
     parser.add_argument("--sing-box", required=True)
-    parser.add_argument("--workers", type=int, default=20)
+    parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--top-n", type=int, default=30)
     args = parser.parse_args()
