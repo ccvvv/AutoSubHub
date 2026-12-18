@@ -175,6 +175,49 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["fast-node", "slow-node"])
 
+    def test_apple_small_receipt_schema_publishes_nonempty_successful_probes(self):
+        receipt = dict(self.base_receipt)
+        receipt["download_speed_gate_enabled"] = False
+        receipt["download_probe_type"] = "apple_networkquality_small"
+        receipt["download_url"] = "https://mensura.cdn-apple.com/api/v1/gm/small"
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "download_check": {"status": "passed", "response_bytes": 1,
+                                "endpoint": receipt["download_url"]}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "download_check": {"status": "passed", "response_bytes": 1,
+                                "endpoint": receipt["download_url"]}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "download_check": {"status": "failed", "response_bytes": 0,
+                                "endpoint": receipt["download_url"]}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["fast-node", "slow-node"])
+
+    def test_apple_small_receipt_rejects_empty_or_wrong_endpoint_response(self):
+        receipt = dict(self.base_receipt)
+        receipt["download_speed_gate_enabled"] = False
+        receipt["download_probe_type"] = "apple_networkquality_small"
+        receipt["download_url"] = "https://mensura.cdn-apple.com/api/v1/gm/small"
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "download_check": {"status": "passed", "response_bytes": 0,
+                                "endpoint": receipt["download_url"]}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "download_check": {"status": "passed", "response_bytes": 1,
+                                "endpoint": "https://example.com/"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "download_check": {"status": "failed", "response_bytes": 0,
+                                "endpoint": receipt["download_url"]}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual(final["proxies"], [])
+
     def test_128k_receipt_rejects_incomplete_download_even_if_status_passed(self):
         receipt = dict(self.base_receipt)
         receipt["download_speed_gate_enabled"] = False
