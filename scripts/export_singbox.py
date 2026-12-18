@@ -221,7 +221,7 @@ def main():
         selector = {"type": "selector", "tag": "手动选择", "outbounds": ["自动选择"] + node_tags}
         urltest = {
             "type": "urltest", "tag": "自动选择", "outbounds": node_tags,
-            "url": "https://www.gstatic.com/generate_204", "interval": "3m", "tolerance": 80,
+            "url": "https://cp.cloudflare.com/generate_204", "interval": "3m", "tolerance": 80,
         }
         final_outbounds = [selector, urltest] + outbounds + [direct]
         final_route = "手动选择"
