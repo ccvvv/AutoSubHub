@@ -73,22 +73,36 @@ for item in results:
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
     speed = item.get("download_speed_bps")
-    # New 128 KiB receipts explicitly disable the historical speed gate.
-    # In that mode, require the bounded download probe itself to complete;
-    # never infer download success from a missing speed measurement.
+    # Current bounded-download receipts explicitly disable the historical
+    # speed gate. Require their declared probe to complete; never infer
+    # download success from a missing measurement.
     if receipt.get("download_speed_gate_enabled") is False:
         download = item.get("download_check")
         expected_bytes = receipt.get("download_probe_bytes")
         actual_bytes = download.get("downloaded_bytes") if isinstance(download, dict) else None
         reported_expected = download.get("expected_download_bytes") if isinstance(download, dict) else None
-        download_ok = (
-            isinstance(download, dict)
-            and download.get("status") == "passed"
-            and type(actual_bytes) is int
+        # The current Apple Network Quality Small probe intentionally returns
+        # a tiny non-empty response (often one byte). Its receipt schema reports
+        # response_bytes, not downloaded_bytes/expected_download_bytes. Accept
+        # either schema, but always require an explicit passed status and a
+        # positive byte count; never infer success from a missing measurement.
+        response_bytes = download.get("response_bytes") if isinstance(download, dict) else None
+        legacy_complete = (
+            type(actual_bytes) is int
             and type(expected_bytes) is int
             and expected_bytes > 0
             and actual_bytes >= expected_bytes
             and (reported_expected is None or reported_expected == expected_bytes)
+        )
+        apple_small_complete = (
+            type(response_bytes) is int and response_bytes > 0
+            and receipt.get("download_probe_type") == "apple_networkquality_small"
+            and download.get("endpoint") == receipt.get("download_url")
+        )
+        download_ok = (
+            isinstance(download, dict)
+            and download.get("status") == "passed"
+            and (legacy_complete or apple_small_complete)
         )
         if status == "passed" and download_ok:
             included_ids.add(node_id)
@@ -120,7 +134,7 @@ if not final_nodes:
         with open(output_path, "a", encoding="utf-8") as handle:
             handle.write("has_final_nodes=false\n")
             handle.write("has_final_config=true\n")
-    print("No candidate nodes met the high-speed retention threshold; publish an empty final subscription and consume the complete receipt.")
+    print("No phone-approved nodes met the configured download validation; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
 # Publish only nodes that passed the phone lifecycle gate and the configured download gate.
