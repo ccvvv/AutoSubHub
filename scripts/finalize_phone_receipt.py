@@ -81,14 +81,29 @@ for item in results:
         expected_bytes = receipt.get("download_probe_bytes")
         actual_bytes = download.get("downloaded_bytes") if isinstance(download, dict) else None
         reported_expected = download.get("expected_download_bytes") if isinstance(download, dict) else None
-        download_ok = (
-            isinstance(download, dict)
-            and download.get("status") == "passed"
-            and type(actual_bytes) is int
+        # The current Apple Network Quality Small probe intentionally returns
+        # a tiny non-empty response (often one byte). Its receipt schema reports
+        # response_bytes, not downloaded_bytes/expected_download_bytes. Accept
+        # either schema, but always require an explicit passed status and a
+        # positive byte count; never infer success from a missing measurement.
+        response_bytes = download.get("response_bytes") if isinstance(download, dict) else None
+        byte_count = actual_bytes if type(actual_bytes) is int else response_bytes
+        legacy_complete = (
+            type(actual_bytes) is int
             and type(expected_bytes) is int
             and expected_bytes > 0
             and actual_bytes >= expected_bytes
             and (reported_expected is None or reported_expected == expected_bytes)
+        )
+        apple_small_complete = (
+            type(response_bytes) is int and response_bytes > 0
+            and receipt.get("download_probe_type") == "apple_networkquality_small"
+            and download.get("endpoint") == receipt.get("download_url")
+        )
+        download_ok = (
+            isinstance(download, dict)
+            and download.get("status") == "passed"
+            and (legacy_complete or apple_small_complete)
         )
         if status == "passed" and download_ok:
             included_ids.add(node_id)
