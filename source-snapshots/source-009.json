@@ -1,10 +1,47 @@
 {
-  "checked_at": "2026-12-18T09:32:01.479724+00:00",
-  "etag": "W/\"a76f7a1b58c391694db04fa357f004144f8b781f9d055c3113ca65ada49c0c5f\"",
-  "fetched_at": "2026-12-18T09:32:01.479724+00:00",
+  "checked_at": "2026-12-18T12:03:44.944855+00:00",
+  "etag": "W/\"d386c72c7d72cafb1a3ff8526da5d5393aec8baeaa83678552bc14dfde4afb4d\"",
+  "fetched_at": "2026-12-18T12:03:44.944855+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
+    {
+      "client-fingerprint": "chrome",
+      "flow": "xtls-rprx-vision",
+      "name": "end-gfw-kr64-VLESS",
+      "network": "tcp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE",
+        "short-id": "e04a526b0b09c765",
+        "support-x25519mlkem768": true
+      },
+      "server": "43.203.204.129",
+      "servername": "saju.richcle.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "7e68e32f-8015-4f37-9082-70e8b0b58043"
+    },
+    {
+      "fingerprint": "896186feb20cb7403187a45ff3bd5ddc8bfbdd419d779d55d786189d36731a69",
+      "name": "end-gfw-kr64-HY2",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "port": 443,
+      "server": "43.203.204.129",
+      "skip-cert-verify": true,
+      "sni": "www.bing.com",
+      "type": "hysteria2"
+    },
+    {
+      "cipher": "chacha20-ietf-poly1305",
+      "name": "end-gfw-kr64-SS",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "port": 8443,
+      "server": "43.203.204.129",
+      "type": "ss",
+      "udp": true
+    },
     {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
@@ -16,8 +53,8 @@
         "short-id": "819a87bf1651bf44",
         "support-x25519mlkem768": true
       },
-      "server": "13.229.48.130",
-      "servername": "chat.chinamedicalgateway.com",
+      "server": "13.250.4.127",
+      "servername": "walletapi.42x.finance",
       "tls": true,
       "type": "vless",
       "udp": true,
@@ -28,7 +65,7 @@
       "name": "end-gfw-sg89-HY2",
       "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
       "port": 443,
-      "server": "13.229.48.130",
+      "server": "13.250.4.127",
       "skip-cert-verify": true,
       "sni": "www.bing.com",
       "type": "hysteria2"
@@ -38,7 +75,7 @@
       "name": "end-gfw-sg89-SS",
       "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
       "port": 8443,
-      "server": "13.229.48.130",
+      "server": "13.250.4.127",
       "type": "ss",
       "udp": true
     }
