@@ -218,7 +218,7 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
     }
     dns = dict(DNS_SERVER)
     dns["detour"] = "手动选择"
-    return {
+    config = {
         "log": {"level": "warn"},
         "dns": {"servers": [dns], "final": "remote-dns", "strategy": "prefer_ipv4"},
         "inbounds": [{
@@ -233,6 +233,53 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
             "auto_detect_interface": True,
         },
     }
+    validate_best_subscription(config)
+    return config
+
+
+def validate_best_subscription(config: dict) -> None:
+    """Fail closed unless every automatic candidate is also manually selectable."""
+    outbounds = config.get("outbounds")
+    if not isinstance(outbounds, list):
+        raise ValueError("Best subscription has no outbounds list")
+    by_tag = {}
+    for item in outbounds:
+        if not isinstance(item, dict) or not item.get("tag"):
+            raise ValueError("Best subscription contains an outbound without a tag")
+        tag = item["tag"]
+        if tag in by_tag:
+            raise ValueError(f"Best subscription has duplicate outbound tag: {tag}")
+        by_tag[tag] = item
+    manual = by_tag.get("手动选择")
+    automatic = by_tag.get("自动选择")
+    if not manual or manual.get("type") != "selector":
+        raise ValueError("Best subscription is missing the manual selector")
+    if not automatic or automatic.get("type") != "urltest":
+        raise ValueError("Best subscription is missing the automatic urltest group")
+    manual_members = manual.get("outbounds")
+    automatic_members = automatic.get("outbounds")
+    if not isinstance(manual_members, list) or not manual_members or manual_members[0] != "自动选择":
+        raise ValueError("Manual selector must expose 自动选择 as its first entry")
+    if len(manual_members) != len(set(manual_members)):
+        raise ValueError("Manual selector contains duplicate entries")
+    if not isinstance(automatic_members, list) or not automatic_members:
+        raise ValueError("Automatic selector has no candidates")
+    if len(automatic_members) != len(set(automatic_members)):
+        raise ValueError("Automatic selector contains duplicate candidates")
+    missing = sorted(set(automatic_members) - (set(manual_members) - {"自动选择"}))
+    if missing:
+        raise ValueError(
+            "Automatic candidates are not all present in manual selector: "
+            + ", ".join(missing[:10])
+        )
+    missing_definitions = sorted(
+        (set(manual_members) | set(automatic_members)) - set(by_tag)
+    )
+    if missing_definitions:
+        raise ValueError(
+            "Best selector references missing outbound definitions: "
+            + ", ".join(missing_definitions[:10])
+        )
 
 
 def main() -> None:
