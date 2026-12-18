@@ -119,7 +119,7 @@ jobs:
             echo "No node passed both tests; removing stale Best smart subscription."
             git rm -f final/best-singbox.json || true
           fi
-          git rm -f final/sfa-smart-auto.json final/best.yaml || true
+          git rm -f --ignore-unmatch final/sfa-smart-auto.json final/best.yaml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add final/sfa-throughput-report.json
