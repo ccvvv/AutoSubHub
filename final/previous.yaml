@@ -944,18 +944,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: vmess-2170116058
-  network: tcp
-  port: 1270
-  server: 178.93.212.170
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: vmess-2170064743
   network: tcp
   port: 1270
@@ -1201,7 +1189,7 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil
+- name: JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me
   type: vless
   server: 172.105.197.24
   port: 443
@@ -1765,7 +1753,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil
+- name: JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/
   type: vless
   server: 139.162.91.235
   port: 443
@@ -1780,7 +1768,7 @@ proxies:
   network: ws
   ws-opts:
     path: /ws
-- name: JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil
+- name: JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danh
   type: vless
   server: 45.76.100.165
   port: 443
@@ -1797,19 +1785,6 @@ proxies:
     path: /ws
     headers:
       Host: itunes.apple.com
-- name: LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil
-  type: vless
-  server: 109.66.98.76
-  port: 443
-  uuid: 98ee4378-7ea1-4578-ba6d-c3bbe1d615bb
-  udp: true
-  tls: true
-  servername: ac41bet.lt1.hopnode.icu
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: 6vRaxW5wgYF3lA90j71X9OWWIkLyCb7FgVz7NaitQmI
-    short-id: 392a64e80208ccbf
-  packet-encoding: xudp
 proxy-groups:
 - name: AUTO
   type: url-test
@@ -1909,7 +1884,6 @@ proxy-groups:
   - vmess-2170095589
   - vmess-2170095590
   - vmess-2170064769
-  - vmess-2170116058
   - vmess-2170064743
   - vmess-2170240982
   - vmess-2170194585
@@ -1930,7 +1904,7 @@ proxy-groups:
   - 美国_加州_05
   - vmess-2170486972
   - vmess-2171835949
-  - JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil
+  - JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me
   - 加拿大 - 多伦多 - 12
   - 加拿大 - 多伦多 - 13
   - 加拿大 - 多伦多 - 14
@@ -1971,9 +1945,8 @@ proxy-groups:
   - 🇺🇸 United States, Redwood City | [BL] [c5859c]
   - 🇺🇸 United States, Redwood City | [BL] [1f6e9c]
   - 🇺🇸 United States, Redwood City | 🌐 | [BL]
-  - JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil
-  - JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil
-  - LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil
+  - JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/
+  - JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danh
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -2076,7 +2049,6 @@ proxy-groups:
   - vmess-2170095589
   - vmess-2170095590
   - vmess-2170064769
-  - vmess-2170116058
   - vmess-2170064743
   - vmess-2170240982
   - vmess-2170194585
@@ -2097,7 +2069,7 @@ proxy-groups:
   - 美国_加州_05
   - vmess-2170486972
   - vmess-2171835949
-  - JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me/danhiil
+  - JP | 172.105.197.24 | [OpenRay] 🇯🇵JP-177 | https://t.me
   - 加拿大 - 多伦多 - 12
   - 加拿大 - 多伦多 - 13
   - 加拿大 - 多伦多 - 14
@@ -2138,8 +2110,7 @@ proxy-groups:
   - 🇺🇸 United States, Redwood City | [BL] [c5859c]
   - 🇺🇸 United States, Redwood City | [BL] [1f6e9c]
   - 🇺🇸 United States, Redwood City | 🌐 | [BL]
-  - JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/danhiil
-  - JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danhiil
-  - LT | 185.69.54.109 | [OpenRay] 🇮🇱IL-20 | https://t.me/danhiil
+  - JP | 139.162.91.235 | [OpenRay] 🇯🇵JP-83 | https://t.me/
+  - JP | 45.76.100.165 | JP 🇯🇵 | 59AB03 | https://t.me/danh
 rules:
 - MATCH,手动选择
