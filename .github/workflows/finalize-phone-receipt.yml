@@ -57,6 +57,29 @@ jobs:
           echo "receipt_commit=${RECEIPT_COMMIT}" >> "${GITHUB_OUTPUT}"
           echo "has_receipt=true" >> "${GITHUB_OUTPUT}"
 
+      - name: Back up the uploaded receipt to the legacy branch
+        if: steps.receipt.outputs.has_receipt == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --filter=blob:none --single-branch --branch probe-receipts \\
+            "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" legacy-backup
+          mkdir -p legacy-backup/receipts
+          cp incoming/receipt.json legacy-backup/receipts/latest.json
+          cp incoming/subscription.yaml legacy-backup/receipts/candidate.yaml
+          cp incoming/manifest.json legacy-backup/receipts/manifest.json
+          cd legacy-backup
+          git add receipts/latest.json receipts/candidate.yaml receipts/manifest.json
+          if git diff --cached --quiet; then
+            echo "Legacy receipt backup is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Back up phone receipt from published-subscriptions"
+          git push origin HEAD:probe-receipts
+
       - name: Validate receipt and build final
         id: finalize
         if: steps.receipt.outputs.has_receipt == 'true'
