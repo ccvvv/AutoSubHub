@@ -2,7 +2,8 @@ name: Finalize phone-tested subscription
 
 on:
   push:
-    branches: [published-subscriptions]
+    branches: [probe-receipts]
+    paths: ["receipts/latest.json", "receipts/candidate.yaml", "receipts/manifest.json"]
   workflow_dispatch:
   repository_dispatch:
     types: [candidate-snapshot-published]
@@ -29,23 +30,35 @@ jobs:
       - name: Install Python dependencies
         run: pip install pyyaml
 
-      - name: Fetch the exact receipt snapshot from the data branch
+      - name: Fetch the exact receipt snapshot
         id: receipt
         env:
           GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
-          git -C published fetch --no-tags origin published-subscriptions
-          if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/published-subscriptions" ]; then
-            git -C published fetch --no-tags origin "${GITHUB_SHA}"
+          git -C published fetch --no-tags origin published-subscriptions probe-receipts
+          if [ "${GITHUB_EVENT_NAME}" = "push" ] && [ "${GITHUB_REF}" = "refs/heads/probe-receipts" ]; then
             RECEIPT_REF="${GITHUB_SHA}"
+            if [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] && [[ "$PUSH_BEFORE" != 0000000000000000000000000000000000000000 ]]; then
+              if ! git -C published diff --name-only --diff-filter=AM "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/ | grep -q .; then
+                echo "Deletion-only push; nothing to process."
+                echo "has_receipt=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
           else
-            RECEIPT_REF="origin/published-subscriptions"
+            RECEIPT_REF="origin/probe-receipts"
           fi
           if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/latest.json" 2>/dev/null; then
-            echo "No pending phone receipt on published-subscriptions."
+            echo "No pending receipt."
             echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/candidate.yaml" 2>/dev/null || ! git -C published cat-file -e "${RECEIPT_REF}:receipts/manifest.json" 2>/dev/null; then
+            echo "Incomplete receipt bundle; waiting for a complete upload."
+            echo "has_receipt=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           mkdir -p incoming
@@ -53,6 +66,12 @@ jobs:
           git -C published show "${RECEIPT_REF}:receipts/candidate.yaml" > incoming/subscription.yaml
           git -C published show "${RECEIPT_REF}:receipts/manifest.json" > incoming/manifest.json
           sha256sum incoming/receipt.json | cut -d' ' -f1 > incoming/receipt.sha256
+          receipt_sha="$(cat incoming/receipt.sha256)"
+          if git -C published cat-file -e "origin/published-subscriptions:receipts/processed/${receipt_sha}.json" 2>/dev/null; then
+            echo "Receipt already processed."
+            echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           RECEIPT_COMMIT="$(git -C published rev-list -n1 "${RECEIPT_REF}" -- receipts/latest.json)"
           echo "receipt_commit=${RECEIPT_COMMIT}" >> "${GITHUB_OUTPUT}"
           echo "has_receipt=true" >> "${GITHUB_OUTPUT}"
@@ -135,7 +154,7 @@ jobs:
             echo "Final subscription is unchanged."
           fi
 
-      - name: Consume only the receipt that was actually processed
+      - name: Archive processed receipt without deleting phone files
         if: steps.receipt.outputs.has_receipt == 'true'
         env:
           RECEIPT_COMMIT: ${{ steps.receipt.outputs.receipt_commit }}
@@ -144,16 +163,6 @@ jobs:
           cd published
           git fetch origin published-subscriptions
           git checkout -B consume-work origin/published-subscriptions
-          expected="$(cat ../incoming/receipt.sha256)"
-          if [ ! -f receipts/latest.json ]; then
-            echo "Receipt was already consumed."
-            exit 0
-          fi
-          actual="$(sha256sum receipts/latest.json | cut -d' ' -f1)"
-          if [ "$actual" != "$expected" ]; then
-            echo "A newer phone receipt is present; leaving it untouched."
-            exit 0
-          fi
           # The receipt was fully validated in the earlier step. Remove exactly
           # those tested IDs from the latest pool, preserving nodes added meanwhile.
           if [ ! -f candidate/pool.yaml ]; then
@@ -161,15 +170,6 @@ jobs:
             exit 1
           fi
           python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json
-          files=()
-          for file in receipts/latest.json receipts/candidate.yaml receipts/manifest.json; do
-            if [ -f "$file" ]; then files+=("$file"); fi
-          done
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "No receipt bundle to consume."
-            exit 0
-          fi
-          git rm -- "${files[@]}"
           # Archive the exact receipt using its upload commit time in China Standard Time.
           # Keep a SHA256 ledger as well, so receipt_status.py can verify processing efficiently.
           receipt_sha="$(cat ../incoming/receipt.sha256)"
@@ -235,13 +235,6 @@ jobs:
               git rebase --abort || true
               echo "Receipt cleanup conflicted with a concurrent update; receipt remains for safe retry."
               exit 1
-            fi
-            if [ -f receipts/latest.json ]; then
-              actual="$(sha256sum receipts/latest.json | cut -d' ' -f1)"
-              if [ "$actual" != "$expected" ]; then
-                echo "A newer receipt arrived during cleanup; preserving it."
-                exit 0
-              fi
             fi
           done
           if [ "$pushed" != true ]; then
