@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-19T21:14:54.697560+00:00",
-  "etag": "W/\"7273b52f9d5c5f9d3cc47ed953e549604d14b1735cba792212b3671c6e889556\"",
-  "fetched_at": "2026-12-19T21:14:54.697560+00:00",
+  "checked_at": "2026-12-19T23:53:29.810636+00:00",
+  "etag": "W/\"0c3e7e96c64b76925ac2d6cd6d77ab2e0b33b7df8832e12015fa9343bbdb2288\"",
+  "fetched_at": "2026-12-19T23:53:29.810636+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
@@ -12,7 +12,19 @@
       "type": "http"
     },
     {
-      "name": "SOCKS5-2",
+      "name": "HTTP-2",
+      "port": 8080,
+      "server": "20.98.234.24",
+      "type": "http"
+    },
+    {
+      "name": "HTTP-3",
+      "port": 999,
+      "server": "201.168.71.162",
+      "type": "http"
+    },
+    {
+      "name": "SOCKS5-4",
       "port": 44499,
       "server": "45.61.188.134",
       "type": "socks5"
