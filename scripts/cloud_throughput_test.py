@@ -255,6 +255,41 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
     }
 
 
+def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
+    # L×Box imports every ordinary outbound as an individual node. It imports
+    # urltest as an auto-select group, but selector is also converted to
+    # auto-select and nested group members are discarded. Therefore this
+    # compatibility export omits the selector group and keeps only the flat
+    # top-N urltest group; all cloud-passed nodes remain individually importable.
+    outbounds = [item[1] for item in passed]
+    tags = [item["tag"] for item in outbounds]
+    auto_tags = tags[:max(1, min(top_n, len(tags)))]
+    urltest = {
+        "type": "urltest", "tag": "自动选择",
+        "outbounds": auto_tags,
+        "url": "https://www.gstatic.com/generate_204",
+        "interval": "3m",
+        "tolerance": 80,
+    }
+    dns = dict(DNS_SERVER)
+    dns["detour"] = "自动选择"
+    return {
+        "log": {"level": "warn"},
+        "dns": {"servers": [dns], "final": "remote-dns", "strategy": "prefer_ipv4"},
+        "inbounds": [{
+            "type": "tun", "tag": "tun-in",
+            "address": ["172.19.0.1/30"],
+            "auto_route": True, "strict_route": True, "dns_mode": "hijack",
+        }],
+        "outbounds": [urltest] + outbounds + [{"type": "direct", "tag": "DIRECT"}],
+        "route": {
+            "rules": [{"protocol": "dns", "action": "hijack-dns"}],
+            "final": "自动选择",
+            "auto_detect_interface": True,
+        },
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("final_yaml")
@@ -264,6 +299,7 @@ def main() -> None:
     parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--top-n", type=int, default=30)
+    parser.add_argument("--lxbox-output-json", help="Optional L×Box-compatible full sing-box config output")
     args = parser.parse_args()
 
     source = yaml.safe_load(Path(args.final_yaml).read_text(encoding="utf-8")) or {}
@@ -320,6 +356,11 @@ def main() -> None:
     if ranked:
         config = build_sfa_config(ranked, args.top_n)
         output_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if args.lxbox_output_json:
+            lxbox_config = build_lxbox_config(ranked, args.top_n)
+            Path(args.lxbox_output_json).write_text(
+                json.dumps(lxbox_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
 
 
     report = {
