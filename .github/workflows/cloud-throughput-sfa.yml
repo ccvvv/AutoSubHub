@@ -5,6 +5,8 @@ on:
     workflows: ["Finalize phone-tested subscription", "Trigger phone receipt finalization"]
     types: [completed]
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
@@ -23,12 +25,11 @@ jobs:
         with:
           ref: main
 
-      - name: Check that this finalizer run actually processed a phone receipt
+      - name: Check whether the latest processed phone receipt needs a Best refresh
         id: receipt
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_NAME: ${{ github.event_name }}
-          FINALIZER_RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
@@ -43,17 +44,22 @@ jobs:
           import json, os
           with open("published/receipts/processed/latest.json", encoding="utf-8") as f:
               ledger = json.load(f)
-          processed_run_id = str(ledger.get("processed_workflow_run_id", ""))
-          receipt_key = processed_run_id or str(ledger.get("receipt_sha256", "")) or str(ledger.get("candidate_commit", ""))
+          receipt_key = str(ledger.get("receipt_sha256", "")) or str(ledger.get("candidate_commit", ""))
+          previous_key = ""
+          try:
+              with open("published/final/sfa-throughput-report.json", encoding="utf-8") as f:
+                  previous_key = str(json.load(f).get("source_receipt_sha256", ""))
+          except (OSError, ValueError):
+              pass
           if os.environ["EVENT_NAME"] == "workflow_dispatch":
               eligible = ledger.get("status") == "processed" and bool(receipt_key)
               print("Manual run: testing the current published final subscription.")
           else:
-              eligible = processed_run_id == os.environ["FINALIZER_RUN_ID"]
-              print("This finalizer processed the current phone receipt." if eligible else "No new phone receipt was processed by this finalizer; skipping.")
+              eligible = ledger.get("status") == "processed" and bool(receipt_key) and receipt_key != previous_key
+              print("A processed phone receipt has no matching Best report; refreshing Best." if eligible else "The latest receipt is already represented in Best, or no receipt is processed; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"eligible={'true' if eligible else 'false'}\n")
-              f.write(f"receipt_key={receipt_key}\n")
+              f.write(f"eligible={'true' if eligible else 'false'}\\n")
+              f.write(f"receipt_key={receipt_key}\\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
@@ -78,7 +84,7 @@ jobs:
         if: steps.receipt.outputs.eligible == 'true'
         run: |
           set -euo pipefail
-          python scripts/cloud_throughput_test.py \
+          python scripts/cloud_throughput_multisource.py \
             published/final/latest.yaml \
             /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
@@ -92,6 +98,8 @@ jobs:
           assert report["test"]["url_test_method"] == "HEAD"
           assert report["test"]["url_test_expected_http_status"] == 204
           assert report["url_test_passed_nodes"] + report["url_test_failed_nodes"] == report["convertible_nodes"]
+          assert len(report["test"].get("download_sources", [])) == 2
+          assert report["cloud_passed_nodes"] + report["cloud_failed_nodes"] == report["convertible_nodes"]
           PY
           if [ -s /tmp/best-singbox.json ]; then
             python -m json.tool /tmp/best-singbox.json >/dev/null
@@ -106,12 +114,22 @@ jobs:
           set -euo pipefail
           cd published
           git fetch origin published-subscriptions
-          current_receipt_key="$(git show origin/published-subscriptions:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("processed_workflow_run_id") or d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
+          current_receipt_key="$(git show origin/published-subscriptions:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
           if [ "$current_receipt_key" != "$RECEIPT_KEY" ]; then
             echo "A newer phone receipt has been processed; skipping stale throughput results."
             exit 0
           fi
           git checkout -B publish-work origin/published-subscriptions
+          python - "$RECEIPT_KEY" <<'PY'
+          import json, sys
+          path = "/tmp/sfa-throughput-report.json"
+          with open(path, encoding="utf-8") as f:
+              report = json.load(f)
+          report["source_receipt_sha256"] = sys.argv[1]
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(report, f, ensure_ascii=False, indent=2)
+              f.write("\\n")
+          PY
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
             cp /tmp/best-singbox.json final/best-singbox.json
