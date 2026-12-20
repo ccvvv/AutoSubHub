@@ -161,7 +161,7 @@ jobs:
               echo "Concurrent data-branch update; cloud throughput report remains available in this run."
               exit 1
             fi
-            current_receipt_key="$(git show HEAD:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("processed_workflow_run_id") or d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
+            current_receipt_key="$(git show HEAD:receipts/processed/latest.json | python -c 'import json,sys; d=json.load(sys.stdin); print(d.get("receipt_sha256") or d.get("candidate_commit") or "")')"
             if [ "$current_receipt_key" != "$RECEIPT_KEY" ]; then
               echo "A newer phone receipt arrived during publish; aborting stale throughput results."
               exit 0
