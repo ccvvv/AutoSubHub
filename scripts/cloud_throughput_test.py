@@ -11,6 +11,10 @@ import argparse
 import json
 import os
 import queue
+import random
+import threading
+from email.utils import parsedate_to_datetime
+from datetime import datetime, timezone
 import socket
 import subprocess
 import sys
@@ -105,13 +109,35 @@ def url_test_once(port: int, timeout: float) -> dict:
                 "http_status": 0, "reason": "url_test_timeout"}
 
 
+_download_lock = threading.Lock()
+_next_download = 0.0
+
+def wait_download_slot() -> None:
+    global _next_download
+    with _download_lock:
+        now = time.monotonic()
+        delay = max(0.0, _next_download - now)
+        _next_download = max(now, _next_download) + 1.0 + random.uniform(0.0, 0.3)
+    if delay:
+        time.sleep(delay)
+
+def retry_after_seconds(value: str) -> float:
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        try:
+            return max(0.0, (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds())
+        except (ValueError, TypeError, OverflowError):
+            return 0.0
+
 def download_once(port: int, timeout: float) -> dict:
+    wait_download_slot()
     command = [
         "curl", "--silent", "--show-error", "--location", "--fail",
         "--connect-timeout", str(timeout), "--max-time", str(timeout),
         "--proxy", f"socks5h://127.0.0.1:{port}",
         "--output", os.devnull,
-        "--write-out", "%{size_download}\t%{time_total}\t%{http_code}",
+        "--write-out", "%{size_download}\t%{time_total}\t%{http_code}\t%header{retry-after}",
         DOWNLOAD_URL,
     ]
     started = time.monotonic()
@@ -129,6 +155,7 @@ def download_once(port: int, timeout: float) -> dict:
             "elapsed_seconds": round(reported_elapsed, 4),
             "speed_bps": round(downloaded / reported_elapsed, 2) if reported_elapsed > 0 else 0,
             "http_status": status,
+            "retry_after_seconds": retry_after_seconds(fields[3]) if len(fields) > 3 else 0,
             "reason": "" if passed else (result.stderr.strip()[-500:] or f"curl_exit_{result.returncode}"),
         }
     except subprocess.TimeoutExpired:
@@ -175,11 +202,18 @@ def probe_node(node: dict, outbound: dict, binary: str, port: int,
                         "downloaded_bytes": 0, "elapsed_seconds": 0, "speed_bps": 0,
                         "reason": "url_test_failed: " + url_test["reason"],
                     }
-                attempts = 1
-                last = download_once(port, timeout)
+                for attempt in range(3):
+                    attempts = attempt + 1
+                    last = download_once(port, timeout)
+                    if last["passed"] or last["http_status"] != 429 or attempt == 2:
+                        break
+                    wait = max(last.get("retry_after_seconds", 0), 2 ** attempt * 2)
+                    if wait > 60:
+                        break
+                    time.sleep(wait + random.uniform(0.0, 1.0))
                 return {
                     "name": name, "tag": outbound["tag"],
-                    "status": "passed" if last["passed"] else "failed",
+                    "status": "passed" if last["passed"] else ("rate_limited" if last["http_status"] == 429 else "failed"),
                     "attempts": attempts, "url_test_passed": True,
                     "url_test_response_time_ms": url_test["response_time_ms"],
                     "url_test_http_status": url_test["http_status"],
@@ -267,7 +301,7 @@ def main() -> None:
     results = []
     print(
         f"Cloud throughput test: phone-approved={len(nodes)}, convertible={len(jobs)}, "
-        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, retries=0"
+        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, max_attempts=3, global_download_spacing>=1s"
     )
 
     def run_one(item):
@@ -314,8 +348,9 @@ def main() -> None:
             "download_url": DOWNLOAD_URL,
             "download_bytes": DOWNLOAD_BYTES,
             "timeout_seconds": args.timeout,
-            "retries_after_first_attempt": 0,
-            "attempts_per_node": 1,
+            "retries_after_first_attempt": 2,
+            "max_attempts_per_node": 3,
+            "download_min_spacing_seconds": 1,
             "workers": args.workers,
         },
         "phone_approved_nodes": len(nodes),
@@ -324,6 +359,7 @@ def main() -> None:
         "url_test_failed_nodes": sum(1 for item in results if not item.get("url_test_passed")),
         "cloud_passed_nodes": len(ranked),
         "cloud_failed_nodes": len(results) - len(ranked),
+        "rate_limited_nodes": sum(1 for item in results if item["status"] == "rate_limited"),
         "conversion_skipped_nodes": len(skipped),
         "automatic_urltest_candidate_count": min(args.top_n, len(ranked)),
         "ranking": results,
