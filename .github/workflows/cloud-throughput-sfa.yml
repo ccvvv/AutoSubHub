@@ -133,9 +133,9 @@ jobs:
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
             cp /tmp/best-singbox.json final/best-singbox.json
+            echo "New Best subscription is ready to publish."
           else
-            echo "No node passed both tests; removing stale Best smart subscription."
-            git rm -f final/best-singbox.json || true
+            echo "No node passed both tests; preserving the previous Best subscription."
           fi
           git rm -f --ignore-unmatch final/sfa-smart-auto.json final/best.yaml
           git config user.name "github-actions[bot]"
