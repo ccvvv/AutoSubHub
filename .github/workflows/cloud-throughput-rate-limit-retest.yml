@@ -1,0 +1,60 @@
+name: Diagnostic cloud throughput retest (PR only)
+
+on:
+  push:
+    branches:
+      - fix/cloud-throughput-rate-limit-retest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  retest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout PR branch code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Fetch current phone-approved subscription (read only)
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout "https://github.com/${GITHUB_REPOSITORY}.git" published
+          git -C published fetch --no-tags origin published-subscriptions
+          git -C published checkout -B throughput-readonly origin/published-subscriptions
+          test -s published/final/latest.yaml
+      - name: Install Python dependency
+        run: pip install pyyaml
+      - name: Install official Sing-box 1.14.9
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz" -o /tmp/sing-box.tar.gz
+          tar -xzf /tmp/sing-box.tar.gz -C /tmp
+          chmod +x /tmp/sing-box-1.14.9-linux-amd64/sing-box
+          /tmp/sing-box-1.14.9-linux-amd64/sing-box version
+      - name: Retest all phone-approved nodes with paced requests and 429 backoff
+        run: |
+          set -euo pipefail
+          python scripts/cloud_throughput_test.py published/final/latest.yaml /tmp/best-singbox.json /tmp/sfa-throughput-report.json --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box --workers 5 --request-interval 1.5 --max-download-retries 2 --timeout 10 --top-n 30
+          python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
+          python - <<'PY'
+          import json
+          with open("/tmp/sfa-throughput-report.json", encoding="utf-8") as f: report = json.load(f)
+          assert report["test"]["url_test_method"] == "HEAD"
+          assert report["url_test_passed_nodes"] + report["url_test_failed_nodes"] == report["convertible_nodes"]
+          assert report["cloud_passed_nodes"] + report["cloud_failed_nodes"] + report["cloud_rate_limited_nodes"] == report["convertible_nodes"]
+          print(json.dumps({"phone_approved":report["phone_approved_nodes"],"convertible":report["convertible_nodes"],"url_test_passed":report["url_test_passed_nodes"],"download_passed":report["cloud_passed_nodes"],"download_failed":report["cloud_failed_nodes"],"rate_limited_unmeasured":report["cloud_rate_limited_nodes"]},ensure_ascii=False))
+          PY
+          if [ -s /tmp/best-singbox.json ]; then python -m json.tool /tmp/best-singbox.json >/dev/null; /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-singbox.json; fi
+      - name: Upload diagnostic report (does not publish to production)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cloud-throughput-rate-limit-retest
+          path: |
+            /tmp/sfa-throughput-report.json
+            /tmp/best-singbox.json
+          if-no-files-found: ignore
+          retention-days: 14
