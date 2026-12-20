@@ -1,6 +1,9 @@
 name: Cloud 10 MiB throughput and SFA smart selection
 
 on:
+  push:
+    branches: [experiment/cloud-throughput-retry]
+    paths: ['.github/workflows/cloud-throughput-sfa.yml']
   workflow_run:
     workflows: ["Finalize phone-tested subscription", "Trigger phone receipt finalization"]
     types: [completed]
@@ -15,13 +18,13 @@ concurrency:
 
 jobs:
   throughput:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AutoSubHub code
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event_name == 'push' && github.sha || 'main' }}
 
       - name: Check that this finalizer run actually processed a phone receipt
         id: receipt
@@ -45,7 +48,7 @@ jobs:
               ledger = json.load(f)
           processed_run_id = str(ledger.get("processed_workflow_run_id", ""))
           receipt_key = processed_run_id or str(ledger.get("receipt_sha256", "")) or str(ledger.get("candidate_commit", ""))
-          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+          if os.environ["EVENT_NAME"] in ("workflow_dispatch", "push"):
               eligible = ledger.get("status") == "processed" and bool(receipt_key)
               print("Manual run: testing the current published final subscription.")
           else:
@@ -83,7 +86,7 @@ jobs:
             /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
-            --workers 20 --timeout 10 --top-n 30
+            --workers 5 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           python - <<'PY'
           import json
@@ -99,7 +102,7 @@ jobs:
           fi
 
       - name: Publish single Best smart sing-box subscription and report
-        if: steps.receipt.outputs.eligible == 'true'
+        if: steps.receipt.outputs.eligible == 'true' && github.event_name != 'push'
         env:
           RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
         run: |
