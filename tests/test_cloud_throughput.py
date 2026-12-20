@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from subprocess import CompletedProcess
 
-from scripts.cloud_throughput_test import URL_TEST_URL, build_sfa_config, make_probe_config, url_test_once
+from scripts.cloud_throughput_test import URL_TEST_URL, build_lxbox_config, build_sfa_config, make_probe_config, url_test_once
 
 
 class CloudThroughputTests(unittest.TestCase):
@@ -43,6 +43,22 @@ class CloudThroughputTests(unittest.TestCase):
         urltest = next(x for x in config["outbounds"] if x.get("tag") == "自动选择")
         self.assertEqual(selector["outbounds"], ["自动选择", "fast", "medium", "slow"])
         self.assertEqual(urltest["outbounds"], ["fast", "medium"])
+        self.assertEqual(config["route"]["final"], "手动选择")
+
+    def test_lxbox_config_keeps_groups_independent_without_nested_members(self):
+        passed = [
+            ({"name": "fast"}, {"type": "vless", "tag": "fast"}),
+            ({"name": "medium"}, {"type": "vless", "tag": "medium"}),
+            ({"name": "slow"}, {"type": "vless", "tag": "slow"}),
+        ]
+        config = build_lxbox_config(passed, top_n=2)
+        selector = next(x for x in config["outbounds"] if x.get("tag") == "手动选择")
+        urltest = next(x for x in config["outbounds"] if x.get("tag") == "自动选择")
+        self.assertEqual(selector["outbounds"], ["fast", "medium", "slow"])
+        self.assertEqual(selector["default"], "fast")
+        self.assertEqual(urltest["outbounds"], ["fast", "medium"])
+        self.assertNotIn("自动选择", selector["outbounds"])
+        self.assertEqual(config["dns"]["servers"][0]["detour"], "自动选择")
         self.assertEqual(config["route"]["final"], "手动选择")
 
     def test_config_is_json_serializable(self):
