@@ -89,7 +89,7 @@ jobs:
             /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
-            --workers 5 --timeout 10 --top-n 30 \\
+            --workers 5 --timeout 10 --top-n 30 \
             --lxbox-output-json /tmp/best-lxbox.json
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           python - <<'PY'
