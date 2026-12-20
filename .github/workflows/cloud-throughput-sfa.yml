@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   throughput:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout AutoSubHub code
@@ -58,8 +58,8 @@ jobs:
               eligible = ledger.get("status") == "processed" and bool(receipt_key) and receipt_key != previous_key
               print("A processed phone receipt has no matching Best report; refreshing Best." if eligible else "The latest receipt is already represented in Best, or no receipt is processed; skipping.")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
-              f.write(f"eligible={'true' if eligible else 'false'}\\n")
-              f.write(f"receipt_key={receipt_key}\\n")
+              f.write(f"eligible={'true' if eligible else 'false'}\n")
+              f.write(f"receipt_key={receipt_key}\n")
           PY
           if [ ! -s published/final/latest.yaml ]; then
             echo "No phone-approved final subscription; skipping."
@@ -89,7 +89,7 @@ jobs:
             /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
-            --workers 20 --timeout 10 --top-n 30
+            --workers 5 --timeout 10 --top-n 30
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           python - <<'PY'
           import json
@@ -128,7 +128,7 @@ jobs:
           report["source_receipt_sha256"] = sys.argv[1]
           with open(path, "w", encoding="utf-8") as f:
               json.dump(report, f, ensure_ascii=False, indent=2)
-              f.write("\\n")
+              f.write("\n")
           PY
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
