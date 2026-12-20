@@ -256,10 +256,10 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
 
 
 def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
-    # Keep both groups as top-level sing-box outbounds. L×Box recognizes
-    # selector groups as manual groups and urltest groups as auto groups.
-    # The manual selector exposes the auto group first, followed by every
-    # cloud-passed node; the auto group tests only the cloud-ranked top N.
+    # L×Box imports selector as a manual group and urltest as an auto group.
+    # Group nesting is not supported: selector membership must contain only
+    # real node tags. Keep the cloud-ranked top N in the independent urltest;
+    # default the manual selector to the fastest real node.
     outbounds = [item[1] for item in passed]
     tags = [item["tag"] for item in outbounds]
     auto_tags = tags[:max(1, min(top_n, len(tags)))]
@@ -272,8 +272,8 @@ def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict
     }
     selector = {
         "type": "selector", "tag": "手动选择",
-        "outbounds": ["自动选择"] + tags,
-        "default": "自动选择",
+        "outbounds": tags,
+        "default": tags[0] if tags else "",
     }
     dns = dict(DNS_SERVER)
     dns["detour"] = "自动选择"
