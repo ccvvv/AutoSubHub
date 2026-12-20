@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "generated_at": "2026-12-20T04:56:46Z",
   "nodes": [
     {
@@ -3064,30 +3065,6 @@
       ]
     },
     {
-      "fingerprint": "06fe074df994f4bdd9d2bb7891b36043f96e7c42886fc3854253acf79b968292",
-      "name": "🇦🇺AU_5|533KB/s|A004-260618",
-      "node_id": "06fe074df994f4bdd9d2bb7891b36043f96e7c42886fc3854253acf79b968292",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_cipher",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "shadowsocks_cipher",
-        "reason": "Shadowsocks cipher is aes-256-gcm",
-        "server_support": "confirmed_by_active_config"
-      },
-      "source_names": [
-        "🇦🇺AU_5|533KB/s|A004-260618",
-        "🇦🇺AU_3|531KB/s|A004-260618"
-      ],
-      "sources": [
-        "source-006"
-      ]
-    },
-    {
       "fingerprint": "ac83e55117b6a1c15ecb4d20feb373620c5e5ce111e9298a1bdca89be6fd728b",
       "name": "🇺🇸US_1215|1.9MB/s|G001-260618",
       "node_id": "ac83e55117b6a1c15ecb4d20feb373620c5e5ce111e9298a1bdca89be6fd728b",
@@ -3294,29 +3271,6 @@
       ]
     },
     {
-      "fingerprint": "bd55a54d952eb419de62701fcb570662bb47b823d43ce13568021c9fe603e843",
-      "name": "end-gfw-sg89-HY2 [bd55a5]",
-      "node_id": "bd55a54d952eb419de62701fcb570662bb47b823d43ce13568021c9fe603e843",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_protocol",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria2 uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "source_names": [
-        "end-gfw-sg89-HY2"
-      ],
-      "sources": [
-        "source-009"
-      ]
-    },
-    {
       "fingerprint": "0e7579cf6d13d539a984077c0e6ac7e452c440cd27c0605d1b0b9534330737a8",
       "name": "🇩🇪DE_4|2.9MB/s",
       "node_id": "0e7579cf6d13d539a984077c0e6ac7e452c440cd27c0605d1b0b9534330737a8",
@@ -3412,29 +3366,6 @@
       },
       "source_names": [
         "🇺🇸US_7|2.0MB/s"
-      ],
-      "sources": [
-        "source-012"
-      ]
-    },
-    {
-      "fingerprint": "b82f1007035b03056631f8750143dbe7ef3c606fb79205774f1691c480756821",
-      "name": "🇺🇸US_8|2.1MB/s",
-      "node_id": "b82f1007035b03056631f8750143dbe7ef3c606fb79205774f1691c480756821",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "source_names": [
-        "🇺🇸US_8|2.1MB/s"
       ],
       "sources": [
         "source-012"
@@ -4230,29 +4161,6 @@
         "source-022",
         "source-024",
         "source-042"
-      ]
-    },
-    {
-      "fingerprint": "f350676ad2cd81095a0079bc3ddb627615407d316a307fa558047968068d10bd",
-      "name": "UN - UN627 - udptoos.com",
-      "node_id": "f350676ad2cd81095a0079bc3ddb627615407d316a307fa558047968068d10bd",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_cipher",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "vmess_cipher",
-        "reason": "VMess cipher is auto",
-        "server_support": "confirmed_by_active_config"
-      },
-      "source_names": [
-        "UN - UN627 - udptoos.com"
-      ],
-      "sources": [
-        "source-040"
       ]
     },
     {
@@ -210486,20 +210394,5 @@
         "source-040"
       ]
     }
-  ],
-  "schema_version": 1,
-  "security_summary": {
-    "capability_unknown": 0,
-    "certificate_verification_disabled": 225,
-    "enabled": 6040,
-    "encrypted": 6040,
-    "native_capability": 1778,
-    "not_enabled": 2773,
-    "optional_tls_capability": 7035,
-    "server_support_confirmed": 6040,
-    "server_support_unknown": 2773,
-    "status_unknown": 0,
-    "unencrypted": 2773,
-    "unknown": 0
-  }
+  ]
 }
