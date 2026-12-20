@@ -256,11 +256,10 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
 
 
 def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
-    # L×Box imports every ordinary outbound as an individual node. It imports
-    # urltest as an auto-select group, but selector is also converted to
-    # auto-select and nested group members are discarded. Therefore this
-    # compatibility export omits the selector group and keeps only the flat
-    # top-N urltest group; all cloud-passed nodes remain individually importable.
+    # Keep both groups as top-level sing-box outbounds. L×Box recognizes
+    # selector groups as manual groups and urltest groups as auto groups.
+    # The manual selector exposes the auto group first, followed by every
+    # cloud-passed node; the auto group tests only the cloud-ranked top N.
     outbounds = [item[1] for item in passed]
     tags = [item["tag"] for item in outbounds]
     auto_tags = tags[:max(1, min(top_n, len(tags)))]
@@ -270,6 +269,11 @@ def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict
         "url": "https://www.gstatic.com/generate_204",
         "interval": "3m",
         "tolerance": 80,
+    }
+    selector = {
+        "type": "selector", "tag": "手动选择",
+        "outbounds": ["自动选择"] + tags,
+        "default": "自动选择",
     }
     dns = dict(DNS_SERVER)
     dns["detour"] = "自动选择"
@@ -281,10 +285,10 @@ def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict
             "address": ["172.19.0.1/30"],
             "auto_route": True, "strict_route": True, "dns_mode": "hijack",
         }],
-        "outbounds": [urltest] + outbounds + [{"type": "direct", "tag": "DIRECT"}],
+        "outbounds": [selector, urltest] + outbounds + [{"type": "direct", "tag": "DIRECT"}],
         "route": {
             "rules": [{"protocol": "dns", "action": "hijack-dns"}],
-            "final": "自动选择",
+            "final": "手动选择",
             "auto_detect_interface": True,
         },
     }

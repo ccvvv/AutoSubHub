@@ -114,15 +114,21 @@ jobs:
               config = json.load(f)
           outbounds = config["outbounds"]
           groups = [item for item in outbounds if item.get("type") in ("selector", "urltest")]
-          assert len(groups) == 1 and groups[0]["type"] == "urltest"
-          assert groups[0]["tag"] == "自动选择"
-          assert len(groups[0]["outbounds"]) == min(30, sum(
+          assert len(groups) == 2
+          by_type = {item["type"]: item for item in groups}
+          selector = by_type["selector"]
+          urltest = by_type["urltest"]
+          assert selector["tag"] == "手动选择"
+          assert urltest["tag"] == "自动选择"
+          assert selector["outbounds"][0] == "自动选择"
+          assert urltest["outbounds"] == selector["outbounds"][1:31]
+          assert len(urltest["outbounds"]) == min(30, sum(
               item.get("type") not in ("selector", "urltest", "direct", "block", "dns")
               for item in outbounds
           ))
           tags = {item.get("tag") for item in outbounds}
-          assert all(tag in tags for tag in groups[0]["outbounds"])
-          assert config["route"]["final"] == "自动选择"
+          assert all(tag in tags for tag in selector["outbounds"])
+          assert config["route"]["final"] == "手动选择"
           assert config["dns"]["servers"][0]["detour"] == "自动选择"
           PY
             /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-lxbox.json
