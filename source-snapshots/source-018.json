@@ -1,95 +1,356 @@
 {
-  "checked_at": "2026-12-20T12:09:47.777058+00:00",
-  "etag": "W/\"a0588ccdc682b6a3e651fc06a8691bb852f17d9a0d99c3188392179d939db64c\"",
-  "fetched_at": "2026-12-20T06:00:41.927563+00:00",
+  "checked_at": "2026-12-20T17:18:57.823288+00:00",
+  "etag": "W/\"9b5d4ad23f4f11b7488c87d1ab69954a852f2aa7ea371b27d52334370a732a2e\"",
+  "fetched_at": "2026-12-20T17:18:57.823288+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知",
-      "network": "tcp",
-      "port": 20003,
-      "server": "82.152.197.167",
+      "network": "xhttp",
+      "port": 27361,
+      "server": "194.146.68.109",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "1c7b2d6c-ddd8-4944-9329-d0eb6eb64686"
+      "uuid": "f393d9f5-9d92-4b07-8728-d2edf2a5dbf5"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知2",
-      "network": "tcp",
-      "port": 4584,
-      "server": "mhzedir.qzz.io",
+      "network": "ws",
+      "port": 443,
+      "server": "195.19.20.80",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "7f84b1ef-b804-4d50-9079-17183bf46172"
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "ws-opts": {
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US",
+      "network": "ws",
+      "port": 443,
+      "server": "masdfy6y-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "a14e4da2-d876-4595-a442-a1ca275888fa",
+      "ws-opts": {
+        "headers": {
+          "host": "masdfy6y-production.up.railway.app"
+        },
+        "path": "/cdn/d206b1b6-eae6-4120-881f-3f9f863b3d8e/m?ed=2560"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知3",
-      "network": "ws",
-      "port": 443,
-      "server": "hms19.best-tizi.top",
+      "network": "xhttp",
+      "port": 442,
+      "server": "193.148.253.210",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "62aa5f80-0328-4004-a375-7f5a59df4022",
-      "ws-opts": {
-        "headers": {
-          "host": "hms19.best-tizi.top"
-        },
-        "path": "/linkws"
-      }
+      "uuid": "394cb8c2-67fd-4955-a7a7-f96f104ac17b"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知4",
       "network": "ws",
-      "port": 8443,
-      "server": "31.57.62.68",
+      "port": 443,
+      "server": "KE6QftcSZ9eiXgAS.v.3dns.vip",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "3a57ed25-d489-4449-b2b7-d334a9547f9d",
+      "uuid": "ba7f523686914da1b35c62ae7927a8dd",
       "ws-opts": {
-        "path": "/"
+        "headers": {
+          "host": "KE6QftcSZ9eiXgAS.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知5",
-      "network": "tcp",
-      "port": 2082,
-      "server": "dl5.nanomt.ir",
+      "network": "ws",
+      "port": 31414,
+      "server": "47.129.115.96",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "c632f8b3-7943-483a-85f4-baec0a44fb82"
+      "uuid": "dfa9f875-3805-49d9-8636-46b6899be24e",
+      "ws-opts": {
+        "headers": {
+          "host": "sg-transit-3.nebulacloud.win"
+        },
+        "path": "/getData/us"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US2",
+      "network": "ws",
+      "port": 443,
+      "server": "maintained-therefore-publications-transport.trycloudflare.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
+      "ws-opts": {
+        "headers": {
+          "host": "maintained-therefore-publications-transport.trycloudflare.com"
+        },
+        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US3 3.2MB/s",
+      "network": "ws",
+      "port": 443,
+      "server": "104.17.136.198",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws?ed=2048"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知6",
-      "network": "tcp",
-      "port": 1110,
-      "server": "filimiofilmnetyoutube.iranfreemarz.com",
+      "network": "httpupgrade",
+      "port": 443,
+      "server": "185.204.169.127",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "5b392ff2-4fe3-4057-aadc-715238b3966a"
+      "uuid": "5fd0c433-efe8-466a-9fd7-233a448e8b58"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "US",
+      "name": "未知7",
+      "network": "tcp",
+      "port": 28176,
+      "server": "185.19.33.150",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2cbb27df-674d-4115-94d9-56395b99f742"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知8",
+      "network": "ws",
+      "port": 443,
+      "server": "3dTmMsfpAlaqHI7b.v.3dns.vip",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9b31490d-190e-4ef1-af0a-7ccab3e7c3b5",
+      "ws-opts": {
+        "headers": {
+          "host": "3dTmMsfpAlaqHI7b.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知9",
+      "network": "ws",
+      "port": 8448,
+      "server": "83.147.19.242",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "ec23abba-e6ae-395a-8986-2bd39a377a78",
+      "ws-opts": {
+        "headers": {
+          "host": "google.com"
+        },
+        "path": "/xray/vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "aes-128-gcm",
+      "name": "US4",
+      "network": "ws",
+      "port": 80,
+      "server": "74.48.28.190",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "4ed58974-48cd-472e-c818-fb847b8c551f",
+      "ws-opts": {
+        "path": "/cctv13.m3u8"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知10",
+      "network": "tcp",
+      "port": 9022,
+      "server": "5.160.131.227",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "11c9da87-198b-40d5-a83e-546e8c73a50e"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知11",
+      "network": "httpupgrade",
+      "port": 8080,
+      "server": "connecto3.kolman.com.de",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5190813e-35e1-45dc-b915-189ab4bf46bf"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知12",
+      "network": "tcp",
+      "port": 14019,
+      "server": "185.19.33.135",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0bd601e3-8ae4-44f3-9852-7f54660678c4"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知13",
+      "network": "ws",
+      "port": 20236,
+      "server": "147.135.213.72",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2225ad93-b018-464c-8ec3-b33022668c80",
+      "ws-opts": {
+        "path": "/vmess-3"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知14",
+      "network": "ws",
+      "port": 80,
+      "server": "151.101.193.57",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "b7dae211-7472-48bf-996c-57d6538d1ef4",
+      "ws-opts": {
+        "headers": {
+          "host": "Dbdjhiw72ebsu272hs519j.com"
+        },
+        "path": "ws/?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知15",
+      "network": "tcp",
+      "port": 2083,
+      "server": "5.75.197.183",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "d9360844-7c6c-45bf-b0c1-00332f2aae86"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US5 110.7MB/s",
+      "network": "ws",
+      "port": 443,
+      "server": "172.67.156.116",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知16",
+      "network": "httpupgrade",
+      "port": 4242,
+      "server": "asiatun.roshdiran1.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "558fecaf-bea9-4bca-9e18-2f28240dd2df"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK",
+      "network": "tcp",
+      "port": 21009,
+      "server": "dog-us.kunlun01dns.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9464ca40-dd75-3742-a628-d931a9f413b2"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知17",
+      "network": "tcp",
+      "port": 4747,
+      "server": "ir.mahfel.xyz",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "094957be-5187-42b0-a2b4-d255f3efb5b4"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US6",
       "network": "xhttp",
       "port": 80,
       "server": "live.theworldwidewolf.com",
@@ -101,326 +362,77 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知7",
-      "network": "ws",
-      "port": 2082,
-      "server": "s10.tiiizshop.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "5aa3424e-b5c5-460c-bbf1-d6f6169d30f5",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US2",
-      "network": "tcp",
-      "port": 8080,
-      "server": "18.190.241.238",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "c024322f-5a7c-46fb-8c65-976101c67f5b"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知8",
-      "network": "tcp",
-      "port": 57885,
-      "server": "91.207.18.145",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "a7c02c92-8940-43a0-b941-3b3dac14683e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US3",
-      "network": "ws",
-      "port": 443,
-      "server": "107.167.6.80",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "598395e6-f4e3-46fa-ba85-0a8e48c9d677",
-      "ws-opts": {
-        "headers": {
-          "host": "cg1c03.waimaojd.com"
-        },
-        "path": "/api/v1/graphql"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知9",
-      "network": "ws",
-      "port": 443,
-      "server": "8A5OFFA2irOGAb3A.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "185229d401c34fc988127db14324c98b",
-      "ws-opts": {
-        "headers": {
-          "host": "8A5OFFA2irOGAb3A.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知10",
-      "network": "ws",
-      "port": 443,
-      "server": "capellare.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
-      "ws-opts": {
-        "headers": {
-          "host": "capellare.com"
-        },
-        "path": "/linkvws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知11",
-      "network": "tcp",
-      "port": 51401,
-      "server": "fin-4.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "6df4f26a-258a-4a58-bf45-cb6091277e36"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知12",
-      "network": "tcp",
-      "port": 50407,
-      "server": "2.31.43.159",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d7b9fe42-6116-466e-b0b5-bd83ff827a91"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US4",
-      "network": "ws",
-      "port": 443,
-      "server": "cmdfghrety-production.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "e566921f-8e4a-4056-9205-18872b673062",
-      "ws-opts": {
-        "headers": {
-          "host": "cmdfghrety-production.up.railway.app"
-        },
-        "path": "/api/gVjsrS"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知13",
-      "network": "tcp",
-      "port": 50407,
-      "server": "gerdi-1.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0682cfaa-3669-4649-bd87-fce9641f1dda"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知14",
-      "network": "tcp",
-      "port": 33537,
-      "server": "germn1.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "9371d6ef-97a4-47f3-bfa2-ce10bc50436a"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知15",
-      "network": "tcp",
-      "port": 22324,
-      "server": "66.163.118.73",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "04621bae-ab36-11ec-b909-0242ac120002"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US5",
-      "network": "tcp",
-      "port": 12809,
-      "server": "18.220.175.9",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "59df3a1f-6195-48ea-9936-8812642e2457"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知16",
-      "network": "ws",
-      "port": 8080,
-      "server": "de01-aws.drhomes.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "e4f17f20-49a1-43b3-83fc-29b2ed37055a",
-      "ws-opts": {
-        "headers": {
-          "host": "de01-aws.drhomes.ir"
-        },
-        "path": "/vmess-notls-45ba89830086"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US6",
-      "network": "tcp",
-      "port": 180,
-      "server": "82.198.246.233",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d13fc2f5-3e05-4795-81eb-44143a09e552"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
       "name": "US7",
       "network": "tcp",
-      "port": 22324,
-      "server": "38.99.82.160",
+      "port": 8080,
+      "server": "mahdipoktst.iranfilm.space",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "04621bae-ab36-11ec-b909-0242ac120002"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US8",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.138.140",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "441da342-ce90-441e-bff9-d2ceb55e68ca",
-      "ws-opts": {
-        "headers": {
-          "host": "ivideos.sbs"
-        },
-        "path": "/linkws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US9",
-      "network": "ws",
-      "port": 443,
-      "server": "US032024.ssgreen.org",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "34c974b2-168d-403a-a794-18976debfb95",
-      "ws-opts": {
-        "path": "/wes"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知17",
-      "network": "tcp",
-      "port": 2001,
-      "server": "Iran-1.veraspeed.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "2f703879-a9de-4550-85f4-70470b284d82"
+      "uuid": "d89be2b8-d53e-47bf-9b1d-816d938806d5"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知18",
-      "network": "tcp",
-      "port": 5451,
-      "server": "tuneelosiopmixtixo.belzema.ir",
+      "network": "ws",
+      "port": 46001,
+      "server": "mmhk01.micloud.buzz",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "ba4cb4c9-f572-4c9d-8dfa-26a748fdb828"
-    },
-    {
-      "alterId": 0,
-      "cipher": "chacha20-poly1305",
-      "name": "US10",
-      "network": "grpc",
-      "port": 443,
-      "server": "172.66.213.38",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "dfbbc8de-8a4f-407d-8069-6de38d83c4e1"
+      "uuid": "638501f6-0ba0-47cb-bcfe-200cc1169e81",
+      "ws-opts": {
+        "path": "/zh-cn"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知19",
-      "network": "httpupgrade",
-      "port": 8736,
-      "server": "asiatun.roshdiran1.ir",
+      "network": "tcp",
+      "port": 11358,
+      "server": "188.121.120.86",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "98f87f6a-f8cf-4b3f-8527-1c3c3b1f976b"
+      "uuid": "6260c2a9-a5f6-4b7a-83bd-6bde3b39aa08"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US8",
+      "network": "xhttp",
+      "port": 443,
+      "server": "nice.iranapplecenter.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6ba68c69-e108-502d-7b1c-e806fbc3cccd"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK2",
+      "network": "tcp",
+      "port": 55216,
+      "server": "206.237.20.44",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "154dbc39-0921-cf11-29bd-156c5000d763"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知20",
-      "network": "ws",
-      "port": 2083,
-      "server": "cdn.sfacg.uk",
+      "network": "tcp",
+      "port": 1070,
+      "server": "nlp1.hupcloud.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
-      "ws-opts": {
-        "headers": {
-          "host": "or3.sfacg.uk"
-        },
-        "path": "/or3"
-      }
+      "uuid": "da410df7-cde1-415c-a46e-87637e9748f9"
     },
     {
       "alterId": 0,
@@ -428,37 +440,82 @@
       "name": "未知21",
       "network": "ws",
       "port": 443,
-      "server": "168.100.9.81",
+      "server": "66.154.113.180",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "uuid": "1c3fb1c0-1204-49db-b842-f72d50f014c1",
       "ws-opts": {
         "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
+          "host": "my.lovehk.xyz"
         },
-        "path": "/api/v1/gpu-stream/socket"
+        "path": "/KualaLumpur1"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知22",
+      "name": "US9",
       "network": "tcp",
-      "port": 8853,
-      "server": "de2.lion-lion.ir",
+      "port": 443,
+      "server": "165.140.216.142",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "31477bd9-a29c-490c-b29d-69328ec307f1"
+      "uuid": "b65a2d69-5634-42a2-e4be-54e8a6176900"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知22",
+      "network": "xhttp",
+      "port": 31568,
+      "server": "nsmartdns.ariprivateservice.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "fff7ac0a-dcce-4fa9-9f01-412e4eda59ea"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US10",
+      "network": "ws",
+      "port": 443,
+      "server": "104.16.32.14",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+      "ws-opts": {
+        "path": "linkvws"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US11",
+      "network": "ws",
+      "port": 8443,
+      "server": "104.17.0.1",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "ws-opts": {
+        "headers": {
+          "host": "v2ray1.dozapp.xyz"
+        },
+        "path": "/lMnsZUN4/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US12",
       "network": "tcp",
       "port": 8881,
-      "server": "165.227.65.158",
+      "server": "143.42.7.63",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
@@ -466,11 +523,119 @@
     },
     {
       "alterId": 0,
-      "cipher": "auto",
+      "cipher": "aes-128-gcm",
       "name": "未知23",
+      "network": "tcp",
+      "port": 1038,
+      "server": "s1.connect.labex.pro",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "c3a9baaa-3af1-4f47-97df-327b4d8a1c0e"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知24",
+      "network": "xhttp",
+      "port": 443,
+      "server": "nginx.greewebservices.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "183cd41d-d95c-461a-9792-8188c199c33c"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US13",
       "network": "ws",
       "port": 443,
-      "server": "46.17.106.121",
+      "server": "kfldderwefcf-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "4c26228c-a8f4-439a-b202-33d2babe3e57",
+      "ws-opts": {
+        "headers": {
+          "host": "kfldderwefcf-production.up.railway.app"
+        },
+        "path": "/api/ZefLcr"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US14",
+      "network": "tcp",
+      "port": 38808,
+      "server": "104.160.45.35",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "e619d224-0842-4576-a361-3ad2bf0c468c"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知25",
+      "network": "ws",
+      "port": 443,
+      "server": "oDDJKX2OdVb0VnKF.v.3dns.vip",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5fb2939933564ae2bd1a6746f65c6f0c",
+      "ws-opts": {
+        "headers": {
+          "host": "oDDJKX2OdVb0VnKF.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知26",
+      "network": "tcp",
+      "port": 443,
+      "server": "31.15.16.37",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2e547753-7f19-480e-b276-1d26af429b95"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知27",
+      "network": "tcp",
+      "port": 1070,
+      "server": "193.24.120.6",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "098f7482-7e4d-4395-92a9-c57584af9154"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知28",
+      "network": "tcp",
+      "port": 8889,
+      "server": "62.60.217.179",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "27848739-7e62-4138-9fd3-938a63964b6b"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知29",
+      "network": "ws",
+      "port": 443,
+      "server": "145.63.134.175",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
@@ -485,7 +650,496 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知24",
+      "name": "未知30",
+      "network": "tcp",
+      "port": 24336,
+      "server": "frjssj.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "493015b3-8fb1-451d-b1df-09a4c7eeebb7"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知31",
+      "network": "tcp",
+      "port": 51401,
+      "server": "lito.1.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "29c6f854-2068-4899-8d68-7a5f0ffb92d1"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知32",
+      "network": "ws",
+      "port": 44808,
+      "server": "rma4.rmaaccshop.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0a6c6c12-d4bd-485e-9bf1-59acec564eef",
+      "ws-opts": {
+        "headers": {
+          "host": "rma4.rmaaccshop.ir"
+        },
+        "path": "/rma"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知33",
+      "network": "tcp",
+      "port": 2083,
+      "server": "213.156.152.212",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "449bc673-d997-45af-82a0-575ebd6cd152"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知34",
+      "network": "tcp",
+      "port": 1718,
+      "server": "SOMS.izumii.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "fddf9204-9234-49ab-9688-df09f6d0609f"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知35",
+      "network": "tcp",
+      "port": 80,
+      "server": "5.160.131.158",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "8e5dcb02-f31f-45c1-a1db-2739aad2a737"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US15",
+      "network": "tcp",
+      "port": 443,
+      "server": "guanwang.awsno.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知36",
+      "network": "tcp",
+      "port": 48380,
+      "server": "mloc1x2.rootnam3.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "a0f774de-ae89-45ca-80b4-283741479e1b"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知37",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.96.1",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "ws-opts": {
+        "headers": {
+          "host": "www.windowsmsidownloads.com"
+        },
+        "path": "/truth"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US16",
+      "network": "ws",
+      "port": 443,
+      "server": "JP032008.ssgreen.org",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9db47acb-b0c7-4b1d-b0dc-ad2f9ee65980",
+      "ws-opts": {
+        "path": "/wes"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知38",
+      "network": "tcp",
+      "port": 54816,
+      "server": "sv3.letgetway.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "fb226cdf-879e-41e3-a750-8296c36e6b68"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知39",
+      "network": "tcp",
+      "port": 28382,
+      "server": "109.70.74.201",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "09f0df6a-dea9-4a63-9192-0c9d5e0c9cd2"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US17",
+      "network": "ws",
+      "port": 443,
+      "server": "173.249.198.111",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "XEXEVIL",
+      "ws-opts": {
+        "path": "/tel=@VPNine1"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US18",
+      "network": "ws",
+      "port": 443,
+      "server": "185.209.179.23",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "fa6559bc-f43b-4d86-b7c5-13cca522e3f2",
+      "ws-opts": {
+        "headers": {
+          "host": "rich-claw.nyc.boxd.sh"
+        },
+        "path": "/Telegram=@AmyraxVPN"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知40",
+      "network": "ws",
+      "port": 443,
+      "server": "89.42.142.63",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "ws-opts": {
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US19",
+      "network": "ws",
+      "port": 443,
+      "server": "jahfkjha.cfd",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "950db6aa-4926-4616-816e-ec0312dcb87b",
+      "ws-opts": {
+        "path": "/linkws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US20",
+      "network": "ws",
+      "port": 443,
+      "server": "superjinx108-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9fb8561e-1967-4c6e-a00e-51c89e7b8ffe",
+      "ws-opts": {
+        "headers": {
+          "host": "superjinx108-production.up.railway.app"
+        },
+        "path": "/stream/6844f0bb-3ca0-4250-9339-0a7e5cf123d2?ed=2560"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US21",
+      "network": "ws",
+      "port": 443,
+      "server": "US032011.westmgreen.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6375cb87-42e5-40ab-b381-204432dca7b5",
+      "ws-opts": {
+        "headers": {
+          "host": "US032011.westmgreen.com"
+        },
+        "path": "/wes"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US22",
+      "network": "ws",
+      "port": 443,
+      "server": "us122209.ssgreen.org",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "28eccbbd-c22b-4fec-88b3-4fcaf8718f84",
+      "ws-opts": {
+        "path": "/wes"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US23",
+      "network": "ws",
+      "port": 443,
+      "server": "personalws22-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "f5ddeb40-ec81-4af5-8689-f09e09b838a1",
+      "ws-opts": {
+        "headers": {
+          "host": "personalws22-production.up.railway.app"
+        },
+        "path": "/api/o1FLIq"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知41",
+      "network": "ws",
+      "port": 1395,
+      "server": "vip.seervexo.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6573d372-0bc0-4aae-8636-58f6a1ea07cf",
+      "ws-opts": {
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知42",
+      "network": "tcp",
+      "port": 1590,
+      "server": "vip.seervexo.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0b3be258-3456-444c-9ecb-2e77e62ef2e0"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知43",
+      "network": "ws",
+      "port": 43063,
+      "server": "47.250.45.234",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "c77f48f5-4be3-4461-b52b-49998e7b897b",
+      "ws-opts": {
+        "path": "/arki?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知44",
+      "network": "ws",
+      "port": 443,
+      "server": "z4dWee2304PZNpbC.v.3dns.vip",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5179c85ca942460e81e02bb711fd3e9c",
+      "ws-opts": {
+        "headers": {
+          "host": "z4dWee2304PZNpbC.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知45",
+      "network": "ws",
+      "port": 25514,
+      "server": "37.27.65.125",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "c512c69f-e7f4-42ec-9173-9f88950e8886",
+      "ws-opts": {
+        "headers": {
+          "host": "37.27.65.125"
+        },
+        "path": "/@BlueKnight_Net--@BlueKnight_Net--@BlueKnight_Net--@BlueKnight_Net--vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知46",
+      "network": "ws",
+      "port": 25020,
+      "server": "78.135.77.91",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "Nitro_Skybot@",
+      "ws-opts": {
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知47",
+      "network": "tcp",
+      "port": 110,
+      "server": "ninja.monak2.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "7034f274-c53a-4d73-9f0c-b28bac0d9e7a"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知48",
+      "network": "ws",
+      "port": 2082,
+      "server": "tun1.warzhost.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "c6685dbb-ded3-4c3c-b2c5-f631892a3fe6",
+      "ws-opts": {
+        "headers": {
+          "host": "play.google.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US24",
+      "network": "ws",
+      "port": 443,
+      "server": "urfddtest-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "327ad26c-1501-41b3-9f33-12b85de39d5f",
+      "ws-opts": {
+        "headers": {
+          "host": "urfddtest-production.up.railway.app"
+        },
+        "path": "/api/xMxpTe"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知49",
+      "network": "tcp",
+      "port": 36771,
+      "server": "tun.xelnivo.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "f6547466-a44a-41e7-9b71-473c5bf05723"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US25",
+      "network": "ws",
+      "port": 443,
+      "server": "moiuyt6gvgv-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "b6e9ff1b-13e1-42db-b183-5f648fb438ba",
+      "ws-opts": {
+        "headers": {
+          "host": "moiuyt6gvgv-production.up.railway.app"
+        },
+        "path": "/api/yC1TRh"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知50",
+      "network": "grpc",
+      "port": 8443,
+      "server": "forward3.maryam1500.top",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "efdf1e4b-6bca-4bf9-8561-1af0e8d2cf85"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US26",
+      "network": "tcp",
+      "port": 443,
+      "server": "165.140.217.2",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "b65a2d69-5634-42a2-e4be-54e8a6176900"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知51",
       "network": "ws",
       "port": 443,
       "server": "64.188.82.159",
@@ -503,466 +1157,124 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知25",
+      "name": "未知52",
       "network": "tcp",
-      "port": 52918,
-      "server": "185.19.33.68",
+      "port": 4433,
+      "server": "93.114.98.95",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "53ea140d-c891-4686-a485-43ae027af17f"
+      "uuid": "5dc9999b-9810-4704-ab10-5d1691daeab6"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知26",
+      "name": "未知53",
+      "network": "tcp",
+      "port": 18495,
+      "server": "185.27.44.128",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5a462e64-ef26-466e-bc96-bf333f7a979d"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知54",
+      "network": "tcp",
+      "port": 64952,
+      "server": "106.15.230.166",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "279c2c58-2001-4f1a-8c12-fa9bd992f4ef"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知55",
+      "network": "tcp",
+      "port": 13701,
+      "server": "45.89.52.114",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "86a0c17d-1871-40e3-db65-2b9bf1a7650e"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US27",
       "network": "ws",
       "port": 443,
-      "server": "57.129.25.22",
+      "server": "www.gptcloudai.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+      "uuid": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
       "ws-opts": {
-        "headers": {
-          "host": "wrmelmwxlf.gktevlrqznwqqozy.fabpfs66gizmnojhcvqxwl.kytrcfzqla87gvgvs6c7kjnrubuh.cc"
-        },
-        "path": "/linkvws"
+        "path": "/truth?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知27",
-      "network": "tcp",
-      "port": 17532,
-      "server": "91.98.221.107",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "667eb1b6-68e1-498c-8619-9b513de66950"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US12",
-      "network": "ws",
-      "port": 443,
-      "server": "re45h5adf54334532-production.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "dcd8b979-fa32-49f6-89ff-84300a43ca4f",
-      "ws-opts": {
-        "headers": {
-          "host": "re45h5adf54334532-production.up.railway.app"
-        },
-        "path": "/gw/bc5aeca0-ea58-47cd-b716-0a4bd67680ec?ed=2560"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知28",
-      "network": "ws",
-      "port": 443,
-      "server": "seoul02.zgjok.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1a1e5196-eab4-4772-9012-65c27f19a524",
-      "ws-opts": {
-        "headers": {
-          "host": "seoul02.zgjok.com"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US13",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.142.170",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "4caf156a-3309-4105-8388-d388eb9e1105",
-      "ws-opts": {
-        "headers": {
-          "host": "id2.nathaya.web.id"
-        },
-        "path": "/whatever/vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知29",
-      "network": "tcp",
-      "port": 27927,
-      "server": "185.19.33.99",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "eef192eb-c257-4828-b5a4-0509bad66743"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知30",
-      "network": "tcp",
-      "port": 26779,
-      "server": "155.103.70.195",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "82648b5b-b01f-4bee-b9dd-260144fe6be4"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知31",
-      "network": "tcp",
-      "port": 2083,
-      "server": "93.114.98.221",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "552ca1e2-d1d4-4d9d-b0ea-9fabd287ad14"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知32",
-      "network": "tcp",
-      "port": 46190,
-      "server": "206.1.101.206",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1940fac2-2d1b-4330-aebd-69a29271688e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知33",
-      "network": "ws",
-      "port": 2083,
-      "server": "162.159.135.234",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
-      "ws-opts": {
-        "headers": {
-          "host": "or3.sfacg.uk"
-        },
-        "path": "/or3"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知34",
-      "network": "tcp",
-      "port": 38998,
-      "server": "178.83.45.29",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "48422300-458f-4dbb-b0f5-96f45450ab9f"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知35",
-      "network": "xhttp",
-      "port": 22250,
-      "server": "95.217.27.161",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "telegram-id-----MiMiTDL-----"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知36",
-      "network": "tcp",
-      "port": 5024,
-      "server": "economic.ip-static.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "8eadd43d-388c-4436-a9d7-c6a1c5fd9ddb"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知37",
-      "network": "tcp",
-      "port": 24336,
-      "server": "fera4.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "481074b2-ad8e-4c3f-bb75-b5d3b3d64559"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知38",
-      "network": "ws",
+      "name": "US28",
+      "network": "grpc",
       "port": 2053,
-      "server": "ipa.xn--220ba84am6g99wihgilau3ar1g.info",
+      "server": "www.speedtest.net",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "b04868f0-b54d-4f48-aad4-e5543d03c909",
-      "ws-opts": {
-        "headers": {
-          "host": "cdn.xn--220ba84am6g99wihgilau3ar1g.info"
-        },
-        "path": "/"
-      }
+      "uuid": "00fb7867-95ad-4eaf-99f1-22255beb6251"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "US14",
+      "name": "未知56",
+      "network": "tcp",
+      "port": 2495,
+      "server": "www.zeneco.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "bed17909-34c1-4e6c-b444-0f5db9cb5ce8"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知57",
+      "network": "tcp",
+      "port": 1051,
+      "server": "free.ca.familysharing.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "04cacf0a-46d5-81b3-874d-460d7a36c036"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US29",
       "network": "ws",
       "port": 443,
-      "server": "jp032008.ssgreen.org",
+      "server": "104.26.0.1",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "7f80fc14-5fcf-4cbe-9506-cb1979aa9b19",
-      "ws-opts": {
-        "path": "/wes"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US15",
-      "network": "ws",
-      "port": 443,
-      "server": "pltgfrssewr-production.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "80f94c62-a88c-49b5-bf3a-7928ef5c221c",
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "ws-opts": {
         "headers": {
-          "host": "pltgfrssewr-production.up.railway.app"
+          "host": "vmess.lbw666.dpdns.org"
         },
-        "path": "/api/B_tI2f"
+        "path": "/ws"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知39",
-      "network": "tcp",
-      "port": 1270,
-      "server": "154.47.19.225",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知40",
-      "network": "tcp",
-      "port": 443,
-      "server": "irc.jahannetwork.sbs",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0069c10a-a224-49c5-8613-4cec5bb9e33d"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US16",
-      "network": "xhttp",
-      "port": 443,
-      "server": "104.19.138.197",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "09bbac20-2c64-4af5-b116-6c8867f10227"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知41",
-      "network": "tcp",
-      "port": 40910,
-      "server": "91.228.186.109",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1e7ded27-5883-46ee-b4b9-49c42ca399b1"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知42",
-      "network": "tcp",
-      "port": 55277,
-      "server": "fertest.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "6780b0c5-5222-423b-b172-205669048a27"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US17",
-      "network": "ws",
-      "port": 2083,
-      "server": "or3.sfacg.uk",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
-      "ws-opts": {
-        "headers": {
-          "host": "or3.sfacg.uk"
-        },
-        "path": "/or3"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知43",
-      "network": "ws",
-      "port": 443,
-      "server": "UYwiPIGzUfZJVADg.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "234a80412b4d44a3a8d8523cbfd58dc4",
-      "ws-opts": {
-        "headers": {
-          "host": "UYwiPIGzUfZJVADg.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知44",
-      "network": "tcp",
-      "port": 54738,
-      "server": "109.70.74.94",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "23c23e75-4a68-48ec-89db-bc3d45fa0351"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知45",
-      "network": "tcp",
-      "port": 54041,
-      "server": "109.70.74.149",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1aaaf080-c977-4165-9dfe-586906619b48"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US18",
-      "network": "ws",
-      "port": 80,
-      "server": "104.21.228.40",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "7022982f-da4c-48c9-c660-b2315abdcf7e",
-      "ws-opts": {
-        "headers": {
-          "host": "a.prapt4.ir"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US19",
-      "network": "tcp",
-      "port": 443,
-      "server": "165.140.217.142",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b65a2d69-5634-42a2-e4be-54e8a6176900"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知46",
-      "network": "ws",
-      "port": 28267,
-      "server": "176.65.140.210",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "18c1c45d-95bf-435b-ae4c-7eb96f793af4",
-      "ws-opts": {
-        "headers": {
-          "host": "bobo.badrangteb.ir"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知47",
-      "network": "xhttp",
-      "port": 27361,
-      "server": "194.146.68.109",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f393d9f5-9d92-4b07-8728-d2edf2a5dbf5"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "HK",
-      "network": "ws",
-      "port": 443,
-      "server": "43.198.204.35",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f23bb427c1f94373876c2f43e9f790f3",
-      "ws-opts": {
-        "headers": {
-          "host": "ce0gedpxwou6cqon.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "HK2",
+      "name": "HK3",
       "network": "ws",
       "port": 443,
       "server": "47.243.167.44",
@@ -980,863 +1292,68 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知48",
-      "network": "ws",
-      "port": 443,
-      "server": "90.127.143.135",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US20",
-      "network": "tcp",
-      "port": 8881,
-      "server": "170.187.163.89",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US21",
-      "network": "ws",
-      "port": 443,
-      "server": "66.163.115.23",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
-      "ws-opts": {
-        "headers": {
-          "host": "aidrivercat.org"
-        },
-        "path": "/linkvws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US22",
-      "network": "ws",
-      "port": 443,
-      "server": "avgobeat.org",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "ee716238-0808-4db5-a6be-145dab475114",
-      "ws-opts": {
-        "headers": {
-          "host": "avgobeat.org"
-        },
-        "path": "/linkvws?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知49",
-      "network": "ws",
-      "port": 443,
-      "server": "80.74.25.110",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知50",
-      "network": "tcp",
-      "port": 64852,
-      "server": "gerdi-1.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "e98033da-3f98-47ae-9922-e82814b8e3cc"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知51",
-      "network": "tcp",
-      "port": 50407,
-      "server": "gerdi-2.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "675bcc24-bb80-401d-a09d-6c73e1d46be6"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US23",
-      "network": "ws",
-      "port": 8443,
-      "server": "172.67.161.144",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
-      "ws-opts": {
-        "headers": {
-          "host": "v2ray1.dozapp.xyz"
-        },
-        "path": "/lMnsZUN4/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知52",
-      "network": "tcp",
-      "port": 14991,
-      "server": "me2.movieseryalirani.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "7337d648-0414-4b00-ad85-46f6f3e0e27b"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知53",
-      "network": "ws",
-      "port": 443,
-      "server": "193.180.208.234",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知54",
-      "network": "httpupgrade",
-      "port": 5062,
-      "server": "169.40.32.48",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f54e93d1-cd8e-434f-8122-4887e62c97f5"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "HK3",
-      "network": "ws",
-      "port": 443,
-      "server": "82259754d625.oylfmxz.cn",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d90e4077-bc7e-414d-a650-70bf1baae4d6",
-      "ws-opts": {
-        "headers": {
-          "host": "82259754d625.oylfmxz.cn"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知55",
-      "network": "tcp",
-      "port": 54277,
-      "server": "206.1.101.206",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1940fac2-2d1b-4330-aebd-69a29271688e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知56",
-      "network": "ws",
-      "port": 25025,
-      "server": "superpanel.sobu.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "ff2c2fe9-264c-4e6c-8daa-8ebfce7fef0e",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知57",
-      "network": "ws",
-      "port": 443,
-      "server": "tilebani.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
-      "ws-opts": {
-        "headers": {
-          "host": "tilebani.com"
-        },
-        "path": "/linkvws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
       "name": "未知58",
       "network": "tcp",
-      "port": 52897,
-      "server": "our.tune",
+      "port": 47832,
+      "server": "51.132.38.134",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "1940fac2-2d1b-4330-aebd-69a29271688e"
+      "uuid": "859cb52d-0a26-4b2f-a9b1-0eb83115c9d1"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知59",
       "network": "tcp",
-      "port": 2086,
-      "server": "upu.appcity-download.ir",
+      "port": 57160,
+      "server": "57.131.168.202",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "32bb3496-e089-4efe-8e73-e12fd0a60ca7"
+      "uuid": "fdc80741-a32b-4890-a6a1-5ea8b3e60ab1"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知60",
-      "network": "grpc",
-      "port": 41787,
-      "server": "USa6sjsjwl.VArzumo.ir",
+      "network": "xhttp",
+      "port": 285,
+      "server": "91.99.72.205",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "bf4db2fc-9525-4423-b52e-f97080a9b453"
+      "uuid": "3622fa34-2468-4335-be66-5befc20ddee0"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知61",
-      "network": "tcp",
-      "port": 30553,
-      "server": "109.70.74.113",
+      "network": "ws",
+      "port": 2083,
+      "server": "162.159.135.234",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "0490055e-41b4-4deb-a171-c8ec5c31cd46"
+      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
+      "ws-opts": {
+        "headers": {
+          "host": "or3.sfacg.uk"
+        },
+        "path": "/or3"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "未知62",
       "network": "tcp",
-      "port": 7575,
-      "server": "ussioa.shadoww345.ir",
+      "port": 9010,
+      "server": "fw2.skymailg.com",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "36b80cff-dfc2-430c-8ed7-5799485cd588"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US24",
-      "network": "tcp",
-      "port": 2086,
-      "server": "upg.appcity-download.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "32bb3496-e089-4efe-8e73-e12fd0a60ca7"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知63",
-      "network": "ws",
-      "port": 2053,
-      "server": "172.238.96.215",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "9a1a05d9-69be-45d3-e326-c6621edf7b31",
-      "ws-opts": {
-        "headers": {
-          "host": "deapp.jisuyun.top"
-        },
-        "path": "/devm"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知64",
-      "network": "tcp",
-      "port": 64035,
-      "server": "206.1.103.150",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "24abed22-d556-450a-bb83-134bade63e3e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知65",
-      "network": "tcp",
-      "port": 43834,
-      "server": "50.114.243.61",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b246e34d-bbd1-4016-8f74-ea461c37e411"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知66",
-      "network": "ws",
-      "port": 443,
-      "server": "HXMarEzmv8TUfjNG.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "c136b8f3095941b499dbb7078290a142",
-      "ws-opts": {
-        "headers": {
-          "host": "HXMarEzmv8TUfjNG.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知67",
-      "network": "tcp",
-      "port": 47014,
-      "server": "ftest-1.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d4aa69e8-2739-42b3-9cd4-af1e4fb04ad5"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知68",
-      "network": "grpc",
-      "port": 2087,
-      "server": "elma.ns.cloudflare.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "2a3263e2-891c-4446-b474-a8c63acb6e25"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "HK4",
-      "network": "ws",
-      "port": 443,
-      "server": "47.83.19.148",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f23bb427-c1f9-4373-876c-2f43e9f790f3",
-      "ws-opts": {
-        "headers": {
-          "host": "6JDvArazgU3qQR6Q.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US25",
-      "network": "ws",
-      "port": 443,
-      "server": "exams-behavior-salaries-dance.trycloudflare.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
-      "ws-opts": {
-        "headers": {
-          "host": "exams-behavior-salaries-dance.trycloudflare.com"
-        },
-        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知69",
-      "network": "ws",
-      "port": 443,
-      "server": "13.140.95.151",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "@Nitro_Skybot",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知70",
-      "network": "tcp",
-      "port": 2104,
-      "server": "94.184.33.86",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f59b99d0-8367-4aac-b2c5-11a95db9c477"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知71",
-      "network": "ws",
-      "port": 443,
-      "server": "l4f8pb2mpz.apps.bot-hosting.cloud",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "032b0967-4f63-4026-9767-b568fbef0254",
-      "ws-opts": {
-        "headers": {
-          "host": "l4f8pb2mpz.apps.bot-hosting.cloud"
-        },
-        "path": "/api/6pWWTU"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知72",
-      "network": "ws",
-      "port": 443,
-      "server": "boats-committed-surveys-monroe.trycloudflare.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
-      "ws-opts": {
-        "headers": {
-          "host": "boats-committed-surveys-monroe.trycloudflare.com"
-        },
-        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知73",
-      "network": "tcp",
-      "port": 11371,
-      "server": "95.155.131.114",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US26",
-      "network": "ws",
-      "port": 443,
-      "server": "suitesrwebo-production.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "be2a6e74-781c-4c7b-98aa-95dc0715e82e",
-      "ws-opts": {
-        "headers": {
-          "host": "suitesrwebo-production.up.railway.app"
-        },
-        "path": "/api/kTUYNq"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知74",
-      "network": "ws",
-      "port": 53548,
-      "server": "202.47.89.133",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "3a03613b-bbac-4a22-bee6-2c9a751a2761",
-      "ws-opts": {
-        "path": "/dkfjh222"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知75",
-      "network": "tcp",
-      "port": 8080,
-      "server": "213.156.152.63",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d9681916-5a85-44c8-86a2-9fcae87cf850"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知76",
-      "network": "ws",
-      "port": 443,
-      "server": "5uF8VWjSdRbqQWiu.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "a9f4de8b-68f1-44b6-b6a2-1db60940503a",
-      "ws-opts": {
-        "headers": {
-          "host": "5uF8VWjSdRbqQWiu.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知77",
-      "network": "tcp",
-      "port": 1590,
-      "server": "V2r.seervexo.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0b3be258-3456-444c-9ecb-2e77e62ef2e0"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知78",
-      "network": "ws",
-      "port": 53267,
-      "server": "167.150.100.81",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0a4e5d12-f804-4991-a3bf-e45dbfcb1201",
-      "ws-opts": {
-        "path": "/gx5hemjvd8"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知79",
-      "network": "tcp",
-      "port": 2648,
-      "server": "150.242.244.116",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "aeff933f-0ae6-4465-85bf-12f1394f35af"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知80",
-      "network": "tcp",
-      "port": 58202,
-      "server": "206.1.99.36",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "e2adaa66-0a40-4e48-a53d-e349e7ac3b80"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知81",
-      "network": "tcp",
-      "port": 53590,
-      "server": "pishambaku.hormozmobile10.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "6ea1049e-f09c-4a8f-8057-791c8f5546d2"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知82",
-      "network": "tcp",
-      "port": 1003,
-      "server": "63.180.248.105",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "e147fa91-0c93-4bf8-af6c-02ca5179f585"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知83",
-      "network": "tcp",
-      "port": 9992,
-      "server": "ai.configfast.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "67e2444b-e4f5-4b25-89af-e0f47cdc20fd"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知84",
-      "network": "ws",
-      "port": 443,
-      "server": "dBcaeS0WKJRoAhsQ.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "234a80412b4d44a3a8d8523cbfd58dc4",
-      "ws-opts": {
-        "headers": {
-          "host": "dBcaeS0WKJRoAhsQ.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知85",
-      "network": "ws",
-      "port": 33744,
-      "server": "de-d21e56c13c.shamanapp.online",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b3a11068-1a7e-4643-85de-7c82cce46943",
-      "ws-opts": {
-        "headers": {
-          "host": "de-d21e56c13c.shamanapp.online:33744"
-        },
-        "path": "/ShamanVMESS2026"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知86",
-      "network": "tcp",
-      "port": 8443,
-      "server": "eeetst.aparatratinfo.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "4b89551a-7b7c-442b-b790-207e48229045"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知87",
-      "network": "tcp",
-      "port": 37703,
-      "server": "ttnl2.sublinkplas.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "654777cc-db8c-42ae-ac28-6fe0b98053fe"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US27",
-      "network": "ws",
-      "port": 2086,
-      "server": "104.16.61.8",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "441da342-ce90-441e-bff9-d2ceb55e68ca",
-      "ws-opts": {
-        "headers": {
-          "host": "vmess.taxar71054.workers.dev"
-        },
-        "path": "/ivideos.sbs/linkws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知88",
-      "network": "xhttp",
-      "port": 32068,
-      "server": "16.192.168.106",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "12d06db0-683c-4d87-9205-012a2653fd82"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知89",
-      "network": "ws",
-      "port": 443,
-      "server": "91.217.76.237",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知90",
-      "network": "tcp",
-      "port": 1270,
-      "server": "217.217.212.17",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US28",
-      "network": "xhttp",
-      "port": 443,
-      "server": "199.232.78.170",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "6ba68c69-e108-502d-7b1c-e806fbc3cccd"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知91",
-      "network": "tcp",
-      "port": 3480,
-      "server": "ir-irn.maxuup.ir.maxuup.fun",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "88f9d297-44e1-a6d2-3875-9914bb45f96e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知92",
-      "network": "tcp",
-      "port": 1270,
-      "server": "149.50.215.240",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知93",
-      "network": "tcp",
-      "port": 16303,
-      "server": "aelix.orevix.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "fee2076f-743e-47b5-842a-a755eb221c08"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知94",
-      "network": "ws",
-      "port": 46001,
-      "server": "mmhk01.micloud.buzz",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "638501f6-0ba0-47cb-bcfe-200cc1169e81",
-      "ws-opts": {
-        "path": "/zh-cn"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知95",
-      "network": "tcp",
-      "port": 30663,
-      "server": "lito.1.povrak.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d7b9fe42-6116-466e-b0b5-bd83ff827a91"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US29",
-      "network": "ws",
-      "port": 443,
-      "server": "superjinx-production-3aac.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d0b644a4-df8f-4195-8cc5-d9915e368ca2",
-      "ws-opts": {
-        "headers": {
-          "host": "superjinx-production-3aac.up.railway.app"
-        },
-        "path": "/cdn/82b3976f-b7c9-462d-80dd-6ee426d5a410/m?ed=2560"
-      }
+      "uuid": "85ba439d-d51c-4620-a697-6f85988e13a1"
     },
     {
       "alterId": 0,
@@ -1844,61 +1361,49 @@
       "name": "US30",
       "network": "ws",
       "port": 443,
-      "server": "weighted-cole-firmware-das.trycloudflare.com",
+      "server": "JP032004.ssgreen.org",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
+      "uuid": "01258924-ee53-495e-8adb-36303844d330",
       "ws-opts": {
         "headers": {
-          "host": "weighted-cole-firmware-das.trycloudflare.com"
+          "host": "JP032004.ssgreen.org"
         },
-        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知96",
-      "network": "ws",
-      "port": 23981,
-      "server": "176.65.140.210",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "18c1c45d-95bf-435b-ae4c-7eb96f793af4",
-      "ws-opts": {
-        "headers": {
-          "host": "bobo.badrangteb.ir"
-        },
-        "path": "/"
+        "path": "/wes"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US31",
-      "network": "ws",
-      "port": 443,
-      "server": "www.shopify.com",
+      "network": "tcp",
+      "port": 22324,
+      "server": "169.197.143.116",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "d187a23a-76a9-4d55-84e3-ea3b8b222cbf",
-      "ws-opts": {
-        "headers": {
-          "host": "dimensional-regularly-buildings-keys.trycloudflare.com"
-        },
-        "path": "/d187a23a-76a9-4d55-84e3-ea3b8b222cbf-vm"
-      }
+      "uuid": "04621bae-ab36-11ec-b909-0242ac120002"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知97",
+      "name": "未知63",
+      "network": "grpc",
+      "port": 443,
+      "server": "free2.rajaserver2.web.id",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "4d4708ef-0729-44ac-b2b0-411ce0242e89"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知64",
       "network": "tcp",
-      "port": 5381,
-      "server": "dashboard.ojestore.top",
+      "port": 5380,
+      "server": "dashboard.ojeshop.top",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
@@ -1907,7 +1412,73 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知98",
+      "name": "未知65",
+      "network": "tcp",
+      "port": 20250,
+      "server": "51.83.6.5",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "de883d6d-4099-41bc-ba86-82ffed64a380"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US32",
+      "network": "ws",
+      "port": 443,
+      "server": "mort5edf-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "d02593b7-db22-4f23-82f2-1e78eb7e4b89",
+      "ws-opts": {
+        "headers": {
+          "host": "mort5edf-production.up.railway.app"
+        },
+        "path": "/api/yBg7Aw"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知66",
+      "network": "ws",
+      "port": 443,
+      "server": "serkat.org",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+      "ws-opts": {
+        "headers": {
+          "host": "serkat.org"
+        },
+        "path": "linkvws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知67",
+      "network": "ws",
+      "port": 443,
+      "server": "185.146.173.59",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6c168fcc-2231-4f3b-8c1e-f6391692df4a",
+      "ws-opts": {
+        "headers": {
+          "host": "hms02.fxiaomi.sbs"
+        },
+        "path": "/link"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知68",
       "network": "ws",
       "port": 80,
       "server": "185.143.234.120",
@@ -1925,316 +1496,172 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知99",
-      "network": "ws",
-      "port": 443,
-      "server": "104.20.77.131",
+      "name": "未知69",
+      "network": "tcp",
+      "port": 37745,
+      "server": "5.223.59.197",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "91a4ed1f-f693-4685-a6be-f0981d6f2613",
-      "ws-opts": {
-        "headers": {
-          "host": "tree.blanku.me"
-        },
-        "path": "/wss28885"
-      }
+      "uuid": "f5e6c025-8e07-4fb5-92dd-0b856f0fbf12"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知100",
+      "name": "未知70",
       "network": "tcp",
+      "port": 47014,
+      "server": "hong.1.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "29c6f854-2068-4899-8d68-7a5f0ffb92d1"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知71",
+      "network": "httpupgrade",
       "port": 8080,
-      "server": "206.1.101.178",
+      "server": "connecto4.kolman.com.de",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "8041b33d-511b-4b4d-86db-92f9c99964cd"
+      "uuid": "5190813e-35e1-45dc-b915-189ab4bf46bf"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知101",
+      "name": "未知72",
       "network": "tcp",
-      "port": 58179,
-      "server": "finla2.povrak.ir",
+      "port": 1270,
+      "server": "217.217.212.17",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "481074b2-ad8e-4c3f-bb75-b5d3b3d64559"
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知102",
-      "network": "ws",
-      "port": 80,
-      "server": "leviko-kz7393.shopingggg.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
-      "ws-opts": {
-        "path": "/vmess/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知103",
+      "name": "未知73",
       "network": "ws",
       "port": 443,
-      "server": "sticks-military-buildings-fence.trycloudflare.com",
+      "server": "KioltSO6ytDGm0Ja.v.3dns.vip",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
+      "uuid": "185229d401c34fc988127db14324c98b",
       "ws-opts": {
         "headers": {
-          "host": "sticks-military-buildings-fence.trycloudflare.com"
+          "host": "KioltSO6ytDGm0Ja.v.3dns.vip"
         },
-        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
+        "path": "/ws-vmess"
       }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知104",
-      "network": "tcp",
-      "port": 10916,
-      "server": "afshin.sub-daltoon.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "744cf0f9-9fc6-4929-8de9-34b346408558"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知105",
-      "network": "tcp",
-      "port": 2083,
-      "server": "tkc9ljjr23a4.dop1000.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "24d69f7f-1d1c-46f2-aeab-6df739c77d81"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US32",
-      "network": "ws",
-      "port": 40443,
-      "server": "163.245.196.106",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "XEXEVIL",
-      "ws-opts": {
-        "path": "/user_xexevil tel"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知106",
-      "network": "ws",
-      "port": 443,
-      "server": "https://github.com/ALIILAPRO/v2rayNG-Config",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "aliilapro-v2rayng-config",
-      "ws-opts": {
-        "headers": {
-          "host": "github.com"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知107",
-      "network": "tcp",
-      "port": 52080,
-      "server": "172.245.106.236",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "069b590d-895b-4707-bf71-7c204c3f6e77"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知108",
-      "network": "tcp",
-      "port": 54668,
-      "server": "109.70.74.202",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "591efc40-2e4e-4d17-a06b-b61d5533139d"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US33",
-      "network": "tcp",
-      "port": 8881,
-      "server": "143.42.7.63",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知109",
-      "network": "tcp",
-      "port": 13830,
-      "server": "188.121.120.86",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "3691f80b-63d1-424f-ad2c-82548d77fb1d"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知110",
-      "network": "tcp",
-      "port": 26073,
-      "server": "128.140.59.154",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "a44f5539-2a8b-493c-8d42-d69c4ad13606"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知111",
-      "network": "ws",
-      "port": 80,
-      "server": "145.239.55.210",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "2bc80e77-9590-4ded-a48b-0eda493f611b",
-      "ws-opts": {
-        "headers": {
-          "host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知112",
-      "network": "tcp",
-      "port": 8080,
-      "server": "91.107.162.63",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0232607c-5100-4a10-a387-33a6a42b1f22"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知113",
-      "network": "tcp",
-      "port": 57788,
-      "server": "95.182.96.13",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b2eaad2b-ccce-4cf0-86e0-0571ca7d0dbd"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知114",
-      "network": "tcp",
-      "port": 44845,
-      "server": "185.19.33.52",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "3f1c62fe-fafa-4cb0-8aca-72fa1d36296b"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知115",
       "network": "ws",
       "port": 443,
-      "server": "185.59.113.4",
+      "server": "mouyhninn-production.up.railway.app",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "efc02ac5-685e-4c88-b3da-ce3dfc236585",
+      "uuid": "2d62008e-800c-4483-aa9a-f3772a2ce773",
       "ws-opts": {
         "headers": {
-          "host": "amir.amirport.ir"
+          "host": "mouyhninn-production.up.railway.app"
         },
-        "path": "/"
+        "path": "/api/0dmRnp"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知116",
+      "name": "未知74",
       "network": "tcp",
-      "port": 9022,
-      "server": "5.160.131.227",
+      "port": 5941,
+      "server": "pool.arosakforosh.ir",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "11c9da87-198b-40d5-a83e-546e8c73a50e"
+      "uuid": "26f3dc79-c1a5-40aa-b9dd-6436b5e4188e"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知117",
+      "name": "US34",
       "network": "ws",
-      "port": 443,
-      "server": "based-wiki-located-individual.trycloudflare.com",
+      "port": 2083,
+      "server": "172.67.77.76",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
+      "uuid": "ac251237-576f-40c8-a543-554960c958b1",
       "ws-opts": {
         "headers": {
-          "host": "based-wiki-located-individual.trycloudflare.com"
+          "host": "or.521166.xyz"
         },
-        "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
+        "path": "/or3"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "US34 4.1MB/s",
+      "name": "未知75",
       "network": "tcp",
-      "port": 18000,
-      "server": "169.197.142.22",
+      "port": 17532,
+      "server": "91.98.221.107",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+      "uuid": "667eb1b6-68e1-498c-8619-9b513de66950"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "US35 1.7MB/s",
+      "name": "未知76",
+      "network": "httpupgrade",
+      "port": 8081,
+      "server": "NL.1.diginoisb.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "a87bfa9e-57eb-4f48-a686-1680a5e7f461"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知77",
+      "network": "tcp",
+      "port": 9443,
+      "server": "sefr.ishizaki.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "1e8aa5e5-78e1-41d0-9f33-cd04286b8a5c"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知78",
+      "network": "tcp",
+      "port": 5008,
+      "server": "81.12.34.157",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "13b52763-554e-4988-b537-94fd853f696a"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US35 3.3MB/s",
       "network": "ws",
       "port": 80,
-      "server": "172.67.187.145",
+      "server": "104.16.0.1",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
@@ -2249,47 +1676,17 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知118",
-      "network": "tcp",
-      "port": 443,
-      "server": "fast.jahancloud.space",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1c2fd464-98e2-4f01-a635-d39f97170e69"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知119",
+      "name": "未知79",
       "network": "ws",
       "port": 443,
-      "server": "cf.335570.xyz",
+      "server": "germanyhetz.onlinernet.ir",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "3960f128-1163-40a3-8dd7-7c91176e14a5",
+      "uuid": "11edc5c6-bd3f-48f5-ae44-7b61758f323b",
       "ws-opts": {
         "headers": {
-          "host": "tw.appleid.bf"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知120",
-      "network": "ws",
-      "port": 80,
-      "server": "188.114.97.3",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b79a6959-6feb-43ba-b3c7-f1afae9ea32c",
-      "ws-opts": {
-        "headers": {
-          "host": "Uk2.vmess.site."
+          "host": "germanyhetz.onlinernet.ir"
         },
         "path": "/"
       }
@@ -2297,391 +1694,46 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知121",
-      "network": "ws",
-      "port": 443,
-      "server": "95.164.90.133",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "HK5",
-      "network": "ws",
-      "port": 443,
-      "server": "m01c7b2z26dtqgee.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "f23bb427c1f94373876c2f43e9f790f3",
-      "ws-opts": {
-        "headers": {
-          "host": "M01c7B2z26DtQGEe.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "aes-128-gcm",
-      "name": "US36",
-      "network": "ws",
-      "port": 443,
-      "server": "mf-panel-etke3.mf-c709uy.workers.dev",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "005b52c5-a12c-4a06-88d4-6413156a73ae",
-      "ws-opts": {
-        "headers": {
-          "host": "mf-panel-etke3.mf-c709uy.workers.dev"
-        },
-        "path": "/api/v1/stream/de/m/005b52c5-a12c-4a06-88d4-6413156a73ae"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US37",
-      "network": "ws",
-      "port": 443,
-      "server": "mortaze44-production.up.railway.app",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "62c80db2-e3ee-42a6-83d3-f53439a20c3b",
-      "ws-opts": {
-        "headers": {
-          "host": "mortaze44-production.up.railway.app"
-        },
-        "path": "/api/0aTsIR"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知122",
-      "network": "ws",
-      "port": 2053,
-      "server": "104.105.6.167",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "9a1a05d9-69be-45d3-e326-c6621edf7b31",
-      "ws-opts": {
-        "headers": {
-          "host": "deapp.jisuyun.top"
-        },
-        "path": "/devm"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知123",
+      "name": "未知80",
       "network": "tcp",
-      "port": 5065,
-      "server": "94.139.179.124",
+      "port": 26662,
+      "server": "31.15.16.87",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "9cb5e799-f308-4d52-b761-9b4e9c2ff842"
+      "uuid": "1b594942-0830-4dfc-891a-d6d087b96736"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知124",
-      "network": "ws",
-      "port": 443,
-      "server": "AUSbEb7vTjqR13wy.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "545a503ba94849b38105e6a0fbc493e8",
-      "ws-opts": {
-        "headers": {
-          "host": "AUSbEb7vTjqR13wy.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知125",
+      "name": "未知81",
       "network": "tcp",
-      "port": 2053,
-      "server": "node-uk.connectsuite.org",
+      "port": 41274,
+      "server": "206.1.99.36",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "72f2cbe4-2874-45b7-b6aa-b93077c10c72"
+      "uuid": "1c1c7dc2-6966-4171-979a-fbd569a15e34"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知126",
+      "name": "未知82",
       "network": "tcp",
-      "port": 2083,
-      "server": "5.75.197.183",
+      "port": 1270,
+      "server": "154.47.19.225",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "d9360844-7c6c-45bf-b0c1-00332f2aae86"
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知127",
-      "network": "ws",
-      "port": 8080,
-      "server": "octpus2.gsmonline.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "08e70d4f-c41e-4907-8205-9a7d3c73028a",
-      "ws-opts": {
-        "headers": {
-          "host": "snapp.ir"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US38",
-      "network": "httpupgrade",
-      "port": 2052,
-      "server": "cd2.videobazi.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "9b3338d7-d8fb-46e3-8a30-a24c4f5fa6ac"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US39",
-      "network": "httpupgrade",
-      "port": 2052,
-      "server": "172.66.44.97",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "80c6a4e4-3b99-4ae8-9681-c24d551e444d"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US40",
-      "network": "ws",
-      "port": 443,
-      "server": "rib9jxayoqjgn2kw.v.3dns.vip",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "9b31490d-190e-4ef1-af0a-7ccab3e7c3b5",
-      "ws-opts": {
-        "headers": {
-          "host": "Rib9JXAYoqjGN2KW.v.3dns.vip"
-        },
-        "path": "/ws-vmess"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知128",
-      "network": "ws",
-      "port": 80,
-      "server": "68.183.209.180",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d5121154-ced6-460d-a9fd-5892027ab4a0",
-      "ws-opts": {
-        "path": "/graphql"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知129",
-      "network": "tcp",
-      "port": 5059,
-      "server": "economic.ip-static.com",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "8eadd43d-388c-4436-a9d7-c6a1c5fd9ddb"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知130",
-      "network": "tcp",
-      "port": 11100,
-      "server": "star.starnick2040.ir",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "0c265dc4-2a66-452a-a0d7-d57ec165f006"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知131",
-      "network": "tcp",
-      "port": 80,
-      "server": "167.233.242.189",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "7209d7ee-cfd0-46c0-a580-d92e2f0c801c"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知132",
-      "network": "tcp",
-      "port": 13829,
-      "server": "206.1.100.161",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "b7feba46-9b15-4e99-935a-10093baf6739"
-    },
-    {
-      "alterId": 0,
-      "cipher": "aes-128-gcm",
-      "name": "US41",
-      "network": "ws",
-      "port": 80,
-      "server": "74.48.28.190",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "4ed58974-48cd-472e-c818-fb847b8c551f",
-      "ws-opts": {
-        "path": "/cctv13.m3u8"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知133",
-      "network": "ws",
-      "port": 20086,
-      "server": "161.248.30.3",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1006a928-2021-4a3b-beb5-d5853c6281c5",
-      "ws-opts": {
-        "path": "/"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知134",
-      "network": "tcp",
-      "port": 56452,
-      "server": "206.1.101.206",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1940fac2-2d1b-4330-aebd-69a29271688e"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知135",
-      "network": "ws",
-      "port": 443,
-      "server": "95.182.94.210",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
-      "ws-opts": {
-        "headers": {
-          "host": "renderer-stream-2-62.mirra.now"
-        },
-        "path": "/api/v1/gpu-stream/socket"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知136",
-      "network": "tcp",
-      "port": 19402,
-      "server": "185.19.33.155",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "02892cba-0cdb-489e-bde4-54978385a911"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知137",
-      "network": "tcp",
-      "port": 5390,
-      "server": "94.182.145.114",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "3929a20c-2bd9-4feb-a8c1-ec3e0d486d60"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "US42",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877774.xyz",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "60518fc8-889b-4ef0-8b09-63004f8b2964",
-      "ws-opts": {
-        "headers": {
-          "host": "sap-il.086571.xyz"
-        },
-        "path": "/vmess-argo"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知138",
-      "network": "tcp",
-      "port": 2086,
-      "server": "tr1.webpathway.eu",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "077fd3d8-cfaf-5a9c-533b-a9de5603c254"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知139",
+      "name": "未知83",
       "network": "tcp",
       "port": 22324,
-      "server": "66.163.117.58",
+      "server": "89.41.172.106",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
@@ -2690,14 +1742,245 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知140",
-      "network": "ws",
-      "port": 2021,
-      "server": "image.colorviolet.ir",
+      "name": "未知84",
+      "network": "tcp",
+      "port": 80,
+      "server": "95.182.115.178",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "6b8dbc66-ea40-444a-b93d-cb20c008af10",
+      "uuid": "29f2ff96-8303-4296-80f1-2360fca94ffc"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US36",
+      "network": "tcp",
+      "port": 8881,
+      "server": "155.138.164.71",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US37",
+      "network": "ws",
+      "port": 443,
+      "server": "mute-math-d64e.0e503992ad7026.WOrKERs.deV",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+      "ws-opts": {
+        "headers": {
+          "host": "mute-math-d64e.0e503992ad7026.woRKERS.DeV"
+        },
+        "path": "/aveiror.com:443/linkvws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知85",
+      "network": "ws",
+      "port": 33736,
+      "server": "nl-2a972c8052.shamanapp.online",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "1281acca-f21d-475c-bf04-eccbee7f8df2",
+      "ws-opts": {
+        "path": "/vmess-ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知86",
+      "network": "tcp",
+      "port": 2317,
+      "server": "nsmartdns.ariprivateservice.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "3449e3d9-9871-4b6d-939c-1e8ebc830025"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知87",
+      "network": "tcp",
+      "port": 15834,
+      "server": "20.193.153.19",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "39a8c374-76b1-4e90-ab85-85cd9a42ded2"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK4",
+      "network": "ws",
+      "port": 443,
+      "server": "8.217.229.155",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "f23bb427-c1f9-4373-876c-2f43e9f790f3",
+      "ws-opts": {
+        "headers": {
+          "host": "qTKDR8jXE3wEFxJM.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US38",
+      "network": "tcp",
+      "port": 1233,
+      "server": "p05.rghvf.sbs",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9b6419f8-8120-442e-a48c-6bf52aef0abf"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US39",
+      "network": "ws",
+      "port": 443,
+      "server": "erwintdfr-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "4525d0dc-a827-4510-88d6-4cb07025869b",
+      "ws-opts": {
+        "headers": {
+          "host": "erwintdfr-production.up.railway.app"
+        },
+        "path": "/api/oIpmHF"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知88",
+      "network": "tcp",
+      "port": 5384,
+      "server": "dashboard.anonydata.top",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "44893e16-63b1-40ff-984e-88bc93507892"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知89",
+      "network": "tcp",
+      "port": 37703,
+      "server": "ttnl2.sublinkplas.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "654777cc-db8c-42ae-ac28-6fe0b98053fe"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US40",
+      "network": "tcp",
+      "port": 10028,
+      "server": "us-nohessss.privnet.store",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "e7d4d923-c8f6-4b94-bf05-c5e07a83e2f6"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知90",
+      "network": "tcp",
+      "port": 2086,
+      "server": "65.109.220.132",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "bc81d53a-046e-49bd-bb82-ecf62ff5d357"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知91",
+      "network": "tcp",
+      "port": 2053,
+      "server": "de.connfull.org",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "64f18876-ce22-4172-a596-d8c1be125e78"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知92",
+      "network": "ws",
+      "port": 443,
+      "server": "vOYM4rPWYVnQ5l7g.v.3dns.vip",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5179c85ca942460e81e02bb711fd3e9c",
+      "ws-opts": {
+        "headers": {
+          "host": "vOYM4rPWYVnQ5l7g.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知93",
+      "network": "tcp",
+      "port": 2087,
+      "server": "linux.makuturkonline.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "e8c4193b-ad9b-4536-bc16-dc5ea6c49b48"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知94",
+      "network": "tcp",
+      "port": 44602,
+      "server": "176.9.199.190",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2ea9a4c4-820d-4c78-9bca-e86ec65a89da"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知95",
+      "network": "ws",
+      "port": 24907,
+      "server": "206.1.98.53",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "Nitro_Skybot",
       "ws-opts": {
         "path": "/"
       }
@@ -2705,14 +1988,110 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知141",
+      "name": "未知96",
       "network": "tcp",
-      "port": 1003,
-      "server": "tun-1.veraspeed.ir",
+      "port": 443,
+      "server": "dl1.armd.fun",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "8605b8dd-5b4c-4f2f-96c1-a01495cbc37e"
+      "uuid": "92262a4d-1d5b-4741-a2d0-7b3169e963eb"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知97",
+      "network": "tcp",
+      "port": 443,
+      "server": "nitro.jahansecure.top",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "11d92c36-f993-4c39-af44-8740edd62046"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知98",
+      "network": "ws",
+      "port": 443,
+      "server": "198.41.208.172",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "20e92881-5fb4-4b05-bc77-57929476dc69",
+      "ws-opts": {
+        "headers": {
+          "host": "sg-gcore-2.sharecentre.online"
+        },
+        "path": "/shirker"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US41",
+      "network": "ws",
+      "port": 443,
+      "server": "cmdfghrety-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "e566921f-8e4a-4056-9205-18872b673062",
+      "ws-opts": {
+        "headers": {
+          "host": "cmdfghrety-production.up.railway.app"
+        },
+        "path": "/api/gVjsrS"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知99",
+      "network": "ws",
+      "port": 12812,
+      "server": "12812.shomaparvazroyadetonnist-bypassishere.lat",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "8f74ec8a-971c-11ed-a8fc-0242ac120002",
+      "ws-opts": {
+        "headers": {
+          "host": "ad80f8ec-4861-11f0-a948-6a75f667b472.ShomaParvazRoYadetonNist-BypassIsHere.lat"
+        },
+        "path": "/ad80f8ec-4861-11f0-a948-6a75f667b472?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US42",
+      "network": "tcp",
+      "port": 22926,
+      "server": "154.37.223.105",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "1a8f32ce-387e-44fc-dde9-acb04f7613a6"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知100",
+      "network": "ws",
+      "port": 443,
+      "server": "190.93.244.201",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5f1d6d32-76b3-4562-8982-df2b7c122708",
+      "ws-opts": {
+        "headers": {
+          "host": "argo-tunnel.111874.xyz"
+        },
+        "path": "/5f1d6d32-76b3-4562-8982-df2b7c122708-vm"
+      }
     },
     {
       "alterId": 0,
@@ -2720,101 +2099,278 @@
       "name": "US43",
       "network": "ws",
       "port": 443,
-      "server": "104.18.63.16",
+      "server": "45.158.127.48",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "c08d2444-cc3c-43ad-9a41-f5ea60f99293",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
       "ws-opts": {
         "headers": {
-          "host": "wonbill.1565995.xyz"
+          "host": "renderer-stream-2-62.mirra.now"
         },
-        "path": "/wonbill"
+        "path": "/api/v1/gpu-stream/socket"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "HK6",
-      "network": "tcp",
-      "port": 10898,
-      "server": "101.32.187.182",
+      "name": "未知101",
+      "network": "ws",
+      "port": 80,
+      "server": "leviko-kz9629.shopingggg.ir",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "b6b14ef7-a769-406f-9df7-31790ff7a920"
+      "uuid": "567f4be5-12ab-42e1-b8d9-db6fd1fdd31c",
+      "ws-opts": {
+        "path": "/vmess/"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "未知142",
-      "network": "xhttp",
-      "port": 1404,
-      "server": "185.83.112.145",
+      "name": "未知102",
+      "network": "ws",
+      "port": 8443,
+      "server": "188.114.97.3",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "b87f0925-9448-4a8e-b8e4-dff88ba5b2bb"
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "ws-opts": {
+        "headers": {
+          "host": "v2ray1.dozapp.xyz"
+        },
+        "path": "/lMnsZUN4/"
+      }
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US44",
-      "network": "ws",
-      "port": 443,
-      "server": "107.167.6.111",
+      "network": "tcp",
+      "port": 1270,
+      "server": "38.68.135.131",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "332774e5-9371-48bb-b518-1fe56c7268da",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知103",
+      "network": "ws",
+      "port": 37541,
+      "server": "47.129.115.96",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "dfa9f875-3805-49d9-8636-46b6899be24e",
       "ws-opts": {
         "headers": {
-          "host": "cg1c02.waimaojd.com"
+          "host": "sg-transit-3.nebulacloud.win"
         },
-        "path": "/api/v1/graphql"
+        "path": "/getData/it"
       }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知104",
+      "network": "ws",
+      "port": 40015,
+      "server": "46.8.103.136",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "ed1b32ea-5cf9-4eb9-a7a0-a6586f2d5c23",
+      "ws-opts": {
+        "headers": {
+          "host": "dl.google.com"
+        },
+        "path": "/sddsfs"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知105",
+      "network": "ws",
+      "port": 443,
+      "server": "BDznVPKMo9RSXr1s.v.3dns.vip",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "5fb2939933564ae2bd1a6746f65c6f0c",
+      "ws-opts": {
+        "headers": {
+          "host": "BDznVPKMo9RSXr1s.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知106",
+      "network": "tcp",
+      "port": 2083,
+      "server": "ovhpok.goalir.co.uk",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "ff453627-5e7b-4943-8279-fc5f34bd3927"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知107",
+      "network": "ws",
+      "port": 443,
+      "server": "rush-6it6b.teeopp.quest",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "03fcc618-b93d-6796-6aed-8a38c975d581",
+      "ws-opts": {
+        "headers": {
+          "host": "rush-6it6b.teeopp.quest"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知108",
+      "network": "tcp",
+      "port": 20052,
+      "server": "sr-vip7.arwandping.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "9b084287-6612-487b-aded-f1a724d96f3b"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US45",
-      "network": "tcp",
-      "port": 17058,
-      "server": "ai.usa.henlo.ir",
+      "network": "ws",
+      "port": 443,
+      "server": "vghui9ytyu-production.up.railway.app",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "f5f0030a-0ac1-4fe9-ac3a-d5f35a3caa2f"
+      "uuid": "767dfbb8-3c8a-435e-8e54-a3af898e4606",
+      "ws-opts": {
+        "headers": {
+          "host": "vghui9ytyu-production.up.railway.app"
+        },
+        "path": "/api/covF3f"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知109",
+      "network": "tcp",
+      "port": 50407,
+      "server": "gerall-2.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "b1ac6a13-64c8-46f6-8d18-50680461ad77"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US46",
-      "network": "ws",
-      "port": 443,
-      "server": "us122205.ssgreen.org",
+      "network": "tcp",
+      "port": 8881,
+      "server": "142.93.68.147",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "e1c28fd6-e7ce-4e24-80e6-0df6dc559d05",
+      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知110",
+      "network": "ws",
+      "port": 443,
+      "server": "168.100.9.81",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
       "ws-opts": {
-        "path": "/wes"
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "US47",
+      "name": "未知111",
       "network": "ws",
       "port": 443,
-      "server": "jp032005.ssgreen.org",
+      "server": "BxMzry7bu86yuvNb.v.3dns.vip",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "3268bfc8-a71d-4974-a742-17f1af520ce7",
+      "uuid": "234a80412b4d44a3a8d8523cbfd58dc4",
       "ws-opts": {
-        "path": "/wes"
+        "headers": {
+          "host": "BxMzry7bu86yuvNb.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
       }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知112",
+      "network": "ws",
+      "port": 443,
+      "server": "64.188.97.153",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "ws-opts": {
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知113",
+      "network": "httpupgrade",
+      "port": 4345,
+      "server": "asiatun.roshdiran1.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "558fecaf-bea9-4bca-9e18-2f28240dd2df"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US47",
+      "network": "tcp",
+      "port": 8881,
+      "server": "209.97.154.241",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
     },
     {
       "alterId": 0,
@@ -2822,71 +2378,512 @@
       "name": "US48",
       "network": "ws",
       "port": 443,
-      "server": "eksmstr-production.up.railway.app",
+      "server": "morteza456786tg-production.up.railway.app",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "77c8208c-e23a-4451-b7be-0657e6b4110b",
+      "uuid": "30f32d0d-b1c7-4bee-b274-6e7cc0123317",
       "ws-opts": {
         "headers": {
-          "host": "eksmstr-production.up.railway.app"
+          "host": "morteza456786tg-production.up.railway.app"
         },
-        "path": "/gw/425b3b4e-db24-447c-ab47-335bbed34cfc?ed=2560"
+        "path": "/api/5mOHLi"
       }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知143",
-      "network": "tcp",
-      "port": 443,
-      "server": "46.8.100.213",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "cfd341d9-47d5-4dab-bb60-b588e643c778"
     },
     {
       "alterId": 0,
       "cipher": "auto",
       "name": "US49",
-      "network": "tcp",
-      "port": 2053,
-      "server": "45.39.255.99",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "d49a2534-7ac4-429f-879d-de48296d19b4"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知144",
-      "network": "tcp",
-      "port": 44580,
-      "server": "37.221.94.230",
-      "skip-cert-verify": true,
-      "tls": true,
-      "type": "vmess",
-      "uuid": "1b4eea04-b2cd-44c2-b274-fff60b74a6d7"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "未知145",
       "network": "ws",
-      "port": 20230,
-      "server": "51.75.118.79",
+      "port": 443,
+      "server": "siderail-production-a994.up.railway.app",
       "skip-cert-verify": true,
       "tls": true,
       "type": "vmess",
-      "uuid": "de698ab0-709d-413f-b21f-a914e5e7c603",
+      "uuid": "1344069d-7769-4a3b-be82-5664a109af70",
       "ws-opts": {
         "headers": {
-          "host": "51.75.118.79"
+          "host": "siderail-production-a994.up.railway.app"
         },
-        "path": "/parham-confing-vmess?u=3YB85eBme2UP"
+        "path": "/api/bS3A_y"
       }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知114",
+      "network": "tcp",
+      "port": 2083,
+      "server": "31.184.244.134",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "62ff829a-d100-4c06-a324-90bfe2f47a52"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US50",
+      "network": "ws",
+      "port": 443,
+      "server": "moeyuwdn-production.up.railway.app",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "93ac9e20-9f2c-4e32-93f4-cae166b5e477",
+      "ws-opts": {
+        "headers": {
+          "host": "moeyuwdn-production.up.railway.app"
+        },
+        "path": "/api/XcX1a6"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US51",
+      "network": "tcp",
+      "port": 37387,
+      "server": "ushsfs1.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "381e0782-92b0-40ef-806f-76ebbcde3a16"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知115",
+      "network": "tcp",
+      "port": 80,
+      "server": "178.105.210.96",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "78fb1a62-b276-4a13-ab57-f2b87d0f37a5"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知116",
+      "network": "ws",
+      "port": 443,
+      "server": "89.127.218.61",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "ws-opts": {
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知117",
+      "network": "tcp",
+      "port": 2030,
+      "server": "ir.yzcq.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "21cf69ba-9e09-4c1f-b40d-9e4fa24c6e05"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK5",
+      "network": "tcp",
+      "port": 55314,
+      "server": "103.240.197.112",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "bdb68629-1c6a-4eed-8083-7d4379a2dd52"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US52",
+      "network": "ws",
+      "port": 443,
+      "server": "144.225.130.23",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db50a20e-7ff5-4e70-948f-17cc9ca7c154",
+      "ws-opts": {
+        "headers": {
+          "host": "renderer-stream-2-62.mirra.now"
+        },
+        "path": "/api/v1/gpu-stream/socket"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知118",
+      "network": "tcp",
+      "port": 59236,
+      "server": "leviko-ie6364.shopingggg.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2387bfbc-10a6-4bd7-dc55-7cba954ce6e8"
+    },
+    {
+      "alterId": 0,
+      "cipher": "aes-128-gcm",
+      "name": "US53",
+      "network": "ws",
+      "port": 443,
+      "server": "mf-panel-7d4y9.mohammad-ahmadzadegan98.workers.dev",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2aef2302-fc3f-4e92-81c4-0edea047d6ff",
+      "ws-opts": {
+        "headers": {
+          "host": "mf-panel-7d4y9.mohammad-ahmadzadegan98.workers.dev"
+        },
+        "path": "/api/v1/stream/main/m/2aef2302-fc3f-4e92-81c4-0edea047d6ff"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US54",
+      "network": "ws",
+      "port": 443,
+      "server": "auto-fish-denied-spatial.trycloudflare.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "430a785b-5eaf-42a8-83c0-7f08aa42639a",
+      "ws-opts": {
+        "headers": {
+          "host": "auto-fish-denied-spatial.trycloudflare.com"
+        },
+        "path": "/430a785b-5eaf-42a8-83c0-7f08aa42639a-vm"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知119",
+      "network": "tcp",
+      "port": 37523,
+      "server": "netork.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "0f52641b-f84c-49dc-bc93-887bb292e6ac"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知120",
+      "network": "tcp",
+      "port": 52897,
+      "server": "our.tune",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "1940fac2-2d1b-4330-aebd-69a29271688e"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知121",
+      "network": "ws",
+      "port": 443,
+      "server": "109.248.162.194",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "94e32bc4-9d3c-4d39-9858-7adb3aa5c754",
+      "ws-opts": {
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知122",
+      "network": "tcp",
+      "port": 56696,
+      "server": "109.70.74.202",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "164de7f3-0943-4d91-8941-f315c923644d"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US55",
+      "network": "ws",
+      "port": 443,
+      "server": "US122209.ssgreen.org",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "e9111db7-b122-4eab-988c-548d85943fc1",
+      "ws-opts": {
+        "headers": {
+          "host": "US122209.ssgreen.org"
+        },
+        "path": "/wes"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知123",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.96.2",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "ws-opts": {
+        "headers": {
+          "host": "www.windowsmsidownloads.com"
+        },
+        "path": "/truth"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知124",
+      "network": "tcp",
+      "port": 8880,
+      "server": "tst.irtst.goalir.co.uk",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "96a2be27-b178-40ee-962d-60b0d553bcb2"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知125",
+      "network": "ws",
+      "port": 8080,
+      "server": "shahinnet-freenetcdn.melodyshopone2.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "96588912-3bcb-491c-8ce3-7a965bbec07f",
+      "ws-opts": {
+        "headers": {
+          "host": "sog.shahinnet.shop"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知126",
+      "network": "tcp",
+      "port": 22821,
+      "server": "195.26.26.179",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6f3885b5-6e47-420e-8ecb-ccae991b2521"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US56",
+      "network": "tcp",
+      "port": 8881,
+      "server": "108.61.205.144",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK6",
+      "network": "ws",
+      "port": 443,
+      "server": "47.76.102.39",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "f23bb427c1f94373876c2f43e9f790f3",
+      "ws-opts": {
+        "headers": {
+          "host": "ex1ogt73nzpqkac2.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知127",
+      "network": "tcp",
+      "port": 46190,
+      "server": "206.1.100.161",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "3760895f-db1d-4a4d-9509-82fb67e2c26d"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知128",
+      "network": "tcp",
+      "port": 2020,
+      "server": "206.1.99.159",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "b542bcd3-dbcf-489b-8bb0-b7a740222e19"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "HK7",
+      "network": "ws",
+      "port": 443,
+      "server": "43.198.204.35",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "f23bb427c1f94373876c2f43e9f790f3",
+      "ws-opts": {
+        "headers": {
+          "host": "ce0gedpxwou6cqon.v.3dns.vip"
+        },
+        "path": "/ws-vmess"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知129",
+      "network": "tcp",
+      "port": 28111,
+      "server": "62.238.46.61",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "95aaf72c-3e64-4b74-9e29-741f783720d7"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知130",
+      "network": "tcp",
+      "port": 56268,
+      "server": "lito.1.povrak.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "29c6f854-2068-4899-8d68-7a5f0ffb92d1"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知131",
+      "network": "tcp",
+      "port": 54978,
+      "server": "riga-nin.neninet.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "475e7934-442f-40c5-972b-12f6e0a5a05d"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知132",
+      "network": "grpc",
+      "port": 2087,
+      "server": "elma.ns.cloudflare.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "2a3263e2-891c-4446-b474-a8c63acb6e25"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知133",
+      "network": "ws",
+      "port": 80,
+      "server": "vmgr1-multi.multiserver-adelshoop.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "949572f3-2792-4615-adae-51368d0bb61b"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知134",
+      "network": "tcp",
+      "port": 9119,
+      "server": "GR1-Public-IR.g2gstore.ir",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "ae56511d-6b39-454b-847b-b711782d18cb"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US57",
+      "network": "ws",
+      "port": 15422,
+      "server": "142.93.176.61",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "40ec6644-4c68-4825-be1e-cf71c16942c7",
+      "ws-opts": {
+        "headers": {
+          "host": "Play.google.com"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "US58",
+      "network": "tcp",
+      "port": 8881,
+      "server": "159.65.44.98",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "db5afae4-ac23-41a6-8378-f307a9a47436"
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "未知135",
+      "network": "tcp",
+      "port": 13621,
+      "server": "206.1.103.155",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "uuid": "6cecaaad-fadc-4f1c-9a79-b5f7fa995076"
     }
   ],
   "schema_version": 1,
