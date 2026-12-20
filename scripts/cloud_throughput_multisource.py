@@ -58,7 +58,7 @@ def download_from_source(port: int, timeout: float, source: dict) -> dict:
         "--connect-timeout", str(timeout), "--max-time", str(timeout),
         "--proxy", f"socks5h://127.0.0.1:{port}",
         "--output", os.devnull,
-        "--write-out", "%{http_code}\\t%{size_download}\\t%{time_total}",
+        "--write-out", "%{http_code}\t%{size_download}\t%{time_total}",
         source["url"],
     ]
     started = time.monotonic()
@@ -67,7 +67,7 @@ def download_from_source(port: int, timeout: float, source: dict) -> dict:
             command, capture_output=True, text=True, timeout=timeout + 1
         )
         elapsed = max(time.monotonic() - started, 0.000001)
-        fields = (result.stdout or "").strip().split("\\t")
+        fields = (result.stdout or "").strip().split("\t")
         status = int(fields[0]) if fields and fields[0].isdigit() else 0
         downloaded = int(float(fields[1])) if len(fields) > 1 and fields[1] else 0
         reported_elapsed = float(fields[2]) if len(fields) > 2 and fields[2] else elapsed
@@ -247,7 +247,7 @@ def main() -> None:
         for status in ("passed", "rate_limited", "timeout", "connection_failed", "failed")
     }
     report_path.write_text(
-        json.dumps(report, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(
