@@ -89,7 +89,8 @@ jobs:
             /tmp/best-singbox.json \
             /tmp/sfa-throughput-report.json \
             --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box \
-            --workers 5 --timeout 10 --top-n 30
+            --workers 5 --timeout 10 --top-n 30 \\
+            --lxbox-output-json /tmp/best-lxbox.json
           python -m json.tool /tmp/sfa-throughput-report.json >/dev/null
           python - <<'PY'
           import json
@@ -105,8 +106,29 @@ jobs:
             python -m json.tool /tmp/best-singbox.json >/dev/null
             /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-singbox.json
           fi
+          if [ -s /tmp/best-lxbox.json ]; then
+            python -m json.tool /tmp/best-lxbox.json >/dev/null
+            python - <<'PY'
+          import json
+          with open("/tmp/best-lxbox.json", encoding="utf-8") as f:
+              config = json.load(f)
+          outbounds = config["outbounds"]
+          groups = [item for item in outbounds if item.get("type") in ("selector", "urltest")]
+          assert len(groups) == 1 and groups[0]["type"] == "urltest"
+          assert groups[0]["tag"] == "自动选择"
+          assert len(groups[0]["outbounds"]) == min(30, sum(
+              item.get("type") not in ("selector", "urltest", "direct", "block", "dns")
+              for item in outbounds
+          ))
+          tags = {item.get("tag") for item in outbounds}
+          assert all(tag in tags for tag in groups[0]["outbounds"])
+          assert config["route"]["final"] == "自动选择"
+          assert config["dns"]["servers"][0]["detour"] == "自动选择"
+          PY
+            /tmp/sing-box-1.14.9-linux-amd64/sing-box check -c /tmp/best-lxbox.json
+          fi
 
-      - name: Publish single Best smart sing-box subscription and report
+      - name: Publish Best sing-box, L×Box subscriptions and report
         if: steps.receipt.outputs.eligible == 'true'
         env:
           RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
@@ -133,9 +155,13 @@ jobs:
           cp /tmp/sfa-throughput-report.json final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
             cp /tmp/best-singbox.json final/best-singbox.json
-            echo "New Best subscription is ready to publish."
+            echo "New Best sing-box subscription is ready to publish."
           else
-            echo "No node passed both tests; preserving the previous Best subscription."
+            echo "No node passed both tests; preserving the previous Best subscriptions."
+          fi
+          if [ -s /tmp/best-lxbox.json ]; then
+            cp /tmp/best-lxbox.json final/best-lxbox.json
+            echo "New Best L×Box subscription is ready to publish."
           fi
           git rm -f --ignore-unmatch final/sfa-smart-auto.json final/best.yaml
           git config user.name "github-actions[bot]"
@@ -143,6 +169,9 @@ jobs:
           git add final/sfa-throughput-report.json
           if [ -s /tmp/best-singbox.json ]; then
             git add final/best-singbox.json
+          fi
+          if [ -s /tmp/best-lxbox.json ]; then
+            git add final/best-lxbox.json
           fi
           if git diff --cached --quiet; then
             echo "SFA smart selection artifacts are unchanged."
@@ -180,5 +209,6 @@ jobs:
           path: |
             /tmp/sfa-throughput-report.json
             /tmp/best-singbox.json
+            /tmp/best-lxbox.json
           if-no-files-found: ignore
           retention-days: 14
