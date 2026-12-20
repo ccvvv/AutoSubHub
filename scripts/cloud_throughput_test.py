@@ -11,6 +11,8 @@ import argparse
 import json
 import os
 import queue
+import random
+import threading
 import socket
 import subprocess
 import sys
@@ -33,6 +35,17 @@ from scripts.export_singbox import convert
 URL_TEST_URL = "https://www.gstatic.com/generate_204"
 DOWNLOAD_URL = "https://speed.cloudflare.com/__down?bytes=10485760"
 DOWNLOAD_BYTES = 10 * 1024 * 1024
+_rate_lock = threading.Lock()
+_next_request = 0.0
+
+def pace_download(delay: float = 1.0) -> None:
+    global _next_request
+    with _rate_lock:
+        now = time.monotonic()
+        slot = max(now, _next_request)
+        _next_request = slot + delay
+    time.sleep(max(0.0, slot - now))
+
 DNS_SERVER = {
     "type": "https",
     "tag": "remote-dns",
@@ -175,11 +188,18 @@ def probe_node(node: dict, outbound: dict, binary: str, port: int,
                         "downloaded_bytes": 0, "elapsed_seconds": 0, "speed_bps": 0,
                         "reason": "url_test_failed: " + url_test["reason"],
                     }
-                attempts = 1
-                last = download_once(port, timeout)
+                for attempts in range(1, 4):
+                    pace_download()
+                    last = download_once(port, timeout)
+                    if last["passed"] or last["http_status"] != 429:
+                        break
+                    if attempts < 3:
+                        time.sleep(min(30.0, 5.0 * (2 ** (attempts - 1))) + random.uniform(0, 2))
+                status = ("passed" if last["passed"] else
+                          "rate_limited" if last["http_status"] == 429 else "failed")
                 return {
                     "name": name, "tag": outbound["tag"],
-                    "status": "passed" if last["passed"] else "failed",
+                    "status": status,
                     "attempts": attempts, "url_test_passed": True,
                     "url_test_response_time_ms": url_test["response_time_ms"],
                     "url_test_http_status": url_test["http_status"],
@@ -241,7 +261,7 @@ def main() -> None:
     parser.add_argument("output_json")
     parser.add_argument("report_json")
     parser.add_argument("--sing-box", required=True)
-    parser.add_argument("--workers", type=int, default=20)
+    parser.add_argument("--workers", type=int, default=5)
     parser.add_argument("--timeout", type=float, default=10.0)
     parser.add_argument("--top-n", type=int, default=30)
     args = parser.parse_args()
@@ -267,7 +287,7 @@ def main() -> None:
     results = []
     print(
         f"Cloud throughput test: phone-approved={len(nodes)}, convertible={len(jobs)}, "
-        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, retries=0"
+        f"workers={args.workers}, size={DOWNLOAD_BYTES}, timeout={args.timeout}s, max_attempts=3"
     )
 
     def run_one(item):
@@ -314,8 +334,9 @@ def main() -> None:
             "download_url": DOWNLOAD_URL,
             "download_bytes": DOWNLOAD_BYTES,
             "timeout_seconds": args.timeout,
-            "retries_after_first_attempt": 0,
-            "attempts_per_node": 1,
+            "retries_after_first_attempt": 2,
+            "attempts_per_node": "up to 3 on HTTP 429",
+            "download_start_interval_seconds": 1,
             "workers": args.workers,
         },
         "phone_approved_nodes": len(nodes),
@@ -324,6 +345,7 @@ def main() -> None:
         "url_test_failed_nodes": sum(1 for item in results if not item.get("url_test_passed")),
         "cloud_passed_nodes": len(ranked),
         "cloud_failed_nodes": len(results) - len(ranked),
+        "rate_limited_nodes": sum(1 for item in results if item["status"] == "rate_limited"),
         "conversion_skipped_nodes": len(skipped),
         "automatic_urltest_candidate_count": min(args.top_n, len(ranked)),
         "ranking": results,

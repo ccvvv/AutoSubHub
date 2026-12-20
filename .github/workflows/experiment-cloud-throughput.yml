@@ -1,0 +1,38 @@
+name: Experiment cloud throughput
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - scripts/cloud_throughput_test.py
+      - scripts/cloud_throughput_multisource.py
+      - .github/workflows/experiment-cloud-throughput.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: published-subscriptions
+          path: published
+      - name: Install dependencies
+        run: |
+          pip install pyyaml
+          curl -fsSL https://github.com/SagerNet/sing-box/releases/download/v1.14.9/sing-box-1.14.9-linux-amd64.tar.gz -o /tmp/sb.tar.gz
+          tar -xzf /tmp/sb.tar.gz -C /tmp
+      - name: Check Python syntax
+        run: python -m py_compile scripts/cloud_throughput_test.py scripts/cloud_throughput_multisource.py
+      - name: Test current phone-approved nodes (no publication)
+        run: |
+          python scripts/cloud_throughput_multisource.py published/final/latest.yaml /tmp/best.json /tmp/report.json --sing-box /tmp/sing-box-1.14.9-linux-amd64/sing-box --workers 5 --timeout 10 --top-n 30
+          python -c 'import json; d=json.load(open("/tmp/report.json")); print({k:d.get(k) for k in ("phone_approved_nodes","cloud_passed_nodes","cloud_failed_nodes","rate_limited_nodes","timeout_nodes","connection_failed_nodes","fallback_success_nodes")})'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: experiment-cloud-throughput
+          path: |
+            /tmp/report.json
+            /tmp/best.json
+          if-no-files-found: ignore
