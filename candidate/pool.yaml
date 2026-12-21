@@ -35,17 +35,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- name: 🇷🇴RO_30|327KB/s|R002-260618
-  password: ''
-  port: 9002
-  server: 193.176.84.26
-  skip-cert-verify: true
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  username: ''
-  x-toolall-mihomo: true
 - name: 🇺🇸 美国1
   server: 172.233.129.172
   port: 443
@@ -176,32 +165,6 @@ proxies:
   up: 11 Mbps
 - alterId: 0
   cipher: auto
-  name: 🇺🇸US_1672|1.5MB/s|C001-260618
-  port: 11371
-  server: 76.9.109.15
-  skip-cert-verify: true
-  sub_tag: C001-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸US_1673|1.1MB/s|C001-260618
-  port: 11371
-  server: 193.151.160.15
-  skip-cert-verify: true
-  sub_tag: C001-260618
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  udp: true
-  network: tcp
-  servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
   name: 🇺🇸US_1676|1.7MB/s|C001-260618
   port: 1270
   server: 158.173.6.208
@@ -228,36 +191,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸US_1679|1.1MB/s|K001-260618
-  network: tcp
-  port: 11371
-  server: 193.151.160.15
-  skip-cert-verify: false
-  sub_tag: K001-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
-- alterId: 0
-  cipher: auto
-  name: 🇺🇸US_1681|1.7MB/s|K001-260618
-  network: tcp
-  port: 1270
-  server: 158.173.6.208
-  skip-cert-verify: false
-  sub_tag: K001-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
-  packet-encoding: xudp
-  servername: xmfhlpy.com
 - name: 🇺🇸US_1702|7.7MB/s|P002-260618
   port: 9002
   server: 138.199.35.216
@@ -266,17 +199,6 @@ proxies:
   tls: true
   type: http
   udp: true
-- alterId: 0
-  cipher: auto
-  name: United States_None_vmess_10232
-  port: 1270
-  server: 64.204.147.197
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
   name: Iran_None_vmess_10245
@@ -299,36 +221,6 @@ proxies:
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: United States_None_vmess_10249
-  port: 11371
-  server: 193.151.160.15
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
-  name: Denmark_None_vmess_10256
-  port: 1270
-  server: 158.173.6.208
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- name: ❓Other_1|1.1MB/s|R002-260618
-  port: 8443
-  server: 66.42.49.247
-  skip-cert-verify: true
-  sni: 66.42.49.247
-  sub_tag: R002-260618
-  tls: true
-  type: http
-  udp: true
-  x-toolall-mihomo: true
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -417,19 +309,6 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
-- alterId: '0'
-  cipher: auto
-  name: 🇺🇸US_6|2.1MB/s
-  network: tcp
-  port: 11371
-  server: 193.151.160.15
-  servername: xmfhlpy.com
-  skip-cert-verify: false
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  xudp: true
 - alpn:
   - h3
   auth_str: dongtaiwang.com
@@ -456,26 +335,6 @@ proxies:
 - name: UN - UN421 - udptoos.com
   type: vmess
   server: 151.247.88.89
-  port: 1270
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: UN - UN424 - udptoos.com
-  type: vmess
-  server: 193.151.160.15
-  port: 11371
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  alterId: 0
-  cipher: auto
-  udp: true
-  tls: true
-  servername: xmfhlpy.com
-- name: UN - UN429 - udptoos.com
-  type: vmess
-  server: 158.173.6.208
   port: 1270
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   alterId: 0
