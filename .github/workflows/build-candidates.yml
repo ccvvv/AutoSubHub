@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   build-candidates:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'probe-receipts')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
