@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
   repository_dispatch:
     types: [subscription-sources-updated]
+  workflow_run:
+    workflows: ["Finalize phone-tested subscription"]
+    types: [completed]
   schedule:
     - cron: "17 */3 * * *"
 
@@ -16,11 +19,15 @@ permissions:
   actions: write
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('build-candidates-pr-{0}', github.event.pull_request.number) || 'published-subscriptions-writer' }}
+  # Keep this workflow's queue separate from receipt finalization. GitHub
+  # retains only one pending run per concurrency group, so sharing a group
+  # can silently cancel a candidate rebuild when both workflows are queued.
+  group: ${{ github.event_name == 'pull_request' && format('build-candidates-pr-{0}', github.event.pull_request.number) || 'build-candidates-published-subscriptions-writer' }}
   cancel-in-progress: false
 
 jobs:
   build-candidates:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
