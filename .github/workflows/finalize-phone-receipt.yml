@@ -2,8 +2,10 @@ name: Finalize phone-tested subscription
 
 on:
   push:
-    branches: [main]
-    paths: [".github/workflows/finalize-phone-receipt.yml"]
+    branches: [main, probe-receipts]
+    paths:
+      - ".github/workflows/finalize-phone-receipt.yml"
+      - "receipts/**"
   workflow_dispatch:
   repository_dispatch:
     types: [candidate-snapshot-published]
