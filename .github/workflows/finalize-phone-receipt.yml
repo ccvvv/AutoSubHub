@@ -2,14 +2,14 @@ name: Finalize phone-tested subscription
 
 on:
   push:
-    branches: [probe-receipts]
-    paths: ["receipts/latest.json", "receipts/candidate.yaml", "receipts/manifest.json"]
+    branches: [main]
+    paths: [".github/workflows/finalize-phone-receipt.yml"]
   workflow_dispatch:
   repository_dispatch:
     types: [candidate-snapshot-published]
   workflow_call:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "2-59/5 * * * *"
 
 permissions:
   contents: write
