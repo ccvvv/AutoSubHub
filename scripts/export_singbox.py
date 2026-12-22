@@ -33,7 +33,7 @@ def convert(node):
         "server_port": int(node["port"]),
     }
     tls = None
-    if node.get("tls") or kind in {"trojan", "anytls", "hysteria2"}:
+    if node.get("tls") or kind in {"trojan", "anytls", "hysteria2", "tuic"}:
         tls = {"enabled": True}
         server_name = node.get("servername") or node.get("sni")
         if server_name:
@@ -82,6 +82,27 @@ def convert(node):
             base["password"] = node["password"]
         if tls:
             base["tls"] = tls
+    elif kind == "anytls":
+        password = node.get("password")
+        if not password:
+            raise ValueError("AnyTLS is missing password")
+        base.update(type="anytls", password=password, tls=tls or {"enabled": True})
+    elif kind == "tuic":
+        uuid = node.get("uuid")
+        password = node.get("password")
+        if not uuid or not password:
+            raise ValueError("TUIC is missing uuid or password")
+        base.update(
+            type="tuic",
+            uuid=uuid,
+            password=password,
+            congestion_control=node.get("congestion-controller") or "cubic",
+            udp_relay_mode=node.get("udp-relay-mode") or "native",
+            tls=tls or {"enabled": True},
+        )
+        reduce_rtt = node.get("reduce-rtt") or node.get("zero-rtt-handshake")
+        if str(reduce_rtt).strip().lower() in {"1", "true", "yes", "on"}:
+            base["zero_rtt_handshake"] = True
     elif kind == "hysteria":
         base.update(
             type="hysteria",
@@ -190,11 +211,58 @@ def convert(node):
     required = ("server",) if kind == "hysteria2" and node.get("ports") else ("server", "server_port")
     if any(not base.get(key) for key in required):
         raise ValueError("missing server or port")
-    if kind in {"ss", "vmess", "vless", "trojan"} and not base.get("password" if kind == "trojan" else "uuid" if kind in {"vmess", "vless"} else "method"):
+    if kind in {"ss", "vmess", "vless", "trojan", "anytls", "tuic"} and not base.get(
+        "password" if kind in {"trojan", "anytls", "tuic"}
+        else "uuid" if kind in {"vmess", "vless", "tuic"}
+        else "method"
+    ):
         raise ValueError("missing authentication field")
     if kind == "hysteria" and not base.get("auth_str"):
         raise ValueError("missing Hysteria auth_str")
     return base
+
+
+def export_lxbox_candidate(proxies):
+    """Export a raw candidate pool as an L×Box-importable sing-box node document.
+
+    This is intentionally not a VPN runtime profile: L×Box imports outbounds
+    as source nodes and creates its own runtime/TUN configuration.
+    """
+    outbounds = []
+    skipped = []
+    tags = set()
+    for node in proxies:
+        name = str(node.get("name") or "(unnamed)")
+        kind = str(node.get("type") or "").lower()
+        if kind == "hysteria":
+            skipped.append({
+                "name": name,
+                "type": kind,
+                "reason": "protocol_extension_unsupported_on_mobile",
+            })
+            continue
+        try:
+            outbound = convert(node)
+            if outbound.get("type") in {"direct", "block", "dns", "selector", "urltest"}:
+                raise ValueError("non-node outbound is not importable as a candidate")
+            tag = str(outbound.get("tag") or "")
+            if not tag or tag in tags:
+                raise ValueError("missing or duplicate outbound tag")
+            tags.add(tag)
+            outbounds.append(outbound)
+        except Exception as exc:
+            skipped.append({
+                "name": name,
+                "type": kind,
+                "reason": str(exc)[:240],
+            })
+    return {"outbounds": outbounds}, {
+        "source_nodes": len(proxies),
+        "exported_nodes": len(outbounds),
+        "skipped_nodes": len(skipped),
+        "skipped": skipped,
+        "status": "complete" if not skipped else "partial",
+    }
 
 
 def main():

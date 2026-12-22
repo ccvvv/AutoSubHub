@@ -46,6 +46,9 @@ jobs:
           test -s final/latest.yaml
           cp candidate/subscription.yaml site/candidate/subscription.yaml
           cp final/latest.yaml site/final/latest.yaml
+          if [ -s candidate/subscription-lxbox.json ]; then
+            cp candidate/subscription-lxbox.json site/candidate/subscription-lxbox.json
+          fi
 
           # Publish only client-facing subscription files. Never copy receipts,
           # manifests, source snapshots, pool state, or internal reports.
@@ -59,7 +62,8 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           files = [
-              ("候选订阅（待手机验收）", "candidate/subscription.yaml"),
+              ("候选订阅（待手机验收，Clash YAML）", "candidate/subscription.yaml"),
+              ("候选订阅（待手机验收，L×Box / sing-box JSON）", "candidate/subscription-lxbox.json"),
               ("最终订阅（Clash / Mihomo）", "final/latest.yaml"),
               ("最终订阅（sing-box）", "final/latest-singbox.json"),
               ("Best 优选（L×Box）", "final/best-lxbox.json"),

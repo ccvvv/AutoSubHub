@@ -27,6 +27,7 @@ from scripts.source_snapshots import (
     retain_passed_and_new_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
+from scripts.export_singbox import export_lxbox_candidate
 
 USER_AGENT = builder.USER_AGENT
 
@@ -601,6 +602,23 @@ def main() -> None:
     candidate_path = Path("candidates/candidates.yaml")
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     candidate_bytes = atomic_yaml(candidate_path, {"proxies": candidate_proxies})
+
+    # Publish a parallel sing-box document specifically for L×Box imports.
+    # It contains node outbounds only; L×Box builds its own runtime/TUN profile.
+    lxbox_document, lxbox_report = export_lxbox_candidate(candidate_proxies)
+    atomic_json(Path("candidates/candidates-lxbox.json"), lxbox_document)
+    atomic_json(Path("candidates/lxbox-compatibility.json"), lxbox_report)
+    print(
+        "L×Box candidate export: "
+        f"{lxbox_report['exported_nodes']}/{lxbox_report['source_nodes']} nodes; "
+        f"skipped={lxbox_report['skipped_nodes']}"
+    )
+    for item in lxbox_report["skipped"]:
+        print(
+            "L×Box candidate skipped: "
+            f"name={item['name']!r}, type={item['type']!r}, reason={item['reason']}"
+        )
+
     snapshot_delta = build_snapshot_delta(
         queue_manifest_nodes, Path("previous-pool-manifest.json")
     )

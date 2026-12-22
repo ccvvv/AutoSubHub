@@ -61,7 +61,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check Python syntax for phone probe and receipt validator
-        run: python -m py_compile termux_probe.py download_candidates.py upload_receipt.py scripts/node_identity.py scripts/candidate_queue.py scripts/candidate_pool.py scripts/prune_candidate_pool.py scripts/finalize_phone_receipt.py scripts/source_cache.py scripts/source_snapshots.py scripts/subscription_sources.py scripts/build_incremental_candidates.py
+        run: python -m py_compile termux_probe.py download_candidates.py upload_receipt.py scripts/node_identity.py scripts/candidate_queue.py scripts/candidate_pool.py scripts/prune_candidate_pool.py scripts/finalize_phone_receipt.py scripts/source_cache.py scripts/source_snapshots.py scripts/subscription_sources.py scripts/export_singbox.py scripts/build_incremental_candidates.py
 
       - name: Install Mihomo core
         run: |
@@ -181,6 +181,7 @@ jobs:
           if [ "${{ steps.generate.outputs.has_candidates }}" = "true" ]; then
             cp "$GITHUB_WORKSPACE/candidates/candidates.yaml" /tmp/published/candidate/subscription.yaml
             cp "$GITHUB_WORKSPACE/candidates/manifest.json" /tmp/published/candidate/manifest.json
+            cp "$GITHUB_WORKSPACE/candidates/candidates-lxbox.json" /tmp/published/candidate/subscription-lxbox.json
           else
             echo "No cloud-passed candidates; preserving the previous phone-test subscription snapshot."
           fi
@@ -189,7 +190,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add source-snapshots/ source-manifest.json candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json
           if [ "${{ steps.generate.outputs.has_candidates }}" = "true" ] || [ "$normalized_existing" = "true" ]; then
-            git add candidate/subscription.yaml candidate/manifest.json
+            git add candidate/subscription.yaml candidate/manifest.json candidate/subscription-lxbox.json
           fi
           if [ -f candidate/source-cache.json ]; then git add candidate/source-cache.json; fi
           if git diff --cached --quiet; then
