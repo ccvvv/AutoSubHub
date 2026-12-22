@@ -6,9 +6,10 @@ on:
       - "Build candidate subscription"
       - "Finalize phone-tested subscription"
       - "Rebuild Sing-box from published Clash final"
-      - "Cloud 10 MiB throughput and SFA smart selection"
     types: [completed]
     branches: [main, subscription-sources, probe-receipts, work]
+  repository_dispatch:
+    types: [subscription-pages-updated]
   workflow_dispatch:
 
 permissions:
