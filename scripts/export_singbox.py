@@ -3,6 +3,7 @@
 
 Unsupported Clash proxy types are reported explicitly and never affect the Clash output.
 """
+import hashlib
 import json
 import re
 import sys
@@ -262,6 +263,119 @@ def export_lxbox_candidate(proxies):
         "skipped_nodes": len(skipped),
         "skipped": skipped,
         "status": "complete" if not skipped else "partial",
+    }
+
+
+
+def build_lxbox_identity_manifest(
+    proxies, manifest_nodes, lxbox_document, lxbox_report, candidate_sha256
+):
+    """Bind every original candidate fingerprint to its exported LxBox outbound.
+
+    Tags are lookup labels only. The authoritative identity is the full SHA-256
+    fingerprint independently recomputed from the original Clash proxy object
+    and checked against the canonical phone manifest.
+    """
+    from scripts.node_identity import node_fingerprint
+
+    if not isinstance(proxies, list) or not isinstance(manifest_nodes, list):
+        raise ValueError("Candidate proxies and manifest nodes must be lists")
+    if not isinstance(candidate_sha256, str) or len(candidate_sha256) != 64:
+        raise ValueError("Invalid canonical candidate SHA-256")
+
+    manifest_by_fingerprint = {}
+    manifest_names = set()
+    for item in manifest_nodes:
+        if not isinstance(item, dict):
+            raise ValueError("Malformed candidate manifest entry")
+        fingerprint = item.get("fingerprint")
+        node_id = item.get("node_id")
+        name = item.get("name")
+        if (not isinstance(fingerprint, str) or len(fingerprint) != 64
+                or node_id != fingerprint or not isinstance(name, str) or not name):
+            raise ValueError("Manifest entry has invalid full node identity")
+        if fingerprint in manifest_by_fingerprint or name in manifest_names:
+            raise ValueError("Duplicate fingerprint or candidate name in manifest")
+        manifest_by_fingerprint[fingerprint] = item
+        manifest_names.add(name)
+
+    if len(proxies) != len(manifest_nodes):
+        raise ValueError("Candidate and manifest counts do not match")
+
+    outbound_items = lxbox_document.get("outbounds") if isinstance(lxbox_document, dict) else None
+    if not isinstance(outbound_items, list):
+        raise ValueError("LxBox export has no outbound list")
+    outbound_by_tag = {}
+    for outbound in outbound_items:
+        if not isinstance(outbound, dict):
+            raise ValueError("Malformed LxBox outbound")
+        tag = outbound.get("tag")
+        if not isinstance(tag, str) or not tag or tag in outbound_by_tag:
+            raise ValueError("Missing or duplicate LxBox outbound tag")
+        outbound_by_tag[tag] = outbound
+
+    skipped_by_name = {}
+    for item in (lxbox_report.get("skipped") or []):
+        if isinstance(item, dict) and isinstance(item.get("name"), str):
+            skipped_by_name[item["name"]] = str(item.get("reason") or "unsupported")
+
+    rows = []
+    seen_fingerprints = set()
+    seen_names = set()
+    for proxy in proxies:
+        if not isinstance(proxy, dict):
+            raise ValueError("Malformed canonical candidate proxy")
+        fingerprint = node_fingerprint(proxy)
+        name = proxy.get("name")
+        manifest_item = manifest_by_fingerprint.get(fingerprint)
+        if (manifest_item is None or manifest_item.get("node_id") != fingerprint
+                or manifest_item.get("name") != name):
+            raise ValueError("Canonical proxy does not exactly match manifest identity")
+        if fingerprint in seen_fingerprints or name in seen_names:
+            raise ValueError("Duplicate candidate identity or name")
+        seen_fingerprints.add(fingerprint)
+        seen_names.add(name)
+
+        outbound = outbound_by_tag.get(name)
+        if outbound is not None:
+            canonical_outbound = json.dumps(
+                outbound, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            rows.append({
+                "node_id": fingerprint,
+                "fingerprint": fingerprint,
+                "source_name": name,
+                "outbound_tag": name,
+                "status": "exported",
+                "outbound_sha256": hashlib.sha256(canonical_outbound).hexdigest(),
+            })
+        else:
+            rows.append({
+                "node_id": fingerprint,
+                "fingerprint": fingerprint,
+                "source_name": name,
+                "status": "unsupported",
+                "reason": skipped_by_name.get(name, "not_exported"),
+            })
+
+    if seen_fingerprints != set(manifest_by_fingerprint):
+        raise ValueError("Identity sidecar does not cover the complete manifest")
+    if set(outbound_by_tag) != {
+        row["outbound_tag"] for row in rows if row["status"] == "exported"
+    }:
+        raise ValueError("LxBox outbound list and identity sidecar do not match")
+
+    feed_bytes = (
+        json.dumps(lxbox_document, ensure_ascii=False, indent=2, sort_keys=True) + "\\n"
+    ).encode("utf-8")
+    return {
+        "schema_version": 1,
+        "candidate_sha256": candidate_sha256,
+        "lxbox_feed_sha256": hashlib.sha256(feed_bytes).hexdigest(),
+        "candidate_node_count": len(rows),
+        "exported_node_count": sum(row["status"] == "exported" for row in rows),
+        "unsupported_node_count": sum(row["status"] == "unsupported" for row in rows),
+        "nodes": rows,
     }
 
 
