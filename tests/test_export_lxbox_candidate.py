@@ -31,16 +31,31 @@ class LxBoxCandidateExportTests(unittest.TestCase):
                 "password": "secret",
                 "tls": True,
             },
+            {
+                "name": "AnyTLS mobile",
+                "type": "anytls",
+                "server": "anytls.example.com",
+                "port": 443,
+                "password": "secret",
+            },
+            {
+                "name": "TUIC mobile",
+                "type": "tuic",
+                "server": "tuic.example.com",
+                "port": 443,
+                "uuid": "22222222-2222-4222-8222-222222222222",
+                "password": "secret",
+            },
         ]
 
         document, report = export_lxbox_candidate(proxies)
 
         self.assertEqual(
             [item["tag"] for item in document["outbounds"]],
-            ["VLESS mobile", "Hysteria2 mobile"],
+            ["VLESS mobile", "Hysteria2 mobile", "AnyTLS mobile", "TUIC mobile"],
         )
         self.assertEqual(report["source_nodes"], 3)
-        self.assertEqual(report["exported_nodes"], 2)
+        self.assertEqual(report["exported_nodes"], 4)
         self.assertEqual(report["skipped_nodes"], 1)
         self.assertEqual(
             report["skipped"][0]["reason"],
