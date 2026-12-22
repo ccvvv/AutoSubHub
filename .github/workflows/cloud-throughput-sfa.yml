@@ -139,6 +139,7 @@ jobs:
           fi
 
       - name: Publish Best sing-box, L×Box subscriptions and report
+        id: publish
         if: steps.receipt.outputs.eligible == 'true'
         env:
           RECEIPT_KEY: ${{ steps.receipt.outputs.receipt_key }}
@@ -210,6 +211,13 @@ jobs:
             echo "Could not publish Best smart subscription after three attempts."
             exit 1
           fi
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+      - name: Notify GitHub Pages publisher
+        if: steps.publish.outputs.published == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api "repos/${GITHUB_REPOSITORY}/dispatches" -f event_type=subscription-pages-updated
 
       - name: Upload test report artifact
         if: always() && steps.receipt.outputs.eligible == 'true'
