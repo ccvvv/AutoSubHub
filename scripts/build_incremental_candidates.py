@@ -27,7 +27,7 @@ from scripts.source_snapshots import (
     retain_passed_and_new_pool_nodes,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
-from scripts.export_singbox import export_lxbox_candidate
+from scripts.export_singbox import export_lxbox_candidate, build_lxbox_identity_manifest
 
 USER_AGENT = builder.USER_AGENT
 
@@ -658,6 +658,14 @@ def main() -> None:
         "nodes": queue_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
+    lxbox_identity = build_lxbox_identity_manifest(
+        candidate_proxies,
+        queue_manifest_nodes,
+        lxbox_document,
+        lxbox_report,
+        candidate_manifest["candidate_sha256"],
+    )
+    atomic_json(Path("candidates/lxbox-identity.json"), lxbox_identity)
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
