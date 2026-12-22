@@ -39,7 +39,7 @@ jobs:
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
           git -C published fetch --no-tags origin published-subscriptions probe-receipts
-          if [ "${GITHUB_EVENT_NAME}" = "push" ] && { [ "${GITHUB_REF}" = "refs/heads/probe-receipts" ] || [ "${GITHUB_REF}" = "refs/heads/work" ]; }; then
+          if [ "${GITHUB_EVENT_NAME}" = "push" ] && { [ "${GITHUB_REF}" = "refs/heads/published-subscriptions" ] || [ "${GITHUB_REF}" = "refs/heads/probe-receipts" ] || [ "${GITHUB_REF}" = "refs/heads/work" ]; }; then
             RECEIPT_REF="${GITHUB_SHA}"
             if [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] && [[ "$PUSH_BEFORE" != 0000000000000000000000000000000000000000 ]]; then
               if ! git -C published diff --name-only --diff-filter=AM "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/ | grep -q .; then
@@ -49,6 +49,8 @@ jobs:
               fi
             fi
           else
+            # Manual dispatches and repository_dispatch events have no exact
+            # receipt push SHA. Keep their explicit fallback on probe-receipts.
             RECEIPT_REF="origin/probe-receipts"
           fi
           if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/latest.json" 2>/dev/null; then
