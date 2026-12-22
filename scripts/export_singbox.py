@@ -366,7 +366,7 @@ def build_lxbox_identity_manifest(
         raise ValueError("LxBox outbound list and identity sidecar do not match")
 
     feed_bytes = (
-        json.dumps(lxbox_document, ensure_ascii=False, indent=2, sort_keys=True) + "\\n"
+        json.dumps(lxbox_document, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode("utf-8")
     return {
         "schema_version": 1,
