@@ -197,6 +197,49 @@ def convert(node):
     return base
 
 
+def export_lxbox_candidate(proxies):
+    """Export a raw candidate pool as an L×Box-importable sing-box node document.
+
+    This is intentionally not a VPN runtime profile: L×Box imports outbounds
+    as source nodes and creates its own runtime/TUN configuration.
+    """
+    outbounds = []
+    skipped = []
+    tags = set()
+    for node in proxies:
+        name = str(node.get("name") or "(unnamed)")
+        kind = str(node.get("type") or "").lower()
+        if kind == "hysteria":
+            skipped.append({
+                "name": name,
+                "type": kind,
+                "reason": "protocol_extension_unsupported_on_mobile",
+            })
+            continue
+        try:
+            outbound = convert(node)
+            if outbound.get("type") in {"direct", "block", "dns", "selector", "urltest"}:
+                raise ValueError("non-node outbound is not importable as a candidate")
+            tag = str(outbound.get("tag") or "")
+            if not tag or tag in tags:
+                raise ValueError("missing or duplicate outbound tag")
+            tags.add(tag)
+            outbounds.append(outbound)
+        except Exception as exc:
+            skipped.append({
+                "name": name,
+                "type": kind,
+                "reason": str(exc)[:240],
+            })
+    return {"outbounds": outbounds}, {
+        "source_nodes": len(proxies),
+        "exported_nodes": len(outbounds),
+        "skipped_nodes": len(skipped),
+        "skipped": skipped,
+        "status": "complete" if not skipped else "partial",
+    }
+
+
 def main():
     source, output, report_path = map(Path, sys.argv[1:4])
     config = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
