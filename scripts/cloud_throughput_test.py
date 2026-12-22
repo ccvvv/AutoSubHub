@@ -255,12 +255,25 @@ def build_sfa_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
     }
 
 
+# Hysteria v1 is deliberately desktop-only in L×Box's contract registry
+# (protocols/hysteria.json: extension=desktop, alternative=hysteria2).
+# Do not put it into the mobile Best config: L×Box intentionally rejects it.
+LXBOX_UNSUPPORTED_TYPES = {"hysteria"}
+
+
+def lxbox_compatible_ranked(passed: list[tuple[dict, dict]]) -> list[tuple[dict, dict]]:
+    return [
+        item for item in passed
+        if str(item[1].get("type", "")).lower() not in LXBOX_UNSUPPORTED_TYPES
+    ]
+
+
 def build_lxbox_config(passed: list[tuple[dict, dict]], top_n: int = 30) -> dict:
     # L×Box imports selector as a manual group and urltest as an auto group.
     # Group nesting is not supported: selector membership must contain only
-    # real node tags. Keep the cloud-ranked top N in the independent urltest;
-    # default the manual selector to the fastest real node.
-    outbounds = [item[1] for item in passed]
+    # real node tags. Keep only mobile-supported protocols, then rank the
+    # cloud-tested nodes in the independent urltest.
+    outbounds = [item[1] for item in lxbox_compatible_ranked(passed)]
     tags = [item["tag"] for item in outbounds]
     auto_tags = tags[:max(1, min(top_n, len(tags)))]
     urltest = {
@@ -361,10 +374,14 @@ def main() -> None:
         config = build_sfa_config(ranked, args.top_n)
         output_path.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if args.lxbox_output_json:
-            lxbox_config = build_lxbox_config(ranked, args.top_n)
-            Path(args.lxbox_output_json).write_text(
-                json.dumps(lxbox_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-            )
+            lxbox_ranked = lxbox_compatible_ranked(ranked)
+            if lxbox_ranked:
+                lxbox_config = build_lxbox_config(lxbox_ranked, args.top_n)
+                Path(args.lxbox_output_json).write_text(
+                    json.dumps(lxbox_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+                )
+            else:
+                Path(args.lxbox_output_json).unlink(missing_ok=True)
 
 
     report = {
@@ -393,6 +410,16 @@ def main() -> None:
         "rate_limited_nodes": sum(1 for item in results if item["status"] == "rate_limited"),
         "conversion_skipped_nodes": len(skipped),
         "automatic_urltest_candidate_count": min(args.top_n, len(ranked)),
+        "lxbox_compatible_nodes": len(lxbox_compatible_ranked(ranked)),
+        "lxbox_excluded_nodes": [
+            {
+                "name": item[0].get("name", item[1].get("tag", "(unnamed)")),
+                "type": item[1].get("type", ""),
+                "reason": "protocol_extension_unsupported_on_mobile",
+            }
+            for item in ranked
+            if str(item[1].get("type", "")).lower() in LXBOX_UNSUPPORTED_TYPES
+        ],
         "ranking": results,
         "conversion_skipped": skipped,
     }
