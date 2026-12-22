@@ -33,7 +33,7 @@ def convert(node):
         "server_port": int(node["port"]),
     }
     tls = None
-    if node.get("tls") or kind in {"trojan", "anytls", "hysteria2"}:
+    if node.get("tls") or kind in {"trojan", "anytls", "hysteria2", "tuic"}:
         tls = {"enabled": True}
         server_name = node.get("servername") or node.get("sni")
         if server_name:
@@ -82,6 +82,27 @@ def convert(node):
             base["password"] = node["password"]
         if tls:
             base["tls"] = tls
+    elif kind == "anytls":
+        password = node.get("password")
+        if not password:
+            raise ValueError("AnyTLS is missing password")
+        base.update(type="anytls", password=password, tls=tls or {"enabled": True})
+    elif kind == "tuic":
+        uuid = node.get("uuid")
+        password = node.get("password")
+        if not uuid or not password:
+            raise ValueError("TUIC is missing uuid or password")
+        base.update(
+            type="tuic",
+            uuid=uuid,
+            password=password,
+            congestion_control=node.get("congestion-controller") or "cubic",
+            udp_relay_mode=node.get("udp-relay-mode") or "native",
+            tls=tls or {"enabled": True},
+        )
+        reduce_rtt = node.get("reduce-rtt") or node.get("zero-rtt-handshake")
+        if str(reduce_rtt).strip().lower() in {"1", "true", "yes", "on"}:
+            base["zero_rtt_handshake"] = True
     elif kind == "hysteria":
         base.update(
             type="hysteria",
@@ -190,7 +211,11 @@ def convert(node):
     required = ("server",) if kind == "hysteria2" and node.get("ports") else ("server", "server_port")
     if any(not base.get(key) for key in required):
         raise ValueError("missing server or port")
-    if kind in {"ss", "vmess", "vless", "trojan"} and not base.get("password" if kind == "trojan" else "uuid" if kind in {"vmess", "vless"} else "method"):
+    if kind in {"ss", "vmess", "vless", "trojan", "anytls", "tuic"} and not base.get(
+        "password" if kind in {"trojan", "anytls", "tuic"}
+        else "uuid" if kind in {"vmess", "vless", "tuic"}
+        else "method"
+    ):
         raise ValueError("missing authentication field")
     if kind == "hysteria" and not base.get("auth_str"):
         raise ValueError("missing Hysteria auth_str")
