@@ -130,6 +130,10 @@ jobs:
           assert selector["default"] == selector["outbounds"][0]
           assert urltest["outbounds"] == selector["outbounds"][:30]
           assert len(urltest["outbounds"]) == min(30, len(node_tags))
+          assert all(item.get("type") != "hysteria" for item in outbounds)
+          with open("/tmp/sfa-throughput-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          assert len(node_tags) == report["lxbox_compatible_nodes"]
           tags = {item.get("tag") for item in outbounds}
           assert all(tag in tags for tag in selector["outbounds"] + urltest["outbounds"])
           assert config["route"]["final"] == "手动选择"
