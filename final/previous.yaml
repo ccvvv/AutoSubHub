@@ -176,14 +176,6 @@ proxies:
   xudp: true
   packet-encoding: xudp
   servername: xmfhlpy.com
-- name: 🇺🇸US_1702|7.7MB/s|P002-260618
-  port: 9002
-  server: 138.199.35.216
-  skip-cert-verify: true
-  sub_tag: P002-260618
-  tls: true
-  type: http
-  udp: true
 - alterId: 0
   cipher: auto
   name: Iran_None_vmess_10245
@@ -484,6 +476,12 @@ proxies:
   type: http
   udp: true
   x-toolall-mihomo: true
+- name: 🇷🇴RO_5|2.4MB/s
+  port: 9002
+  server: 193.176.84.34
+  skip-cert-verify: true
+  tls: true
+  type: http
 - name: 🇺🇸US_13|1.1MB/s
   port: 9002
   server: 138.199.35.212
@@ -499,12 +497,6 @@ proxies:
   sni: www.bing.com
   tls: true
   type: http
-- name: 🇹🇭TH_1|1.5MB/s
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-  port: 62000
-  server: 87.84.49.140
-  type: socks5
-  username: ks878449260d
 - name: 🇷🇴RO_8|2.3MB/s
   port: 9002
   server: 193.176.84.20
@@ -538,6 +530,13 @@ proxies:
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
   xudp: true
+- name: 🇷🇴RO_9|1.3MB/s
+  port: 9002
+  server: 193.176.84.35
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
 - alterId: 0
   cipher: auto
   name: 🇺🇸US_1743|1.7MB/s|C001-260618
@@ -852,6 +851,19 @@ proxies:
   sub_tag: P002-260618
   type: ss
   udp: true
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪DE_125|514KB/s|P002-260618
+  port: 11371
+  server: 64.204.147.15
+  skip-cert-verify: true
+  sub_tag: P002-260618
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  udp: true
+  network: tcp
+  servername: xmfhlpy.com
 - cipher: aes-256-gcm
   name: 🇺🇸US_1802|3.8MB/s|P002-260618
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
@@ -1068,16 +1080,6 @@ proxies:
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
 - alterId: 0
   cipher: auto
-  name: 🇩🇪DE_2|3.5MB/s
-  port: 11371
-  server: 64.204.147.15
-  servername: xmfhlpy.com
-  skip-cert-verify: true
-  tls: true
-  type: vmess
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alterId: 0
-  cipher: auto
   name: 🇩🇪DE_3|2.5MB/s
   port: 1270
   server: 151.242.31.53
@@ -1114,6 +1116,38 @@ proxies:
   tls: true
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇩🇪DE_5|4.3MB/s
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  server: 170.62.194.102
+  servername: anytype.io
+  tls: true
+  type: vless
+  udp: true
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  xudp: true
+- client-fingerprint: chrome
+  encryption: none
+  flow: xtls-rprx-vision
+  name: 🇩🇪DE_6|2.7MB/s
+  network: tcp
+  port: 443
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  server: 170.62.194.103
+  servername: anytype.io
+  tls: true
+  type: vless
+  udp: true
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  xudp: true
 - alterId: '0'
   cipher: auto
   name: 🇩🇪DE_11|1.1MB/s
@@ -1220,12 +1254,494 @@ proxies:
   skip-cert-verify: true
   tls: true
   type: http
+- name: 🇺🇸US_15|1.5MB/s [1ae4b6]
+  password: ''
+  port: 9002
+  server: 138.199.35.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
 - name: 🇷🇴RO_7|2.0MB/s
   port: 9002
   server: 193.176.84.20
   skip-cert-verify: true
   tls: true
   type: http
+- cipher: aes-256-gcm
+  name: '🇩🇪 德国 | DEU #2'
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.242.31.90
+  type: ss
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪 德国 | DEU 5
+  port: 1270
+  server: 151.242.31.179
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪DE_18|1.0MB/s
+  network: tcp
+  port: 11371
+  server: 151.242.31.87
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  xudp: true
+- name: 🇺🇸US_15|1.5MB/s
+  port: 9002
+  server: 138.199.35.197
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  x-toolall-mihomo: true
+- alpn:
+  - h3
+  auth-str: dongtaiwang.com
+  down: 55 Mbps
+  name: 🇺🇸US_23|1.7MB/s
+  port: 25673
+  protocol: udp
+  server: 137.175.82.41
+  skip-cert-verify: true
+  sni: bing.com
+  type: hysteria
+  up: 11 Mbps
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪 德国 | DEU 4
+  port: 1270
+  server: 151.242.31.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪 德国 | DEU 7
+  port: 11371
+  server: 151.242.31.96
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇩🇪 德国 | DEU 10
+  port: 1270
+  server: 64.204.147.17
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 美国 | USA 3
+  port: 1270
+  server: 173.232.182.71
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  udp: true
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- alterId: 0
+  cipher: auto
+  name: 🇺🇸 美国 | USA 15
+  port: 1270
+  server: 40.27.216.35
+  servername: xmfhlpy.com
+  skip-cert-verify: true
+  tls: true
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+- name: 🇨🇦 加拿大 | CAN 3
+  server: 178.93.212.196
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
+- name: ProxyPool | 🇩🇪 德国 | DEU 4
+  server: 82.153.62.42
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇩🇪 德国 | DEU 6
+  server: 151.242.31.126
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: ProxyPool | 🇩🇪 德国 | DEU 8
+  server: 64.204.147.43
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+- name: ProxyPool | 🇩🇪 德国 | DEU 10
+  server: 64.204.147.189
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: ProxyPool | 🇫🇷 法国 | FRA
+  server: 163.172.117.163
+  port: 36699
+  type: hysteria
+  auth_str: dongtaiwang.com
+  auth-str: dongtaiwang.com
+  up: 11
+  down: 55
+  protocol: udp
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: ProxyPool | 🇬🇧 英国 | GBR
+  server: 185.122.130.7
+  port: 52014
+  type: vless
+  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
+    short-id: d4b7e8c1a9f2b3e5
+  servername: cloudflare.com
+  client-fingerprint: random
+  network: tcp
+  udp: true
+- name: ProxyPool | 🇮🇹 意大利 | ITA
+  server: 202.50.253.135
+  port: 2999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+- name: 🇮🇹 意大利 | ITA 3
+  server: 202.50.253.51
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: ProxyPool | 🇺🇸 美国 | USA 4
+  server: 45.43.192.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇷🇺 俄罗斯联邦_122206280 L0
+  type: ss
+  server: 91.219.23.181
+  port: 34011
+  cipher: chacha20-ietf-poly1305
+  password: DADe5wu9773K2MRAFuJ61C
+  udp: true
+- name: 🇺🇸 美国_1222065806 M48
+  type: ss
+  server: 76.9.109.36
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇦🇪 阿联酋_122206049 M48
+  type: ss
+  server: 151.242.31.90
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: UN - UN296 - udptoos.com
+  type: vmess
+  server: 173.232.182.44
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN299 - udptoos.com
+  type: vmess
+  server: 188.191.111.58
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN308 - udptoos.com
+  type: vmess
+  server: 151.242.31.188
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN310 - udptoos.com
+  type: vmess
+  server: 151.242.31.179
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN311 - udptoos.com
+  type: vmess
+  server: 151.242.31.96
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN312 - udptoos.com
+  type: vmess
+  server: 64.204.147.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN314 - udptoos.com
+  type: vmess
+  server: 64.204.147.17
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN315 - udptoos.com
+  type: vmess
+  server: 151.242.31.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN320 - udptoos.com
+  type: vmess
+  server: 176.126.194.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN327 - udptoos.com
+  type: vmess
+  server: 202.50.253.141
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN334 - udptoos.com
+  type: vmess
+  server: 173.232.182.71
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN340 - udptoos.com
+  type: vmess
+  server: 76.9.109.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN342 - udptoos.com
+  type: vmess
+  server: 76.9.109.51
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN344 - udptoos.com
+  type: vmess
+  server: 40.27.216.35
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN361 - udptoos.com
+  type: vmess
+  server: 173.232.182.53
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN365 - udptoos.com
+  type: vmess
+  server: 173.232.182.114
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN368 - udptoos.com
+  type: vmess
+  server: 178.93.212.8
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN370 - udptoos.com
+  type: vmess
+  server: 178.93.212.215
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN375 - udptoos.com
+  type: ss
+  server: 151.242.31.180
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: UN - UN376 - udptoos.com
+  type: vmess
+  server: 151.242.31.98
+  port: 1270
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN377 - udptoos.com
+  type: ss
+  server: 151.242.31.81
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: UN - UN378 - udptoos.com
+  type: vmess
+  server: 64.204.147.249
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN382 - udptoos.com
+  type: vmess
+  server: 185.122.130.24
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN383 - udptoos.com
+  type: vmess
+  server: 185.122.130.15
+  port: 11371
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  udp: true
+  tls: true
+  servername: xmfhlpy.com
+- name: UN - UN472 - udptoos.com
+  type: ss
+  server: 151.242.31.18
+  port: 19999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 新西兰+V2CROSS.COM
+  type: ss
+  server: 202.50.253.135
+  port: 2999
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
@@ -1242,7 +1758,6 @@ proxy-groups:
   - 🇳🇱NL_3|3.6MB/s
   - 🇺🇸US_1676|1.7MB/s|C001-260618
   - 🇺🇸US_1678|1.5MB/s|K001-260618
-  - 🇺🇸US_1702|7.7MB/s|P002-260618
   - Iran_None_vmess_10245
   - United States_None_vmess_10248
   - 🇫🇷FR_1|1.1MB/s
@@ -1272,12 +1787,13 @@ proxy-groups:
   - 🇺🇸US_10|3.1MB/s
   - 🇺🇸US_11|3.5MB/s|R002-260618
   - 🇺🇸US_12|3.3MB/s
+  - 🇷🇴RO_5|2.4MB/s
   - 🇺🇸US_13|1.1MB/s
   - 🇷🇴RO_10|4.1MB/s
-  - 🇹🇭TH_1|1.5MB/s
   - 🇷🇴RO_8|2.3MB/s
   - 🇨🇦CA_1|1.1MB/s
   - 🇺🇸US_26|2.4MB/s
+  - 🇷🇴RO_9|1.3MB/s
   - 🇺🇸US_1743|1.7MB/s|C001-260618
   - 🇺🇸US_1744|1.6MB/s|C001-260618
   - 🇺🇸US_1745|1.7MB/s|C001-260618
@@ -1303,6 +1819,7 @@ proxy-groups:
   - 🇺🇸US_1789|1.5MB/s|K001-260618
   - 🇨🇦CA_215|1.2MB/s|P002-260618
   - 🇩🇪DE_123|558KB/s|P002-260618
+  - 🇩🇪DE_125|514KB/s|P002-260618
   - 🇺🇸US_1802|3.8MB/s|P002-260618
   - 🇲🇽MX_14|1.2MB/s|P002-260618
   - 🇺🇸US_1803|1.8MB/s|P002-260618
@@ -1323,11 +1840,12 @@ proxy-groups:
   - shadowsocks-2207506596
   - shadowsocks-2206727266
   - 🇧🇪BE_1|2.5MB/s
-  - 🇩🇪DE_2|3.5MB/s
   - 🇩🇪DE_3|2.5MB/s
   - 🇮🇹IT_1|1.6MB/s
   - 🇲🇽MX_1|2.5MB/s
   - 🇺🇸US_2|2.1MB/s
+  - 🇩🇪DE_5|4.3MB/s
+  - 🇩🇪DE_6|2.7MB/s
   - 🇩🇪DE_11|1.1MB/s
   - 🇺🇸US_4|3.7MB/s
   - 🇩🇪DE_15|3.6MB/s
@@ -1339,7 +1857,57 @@ proxy-groups:
   - 🇺🇸US_12|3.3MB/s [fa6667]
   - 🇺🇸US_13|1.1MB/s [ea7ee9]
   - 🇷🇴RO_6|1.6MB/s
+  - 🇺🇸US_15|1.5MB/s [1ae4b6]
   - 🇷🇴RO_7|2.0MB/s
+  - '🇩🇪 德国 | DEU #2'
+  - 🇩🇪 德国 | DEU 5
+  - 🇩🇪DE_18|1.0MB/s
+  - 🇺🇸US_15|1.5MB/s
+  - 🇺🇸US_23|1.7MB/s
+  - 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 7
+  - 🇩🇪 德国 | DEU 10
+  - 🇺🇸 美国 | USA 3
+  - 🇺🇸 美国 | USA 15
+  - 🇨🇦 加拿大 | CAN 3
+  - ProxyPool | 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 6
+  - ProxyPool | 🇩🇪 德国 | DEU 8
+  - ProxyPool | 🇩🇪 德国 | DEU 10
+  - ProxyPool | 🇫🇷 法国 | FRA
+  - ProxyPool | 🇬🇧 英国 | GBR
+  - ProxyPool | 🇮🇹 意大利 | ITA
+  - 🇮🇹 意大利 | ITA 3
+  - ProxyPool | 🇺🇸 美国 | USA 4
+  - 🇷🇺 俄罗斯联邦_122206280 L0
+  - 🇺🇸 美国_1222065806 M48
+  - 🇦🇪 阿联酋_122206049 M48
+  - UN - UN296 - udptoos.com
+  - UN - UN299 - udptoos.com
+  - UN - UN308 - udptoos.com
+  - UN - UN310 - udptoos.com
+  - UN - UN311 - udptoos.com
+  - UN - UN312 - udptoos.com
+  - UN - UN314 - udptoos.com
+  - UN - UN315 - udptoos.com
+  - UN - UN320 - udptoos.com
+  - UN - UN327 - udptoos.com
+  - UN - UN334 - udptoos.com
+  - UN - UN340 - udptoos.com
+  - UN - UN342 - udptoos.com
+  - UN - UN344 - udptoos.com
+  - UN - UN361 - udptoos.com
+  - UN - UN365 - udptoos.com
+  - UN - UN368 - udptoos.com
+  - UN - UN370 - udptoos.com
+  - UN - UN375 - udptoos.com
+  - UN - UN376 - udptoos.com
+  - UN - UN377 - udptoos.com
+  - UN - UN378 - udptoos.com
+  - UN - UN382 - udptoos.com
+  - UN - UN383 - udptoos.com
+  - UN - UN472 - udptoos.com
+  - 新西兰+V2CROSS.COM
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -1359,7 +1927,6 @@ proxy-groups:
   - 🇳🇱NL_3|3.6MB/s
   - 🇺🇸US_1676|1.7MB/s|C001-260618
   - 🇺🇸US_1678|1.5MB/s|K001-260618
-  - 🇺🇸US_1702|7.7MB/s|P002-260618
   - Iran_None_vmess_10245
   - United States_None_vmess_10248
   - 🇫🇷FR_1|1.1MB/s
@@ -1389,12 +1956,13 @@ proxy-groups:
   - 🇺🇸US_10|3.1MB/s
   - 🇺🇸US_11|3.5MB/s|R002-260618
   - 🇺🇸US_12|3.3MB/s
+  - 🇷🇴RO_5|2.4MB/s
   - 🇺🇸US_13|1.1MB/s
   - 🇷🇴RO_10|4.1MB/s
-  - 🇹🇭TH_1|1.5MB/s
   - 🇷🇴RO_8|2.3MB/s
   - 🇨🇦CA_1|1.1MB/s
   - 🇺🇸US_26|2.4MB/s
+  - 🇷🇴RO_9|1.3MB/s
   - 🇺🇸US_1743|1.7MB/s|C001-260618
   - 🇺🇸US_1744|1.6MB/s|C001-260618
   - 🇺🇸US_1745|1.7MB/s|C001-260618
@@ -1420,6 +1988,7 @@ proxy-groups:
   - 🇺🇸US_1789|1.5MB/s|K001-260618
   - 🇨🇦CA_215|1.2MB/s|P002-260618
   - 🇩🇪DE_123|558KB/s|P002-260618
+  - 🇩🇪DE_125|514KB/s|P002-260618
   - 🇺🇸US_1802|3.8MB/s|P002-260618
   - 🇲🇽MX_14|1.2MB/s|P002-260618
   - 🇺🇸US_1803|1.8MB/s|P002-260618
@@ -1440,11 +2009,12 @@ proxy-groups:
   - shadowsocks-2207506596
   - shadowsocks-2206727266
   - 🇧🇪BE_1|2.5MB/s
-  - 🇩🇪DE_2|3.5MB/s
   - 🇩🇪DE_3|2.5MB/s
   - 🇮🇹IT_1|1.6MB/s
   - 🇲🇽MX_1|2.5MB/s
   - 🇺🇸US_2|2.1MB/s
+  - 🇩🇪DE_5|4.3MB/s
+  - 🇩🇪DE_6|2.7MB/s
   - 🇩🇪DE_11|1.1MB/s
   - 🇺🇸US_4|3.7MB/s
   - 🇩🇪DE_15|3.6MB/s
@@ -1456,6 +2026,56 @@ proxy-groups:
   - 🇺🇸US_12|3.3MB/s [fa6667]
   - 🇺🇸US_13|1.1MB/s [ea7ee9]
   - 🇷🇴RO_6|1.6MB/s
+  - 🇺🇸US_15|1.5MB/s [1ae4b6]
   - 🇷🇴RO_7|2.0MB/s
+  - '🇩🇪 德国 | DEU #2'
+  - 🇩🇪 德国 | DEU 5
+  - 🇩🇪DE_18|1.0MB/s
+  - 🇺🇸US_15|1.5MB/s
+  - 🇺🇸US_23|1.7MB/s
+  - 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 7
+  - 🇩🇪 德国 | DEU 10
+  - 🇺🇸 美国 | USA 3
+  - 🇺🇸 美国 | USA 15
+  - 🇨🇦 加拿大 | CAN 3
+  - ProxyPool | 🇩🇪 德国 | DEU 4
+  - 🇩🇪 德国 | DEU 6
+  - ProxyPool | 🇩🇪 德国 | DEU 8
+  - ProxyPool | 🇩🇪 德国 | DEU 10
+  - ProxyPool | 🇫🇷 法国 | FRA
+  - ProxyPool | 🇬🇧 英国 | GBR
+  - ProxyPool | 🇮🇹 意大利 | ITA
+  - 🇮🇹 意大利 | ITA 3
+  - ProxyPool | 🇺🇸 美国 | USA 4
+  - 🇷🇺 俄罗斯联邦_122206280 L0
+  - 🇺🇸 美国_1222065806 M48
+  - 🇦🇪 阿联酋_122206049 M48
+  - UN - UN296 - udptoos.com
+  - UN - UN299 - udptoos.com
+  - UN - UN308 - udptoos.com
+  - UN - UN310 - udptoos.com
+  - UN - UN311 - udptoos.com
+  - UN - UN312 - udptoos.com
+  - UN - UN314 - udptoos.com
+  - UN - UN315 - udptoos.com
+  - UN - UN320 - udptoos.com
+  - UN - UN327 - udptoos.com
+  - UN - UN334 - udptoos.com
+  - UN - UN340 - udptoos.com
+  - UN - UN342 - udptoos.com
+  - UN - UN344 - udptoos.com
+  - UN - UN361 - udptoos.com
+  - UN - UN365 - udptoos.com
+  - UN - UN368 - udptoos.com
+  - UN - UN370 - udptoos.com
+  - UN - UN375 - udptoos.com
+  - UN - UN376 - udptoos.com
+  - UN - UN377 - udptoos.com
+  - UN - UN378 - udptoos.com
+  - UN - UN382 - udptoos.com
+  - UN - UN383 - udptoos.com
+  - UN - UN472 - udptoos.com
+  - 新西兰+V2CROSS.COM
 rules:
 - MATCH,手动选择
