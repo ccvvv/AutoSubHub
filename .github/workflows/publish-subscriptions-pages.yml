@@ -1,0 +1,96 @@
+name: Publish subscriptions to GitHub Pages
+
+on:
+  workflow_run:
+    workflows:
+      - "Build candidate subscription"
+      - "Finalize phone-tested subscription"
+      - "Rebuild Sing-box from published Clash final"
+      - "Cloud 10 MiB throughput and SFA smart selection"
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages-subscriptions
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # A failed upstream build must not replace the last known-good Pages site.
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout published subscription data
+        uses: actions/checkout@v4
+        with:
+          ref: published-subscriptions
+          fetch-depth: 1
+
+      - name: Assemble public subscription site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf site
+          mkdir -p site/candidate site/final
+          test -s candidate/subscription.yaml
+          test -s final/latest.yaml
+          cp candidate/subscription.yaml site/candidate/subscription.yaml
+          cp final/latest.yaml site/final/latest.yaml
+
+          # Publish only client-facing subscription files. Never copy receipts,
+          # manifests, source snapshots, pool state, or internal reports.
+          for file in latest-singbox.json best-lxbox.json best-singbox.json; do
+            if [ -s "final/$file" ]; then
+              cp "final/$file" "site/final/$file"
+            fi
+          done
+          touch site/.nojekyll
+
+          python - <<'PY'
+          from pathlib import Path
+          files = [
+              ("候选订阅（待手机验收）", "candidate/subscription.yaml"),
+              ("最终订阅（Clash / Mihomo）", "final/latest.yaml"),
+              ("最终订阅（sing-box）", "final/latest-singbox.json"),
+              ("Best 优选（L×Box）", "final/best-lxbox.json"),
+              ("Best 优选（sing-box）", "final/best-singbox.json"),
+          ]
+          available = [(name, path) for name, path in files if (Path("site") / path).is_file()]
+          links = "\n".join(
+              f'<li><a href="{path}">{name}</a><code>{path}</code></li>'
+              for name, path in available
+          )
+          html = f"""<!doctype html>
+          <html lang="zh-CN"><head><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>AutoSubHub 订阅</title>
+          <style>body{{font:16px system-ui;max-width:720px;margin:40px auto;padding:0 18px;line-height:1.6}}
+          li{{margin:18px 0}}code{{display:block;overflow-wrap:anywhere;color:#666}}</style>
+          </head><body><h1>AutoSubHub 订阅</h1>
+          <p>手机端可直接复制下列 HTTPS 地址导入客户端。候选订阅仅用于待测；
+          最终订阅和 Best 订阅用于客户端连接。</p><ul>{links}</ul>
+          <p>订阅由 AutoSubHub 后端自动发布。若客户端未及时更新，可稍后刷新订阅。</p>
+          </body></html>"""
+          Path("site/index.html").write_text(html, encoding="utf-8")
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
