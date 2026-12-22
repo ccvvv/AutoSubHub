@@ -140,7 +140,7 @@ class LxBoxCandidateExportTests(unittest.TestCase):
             hashlib.sha256(outbound_bytes).hexdigest(),
         )
         feed_bytes = (
-            json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\\n"
+            json.dumps(document, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         ).encode("utf-8")
         self.assertEqual(
             sidecar["lxbox_feed_sha256"],
