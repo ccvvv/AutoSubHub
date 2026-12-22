@@ -54,7 +54,7 @@ class LxBoxCandidateExportTests(unittest.TestCase):
             [item["tag"] for item in document["outbounds"]],
             ["VLESS mobile", "Hysteria2 mobile", "AnyTLS mobile", "TUIC mobile"],
         )
-        self.assertEqual(report["source_nodes"], 3)
+        self.assertEqual(report["source_nodes"], 5)
         self.assertEqual(report["exported_nodes"], 4)
         self.assertEqual(report["skipped_nodes"], 1)
         self.assertEqual(
