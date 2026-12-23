@@ -242,7 +242,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
         receipt["probe_pipeline"] = ["tcp", "singbox_proxy", "application_sites", "streaming", "network_quality"]
 
-        def quality(status="passed", capacity=25_000):
+        def quality(status="measured", capacity=25_000):
             return {
                 "status": status,
                 "idle_latency_ms": 32,
