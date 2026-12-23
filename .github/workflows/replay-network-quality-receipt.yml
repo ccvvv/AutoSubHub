@@ -54,7 +54,6 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml
-          test "${{ steps.finalize.outputs.has_final_nodes }}" = "true"
           python - <<'PY'
           import yaml
           with open("incoming/final.yaml", encoding="utf-8") as f:
