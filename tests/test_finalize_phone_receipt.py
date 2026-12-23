@@ -236,6 +236,69 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["fast-node"])
 
+
+    def test_official_network_quality_receipt_publishes_valid_nodes_without_speed_filter(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+        receipt["probe_pipeline"] = ["tcp", "singbox_proxy", "application_sites", "streaming", "network_quality"]
+
+        def quality(status="passed", capacity=25_000):
+            return {
+                "status": status,
+                "idle_latency_ms": 32,
+                "download_capacity_bps": capacity,
+                "upload_capacity_bps": 12_000,
+                "download_rpm": 80,
+                "upload_rpm": 65,
+                "download_capacity_accuracy": "Low",
+                "upload_capacity_accuracy": "Medium",
+                "download_rpm_accuracy": "High",
+                "upload_rpm_accuracy": "Low",
+                "engine": "sing-box-1.14.7-tools-networkquality",
+            }
+
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": quality(), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": quality(capacity=8_000), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "network_quality_check": quality(), "network_quality_gate": {"status": "passed"}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node", "slow-node"])
+
+    def test_network_quality_receipt_rejects_incomplete_metrics_or_failed_gate(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+        receipt["probe_pipeline"] = ["network_quality"]
+
+        valid = {
+            "status": "measured", "idle_latency_ms": 32,
+            "download_capacity_bps": 1_000_000, "upload_capacity_bps": 500_000,
+            "download_rpm": 80, "upload_rpm": 65,
+            "download_capacity_accuracy": "High", "upload_capacity_accuracy": "Medium",
+            "download_rpm_accuracy": "High", "upload_rpm_accuracy": "Low",
+            "engine": "sing-box-1.14.7-tools-networkquality",
+        }
+        incomplete = dict(valid)
+        incomplete.pop("upload_rpm_accuracy")
+        failed_gate = dict(valid)
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": incomplete, "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": failed_gate, "network_quality_gate": {"status": "failed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "network_quality_check": valid, "network_quality_gate": {"status": "passed"}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual(final["proxies"], [])
+
     def test_passed_node_below_minimum_download_speed_is_excluded(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
