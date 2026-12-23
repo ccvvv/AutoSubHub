@@ -2,6 +2,10 @@ name: Replay archived Network Quality receipt
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/replay-network-quality-receipt.yml"
 
 permissions:
   contents: write
@@ -12,6 +16,7 @@ concurrency:
 
 jobs:
   replay:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[trigger-network-quality-replay]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout backend main
