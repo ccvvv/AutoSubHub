@@ -55,6 +55,46 @@ if (len(id_to_name) != len(nodes) or len(set(id_to_name.values())) != len(nodes)
 
 included_ids = set()
 seen = set()
+network_quality_receipt = (
+    receipt.get("network_quality_engine") == "sing-box-1.14.7-tools-networkquality"
+    and isinstance(receipt.get("probe_pipeline"), list)
+    and "network_quality" in receipt.get("probe_pipeline", [])
+)
+
+
+def valid_network_quality_result(item: dict) -> bool:
+    """Require a complete official sing-box Network Quality result, never a speed threshold."""
+    result = item.get("network_quality_check")
+    gate = item.get("network_quality_gate")
+    if not isinstance(result, dict) or not isinstance(gate, dict):
+        return False
+    if (gate.get("status") != "passed"
+            or result.get("status") != "measured"
+            or result.get("engine") != "sing-box-1.14.7-tools-networkquality"):
+        return False
+
+    def positive_integer(value):
+        return type(value) is int and value > 0
+
+    def nonnegative_integer(value):
+        return type(value) is int and value >= 0
+
+    if not positive_integer(result.get("idle_latency_ms")):
+        return False
+    if not positive_integer(result.get("download_capacity_bps")):
+        return False
+    if not positive_integer(result.get("upload_capacity_bps")):
+        return False
+    if not nonnegative_integer(result.get("download_rpm")):
+        return False
+    if not nonnegative_integer(result.get("upload_rpm")):
+        return False
+    valid_accuracy = {"Low", "Medium", "High"}
+    accuracy_keys = (
+        "download_capacity_accuracy", "upload_capacity_accuracy",
+        "download_rpm_accuracy", "upload_rpm_accuracy",
+    )
+    return all(result.get(key) in valid_accuracy for key in accuracy_keys)
 allowed_statuses = {
     "passed", "failed", "temporarily_failed", "service_restricted",
     "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
@@ -69,6 +109,11 @@ for item in results:
     if status not in allowed_statuses:
         raise SystemExit("Unsupported phone node status: " + repr(status))
     seen.add(node_id)
+    if network_quality_receipt:
+        if status == "passed" and valid_network_quality_result(item):
+            included_ids.add(node_id)
+        continue
+
     # The phone is the sole authority for node lifecycle. Legacy v1 "failed"
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
