@@ -7,6 +7,12 @@ on:
       - ".github/workflows/finalize-phone-receipt.yml"
       - "receipts/**"
   workflow_dispatch:
+    inputs:
+      replay_processed_receipt:
+        description: "Reconcile the latest receipt even if its hash is already in the processed ledger"
+        required: false
+        default: false
+        type: boolean
   repository_dispatch:
     types: [candidate-snapshot-published]
   workflow_call:
@@ -35,6 +41,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PUSH_BEFORE: ${{ github.event.before }}
+          REPLAY_PROCESSED: ${{ inputs.replay_processed_receipt || false }}
         run: |
           set -euo pipefail
           git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" published
@@ -68,9 +75,12 @@ jobs:
           sha256sum incoming/receipt.json | cut -d' ' -f1 > incoming/receipt.sha256
           receipt_sha="$(cat incoming/receipt.sha256)"
           if git -C published cat-file -e "origin/published-subscriptions:receipts/processed/${receipt_sha}.json" 2>/dev/null; then
-            echo "Receipt already processed."
-            echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
-            exit 0
+            if [ "${REPLAY_PROCESSED}" != "true" ]; then
+              echo "Receipt already processed."
+              echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
+              exit 0
+            fi
+            echo "Explicit processed-receipt reconciliation requested."
           fi
           RECEIPT_COMMIT="$(git -C published rev-list -n1 "${RECEIPT_REF}" -- receipts/latest.json)"
           echo "receipt_commit=${RECEIPT_COMMIT}" >> "${GITHUB_OUTPUT}"
@@ -201,7 +211,7 @@ jobs:
             echo "Persistent candidate pool missing; refusing receipt consumption."
             exit 1
           fi
-          python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json
+          python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json ../incoming/subscription.yaml
           # Archive the exact receipt using its upload commit time in China Standard Time.
           # Keep a SHA256 ledger as well, so receipt_status.py can verify processing efficiently.
           receipt_sha="$(cat ../incoming/receipt.sha256)"

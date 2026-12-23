@@ -59,10 +59,27 @@ def atomic_yaml(path: Path, value: dict) -> bytes:
     return raw
 
 
-def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) -> None:
+def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path,
+                      candidate_path: Path | None = None) -> None:
     pool = yaml.safe_load(pool_path.read_text(encoding="utf-8")) or {}
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+    candidate_by_id = {}
+    if candidate_path is not None:
+        candidate_bytes = candidate_path.read_bytes()
+        if hashlib.sha256(candidate_bytes).hexdigest() != manifest.get("candidate_sha256"):
+            raise SystemExit("Receipt candidate file hash mismatch; pool left unchanged")
+        candidate_data = yaml.safe_load(candidate_bytes) or {}
+        candidate_proxies = candidate_data.get("proxies")
+        if not isinstance(candidate_proxies, list):
+            raise SystemExit("Receipt candidate file has no proxies list; pool left unchanged")
+        for proxy in candidate_proxies:
+            if not isinstance(proxy, dict) or not proxy.get("name"):
+                raise SystemExit("Receipt candidate contains an invalid proxy; pool left unchanged")
+            fingerprint = node_fingerprint(proxy)
+            if fingerprint in candidate_by_id:
+                raise SystemExit("Receipt candidate contains duplicate fingerprints; pool left unchanged")
+            candidate_by_id[fingerprint] = proxy
     manifest_nodes = manifest.get("nodes")
     results = receipt.get("results")
     if not isinstance(manifest_nodes, list) or not isinstance(results, list):
@@ -77,6 +94,13 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
     if (not manifest.get("candidate_sha256")
             or receipt.get("candidate_sha256") != manifest.get("candidate_sha256")):
         raise SystemExit("Receipt/manifest candidate SHA256 mismatch; pool left unchanged")
+    if candidate_path is not None:
+        expected_names = {item["node_id"]: item.get("name") for item in manifest_nodes}
+        if set(candidate_by_id) != set(expected):
+            raise SystemExit("Receipt candidate file does not exactly match its manifest")
+        if any(candidate_by_id[fingerprint].get("name") != name
+               for fingerprint, name in expected_names.items()):
+            raise SystemExit("Receipt candidate names do not match its manifest")
 
     pool_manifest_path = pool_path.parent / "pool-manifest.json"
     state_path = pool_path.parent / "probe-state.json"
@@ -106,14 +130,18 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
             raise SystemExit("Persistent pool full fingerprint mismatch; pool left unchanged")
         meta_by_id[fingerprint] = fingerprint
 
-    # A phone may finish a snapshot after the live pool has refreshed. Missing
-    # fingerprints are skipped safely; present fingerprints must match exactly.
+    # Restore a phone-passed node from the exact immutable receipt snapshot
+    # when it is missing from the live pool. Never restore a failed node.
+    result_by_id = {item["node_id"]: item for item in results}
     matched_nodes = []
     for item in manifest_nodes:
         fingerprint = item.get("fingerprint", item.get("node_id"))
         if item.get("node_id") != fingerprint or not is_full_fingerprint(fingerprint):
             raise SystemExit("Phone manifest lacks a valid full SHA-256 fingerprint")
         if fingerprint in meta_by_id:
+            matched_nodes.append({**item, "fingerprint": fingerprint})
+        elif (candidate_path is not None
+              and result_by_id[fingerprint].get("status") == "passed"):
             matched_nodes.append({**item, "fingerprint": fingerprint})
     matched_ids = {item["node_id"] for item in matched_nodes}
     missing_ids = [item["node_id"] for item in manifest_nodes if item["node_id"] not in matched_ids]
@@ -135,6 +163,21 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
         (proxy, meta) for proxy, meta in zip(pool_proxies, pool_nodes)
         if meta["fingerprint"] not in rejected_ids
     ]
+    kept_ids = {meta["fingerprint"] for _, meta in kept_pairs}
+    # Add missing passed nodes from the exact receipt candidate snapshot.
+    if candidate_path is not None:
+        for item in matched_nodes:
+            fingerprint = item["node_id"]
+            if fingerprint in kept_ids or result_by_id[fingerprint].get("status") != "passed":
+                continue
+            proxy = candidate_by_id.get(fingerprint)
+            if proxy is None:
+                raise SystemExit("Passed receipt node is missing from the exact candidate snapshot")
+            meta = dict(item)
+            meta["fingerprint"] = fingerprint
+            meta["node_id"] = fingerprint
+            kept_pairs.append((dict(proxy), meta))
+            kept_ids.add(fingerprint)
     next_pool = {"proxies": [proxy for proxy, _ in kept_pairs]}
     next_pool_meta = {"schema_version": pool_meta.get("schema_version", 1),
                       "generated_at": pool_meta.get("generated_at"),
@@ -234,10 +277,11 @@ def prune_and_refresh(pool_path: Path, manifest_path: Path, receipt_path: Path) 
 
 
 def main() -> None:
-    if len(sys.argv) != 4:
-        raise SystemExit("usage: prune_candidate_pool.py pool.yaml manifest.json receipt.json")
-    pool_path, manifest_path, receipt_path = map(Path, sys.argv[1:])
-    prune_and_refresh(pool_path, manifest_path, receipt_path)
+    if len(sys.argv) not in {4, 5}:
+        raise SystemExit("usage: prune_candidate_pool.py pool.yaml manifest.json receipt.json [receipt-candidate.yaml]")
+    pool_path, manifest_path, receipt_path = map(Path, sys.argv[1:4])
+    candidate_path = Path(sys.argv[4]) if len(sys.argv) == 5 else None
+    prune_and_refresh(pool_path, manifest_path, receipt_path, candidate_path)
 
 
 if __name__ == "__main__":

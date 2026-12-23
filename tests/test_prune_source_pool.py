@@ -115,5 +115,63 @@ class SourcePoolReceiptTests(unittest.TestCase):
             self.assertEqual(state_after["nodes"][fingerprints[0]]["status"], "passed")
 
 
+    def test_receipt_restores_passed_nodes_missing_from_live_pool(self):
+        a = {"name": "a", "type": "ss", "server": "one.example", "port": 443}
+        b = {"name": "b", "type": "ss", "server": "two.example", "port": 443}
+        c = {"name": "c", "type": "ss", "server": "three.example", "port": 443}
+        candidate = {"proxies": [a, b, c]}
+        candidate_bytes = yaml.safe_dump(candidate, allow_unicode=True, sort_keys=False).encode()
+        fingerprints = [node_fingerprint(p) for p in [a, b, c]]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "candidate"
+            root.mkdir()
+            pool_path = root / "pool.yaml"
+            manifest_path = root / "manifest.json"
+            receipt_path = root / "receipt.json"
+            candidate_path = root / "receipt-candidate.yaml"
+            pool_path.write_text(yaml.safe_dump({"proxies": [a]}, sort_keys=False), encoding="utf-8")
+            candidate_path.write_bytes(candidate_bytes)
+            (root / "pool-manifest.json").write_text(json.dumps({"nodes": [
+                {"fingerprint": fingerprints[0], "node_id": fingerprints[0],
+                 "name": "a", "sources": ["source-001"]}
+            ]}), encoding="utf-8")
+            (root / "probe-state.json").write_text(json.dumps({
+                "schema_version": 1,
+                "nodes": {fingerprints[0]: {"status": "pending"}}
+            }), encoding="utf-8")
+            digest = hashlib.sha256(candidate_bytes).hexdigest()
+            manifest = {
+                "schema_version": 1,
+                "candidate_sha256": digest,
+                "nodes": [
+                    {"node_id": fp, "fingerprint": fp, "name": proxy["name"],
+                     "sources": ["source-001"]}
+                    for proxy, fp in zip([a, b, c], fingerprints)
+                ],
+            }
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            receipt_path.write_text(json.dumps({
+                "task_id": "receipt-with-missing-passed-nodes",
+                "candidate_sha256": digest,
+                "results": [
+                    {"node_id": fingerprints[0], "status": "passed"},
+                    {"node_id": fingerprints[1], "status": "passed"},
+                    {"node_id": fingerprints[2], "status": "failed"},
+                ],
+            }), encoding="utf-8")
+
+            prune_and_refresh(pool_path, manifest_path, receipt_path, candidate_path)
+
+            pool_after = yaml.safe_load(pool_path.read_text(encoding="utf-8"))
+            self.assertEqual([p["name"] for p in pool_after["proxies"]], ["a", "b"])
+            pool_meta = json.loads((root / "pool-manifest.json").read_text(encoding="utf-8"))
+            self.assertEqual([n["node_id"] for n in pool_meta["nodes"]], fingerprints[:2])
+            state = json.loads((root / "probe-state.json").read_text(encoding="utf-8"))
+            self.assertEqual({fp: rec["status"] for fp, rec in state["nodes"].items()},
+                             {fingerprints[0]: "passed", fingerprints[1]: "passed"})
+            queue = yaml.safe_load((root / "subscription.yaml").read_text(encoding="utf-8"))
+            self.assertEqual([p["name"] for p in queue["proxies"]], ["a", "b"])
+
+
 if __name__ == "__main__":
     unittest.main()
