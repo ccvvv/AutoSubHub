@@ -113,7 +113,7 @@ jobs:
       # never publish a partial Clash/Sing-box pair or consume a receipt when
       # no approved nodes were produced.
       - name: Require non-empty and complete dual-format output
-        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        if: steps.receipt.outputs.has_receipt == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
