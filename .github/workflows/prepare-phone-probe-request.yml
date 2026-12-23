@@ -1,0 +1,102 @@
+name: Prepare phone probe request over SSH
+
+on:
+  push:
+    branches: [probe-requests]
+    paths:
+      - "requests/**"
+  workflow_dispatch:
+    inputs:
+      request_id:
+        description: "Request UUID to process"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: phone-probe-request-processor
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout processor
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install parser dependencies
+        run: pip install pyyaml
+
+      - name: Fetch request and pool branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          REQUEST_INPUT: ${{ inputs.request_id }}
+        run: |
+          set -euo pipefail
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git fetch origin probe-requests published-subscriptions
+          if [ -n "${REQUEST_INPUT}" ]; then
+            REQUEST_IDS="${REQUEST_INPUT}"
+          elif [[ "${PUSH_BEFORE}" =~ ^[0-9a-f]{40}$ ]] && [[ "${PUSH_BEFORE}" != 0000000000000000000000000000000000000000 ]]; then
+            REQUEST_IDS="$(git diff --name-only "${PUSH_BEFORE}" "${GITHUB_SHA}" -- requests/ | sed -nE 's#^requests/([0-9a-f-]{36})/request\.json$#\1#p' | sort -u)"
+          else
+            REQUEST_IDS="$(git ls-tree -r --name-only "${GITHUB_SHA}" requests/ | sed -nE 's#^requests/([0-9a-f-]{36})/request\.json$#\1#p' | sort -u)"
+          fi
+          if [ -z "${REQUEST_IDS}" ]; then
+            echo "No request metadata changed."
+            exit 0
+          fi
+          mkdir -p work
+          printf '%s\n' "${REQUEST_IDS}" > work/request-ids.txt
+          git show origin/published-subscriptions:candidate/pool.yaml > work/pool.yaml
+
+      - name: Build isolated response bundles
+        run: |
+          set -euo pipefail
+          while IFS= read -r request_id; do
+            [[ "${request_id}" =~ ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$ ]] || {
+              echo "Invalid request UUID in branch; refusing to process."
+              exit 1
+            }
+            if git cat-file -e "origin/probe-requests:responses/${request_id}/result.json" 2>/dev/null; then
+              echo "Request ${request_id} already has a response; skipping."
+              continue
+            fi
+            mkdir -p "work/requests/${request_id}" "work/responses/${request_id}"
+            git show "origin/probe-requests:requests/${request_id}/request.json" > "work/requests/${request_id}/request.json"
+            git show "origin/probe-requests:requests/${request_id}/source.txt" > "work/requests/${request_id}/source.txt"
+            python scripts/prepare_phone_probe_request.py \
+              "work/requests/${request_id}" "work/responses/${request_id}" --pool work/pool.yaml
+            test -s "work/responses/${request_id}/candidate.yaml"
+            test -s "work/responses/${request_id}/manifest.json"
+            test -s "work/responses/${request_id}/result.json"
+            git fetch origin probe-requests
+            git checkout -B request-response origin/probe-requests
+            mkdir -p "responses/${request_id}"
+            cp "work/responses/${request_id}/candidate.yaml" "responses/${request_id}/candidate.yaml"
+            cp "work/responses/${request_id}/manifest.json" "responses/${request_id}/manifest.json"
+            cp "work/responses/${request_id}/result.json" "responses/${request_id}/result.json"
+            git add "responses/${request_id}"
+            git -c user.name="github-actions[bot]" \
+                -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                commit -m "Prepare phone probe response ${request_id}"
+            pushed=false
+            for attempt in 1 2 3; do
+              if git push origin HEAD:probe-requests; then
+                pushed=true
+                break
+              fi
+              git fetch origin probe-requests
+              git rebase origin/probe-requests
+            done
+            if [ "${pushed}" != true ]; then
+              echo "Could not publish response after three retries."
+              exit 1
+            fi
+          done < work/request-ids.txt
