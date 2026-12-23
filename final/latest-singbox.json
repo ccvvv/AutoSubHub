@@ -38,32 +38,88 @@
       "tag": "手动选择",
       "outbounds": [
         "自动选择",
+        "🇯🇵 日本1",
         "🇺🇸US_21|1.3MB/s",
         "🇺🇸US_8|1.2MB/s",
-        "🇩🇪 德国 | DEU 3",
-        "🇺🇸 美国 | USA 5",
+        "🇩🇪DE_15|3.6MB/s",
+        "🇺🇸US_23|1.7MB/s",
         "美国_加州_06",
         "美国_加州_07",
         "美国_加州_08",
-        "美国_加州_09"
+        "美国_加州_09",
+        "🇨🇿 捷克 | CZE",
+        "🇲🇽 墨西哥 | MEX",
+        "🇫🇷 法国 | FRA 3",
+        "🇺🇸 美国 | USA 16",
+        "🇦🇹 奥地利 | AUT",
+        "🇲🇽MX_25|1.1MB/s|C001-260618",
+        "🇨🇿CZ_2|523KB/s|P002-260618",
+        "美国_加州_03",
+        "美国_加州_05",
+        "美国_加州_07 [7e35f5]",
+        "美国_加州_12",
+        "美国_加州_19",
+        "美国_加州_20"
       ]
     },
     {
       "type": "urltest",
       "tag": "自动选择",
       "outbounds": [
+        "🇯🇵 日本1",
         "🇺🇸US_21|1.3MB/s",
         "🇺🇸US_8|1.2MB/s",
-        "🇩🇪 德国 | DEU 3",
-        "🇺🇸 美国 | USA 5",
+        "🇩🇪DE_15|3.6MB/s",
+        "🇺🇸US_23|1.7MB/s",
         "美国_加州_06",
         "美国_加州_07",
         "美国_加州_08",
-        "美国_加州_09"
+        "美国_加州_09",
+        "🇨🇿 捷克 | CZE",
+        "🇲🇽 墨西哥 | MEX",
+        "🇫🇷 法国 | FRA 3",
+        "🇺🇸 美国 | USA 16",
+        "🇦🇹 奥地利 | AUT",
+        "🇲🇽MX_25|1.1MB/s|C001-260618",
+        "🇨🇿CZ_2|523KB/s|P002-260618",
+        "美国_加州_03",
+        "美国_加州_05",
+        "美国_加州_07 [7e35f5]",
+        "美国_加州_12",
+        "美国_加州_19",
+        "美国_加州_20"
       ],
       "url": "https://cp.cloudflare.com/generate_204",
       "interval": "3m",
       "tolerance": 80
+    },
+    {
+      "tag": "🇯🇵 日本1",
+      "server": "45.76.100.165",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
+          "short_id": "9dde1fdb"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
     },
     {
       "tag": "🇺🇸US_21|1.3MB/s",
@@ -95,32 +151,27 @@
       "down_mbps": 100
     },
     {
-      "tag": "🇩🇪 德国 | DEU 3",
-      "server": "82.153.62.162",
-      "server_port": 1270,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
+      "tag": "🇩🇪DE_15|3.6MB/s",
+      "server": "172.64.68.89",
+      "server_port": 443,
+      "type": "http",
       "tls": {
         "enabled": true,
-        "server_name": "xmfhlpy.com",
         "insecure": true
       }
     },
     {
-      "tag": "🇺🇸 美国 | USA 5",
-      "server": "176.116.34.6",
-      "server_port": 11371,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
+      "tag": "🇺🇸US_23|1.7MB/s",
+      "server": "137.175.82.41",
+      "server_port": 25673,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
       "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
-      }
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
     },
     {
       "tag": "美国_加州_06",
@@ -167,6 +218,195 @@
       "server_port": 22335,
       "type": "hysteria",
       "auth_str": "github.com/Alvin9999-newpac/fanqiang",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "🇨🇿 捷克 | CZE",
+      "server": "189.74.118.19",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.visteno.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "r7Kp4mN9tQ2v"
+      }
+    },
+    {
+      "tag": "🇲🇽 墨西哥 | MEX",
+      "server": "151.242.20.8",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇫🇷 法国 | FRA 3",
+      "server": "62.210.124.132",
+      "server_port": 24667,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55
+    },
+    {
+      "tag": "🇺🇸 美国 | USA 16",
+      "server": "198.200.57.142",
+      "server_port": 22335,
+      "type": "hysteria",
+      "auth_str": "github.com/Alvin9999-newpac/fanqiang",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55
+    },
+    {
+      "tag": "🇦🇹 奥地利 | AUT",
+      "server": "189.74.115.10",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.erlenwiese.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+          "short_id": "a8"
+        }
+      }
+    },
+    {
+      "tag": "🇲🇽MX_25|1.1MB/s|C001-260618",
+      "server": "151.242.20.8",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇨🇿CZ_2|523KB/s|P002-260618",
+      "server": "189.74.118.19",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.visteno.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "r7Kp4mN9tQ2v"
+      }
+    },
+    {
+      "tag": "美国_加州_03",
+      "server": "137.175.82.44",
+      "server_port": 25673,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "美国_加州_05",
+      "server": "38.174.184.195",
+      "server_port": 25674,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 20,
+      "down_mbps": 20,
+      "network": "udp"
+    },
+    {
+      "tag": "美国_加州_07 [7e35f5]",
+      "server": "137.175.82.42",
+      "server_port": 25671,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "美国_加州_12",
+      "server": "137.175.82.43",
+      "server_port": 25672,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "美国_加州_19",
+      "server": "38.6.222.131",
+      "server_port": 11008,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "美国_加州_20",
+      "server": "38.6.222.132",
+      "server_port": 11008,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
       "tls": {
         "enabled": true
       },
