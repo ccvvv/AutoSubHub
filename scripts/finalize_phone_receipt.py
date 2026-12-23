@@ -6,8 +6,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
 
-HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
-MIN_DOWNLOAD_SPEED_BPS = HIGH_SPEED_BPS
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
@@ -69,53 +67,11 @@ for item in results:
     if status not in allowed_statuses:
         raise SystemExit("Unsupported phone node status: " + repr(status))
     seen.add(node_id)
-    # The phone is the sole authority for node lifecycle. Legacy v1 "failed"
-    # is ambiguous, so it remains published until a newer receipt explicitly
-    # marks the node confirmed_dead.
-    speed = item.get("download_speed_bps")
-    # Current bounded-download receipts explicitly disable the historical
-    # speed gate. Require their declared probe to complete; never infer
-    # download success from a missing measurement.
-    if receipt.get("download_speed_gate_enabled") is False:
-        download = item.get("download_check")
-        expected_bytes = receipt.get("download_probe_bytes")
-        actual_bytes = download.get("downloaded_bytes") if isinstance(download, dict) else None
-        reported_expected = download.get("expected_download_bytes") if isinstance(download, dict) else None
-        # The current Apple Network Quality Small probe intentionally returns
-        # a tiny non-empty response (often one byte). Its receipt schema reports
-        # response_bytes, not downloaded_bytes/expected_download_bytes. Accept
-        # either schema, but always require an explicit passed status and a
-        # positive byte count; never infer success from a missing measurement.
-        response_bytes = download.get("response_bytes") if isinstance(download, dict) else None
-        legacy_complete = (
-            type(actual_bytes) is int
-            and type(expected_bytes) is int
-            and expected_bytes > 0
-            and actual_bytes >= expected_bytes
-            and (reported_expected is None or reported_expected == expected_bytes)
-        )
-        apple_small_complete = (
-            type(response_bytes) is int and response_bytes > 0
-            and receipt.get("download_probe_type") == "apple_networkquality_small"
-            and download.get("endpoint") == receipt.get("download_url")
-        )
-        download_ok = (
-            isinstance(download, dict)
-            and download.get("status") == "passed"
-            and (legacy_complete or apple_small_complete)
-        )
-        if status == "passed" and download_ok:
-            included_ids.add(node_id)
-    else:
-        # Backward compatibility: receipts created before the explicit
-        # 128 KiB/no-speed policy retain the historical measured-speed gate.
-        high_speed = (
-            isinstance(speed, (int, float)) and not isinstance(speed, bool)
-            and speed >= MIN_DOWNLOAD_SPEED_BPS
-            and item.get("speed_category") != "rejected"
-        )
-        if status == "passed" and high_speed:
-            included_ids.add(node_id)
+    # The phone is the sole authority for node lifecycle. Do not apply a
+    # second backend speed threshold: every phone-approved "passed" node is
+    # eligible for publication, regardless of measured download speed.
+    if status == "passed":
+        included_ids.add(node_id)
 
 if seen != set(id_to_name):
     missing = len(set(id_to_name) - seen)
@@ -137,7 +93,7 @@ if not final_nodes:
     print("No phone-approved nodes met the configured download validation; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
-# Publish only nodes that passed the phone lifecycle gate and the configured download gate.
+# Publish only nodes that passed the phone lifecycle gate.
 # Keep original node names and the standard selection groups; do not expose speed categories.
 published_nodes = final_nodes
 node_names = [node["name"] for node in published_nodes]
