@@ -1,0 +1,95 @@
+name: Replay archived Network Quality receipt
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: published-subscriptions-writer
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout backend main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Retrieve the exact archived upload bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECEIPT_COMMIT: d7a467dea910225c9eb602aeb8fee70cba55ee8a
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" source
+          git -C source fetch --no-tags origin "${RECEIPT_COMMIT}" published-subscriptions
+          mkdir -p incoming
+          git -C source show "${RECEIPT_COMMIT}:receipts/latest.json" > incoming/receipt.json
+          git -C source show "${RECEIPT_COMMIT}:receipts/candidate.yaml" > incoming/subscription.yaml
+          git -C source show "${RECEIPT_COMMIT}:receipts/manifest.json" > incoming/manifest.json
+          python - <<'PY'
+          import json
+          with open("incoming/receipt.json", encoding="utf-8") as f:
+              receipt = json.load(f)
+          assert receipt.get("task_id") == "phone-7ab525b4-873c-4846-a039-5b30ede2dcbc", "Unexpected receipt task"
+          assert receipt.get("candidate_commit") == "96f4f9538c7f88b1bf299656c5bedde01ec5c677", "Unexpected candidate snapshot"
+          assert receipt.get("summary", {}).get("tested") == 4140, "Unexpected tested-node count"
+          print("Verified exact archived phone receipt: 4140 nodes.")
+          PY
+
+      - name: Rebuild final Clash subscription using corrected gate
+        id: finalize
+        run: |
+          set -euo pipefail
+          python scripts/finalize_phone_receipt.py incoming/subscription.yaml incoming/manifest.json incoming/receipt.json incoming/final.yaml
+          test "${{ steps.finalize.outputs.has_final_nodes }}" = "true"
+          python - <<'PY'
+          import yaml
+          with open("incoming/final.yaml", encoding="utf-8") as f:
+              data = yaml.safe_load(f) or {}
+          count = len(data.get("proxies") or [])
+          if count != 22:
+              raise SystemExit(f"Expected exactly 22 Network Quality-passed nodes, got {count}")
+          print(f"Validated {count} final nodes.")
+          PY
+
+      - name: Export and require complete Sing-box subscription
+        run: |
+          set -euo pipefail
+          python scripts/export_singbox.py incoming/final.yaml incoming/final-singbox.json incoming/final-singbox-report.json
+          python -m json.tool incoming/final-singbox.json >/dev/null
+          python - <<'PY'
+          import json
+          with open("incoming/final-singbox-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          if not (report.get("source_nodes") == 22
+                  and report.get("exported_nodes") == 22
+                  and report.get("skipped_nodes") == 0
+                  and report.get("status") == "complete"):
+              raise SystemExit("Sing-box export is incomplete; refusing to publish.")
+          print("Sing-box export complete: 22/22.")
+          PY
+
+      - name: Publish repaired subscriptions without consuming candidate pool
+        run: |
+          set -euo pipefail
+          cd source
+          git checkout -B replay-work origin/published-subscriptions
+          mkdir -p final
+          if [ -f final/latest.yaml ]; then cp final/latest.yaml final/previous.yaml; fi
+          cp ../incoming/final.yaml final/latest.yaml
+          cp ../incoming/final-singbox.json final/latest-singbox.json
+          cp ../incoming/final-singbox-report.json final/latest-singbox-report.json
+          python ../scripts/update_lifecycle.py final/latest.yaml lifecycle.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add final/latest.yaml final/previous.yaml final/latest-singbox.json final/latest-singbox-report.json lifecycle.json
+          git commit -m "Replay Network Quality receipt and restore 22 approved nodes"
+          git push origin HEAD:published-subscriptions

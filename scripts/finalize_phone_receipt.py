@@ -73,10 +73,48 @@ for item in results:
     # is ambiguous, so it remains published until a newer receipt explicitly
     # marks the node confirmed_dead.
     speed = item.get("download_speed_bps")
+
+    # Current sing-box Network Quality receipts replace the old fixed-size
+    # download gate. Require both the explicit final gate and a complete,
+    # measured result with sane metrics; never fall back to the legacy speed
+    # threshold when this schema is present.
+    network_quality = item.get("network_quality_check")
+    network_quality_gate = item.get("network_quality_gate")
+    is_network_quality_receipt = (
+        isinstance(receipt.get("network_quality_engine"), str)
+        or isinstance(network_quality, dict)
+        or isinstance(network_quality_gate, dict)
+    )
+    if is_network_quality_receipt:
+        def positive_number(value):
+            return isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0
+
+        def nonnegative_number(value):
+            return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
+
+        measured_ok = (
+            isinstance(network_quality, dict)
+            and network_quality.get("status") == "measured"
+            and positive_number(network_quality.get("idle_latency_ms"))
+            and positive_number(network_quality.get("download_capacity_bps"))
+            and positive_number(network_quality.get("upload_capacity_bps"))
+            and nonnegative_number(network_quality.get("download_rpm"))
+            and nonnegative_number(network_quality.get("upload_rpm"))
+            and network_quality.get("download_capacity_accuracy") in {"Low", "Medium", "High"}
+            and network_quality.get("upload_capacity_accuracy") in {"Low", "Medium", "High"}
+            and network_quality.get("download_rpm_accuracy") in {"Low", "Medium", "High"}
+            and network_quality.get("upload_rpm_accuracy") in {"Low", "Medium", "High"}
+        )
+        gate_ok = (
+            isinstance(network_quality_gate, dict)
+            and network_quality_gate.get("status") == "passed"
+        )
+        if status == "passed" and measured_ok and gate_ok:
+            included_ids.add(node_id)
     # Current bounded-download receipts explicitly disable the historical
     # speed gate. Require their declared probe to complete; never infer
     # download success from a missing measurement.
-    if receipt.get("download_speed_gate_enabled") is False:
+    elif receipt.get("download_speed_gate_enabled") is False:
         download = item.get("download_check")
         expected_bytes = receipt.get("download_probe_bytes")
         actual_bytes = download.get("downloaded_bytes") if isinstance(download, dict) else None
@@ -137,7 +175,7 @@ if not final_nodes:
     print("No phone-approved nodes met the configured download validation; publish an empty final subscription and consume the complete receipt.")
     raise SystemExit(0)
 
-# Publish only nodes that passed the phone lifecycle gate and the configured download gate.
+# Publish only nodes that passed the phone lifecycle gate and the applicable final quality gate.
 # Keep original node names and the standard selection groups; do not expose speed categories.
 published_nodes = final_nodes
 node_names = [node["name"] for node in published_nodes]
