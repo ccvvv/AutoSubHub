@@ -201,7 +201,7 @@ jobs:
             echo "Persistent candidate pool missing; refusing receipt consumption."
             exit 1
           fi
-          python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json
+          python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json ../incoming/subscription.yaml
           # Archive the exact receipt using its upload commit time in China Standard Time.
           # Keep a SHA256 ledger as well, so receipt_status.py can verify processing efficiently.
           receipt_sha="$(cat ../incoming/receipt.sha256)"
