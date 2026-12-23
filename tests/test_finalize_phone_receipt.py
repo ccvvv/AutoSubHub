@@ -236,6 +236,45 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in final["proxies"]],
                          ["fast-node"])
 
+    def test_network_quality_receipt_publishes_only_measured_gate_passes(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+        quality = {
+            "status": "measured", "idle_latency_ms": 45,
+            "download_capacity_bps": 12000000, "upload_capacity_bps": 4000000,
+            "download_rpm": 28, "upload_rpm": 36,
+            "download_capacity_accuracy": "Medium", "upload_capacity_accuracy": "Medium",
+            "download_rpm_accuracy": "Low", "upload_rpm_accuracy": "Low",
+        }
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": dict(quality), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": dict(quality), "network_quality_gate": {"status": "failed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "network_quality_check": dict(quality), "network_quality_gate": {"status": "passed"}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node"])
+
+    def test_network_quality_receipt_rejects_missing_or_unmeasured_metrics(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": {"status": "failed", "idle_latency_ms": 20},
+             "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed"},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual(final["proxies"], [])
+
     def test_passed_node_below_minimum_download_speed_is_excluded(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
