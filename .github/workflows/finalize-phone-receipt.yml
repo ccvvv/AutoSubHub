@@ -109,6 +109,38 @@ jobs:
               print("Sing-box conversion is incomplete; the previous published JSON will be preserved.")
           PY
 
+      # Publication and receipt consumption are one logical transaction:
+      # never publish a partial Clash/Sing-box pair or consume a receipt when
+      # no approved nodes were produced.
+      - name: Require non-empty and complete dual-format output
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, yaml
+          with open("incoming/final.yaml", encoding="utf-8") as f:
+              clash = yaml.safe_load(f) or {}
+          count = len(clash.get("proxies") or [])
+          if count < 1:
+              raise SystemExit("Final Clash subscription is empty; refusing publication and receipt consumption.")
+          with open("incoming/final-singbox-report.json", encoding="utf-8") as f:
+              report = json.load(f)
+          complete = (
+              report.get("source_nodes") == count
+              and report.get("exported_nodes") == count
+              and report.get("skipped_nodes") == 0
+              and report.get("status") == "complete"
+          )
+          if not complete:
+              raise SystemExit(
+                  f"Dual-format publication blocked: Clash={count}, "
+                  f"Sing-box source={report.get('source_nodes')}, "
+                  f"exported={report.get('exported_nodes')}, "
+                  f"skipped={report.get('skipped_nodes')}, status={report.get('status')!r}"
+              )
+          print(f"Validated atomic dual-format output: Clash {count}/{count}; Sing-box {count}/{count}.")
+          PY
+
       - name: Publish final versions without overwriting concurrent data
         if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
