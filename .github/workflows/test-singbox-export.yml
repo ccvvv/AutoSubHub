@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - "scripts/export_singbox.py"
+      - "scripts/prepare_phone_probe_request.py"
       - "scripts/cloud_throughput_test.py"
       - "tests/test_cloud_throughput.py"
+      - "tests/test_prepare_phone_probe_request.py"
       - ".github/workflows/cloud-throughput-sfa.yml"
       - "tests/test_singbox_export.py"
       - "tests/fixtures/final-singbox-sample.yaml"
@@ -25,8 +27,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
-      - run: python -m py_compile scripts/export_singbox.py
+      - run: python -m py_compile scripts/export_singbox.py scripts/prepare_phone_probe_request.py
       - run: python -m unittest discover -s tests -p 'test_singbox_export.py' -v
+      - run: python -m unittest discover -s tests -p 'test_prepare_phone_probe_request.py' -v
       - run: python -m py_compile scripts/cloud_throughput_test.py
       - run: python -m unittest discover -s tests -p 'test_cloud_throughput.py' -v
 
