@@ -38,8 +38,13 @@
       "tag": "手动选择",
       "outbounds": [
         "自动选择",
-        "🇩🇪 德国 | DEU 3",
-        "🇺🇸 美国 | USA 5",
+        "🇩🇪DE_15|3.6MB/s",
+        "🇨🇿 捷克 | CZE",
+        "🇨🇿CZ_2|523KB/s|P002-260618",
+        "🇲🇽MX_25|1.1MB/s|C001-260618",
+        "🇦🇹 奥地利 | AUT",
+        "🇯🇵 日本1",
+        "🇲🇽 墨西哥 | MEX",
         "🇺🇸US_8|1.2MB/s"
       ]
     },
@@ -47,8 +52,13 @@
       "type": "urltest",
       "tag": "自动选择",
       "outbounds": [
-        "🇩🇪 德国 | DEU 3",
-        "🇺🇸 美国 | USA 5",
+        "🇩🇪DE_15|3.6MB/s",
+        "🇨🇿 捷克 | CZE",
+        "🇨🇿CZ_2|523KB/s|P002-260618",
+        "🇲🇽MX_25|1.1MB/s|C001-260618",
+        "🇦🇹 奥地利 | AUT",
+        "🇯🇵 日本1",
+        "🇲🇽 墨西哥 | MEX",
         "🇺🇸US_8|1.2MB/s"
       ],
       "url": "https://www.gstatic.com/generate_204",
@@ -56,8 +66,56 @@
       "tolerance": 80
     },
     {
-      "tag": "🇩🇪 德国 | DEU 3",
-      "server": "82.153.62.162",
+      "tag": "🇩🇪DE_15|3.6MB/s",
+      "server": "172.64.68.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇨🇿 捷克 | CZE",
+      "server": "189.74.118.19",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.visteno.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "r7Kp4mN9tQ2v"
+      }
+    },
+    {
+      "tag": "🇨🇿CZ_2|523KB/s|P002-260618",
+      "server": "189.74.118.19",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.visteno.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "r7Kp4mN9tQ2v"
+      }
+    },
+    {
+      "tag": "🇲🇽MX_25|1.1MB/s|C001-260618",
+      "server": "151.242.20.8",
       "server_port": 1270,
       "type": "vmess",
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
@@ -70,9 +128,58 @@
       }
     },
     {
-      "tag": "🇺🇸 美国 | USA 5",
-      "server": "176.116.34.6",
-      "server_port": 11371,
+      "tag": "🇦🇹 奥地利 | AUT",
+      "server": "189.74.115.10",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7b874035-5cb5-4942-9998-5789ff17462e",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.erlenwiese.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs",
+          "short_id": "a8"
+        }
+      }
+    },
+    {
+      "tag": "🇯🇵 日本1",
+      "server": "45.76.100.165",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "tls": {
+        "enabled": true,
+        "server_name": "itunes.apple.com",
+        "insecure": true,
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
+          "short_id": "9dde1fdb"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "itunes.apple.com"
+        }
+      }
+    },
+    {
+      "tag": "🇲🇽 墨西哥 | MEX",
+      "server": "151.242.20.8",
+      "server_port": 1270,
       "type": "vmess",
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
       "security": "auto",
