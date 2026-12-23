@@ -271,9 +271,23 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
             {"node_id": self.ids["failed-node"], "status": "failed"},
         ]
         result = self.run_validator(receipt)
-        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(final["proxies"], [])
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("refusing to publish an empty subscription", (result.stderr + result.stdout).lower())
+        self.assertFalse(self.output.exists())
+
+    def test_network_quality_incompatible_receipt_fails_closed_instead_of_empty_publish(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+        receipt["summary"] = {"passed": 22}
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed"},
+            {"node_id": self.ids["slow-node"], "status": "passed"},
+            {"node_id": self.ids["failed-node"], "status": "failed"},
+        ]
+        result = self.run_validator(receipt)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Network Quality receipt contains passed nodes", result.stderr + result.stdout)
+        self.assertFalse(self.output.exists())
 
     def test_passed_node_below_minimum_download_speed_is_excluded(self):
         receipt = dict(self.base_receipt)
