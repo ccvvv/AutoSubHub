@@ -1,45 +1,51 @@
 {
-  "checked_at": "2026-12-23T05:57:56.978830+00:00",
-  "etag": "W/\"1d1e83c0fac41de50e4fc77f42144c3ebc78da32f88402bf4809c05e95f25094\"",
-  "fetched_at": "2026-12-23T05:57:56.978830+00:00",
+  "checked_at": "2026-12-23T11:30:20.850516+00:00",
+  "etag": "W/\"2db734a5597d87790fe3145244b8bc563173937a42be5fd22d24737278d0e999\"",
+  "fetched_at": "2026-12-23T11:30:20.850516+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
       "client-fingerprint": "chrome",
-      "name": "🇯🇵 [403.2ms +/-6ms] vless-2097913337",
+      "flow": "xtls-rprx-vision",
+      "name": "🇨🇦 [341.6ms +/-5ms] vless-2212161592",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+        "short-id": "d4b7e8c1a9f2b3e5",
+        "support-x25519mlkem768": true
+      },
+      "server": "178.93.212.214",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
       "network": "ws",
       "port": 443,
       "reality-opts": {
-        "public-key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
-        "short-id": "9dde1fdb",
+        "public-key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
+        "short-id": "0c0c806b",
         "support-x25519mlkem768": true
       },
-      "server": "45.76.100.165",
+      "server": "139.162.91.137",
       "servername": "itunes.apple.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
       "ws-opts": {
-        "headers": {
-          "Host": "itunes.apple.com"
-        },
+        "headers": {},
         "path": "/ws"
       }
     },
     {
-      "cipher": "aes-256-gcm",
-      "name": "[179.4ms +/-1ms] 🇺🇸",
-      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
-      "port": 19999,
-      "server": "158.173.4.9",
-      "type": "ss",
-      "udp": true
-    },
-    {
       "client-fingerprint": "chrome",
-      "name": "🇯🇵 [396.5ms +/-2ms] vless-2183559418",
+      "name": "🇯🇵 [453.9ms +/-1ms] vless-2107276051",
       "network": "ws",
       "port": 443,
       "reality-opts": {
@@ -62,30 +68,7 @@
     },
     {
       "client-fingerprint": "chrome",
-      "name": "🇯🇵 [394.9ms +/-1ms] vless-2183559412",
-      "network": "ws",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
-        "short-id": "0c0c806b",
-        "support-x25519mlkem768": true
-      },
-      "server": "139.162.91.137",
-      "servername": "itunes.apple.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
-      "ws-opts": {
-        "headers": {
-          "Host": "itunes.apple.com"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "🇯🇵 [392.8ms +/-1ms] vless-2097913302",
+      "name": "🇯🇵 [473.7ms +/-2ms] vless-2097913302",
       "network": "ws",
       "port": 443,
       "reality-opts": {
@@ -105,6 +88,38 @@
         },
         "path": "/ws"
       }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇯🇵 [531.4ms +/-15ms] vless-2097913337",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
+        "short-id": "9dde1fdb",
+        "support-x25519mlkem768": true
+      },
+      "server": "45.76.100.165",
+      "servername": "itunes.apple.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "cipher": "aes-256-gcm",
+      "name": "[261.3ms +/-0ms] 🇺🇸",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "158.173.4.9",
+      "type": "ss",
+      "udp": true
     }
   ],
   "schema_version": 1,

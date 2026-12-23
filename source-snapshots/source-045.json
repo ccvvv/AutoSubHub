@@ -1,22 +1,10 @@
 {
-  "checked_at": "2026-12-23T05:58:03.737288+00:00",
-  "etag": "W/\"a8bea5bfd327f18ae4aefbf752a9e0f029b3a3f9eac26ea6fe0e41b9f3e1929c\"",
-  "fetched_at": "2026-12-23T05:58:03.737288+00:00",
+  "checked_at": "2026-12-23T11:30:24.394167+00:00",
+  "etag": "W/\"b5b931175baf1887a358fee51e4b2ab4d323d2dc0905506525b0e01717587433\"",
+  "fetched_at": "2026-12-23T11:30:24.394167+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "美国 ",
-      "port": 11371,
-      "server": "40.27.216.51",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
     {
       "client-fingerprint": "random",
       "flow": "xtls-rprx-vision",
@@ -35,6 +23,17 @@
     },
     {
       "client-fingerprint": "chrome",
+      "name": "英国+桑德兰大学",
+      "port": 443,
+      "server": "es1.efv.me",
+      "servername": "es1.efv.me",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a44e64bc-72fb-41e6-97ac-54ab1b97d7b9"
+    },
+    {
+      "client-fingerprint": "firefox",
       "flow": "xtls-rprx-vision",
       "name": "美国+V2CROSS.COM",
       "port": 443,
@@ -42,12 +41,37 @@
         "public-key": "",
         "short-id": "eb3f70d5c2adb308"
       },
-      "server": "170.62.194.101",
+      "server": "170.62.194.102",
       "servername": "anytype.io",
       "tls": true,
       "type": "vless",
       "udp": true,
       "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "德国+V2CROSS.COM",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "3c32e1d148f1b29c"
+      },
+      "server": "212.2.39.52",
+      "servername": "8d3887t.nl25.h1clayd.shop",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb"
+    },
+    {
+      "name": "日本+东京Amazon数据中心",
+      "password": "ca71cf46-cebd-42f1-8c1f-42f60dac6246",
+      "port": 20003,
+      "server": "sclass-c2.catcat321.com",
+      "servername": "hk.catxstar.com",
+      "tls": true,
+      "type": "trojan",
+      "udp": true
     },
     {
       "client-fingerprint": "firefox",
@@ -73,38 +97,7 @@
         "public-key": "",
         "short-id": "eb3f70d5c2adb308"
       },
-      "server": "170.62.194.103",
-      "servername": "anytype.io",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "e9a26cdb-9557-4575-971b-49ce16f905ac"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "德国+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "3c32e1d148f1b29c"
-      },
-      "server": "212.2.39.52",
-      "servername": "8d3887t.nl25.h1clayd.shop",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "2d6b68d0-8376-4338-8225-db1c8226a6eb"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "美国+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "eb3f70d5c2adb308"
-      },
-      "server": "170.62.194.102",
+      "server": "170.62.194.101",
       "servername": "anytype.io",
       "tls": true,
       "type": "vless",
