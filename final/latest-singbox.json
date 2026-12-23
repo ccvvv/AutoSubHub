@@ -45,19 +45,14 @@
         "美国_加州_09",
         "🇲🇽 墨西哥 | MEX",
         "🇫🇷 法国 | FRA 3",
-        "🇵🇱 波兰 | POL 2",
-        "美国_加州_02",
         "美国_加州_03",
         "美国_加州_05",
         "美国_加州_12",
-        "美国_加州_13",
         "🇫🇷 法国 | FRA 2",
         "🇫🇷 法国 | FRA",
-        "🇨🇦 [341.6ms +/-5ms] vless-2212161592",
         "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
         "🇩🇪 德国 | DEU 4 [d5d7e8]",
         "🇩🇪 德国 | DEU 5 [9fea4f]",
-        "🇮🇪 爱尔兰 | IRL",
         "🇹🇭 泰国 | THA",
         "🇺🇸 美国 | USA 13"
       ]
@@ -73,19 +68,14 @@
         "美国_加州_09",
         "🇲🇽 墨西哥 | MEX",
         "🇫🇷 法国 | FRA 3",
-        "🇵🇱 波兰 | POL 2",
-        "美国_加州_02",
         "美国_加州_03",
         "美国_加州_05",
         "美国_加州_12",
-        "美国_加州_13",
         "🇫🇷 法国 | FRA 2",
         "🇫🇷 法国 | FRA",
-        "🇨🇦 [341.6ms +/-5ms] vless-2212161592",
         "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
         "🇩🇪 德国 | DEU 4 [d5d7e8]",
         "🇩🇪 德国 | DEU 5 [9fea4f]",
-        "🇮🇪 爱尔兰 | IRL",
         "🇹🇭 泰国 | THA",
         "🇺🇸 美国 | USA 13"
       ],
@@ -203,40 +193,6 @@
       "down_mbps": 55
     },
     {
-      "tag": "🇵🇱 波兰 | POL 2",
-      "server": "212.2.34.190",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "5e080dc4-90ba-4cf1-b87b-cb6c1618c441",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "3f5607t.nl16.dunmore.icu",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "firefox"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk",
-          "short_id": "9efb5271d6c5a1c1"
-        }
-      }
-    },
-    {
-      "tag": "美国_加州_02",
-      "server": "137.175.82.44",
-      "server_port": 20022,
-      "type": "hysteria",
-      "auth_str": "dongtaiwang.com",
-      "tls": {
-        "enabled": true
-      },
-      "up_mbps": 11,
-      "down_mbps": 55,
-      "network": "udp"
-    },
-    {
       "tag": "美国_加州_03",
       "server": "137.175.82.44",
       "server_port": 25673,
@@ -276,19 +232,6 @@
       "network": "udp"
     },
     {
-      "tag": "美国_加州_13",
-      "server": "38.174.184.194",
-      "server_port": 20022,
-      "type": "hysteria",
-      "auth_str": "dongtaiwang.com",
-      "tls": {
-        "enabled": true
-      },
-      "up_mbps": 20,
-      "down_mbps": 20,
-      "network": "udp"
-    },
-    {
       "tag": "🇫🇷 法国 | FRA 2",
       "server": "195.154.44.227",
       "server_port": 55668,
@@ -312,27 +255,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "network": "udp"
-    },
-    {
-      "tag": "🇨🇦 [341.6ms +/-5ms] vless-2212161592",
-      "server": "178.93.212.214",
-      "server_port": 52014,
-      "type": "vless",
-      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "cloudflare.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
-          "short_id": "d4b7e8c1a9f2b3e5"
-        }
-      }
     },
     {
       "tag": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
@@ -398,28 +320,6 @@
           "public_key": "1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A",
           "short_id": "eb3f70d5c2adb308"
         }
-      }
-    },
-    {
-      "tag": "🇮🇪 爱尔兰 | IRL",
-      "server": "99.80.253.204",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "8fc5c745-cc94-42f1-b162-9e8c58701ec7",
-      "tls": {
-        "enabled": true,
-        "server_name": "aws59-8a46.ir-learn.com",
-        "alpn": [
-          "http/1.1"
-        ],
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/Cpanel/Api/Logs/key=93oaeyj82gnu3lseylb0alyufcqsxq6c3rvq4nqa7d5h5uko9ghqlyxfce24opag"
       }
     },
     {
