@@ -163,7 +163,18 @@ if receipt_count is not None and receipt_count != len(seen):
 
 final_nodes = [proxy_by_name[id_to_name[nid]] for nid in id_to_name if nid in included_ids]
 if not final_nodes:
-    # A fully confirmed-dead batch must clear the stale final subscription.
+    # Never turn a schema mismatch into a successful empty publication. If the
+    # phone reports passed Network Quality nodes but none satisfy the backend
+    # gate, fail the job so the receipt remains available for diagnosis/retry.
+    if is_network_quality_receipt and any(
+        isinstance(item, dict) and item.get("status") == "passed" for item in results
+    ):
+        raise SystemExit(
+            "Network Quality receipt contains passed nodes but none passed backend "
+            "metric validation; refusing to publish an empty subscription or consume the receipt."
+        )
+    # A genuinely empty result is emitted for lifecycle handling, but the
+    # workflow's pre-publication guard prevents automatic empty publication.
     with open(out_path, "w", encoding="utf-8") as handle:
         yaml.safe_dump({"proxies": [], "proxy-groups": [], "rules": []},
                        handle, allow_unicode=True, sort_keys=False)
@@ -172,7 +183,7 @@ if not final_nodes:
         with open(output_path, "a", encoding="utf-8") as handle:
             handle.write("has_final_nodes=false\n")
             handle.write("has_final_config=true\n")
-    print("No phone-approved nodes met the configured download validation; publish an empty final subscription and consume the complete receipt.")
+    print("No phone-approved nodes met the applicable final quality gate; automatic publication is blocked.")
     raise SystemExit(0)
 
 # Publish only nodes that passed the phone lifecycle gate and the applicable final quality gate.
