@@ -47,48 +47,6 @@ proxies:
   type: hysteria
   up: '100'
   x-toolall-mihomo: true
-- name: 🇩🇪DE_15|3.6MB/s
-  port: 443
-  server: 172.64.68.89
-  skip-cert-verify: true
-  tls: true
-  type: http
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 🇺🇸US_23|1.7MB/s
-  port: 25673
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 100 Mbps
-  name: 美国_加州_06
-  port: 35678
-  protocol: udp
-  server: 204.202.24.20
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  up: 100 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_07
-  port: 35678
-  protocol: udp
-  server: 204.202.24.21
-  skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  up: 20 Mbps
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -113,19 +71,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11 Mbps
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: r7Kp4mN9tQ2v
-  name: 🇨🇿 捷克 | CZE
-  network: grpc
-  port: 443
-  server: 189.74.118.19
-  servername: api.visteno.site
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
 - alterId: 0
   cipher: auto
   name: 🇲🇽 墨西哥 | MEX
@@ -149,84 +94,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  down: 55
-  name: 🇺🇸 美国 | USA 16
-  port: 22335
-  server: 198.200.57.142
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
-- name: 🇦🇹 奥地利 | AUT
-  server: 189.74.115.10
-  port: 443
-  type: vless
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: r5WB5FnSCt4eeBC1FJMfkWHbzsMuabo0Rc6wuAhlZUs
-    short-id: 'a8'
-  servername: api.erlenwiese.top
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- name: ProxyPool | 🇺🇸 美国 | USA 7
-  server: 137.175.82.42
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  sni: bing.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-- alterId: 0
-  cipher: auto
-  name: 🇲🇽MX_25|1.1MB/s|C001-260618
-  port: 1270
-  server: 151.242.20.8
-  skip-cert-verify: true
-  sub_tag: C001-260618
-  tls: true
-  type: vmess
-  udp: true
-  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-  network: tcp
-  servername: xmfhlpy.com
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: r7Kp4mN9tQ2v
-  name: 🇨🇿CZ_2|523KB/s|P002-260618
-  network: grpc
-  port: 443
-  server: 189.74.118.19
-  sub_tag: P002-260618
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7b874035-5cb5-4942-9998-5789ff17462e
-  servername: api.visteno.site
-- client-fingerprint: chrome
-  name: vless-2212030856
-  network: tcp
-  port: 10002
-  reality-opts:
-    public-key: Ar36unLg6MCbFSnbEoGRdgK9kgIH4p4GE5KYxRpg7DE
-    short-id: '9c131dce'
-  server: 112.121.184.194
-  servername: cloudflare.com
-  tls: true
-  type: vless
-  udp: true
-  uuid: 3f66a75b-bea0-4ff7-9f3e-292186dea758
 - name: 🇵🇱 波兰 | POL 2
   server: 212.2.34.190
   port: 443
@@ -241,20 +108,6 @@ proxies:
   servername: 3f5607t.nl16.dunmore.icu
   client-fingerprint: firefox
   network: tcp
-  udp: true
-- name: 🇺🇸 美国 | USA 8
-  server: 137.175.82.43
-  port: 20022
-  type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
-  up: 20
-  down: 20
-  protocol: none
-  sni: 137.175.82.43
-  skip-cert-verify: true
-  alpn:
-  - h3
   udp: true
 - alpn:
   - h3
@@ -284,18 +137,6 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 20 Mbps
-  name: 美国_加州_04
-  port: 20022
-  protocol: udp
-  server: 137.175.82.42
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
   name: 美国_加州_05
   port: 25674
   protocol: udp
@@ -304,30 +145,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_07 [7e35f5]
-  port: 25671
-  protocol: udp
-  server: 137.175.82.42
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_09 [b1c6db]
-  port: 20022
-  protocol: udp
-  server: 137.175.82.41
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -352,54 +169,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_14
-  port: 20022
-  protocol: udp
-  server: 137.175.82.43
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- client-fingerprint: firefox
-  name: 尼日尔_Niamey_01
-  port: 443
-  reality-opts:
-    public-key: N9wHuvC1zMMFD704if4BR6IkKfSXDSraM4QvDs6Dk2k
-    short-id: '5d790b096b251cd7'
-  server: 196.196.148.227
-  servername: 6d0d3ct.se5.h1clayd.shop
-  tls: true
-  type: vless
-  udp: true
-  uuid: 2d0e52a0-2600-46a2-9b98-14ac868ce341
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_19
-  port: 11008
-  protocol: udp
-  server: 38.6.222.131
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_20
-  port: 11008
-  protocol: udp
-  server: 38.6.222.132
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
 - name: Igareck Node 002 | 🇨🇦 Canada， Montreal (Ville-Marie) | 🌐 | [BL]
   type: vless
   server: 199.34.228.50
