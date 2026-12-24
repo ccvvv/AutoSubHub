@@ -103,6 +103,13 @@ def atomic_json(path: Path, value: dict) -> None:
     atomic_bytes(path, (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode())
 
 
+def atomic_compact_json(path: Path, value: dict) -> None:
+    """Write a compact JSON document without changing its schema or values."""
+    atomic_bytes(path, (json.dumps(
+        value, ensure_ascii=False, separators=(",", ":"), sort_keys=True
+    ) + "\n").encode())
+
+
 def atomic_yaml(path: Path, value: dict) -> bytes:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
@@ -653,7 +660,7 @@ def main() -> None:
         "pool_display": pool_display,
         "nodes": queue_manifest_nodes,
     }
-    atomic_json(Path("candidates/manifest.json"), candidate_manifest)
+    atomic_compact_json(Path("candidates/manifest.json"), candidate_manifest)
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
