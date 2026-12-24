@@ -103,30 +103,6 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: 美国_加州_03
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_05
-  port: 25674
-  protocol: udp
-  server: 38.174.184.195
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
   name: 美国_加州_12
   port: 25672
   protocol: udp
@@ -159,23 +135,6 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- name: 🇯🇵 [450.5ms +/-2ms] vless-2121156906
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: 0c0c806b
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
 - name: 🇩🇪 德国 | DEU 4 [d5d7e8]
   server: 170.62.194.103
   port: 443
@@ -228,6 +187,36 @@ proxies:
   skip-cert-verify: true
   alpn:
   - h3
+- name: end-gfw-kr64-VLESS
+  type: vless
+  server: 52.79.221.119
+  port: 443
+  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  network: tcp
+  tls: true
+  udp: true
+  flow: xtls-rprx-vision
+  servername: c0.ap-northeast-2.prod.dems.dex.lambda.aws.dev
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
+    short-id: e04a526b0b09c765
+    support-x25519mlkem768: true
+- name: end-gfw-kr64-HY2
+  type: hysteria2
+  server: 52.79.221.119
+  port: 443
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  sni: www.bing.com
+  skip-cert-verify: true
+  fingerprint: 896186feb20cb7403187a45ff3bd5ddc8bfbdd419d779d55d786189d36731a69
+- name: end-gfw-kr64-SS
+  type: ss
+  server: 52.79.221.119
+  port: 8443
+  cipher: chacha20-ietf-poly1305
+  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
+  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
@@ -239,16 +228,16 @@ proxy-groups:
   - 美国_加州_09
   - 🇲🇽 墨西哥 | MEX
   - 🇫🇷 法国 | FRA 3
-  - 美国_加州_03
-  - 美国_加州_05
   - 美国_加州_12
   - 🇫🇷 法国 | FRA 2
   - 🇫🇷 法国 | FRA
-  - 🇯🇵 [450.5ms +/-2ms] vless-2121156906
   - 🇩🇪 德国 | DEU 4 [d5d7e8]
   - 🇩🇪 德国 | DEU 5 [9fea4f]
   - 🇹🇭 泰国 | THA
   - 🇺🇸 美国 | USA 13
+  - end-gfw-kr64-VLESS
+  - end-gfw-kr64-HY2
+  - end-gfw-kr64-SS
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -263,15 +252,15 @@ proxy-groups:
   - 美国_加州_09
   - 🇲🇽 墨西哥 | MEX
   - 🇫🇷 法国 | FRA 3
-  - 美国_加州_03
-  - 美国_加州_05
   - 美国_加州_12
   - 🇫🇷 法国 | FRA 2
   - 🇫🇷 法国 | FRA
-  - 🇯🇵 [450.5ms +/-2ms] vless-2121156906
   - 🇩🇪 德国 | DEU 4 [d5d7e8]
   - 🇩🇪 德国 | DEU 5 [9fea4f]
   - 🇹🇭 泰国 | THA
   - 🇺🇸 美国 | USA 13
+  - end-gfw-kr64-VLESS
+  - end-gfw-kr64-HY2
+  - end-gfw-kr64-SS
 rules:
 - MATCH,手动选择

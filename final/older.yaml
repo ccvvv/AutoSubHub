@@ -99,33 +99,6 @@ proxies:
   sni: bing.com
   type: hysteria
   up: 11
-- name: 🇵🇱 波兰 | POL 2
-  server: 212.2.34.190
-  port: 443
-  type: vless
-  uuid: 5e080dc4-90ba-4cf1-b87b-cb6c1618c441
-  tls: true
-  packet-encoding: xudp
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: OjLew3k2i-OMQApqO51ESZywLjXGpYr2CVEy7TE0mWk
-    short-id: 9efb5271d6c5a1c1
-  servername: 3f5607t.nl16.dunmore.icu
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_02
-  port: 20022
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
 - alpn:
   - h3
   auth-str: dongtaiwang.com
@@ -164,18 +137,6 @@ proxies:
   up: 11 Mbps
 - alpn:
   - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_13
-  port: 20022
-  protocol: udp
-  server: 38.174.184.194
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- alpn:
-  - h3
   auth-str: github.com/Alvin9999-newpac/fanqiang
   auth_str: github.com/Alvin9999-newpac/fanqiang
   down: 20
@@ -198,20 +159,6 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- name: 🇨🇦 [341.6ms +/-5ms] vless-2212161592
-  server: 178.93.212.214
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
 - name: 🇯🇵 [450.5ms +/-2ms] vless-2121156906
   server: 139.162.91.137
   port: 443
@@ -255,20 +202,6 @@ proxies:
   servername: anytype.io
   client-fingerprint: firefox
   network: tcp
-- name: 🇮🇪 爱尔兰 | IRL
-  server: 99.80.253.204
-  port: 443
-  type: vless
-  uuid: 8fc5c745-cc94-42f1-b162-9e8c58701ec7
-  tls: true
-  alpn:
-  - http/1.1
-  servername: aws59-8a46.ir-learn.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /Cpanel/Api/Logs/key=93oaeyj82gnu3lseylb0alyufcqsxq6c3rvq4nqa7d5h5uko9ghqlyxfce24opag
-  udp: true
 - name: 🇹🇭 泰国 | THA
   server: 170.62.194.104
   port: 443
@@ -306,19 +239,14 @@ proxy-groups:
   - 美国_加州_09
   - 🇲🇽 墨西哥 | MEX
   - 🇫🇷 法国 | FRA 3
-  - 🇵🇱 波兰 | POL 2
-  - 美国_加州_02
   - 美国_加州_03
   - 美国_加州_05
   - 美国_加州_12
-  - 美国_加州_13
   - 🇫🇷 法国 | FRA 2
   - 🇫🇷 法国 | FRA
-  - 🇨🇦 [341.6ms +/-5ms] vless-2212161592
   - 🇯🇵 [450.5ms +/-2ms] vless-2121156906
   - 🇩🇪 德国 | DEU 4 [d5d7e8]
   - 🇩🇪 德国 | DEU 5 [9fea4f]
-  - 🇮🇪 爱尔兰 | IRL
   - 🇹🇭 泰国 | THA
   - 🇺🇸 美国 | USA 13
   url: https://www.gstatic.com/generate_204
@@ -335,19 +263,14 @@ proxy-groups:
   - 美国_加州_09
   - 🇲🇽 墨西哥 | MEX
   - 🇫🇷 法国 | FRA 3
-  - 🇵🇱 波兰 | POL 2
-  - 美国_加州_02
   - 美国_加州_03
   - 美国_加州_05
   - 美国_加州_12
-  - 美国_加州_13
   - 🇫🇷 法国 | FRA 2
   - 🇫🇷 法国 | FRA
-  - 🇨🇦 [341.6ms +/-5ms] vless-2212161592
   - 🇯🇵 [450.5ms +/-2ms] vless-2121156906
   - 🇩🇪 德国 | DEU 4 [d5d7e8]
   - 🇩🇪 德国 | DEU 5 [9fea4f]
-  - 🇮🇪 爱尔兰 | IRL
   - 🇹🇭 泰国 | THA
   - 🇺🇸 美国 | USA 13
 rules:

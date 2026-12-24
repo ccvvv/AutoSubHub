@@ -4,164 +4,523 @@ mode: rule
 log-level: warning
 ipv6: false
 proxies:
-- name: 🇯🇵 日本1
-  server: 45.76.100.165
-  port: 443
-  type: vless
-  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
-  tls: true
-  tfo: false
+- name: 🇺🇸US_24|7.2MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.217
   skip-cert-verify: true
-  reality-opts:
-    public-key: GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A
-    short-id: 9dde1fdb
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
+  sni: 138.199.35.217
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
   udp: true
-- alpn:
-  - h3
-  auth_str: dongtaiwang.com
-  down: '100'
-  name: 🇺🇸US_21|1.3MB/s
-  obfs: ''
-  port: 35678
-  protocol: ''
-  server: 204.202.24.20
+- name: 🇺🇸US_26|8.2MB/s|R002-260618
+  port: 9002
+  server: 138.199.35.196
   skip-cert-verify: true
-  sni: www.bing.com
-  type: hysteria
-  up: '100'
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: '100'
-  name: 🇺🇸US_8|1.2MB/s
-  password: dongtaiwang.com
-  port: 35678
-  server: 204.202.24.20
-  servername: www.bing.com
-  skip-cert-verify: true
-  sni: www.bing.com
+  sub_tag: R002-260618
   tls: true
-  type: hysteria
-  up: '100'
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_08
-  port: 35678
-  protocol: udp
-  server: 204.202.24.22
+  type: http
+  udp: true
+- name: 🇺🇸US_57|9.2MB/s|R002-260618
+  password: ''
+  port: 9002
+  server: 138.199.35.207
   skip-cert-verify: true
-  sni: www.bing.com
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: 🇺🇸US_58|5.8MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_59|8.0MB/s|R002-260618
+  password: ''
+  port: 9002
+  server: 138.199.35.212
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: 🇺🇸US_61|5.9MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_62|7.5MB/s|R002-260618
+  port: 9002
+  server: 138.199.35.196
+  skip-cert-verify: true
+  sni: 138.199.35.196
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇺🇸US_63|7.2MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  sni: 138.199.35.195
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_66|9.6MB/s|R002-260618
+  password: None
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_67|4.0MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_105|6.9MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_106|9.9MB/s|R002-260618
+  password: None
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_108|8.4MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.220
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_111|5.7MB/s|R002-260618
+  port: 9002
+  server: 138.199.35.195
+  skip-cert-verify: true
+  sni: 138.199.35.195
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇺🇸US_145|7.4MB/s|R002-260618
+  password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: 🇺🇸US_151|6.7MB/s|K001-260618
+  password: ''
+  port: 443
+  server: 172.64.69.89
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- name: 🇺🇸US_188|9.5MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.202
+  skip-cert-verify: true
+  sni: 138.199.35.202
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_189|9.1MB/s|R002-260618
+  port: 9002
+  server: 138.199.35.205
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: 🇺🇸US_190|7.9MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.206
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_191|5.3MB/s|K001-260618
+  password: ''
+  port: 443
+  server: 172.64.68.89
+  skip-cert-verify: true
+  sub_tag: K001-260618
+  tls: true
+  type: http
+  username: ''
+  udp: true
+- name: 🇺🇸US_194|8.3MB/s|R002-260618
+  password: None
+  port: 9002
+  server: 138.199.35.216
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_203|8.5MB/s|R002-260618
+  password: 'null'
+  port: 9002
+  server: 138.199.35.198
+  skip-cert-verify: true
+  sni: 138.199.35.198
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  username: 'null'
+  udp: true
+- name: 🇺🇸US_206|9.2MB/s|R002-260618
+  password: ''
+  port: 9002
+  server: 138.199.35.197
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+  username: ''
+  x-toolall-mihomo: true
+- name: 🇺🇸US_229|7.1MB/s|R002-260618
+  port: 9002
+  server: 138.199.35.217
+  skip-cert-verify: true
+  sub_tag: R002-260618
+  tls: true
+  type: http
+  udp: true
+- name: '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_1616c85e'
+  server: 137.175.82.41
+  port: 25674
   type: hysteria
   up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  down: 55 Mbps
-  name: 美国_加州_09
-  port: 22335
-  protocol: udp
-  server: 198.200.57.142
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
   skip-cert-verify: true
-  sni: bing.com
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_cf813eaf'
+  server: 137.175.82.44
+  port: 25673
   type: hysteria
   up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_4ba8c170'
+  server: 137.175.82.41
+  port: 25672
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_8ff10ffc'
+  server: 204.202.24.22
+  port: 35678
+  type: hysteria
+  up: 20 Mbps
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] U⚪🇫🇷ukn[🤖💬🔮🧩]_dokng.com_9e1f9abb'
+  server: 62.210.124.132
+  port: 24667
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_6f1156a1'
+  server: 204.202.24.20
+  port: 35678
+  type: hysteria
+  up: 100 Mbps
+  up-speed: 100
+  down: 100 Mbps
+  down-speed: 100
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_c77efe76'
+  server: 204.202.24.21
+  port: 35678
+  type: hysteria
+  up: 20 Mbps
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_0e08af6f'
+  server: 204.202.24.20
+  port: 35678
+  type: hysteria
+  up: 100 Mbps
+  up-speed: 100
+  down: 100 Mbps
+  down-speed: 100
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: www.bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_a73b7cf3'
+  server: 163.172.117.163
+  port: 36699
+  type: hysteria
+  protocol: udp
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a19a479b'
+  server: 62.210.124.132
+  port: 24667
+  type: hysteria
+  protocol: udp
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907'
+  server: 195.154.44.227
+  port: 55668
+  type: hysteria
+  up: 20 Mbps
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  auth: Z2l0aHViLmNvbS9BbHZpbjk5OTktbmV3cGFjL2ZhbnFpYW5n
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_ffd6f898'
+  server: 163.172.117.163
+  port: 36699
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_d1abc945'
+  server: 137.175.82.42
+  port: 20022
+  type: hysteria
+  up: 20 Mbps
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_33376466'
+  server: 137.175.82.43
+  port: 20022
+  type: hysteria
+  protocol: udp
+  up: 20 Mbps
+  up-speed: 20
+  down: 20 Mbps
+  down-speed: 20
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_44dc4b90'
+  server: 137.175.82.41
+  port: 20022
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_b6b968b0'
+  server: 62.210.70.191
+  port: 33221
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎞️]_dokng.com_8bff8738'
+  server: 198.200.57.142
+  port: 22335
+  type: hysteria
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  auth: Z2l0aHViLmNvbS9BbHZpbjk5OTktbmV3cGFjL2ZhbnFpYW5n
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
+- name: '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a5983cf6'
+  server: 62.210.70.191
+  port: 33221
+  type: hysteria
+  protocol: udp
+  up: 11 Mbps
+  up-speed: 11
+  down: 55 Mbps
+  down-speed: 55
+  auth-str: dongtaiwang.com
+  auth: ZG9uZ3RhaXdhbmcuY29t
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  tfo: false
 - alterId: 0
   cipher: auto
-  name: 🇲🇽 墨西哥 | MEX
+  name: vmess-2215666698
+  network: tcp
   port: 1270
-  server: 151.242.20.8
+  server: 185.215.132.8
   servername: xmfhlpy.com
-  skip-cert-verify: true
+  skip-cert-verify: false
   tls: true
   type: vmess
   udp: true
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 🇫🇷 法国 | FRA 3
-  port: 24667
-  server: 62.210.124.132
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
-  name: 美国_加州_12
-  port: 25672
-  protocol: udp
-  server: 137.175.82.43
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: github.com/Alvin9999-newpac/fanqiang
-  auth_str: github.com/Alvin9999-newpac/fanqiang
-  down: 20
-  name: 🇫🇷 法国 | FRA 2
-  port: 55668
-  server: 195.154.44.227
-  skip-cert-verify: true
-  type: hysteria
-  up: 20
-  x-toolall-mihomo: true
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  auth_str: dongtaiwang.com
-  down: 55
-  name: 🇫🇷 法国 | FRA
-  port: 36699
-  protocol: udp
-  server: 163.172.117.163
-  skip-cert-verify: true
-  type: hysteria
-  up: 11
-- name: 🇩🇪 德国 | DEU 4 [d5d7e8]
-  server: 170.62.194.103
-  port: 443
-  type: vless
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  servername: anytype.io
-  client-fingerprint: firefox
-  network: tcp
-- name: 🇩🇪 德国 | DEU 5 [9fea4f]
-  server: 170.62.194.102
-  port: 443
-  type: vless
-  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
-    short-id: eb3f70d5c2adb308
-  servername: anytype.io
-  client-fingerprint: firefox
-  network: tcp
-- name: 🇹🇭 泰国 | THA
+- name: 🇩🇪 德国 | DEU 3
   server: 170.62.194.104
   port: 443
   type: vless
@@ -175,69 +534,190 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇺🇸 美国 | USA 13
-  server: 38.6.222.132
-  port: 11008
+- name: 🇩🇪 德国 | DEU 6
+  server: 13.140.198.99
+  port: 7341
+  type: ss
+  cipher: chacha20-ietf-poly1305
+  password: xncV7u7I9d4RH22tGv_cisjitXez8003
+  udp: true
+- name: 🇩🇪 德国 | DEU 7
+  server: 170.62.194.102
+  port: 443
+  type: vless
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  servername: anytype.io
+  client-fingerprint: firefox
+  network: tcp
+- name: 🇩🇪 德国 | DEU 11
+  server: 170.62.194.101
+  port: 443
+  type: vless
+  uuid: e9a26cdb-9557-4575-971b-49ce16f905ac
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 1hvOFOrLi0wFaffJzd_0VnH6XVQybLcCqDd_vatXM1A
+    short-id: eb3f70d5c2adb308
+  servername: anytype.io
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇩🇪 德国 | DEU 12 [5ba1a9]
+  server: 3.251.96.193
+  port: 443
+  type: ss
+  cipher: 2022-blake3-chacha20-poly1305
+  password: n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA=
+  udp: true
+- name: 🇩🇪 德国 | DEU 13
+  server: 95.177.109.35
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+- name: 🇫🇷 法国 | FRA 2
+  server: 195.154.44.227
+  port: 55668
   type: hysteria
-  auth_str: dongtaiwang.com
-  auth-str: dongtaiwang.com
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
+  up: 20
+  down: 20
+  skip-cert-verify: true
+  alpn:
+  - h3
+- name: 🇬🇧 英国 | GBR [3e1213]
+  server: 178.107.58.14
+  port: 443
+  type: vless
+  uuid: 0464cd00-392d-4c5e-8fbc-f11b28110892
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: tApd-0KLGjOb1mUQcYJfMkvlI1av0mhva-yHkLji1BQ
+  servername: gb01.importmsk.org
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇱🇹 立陶宛 | LTU
+  server: 93.115.24.245
+  port: 443
+  type: vless
+  uuid: de84ebc1-b565-4036-8bdd-5e6e3612a516
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: jz3Op12vkRb1rBSiTh3Qn8MA2gnTJRZRYGBfd6dL4jE
+  servername: lt.caminoso.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇱🇹 立陶宛 | LTU 2
+  server: 84.32.215.27
+  port: 443
+  type: vless
+  uuid: a5d47cbf-5cc7-4054-a4af-9db90eb080f1
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ
+    short-id: 8cb4b6e9719e
+  servername: lt.bvps.cloud
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇺🇸 美国 | USA 6
+  server: 185.215.132.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇺🇸 美国 | USA 14 [4b124e]
+  server: 198.200.57.142
+  port: 22335
+  type: hysteria
+  auth_str: github.com/Alvin9999-newpac/fanqiang
+  auth-str: github.com/Alvin9999-newpac/fanqiang
   up: 11
   down: 55
   sni: bing.com
   skip-cert-verify: true
   alpn:
   - h3
-- name: end-gfw-kr64-VLESS
-  type: vless
-  server: 52.79.221.119
-  port: 443
-  uuid: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  network: tcp
-  tls: true
-  udp: true
-  flow: xtls-rprx-vision
-  servername: c0.ap-northeast-2.prod.dems.dex.lambda.aws.dev
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE
-    short-id: e04a526b0b09c765
-    support-x25519mlkem768: true
-- name: end-gfw-kr64-HY2
-  type: hysteria2
-  server: 52.79.221.119
-  port: 443
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  sni: www.bing.com
-  skip-cert-verify: true
-  fingerprint: 896186feb20cb7403187a45ff3bd5ddc8bfbdd419d779d55d786189d36731a69
-- name: end-gfw-kr64-SS
-  type: ss
-  server: 52.79.221.119
-  port: 8443
-  cipher: chacha20-ietf-poly1305
-  password: 7e68e32f-8015-4f37-9082-70e8b0b58043
-  udp: true
 proxy-groups:
 - name: AUTO
   type: url-test
   proxies:
-  - 🇯🇵 日本1
-  - 🇺🇸US_21|1.3MB/s
-  - 🇺🇸US_8|1.2MB/s
-  - 美国_加州_08
-  - 美国_加州_09
-  - 🇲🇽 墨西哥 | MEX
-  - 🇫🇷 法国 | FRA 3
-  - 美国_加州_12
+  - 🇺🇸US_24|7.2MB/s|R002-260618
+  - 🇺🇸US_26|8.2MB/s|R002-260618
+  - 🇺🇸US_57|9.2MB/s|R002-260618
+  - 🇺🇸US_58|5.8MB/s|R002-260618
+  - 🇺🇸US_59|8.0MB/s|R002-260618
+  - 🇺🇸US_61|5.9MB/s|R002-260618
+  - 🇺🇸US_62|7.5MB/s|R002-260618
+  - 🇺🇸US_63|7.2MB/s|R002-260618
+  - 🇺🇸US_66|9.6MB/s|R002-260618
+  - 🇺🇸US_67|4.0MB/s|R002-260618
+  - 🇺🇸US_105|6.9MB/s|R002-260618
+  - 🇺🇸US_106|9.9MB/s|R002-260618
+  - 🇺🇸US_108|8.4MB/s|R002-260618
+  - 🇺🇸US_111|5.7MB/s|R002-260618
+  - 🇺🇸US_145|7.4MB/s|R002-260618
+  - 🇺🇸US_151|6.7MB/s|K001-260618
+  - 🇺🇸US_188|9.5MB/s|R002-260618
+  - 🇺🇸US_189|9.1MB/s|R002-260618
+  - 🇺🇸US_190|7.9MB/s|R002-260618
+  - 🇺🇸US_191|5.3MB/s|K001-260618
+  - 🇺🇸US_194|8.3MB/s|R002-260618
+  - 🇺🇸US_203|8.5MB/s|R002-260618
+  - 🇺🇸US_206|9.2MB/s|R002-260618
+  - 🇺🇸US_229|7.1MB/s|R002-260618
+  - '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_1616c85e'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_cf813eaf'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_4ba8c170'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_8ff10ffc'
+  - '[Hysteria] U⚪🇫🇷ukn[🤖💬🔮🧩]_dokng.com_9e1f9abb'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_6f1156a1'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_c77efe76'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_0e08af6f'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_a73b7cf3'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a19a479b'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_ffd6f898'
+  - '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_d1abc945'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_33376466'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_44dc4b90'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_b6b968b0'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎞️]_dokng.com_8bff8738'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a5983cf6'
+  - vmess-2215666698
+  - 🇩🇪 德国 | DEU 3
+  - 🇩🇪 德国 | DEU 6
+  - 🇩🇪 德国 | DEU 7
+  - 🇩🇪 德国 | DEU 11
+  - 🇩🇪 德国 | DEU 12 [5ba1a9]
+  - 🇩🇪 德国 | DEU 13
   - 🇫🇷 法国 | FRA 2
-  - 🇫🇷 法国 | FRA
-  - 🇩🇪 德国 | DEU 4 [d5d7e8]
-  - 🇩🇪 德国 | DEU 5 [9fea4f]
-  - 🇹🇭 泰国 | THA
-  - 🇺🇸 美国 | USA 13
-  - end-gfw-kr64-VLESS
-  - end-gfw-kr64-HY2
-  - end-gfw-kr64-SS
+  - 🇬🇧 英国 | GBR [3e1213]
+  - 🇱🇹 立陶宛 | LTU
+  - 🇱🇹 立陶宛 | LTU 2
+  - 🇺🇸 美国 | USA 6
+  - 🇺🇸 美国 | USA 14 [4b124e]
   url: https://www.gstatic.com/generate_204
   interval: 300
   tolerance: 80
@@ -245,22 +725,60 @@ proxy-groups:
   type: select
   proxies:
   - AUTO
-  - 🇯🇵 日本1
-  - 🇺🇸US_21|1.3MB/s
-  - 🇺🇸US_8|1.2MB/s
-  - 美国_加州_08
-  - 美国_加州_09
-  - 🇲🇽 墨西哥 | MEX
-  - 🇫🇷 法国 | FRA 3
-  - 美国_加州_12
+  - 🇺🇸US_24|7.2MB/s|R002-260618
+  - 🇺🇸US_26|8.2MB/s|R002-260618
+  - 🇺🇸US_57|9.2MB/s|R002-260618
+  - 🇺🇸US_58|5.8MB/s|R002-260618
+  - 🇺🇸US_59|8.0MB/s|R002-260618
+  - 🇺🇸US_61|5.9MB/s|R002-260618
+  - 🇺🇸US_62|7.5MB/s|R002-260618
+  - 🇺🇸US_63|7.2MB/s|R002-260618
+  - 🇺🇸US_66|9.6MB/s|R002-260618
+  - 🇺🇸US_67|4.0MB/s|R002-260618
+  - 🇺🇸US_105|6.9MB/s|R002-260618
+  - 🇺🇸US_106|9.9MB/s|R002-260618
+  - 🇺🇸US_108|8.4MB/s|R002-260618
+  - 🇺🇸US_111|5.7MB/s|R002-260618
+  - 🇺🇸US_145|7.4MB/s|R002-260618
+  - 🇺🇸US_151|6.7MB/s|K001-260618
+  - 🇺🇸US_188|9.5MB/s|R002-260618
+  - 🇺🇸US_189|9.1MB/s|R002-260618
+  - 🇺🇸US_190|7.9MB/s|R002-260618
+  - 🇺🇸US_191|5.3MB/s|K001-260618
+  - 🇺🇸US_194|8.3MB/s|R002-260618
+  - 🇺🇸US_203|8.5MB/s|R002-260618
+  - 🇺🇸US_206|9.2MB/s|R002-260618
+  - 🇺🇸US_229|7.1MB/s|R002-260618
+  - '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_1616c85e'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_cf813eaf'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_4ba8c170'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_8ff10ffc'
+  - '[Hysteria] U⚪🇫🇷ukn[🤖💬🔮🧩]_dokng.com_9e1f9abb'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_6f1156a1'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_c77efe76'
+  - '[Hysteria] A🟢🇺🇸res[🤖💬🔮🧩]_dokng.com_0e08af6f'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_a73b7cf3'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a19a479b'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907'
+  - '[Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_ffd6f898'
+  - '[Hysteria] D🔴🇺🇸hos[💬🔮🧩🎵]_dokng.com_d1abc945'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🧩]_dokng.com_33376466'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎵]_dokng.com_44dc4b90'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_b6b968b0'
+  - '[Hysteria] D🔴🇺🇸hos[🤖💬🔮🎞️]_dokng.com_8bff8738'
+  - '[Hysteria] D🔴🇫🇷hos[🤖💬🔮🧩]_dokng.com_a5983cf6'
+  - vmess-2215666698
+  - 🇩🇪 德国 | DEU 3
+  - 🇩🇪 德国 | DEU 6
+  - 🇩🇪 德国 | DEU 7
+  - 🇩🇪 德国 | DEU 11
+  - 🇩🇪 德国 | DEU 12 [5ba1a9]
+  - 🇩🇪 德国 | DEU 13
   - 🇫🇷 法国 | FRA 2
-  - 🇫🇷 法国 | FRA
-  - 🇩🇪 德国 | DEU 4 [d5d7e8]
-  - 🇩🇪 德国 | DEU 5 [9fea4f]
-  - 🇹🇭 泰国 | THA
-  - 🇺🇸 美国 | USA 13
-  - end-gfw-kr64-VLESS
-  - end-gfw-kr64-HY2
-  - end-gfw-kr64-SS
+  - 🇬🇧 英国 | GBR [3e1213]
+  - 🇱🇹 立陶宛 | LTU
+  - 🇱🇹 立陶宛 | LTU 2
+  - 🇺🇸 美国 | USA 6
+  - 🇺🇸 美国 | USA 14 [4b124e]
 rules:
 - MATCH,手动选择
