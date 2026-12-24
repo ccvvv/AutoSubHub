@@ -98,30 +98,6 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: 美国_加州_03
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_05
-  port: 25674
-  protocol: udp
-  server: 38.174.184.195
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
   name: 美国_加州_12
   port: 25672
   protocol: udp
@@ -154,23 +130,6 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- name: 🇯🇵 [450.5ms +/-2ms] vless-2121156906
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: '0c0c806b'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
 - name: 🇩🇪 德国 | DEU 4 [d5d7e8]
   server: 170.62.194.103
   port: 443

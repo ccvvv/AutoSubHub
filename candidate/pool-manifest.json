@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "generated_at": "2026-12-24T01:27:06Z",
   "nodes": [
     {
@@ -185,52 +186,6 @@
       ]
     },
     {
-      "fingerprint": "b1d85e6df33eaf97a61e0eefa691e35ddb31b073dae6a0d985f345fdfaa63696",
-      "name": "美国_加州_03",
-      "node_id": "b1d85e6df33eaf97a61e0eefa691e35ddb31b073dae6a0d985f345fdfaa63696",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_protocol",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "source_names": [
-        "美国_加州_03"
-      ],
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
-      "fingerprint": "f246705b1ac8e70cf9f1314aa5386bb5f2369a3e410012df1b8525f669266628",
-      "name": "美国_加州_05",
-      "node_id": "f246705b1ac8e70cf9f1314aa5386bb5f2369a3e410012df1b8525f669266628",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "not_applicable_or_unknown",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "native_protocol",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "protocol_native",
-        "reason": "hysteria uses an encrypted transport",
-        "server_support": "confirmed_by_protocol"
-      },
-      "source_names": [
-        "美国_加州_05"
-      ],
-      "sources": [
-        "source-019"
-      ]
-    },
-    {
       "fingerprint": "7ba548c72f0cb75e8fb0795ac73cbc758a494c4a782897623783262765c99406",
       "name": "美国_加州_12",
       "node_id": "7ba548c72f0cb75e8fb0795ac73cbc758a494c4a782897623783262765c99406",
@@ -302,27 +257,6 @@
         "source-013",
         "source-005",
         "source-017"
-      ]
-    },
-    {
-      "fingerprint": "34b8cd4a25a8ee36cf24f7b7c0d2543fa7f75fd1a641225f313025b7c30eb017",
-      "name": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-      "node_id": "34b8cd4a25a8ee36cf24f7b7c0d2543fa7f75fd1a641225f313025b7c30eb017",
-      "security": {
-        "auto_enable_eligible": false,
-        "certificate_verification": "enabled_or_default",
-        "classification": "encrypted",
-        "config_only": true,
-        "encryption_capability": "optional_tls_or_reality",
-        "encryption_status": "enabled",
-        "live_verified": false,
-        "method": "reality",
-        "reason": "REALITY public-key parameters are configured",
-        "server_support": "confirmed_by_active_config"
-      },
-      "source_names": [],
-      "sources": [
-        "source-007"
       ]
     },
     {
@@ -114596,20 +114530,5 @@
         "source-020"
       ]
     }
-  ],
-  "schema_version": 1,
-  "security_summary": {
-    "capability_unknown": 0,
-    "certificate_verification_disabled": 211,
-    "enabled": 1562,
-    "encrypted": 1562,
-    "native_capability": 789,
-    "not_enabled": 3216,
-    "optional_tls_capability": 3989,
-    "server_support_confirmed": 1562,
-    "server_support_unknown": 3216,
-    "status_unknown": 0,
-    "unencrypted": 3216,
-    "unknown": 0
-  }
+  ]
 }

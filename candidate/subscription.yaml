@@ -98,30 +98,6 @@ proxies:
   - h3
   auth-str: dongtaiwang.com
   down: 55 Mbps
-  name: 美国_加州_03
-  port: 25673
-  protocol: udp
-  server: 137.175.82.44
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 11 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 20 Mbps
-  name: 美国_加州_05
-  port: 25674
-  protocol: udp
-  server: 38.174.184.195
-  skip-cert-verify: true
-  sni: bing.com
-  type: hysteria
-  up: 20 Mbps
-- alpn:
-  - h3
-  auth-str: dongtaiwang.com
-  down: 55 Mbps
   name: 美国_加州_12
   port: 25672
   protocol: udp
@@ -154,23 +130,6 @@ proxies:
   skip-cert-verify: true
   type: hysteria
   up: 11
-- name: 🇯🇵 [450.5ms +/-2ms] vless-2121156906
-  server: 139.162.91.137
-  port: 443
-  type: vless
-  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
-  udp: true
-  tls: true
-  servername: itunes.apple.com
-  reality-opts:
-    public-key: 4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw
-    short-id: '0c0c806b'
-    support-x25519mlkem768: true
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers: {}
 - name: 🇩🇪 德国 | DEU 4 [d5d7e8]
   server: 170.62.194.103
   port: 443
@@ -603,7 +562,7 @@ proxies:
     path: /l33tLhx0SFASG4l9FERJ1g
     headers:
       Host: abibas.nl.eu.org
-- name: Igareck Node 034 | 🇵🇱 Poland， Warsaw (Śródmieście) | [B
+- name: Igareck Node 034 | 🇵🇱 Poland， Warsaw (Śródmieście) | [BL] [22d9f5]
   type: vless
   server: 5f3c83g.pl14.hopnode.icu
   port: 443
@@ -618,7 +577,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: a3f57891e6a5
-- name: Igareck Node 035 | 🇵🇱 Poland， Warsaw (Śródmieście) | [B
+- name: Igareck Node 035 | 🇵🇱 Poland， Warsaw (Śródmieście) | [BL] [d1ae59]
   type: vless
   server: cc74a7x.pl14.hopnode.icu
   port: 443
@@ -634,7 +593,7 @@ proxies:
   xhttp-opts:
     path: /54cfbde32d13
     mode: auto
-- name: Igareck Node 040 | 🇵🇱 Poland， Warsaw (Śródmieście) | [B
+- name: Igareck Node 040 | 🇵🇱 Poland， Warsaw (Śródmieście) | [BL]
   type: vless
   server: c739cet.pl6.hopnode.icu
   port: 443
@@ -709,7 +668,7 @@ proxies:
   network: ws
   ws-opts:
     path: /cfws
-- name: 'Igareck Node 059 | 🇺🇸 United States， Greenwood Village '
+- name: Igareck Node 059 | 🇺🇸 United States， Greenwood Village | [BL]
   type: vless
   server: 12c3cdg.de26.hopnode.icu
   port: 443
@@ -724,7 +683,8 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 446c8bdfd114
-- name: Igareck Node 060 | 🇺🇸 United States， Newark (Central Bu
+- name: Igareck Node 060 | 🇺🇸 United States， Newark (Central Business District) |
+    [BL]
   type: vless
   server: 79.182.72.116
   port: 443
@@ -805,7 +765,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: grpc
-- name: Igareck Node 068 | 🇺🇸 United States， Orem | [BL] [89494
+- name: Igareck Node 068 | 🇺🇸 United States， Orem | [BL] [89494c]
   type: vless
   server: cli3068.ch2-dlw31.wcloud.su
   port: 8443
@@ -1160,7 +1120,7 @@ proxies:
   udp: true
   tls: true
   servername: xmfhlpy.com
-- name: Igareck Node 118 | 🇺🇸 United States， Chicago | 🌐 | [BL]
+- name: Igareck Node 118 | 🇺🇸 United States， Chicago | 🌐 | [BL] [0c7768]
   type: vmess
   server: 104.17.136.198
   port: 443
@@ -1256,7 +1216,7 @@ proxies:
     path: /ws
     headers:
       Host: vmess.lbw666.dpdns.org
-- name: Igareck Node 130 | 🇺🇸 United States， Chicago | 🌐 | [BL]
+- name: Igareck Node 130 | 🇺🇸 United States， Chicago | 🌐 | [BL] [b5bc7c]
   type: vmess
   server: 104.24.0.1
   port: 443
@@ -10880,7 +10840,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 446c8bdfd114
-- name: '🇺🇸 United States, Newark (Central Business District) | '
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [ac69e5]
   type: vless
   server: 39fa1bx.nl28.kettlemoor.icu
   port: 443
@@ -10892,7 +10852,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'a4c729a66fc5a530'
-- name: 🇺🇸 United States, Newark (Central Business Distr-2
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [f86210]
   type: vless
   server: 4cbbbbt.nl28.kettlemoor.icu
   port: 443
@@ -10904,7 +10864,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'fa70d1e471ada5da'
-- name: 🇺🇸 United States, Newark (Central Business Distr-3
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [deb317]
   type: vless
   server: 64fcdag.nl28.kettlemoor.icu
   port: 443
@@ -10919,7 +10879,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 320cf91358c1
-- name: 🇺🇸 United States, Newark (Central Business Distr-4
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [f88f9b]
   type: vless
   server: 64fcdag.nl28.kettlemoor.icu
   port: 443
@@ -10934,7 +10894,7 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 320cf91358c1
-- name: 🇺🇸 United States, Newark (Central Business Distr-5
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [ad636c]
   type: vless
   server: 4cbbbbt.nl28.hopnode.icu
   port: 443
@@ -10946,7 +10906,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'fa70d1e471ada5da'
-- name: 🇺🇸 United States, Newark (Central Business Distr-6
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [b1e181]
   type: vless
   server: 39fa1bx.nl28.hopnode.icu
   port: 443
@@ -10958,7 +10918,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: 'a4c729a66fc5a530'
-- name: 🇺🇸 United States, Newark (Central Business Distr-7
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [a53e5e]
   type: vless
   server: 64fcdag.nl28.hopnode.icu
   port: 443
@@ -11586,7 +11546,7 @@ proxies:
   reality-opts:
     public-key: ''
     short-id: '1cd0297ec7670866'
-- name: 🇺🇸 United States, Newark (Central Business Distr-8
+- name: 🇺🇸 United States, Newark (Central Business District) | [BL] [d82469]
   type: vless
   server: 79.182.72.116
   port: 443
@@ -28978,7 +28938,7 @@ proxies:
     path: /GOrbEh
     headers:
       Host: rubifen.adaspoloandco.com
-- name: 👉🆔@v2ray_configs_pool📡🇫🇮®️Finland©️Helsinki🅿️ping:56.99
+- name: 👉🆔@v2ray_configs_pool📡🇫🇮®️Finland©️Helsinki🅿️ping:56.99ms
   type: vless
   server: w6.homestorage.online
   port: 443
