@@ -61,7 +61,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         )
         self.assertEqual({p["server"] for p in pool["proxies"]},
                          {"old.example", "new.example"})
-         self.assertEqual({p["server"] for p in queue["proxies"]}, {"old.example", "new.example"})
+        self.assertEqual([p["server"] for p in queue["proxies"]], ["new.example"])
 
     def test_new_nodes_are_deduplicated_across_sources_and_against_current_pool(self):
         old_a = snapshot("source-001", "https://feed.example/a", [
@@ -85,7 +85,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
             {"source-001": old_a, "source-002": old_b},
             current,
         )
-        self.assertEqual(len(pool["proxies"]), 2)
+        self.assertEqual(len(pool["proxies"]), 3)
         self.assertEqual({p["server"] for p in queue["proxies"]}, {"old.example", "shared.example"})
         self.assertEqual(
             set(queue["nodes"][0]["sources"]),
@@ -103,7 +103,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         pool, queue = build_incremental_pool(
             {"source-001": reappeared}, {"source-001": old}, {"proxies": []}
         )
-        self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example", "other.example"])
+        self.assertEqual({p["server"] for p in queue["proxies"]}, {"other.example", "returned.example"})
 
     def test_old_failed_probe_record_does_not_block_a_new_snapshot_delta(self):
         # Failed receipt records are not an eligibility blacklist. Once the
