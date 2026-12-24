@@ -45,16 +45,16 @@
         "美国_加州_09",
         "🇲🇽 墨西哥 | MEX",
         "🇫🇷 法国 | FRA 3",
-        "美国_加州_03",
-        "美国_加州_05",
         "美国_加州_12",
         "🇫🇷 法国 | FRA 2",
         "🇫🇷 法国 | FRA",
-        "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
         "🇩🇪 德国 | DEU 4 [d5d7e8]",
         "🇩🇪 德国 | DEU 5 [9fea4f]",
         "🇹🇭 泰国 | THA",
-        "🇺🇸 美国 | USA 13"
+        "🇺🇸 美国 | USA 13",
+        "end-gfw-kr64-VLESS",
+        "end-gfw-kr64-HY2",
+        "end-gfw-kr64-SS"
       ]
     },
     {
@@ -68,16 +68,16 @@
         "美国_加州_09",
         "🇲🇽 墨西哥 | MEX",
         "🇫🇷 法国 | FRA 3",
-        "美国_加州_03",
-        "美国_加州_05",
         "美国_加州_12",
         "🇫🇷 法国 | FRA 2",
         "🇫🇷 法国 | FRA",
-        "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
         "🇩🇪 德国 | DEU 4 [d5d7e8]",
         "🇩🇪 德国 | DEU 5 [9fea4f]",
         "🇹🇭 泰国 | THA",
-        "🇺🇸 美国 | USA 13"
+        "🇺🇸 美国 | USA 13",
+        "end-gfw-kr64-VLESS",
+        "end-gfw-kr64-HY2",
+        "end-gfw-kr64-SS"
       ],
       "url": "https://cp.cloudflare.com/generate_204",
       "interval": "3m",
@@ -193,32 +193,6 @@
       "down_mbps": 55
     },
     {
-      "tag": "美国_加州_03",
-      "server": "137.175.82.44",
-      "server_port": 25673,
-      "type": "hysteria",
-      "auth_str": "dongtaiwang.com",
-      "tls": {
-        "enabled": true
-      },
-      "up_mbps": 11,
-      "down_mbps": 55,
-      "network": "udp"
-    },
-    {
-      "tag": "美国_加州_05",
-      "server": "38.174.184.195",
-      "server_port": 25674,
-      "type": "hysteria",
-      "auth_str": "dongtaiwang.com",
-      "tls": {
-        "enabled": true
-      },
-      "up_mbps": 20,
-      "down_mbps": 20,
-      "network": "udp"
-    },
-    {
       "tag": "美国_加州_12",
       "server": "137.175.82.43",
       "server_port": 25672,
@@ -255,30 +229,6 @@
       "up_mbps": 11,
       "down_mbps": 55,
       "network": "udp"
-    },
-    {
-      "tag": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-      "server": "139.162.91.137",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
-      "tls": {
-        "enabled": true,
-        "server_name": "itunes.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
-          "short_id": "0c0c806b"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws"
-      }
     },
     {
       "tag": "🇩🇪 德国 | DEU 4 [d5d7e8]",
@@ -354,6 +304,47 @@
       },
       "up_mbps": 11,
       "down_mbps": 55
+    },
+    {
+      "tag": "end-gfw-kr64-VLESS",
+      "server": "52.79.221.119",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "c0.ap-northeast-2.prod.dems.dex.lambda.aws.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "DHOrfoin7TeRpnIoU3d6qT5Yrq3QPVFp49kApATA4iE",
+          "short_id": "e04a526b0b09c765"
+        }
+      }
+    },
+    {
+      "tag": "end-gfw-kr64-HY2",
+      "server": "52.79.221.119",
+      "server_port": 443,
+      "type": "hysteria2",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "end-gfw-kr64-SS",
+      "server": "52.79.221.119",
+      "server_port": 8443,
+      "type": "shadowsocks",
+      "method": "chacha20-ietf-poly1305",
+      "password": "7e68e32f-8015-4f37-9082-70e8b0b58043"
     },
     {
       "type": "direct",
