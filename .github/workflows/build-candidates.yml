@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_source_refresh:
+        description: "Fetch all enabled sources from scratch; do not restore cached validators, snapshots, pool, probe state, or prior candidate manifest."
+        required: false
+        default: false
+        type: boolean
   repository_dispatch:
     types: [subscription-sources-updated]
   workflow_run:
@@ -75,7 +81,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Restore subscription source validator cache
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.full_source_refresh)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -115,6 +121,7 @@ jobs:
         env:
           SUBSCRIPTION_SOURCES_FILE: source-config/sources.json
           SOURCE_WORKERS: "10"
+          FULL_SOURCE_REFRESH: ${{ inputs.full_source_refresh || false }}
         run: python scripts/build_incremental_candidates.py
 
       - name: Upload candidate artifact
@@ -215,30 +222,34 @@ jobs:
               exit 1
             fi
 
-            # GITHUB_TOKEN pushes do not trigger another workflow's push event.
-            # Use repository_dispatch, which is explicitly supported by the finalizer.
-            dispatch_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/dispatches"
-            dispatched=false
-            for attempt in 1 2 3; do
-              status="$(curl -sS -o /tmp/finalizer-dispatch-response.txt -w '%{http_code}' \
-                -X POST "$dispatch_url" \
-                -H "Accept: application/vnd.github+json" \
-                -H "Authorization: Bearer ${GH_TOKEN}" \
-                -H "X-GitHub-Api-Version: 2022-11-28" \
-                -H "Content-Type: application/json" \
-                -d '{"event_type":"candidate-snapshot-published"}')"
-              if [ "$status" = "204" ]; then
-                dispatched=true
-                echo "Dispatched phone receipt finalizer for the published candidate snapshot."
-                break
+            if [ "${{ inputs.full_source_refresh || false }}" = "true" ]; then
+              echo "Full source reset: skipping phone receipt finalizer dispatch; receipts remain query-only."
+            else
+              # GITHUB_TOKEN pushes do not trigger another workflow's push event.
+              # Use repository_dispatch, which is explicitly supported by the finalizer.
+              dispatch_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/dispatches"
+              dispatched=false
+              for attempt in 1 2 3; do
+                status="$(curl -sS -o /tmp/finalizer-dispatch-response.txt -w '%{http_code}' \
+                  -X POST "$dispatch_url" \
+                  -H "Accept: application/vnd.github+json" \
+                  -H "Authorization: Bearer ${GH_TOKEN}" \
+                  -H "X-GitHub-Api-Version: 2022-11-28" \
+                  -H "Content-Type: application/json" \
+                  -d '{"event_type":"candidate-snapshot-published"}')"
+                if [ "$status" = "204" ]; then
+                  dispatched=true
+                  echo "Dispatched phone receipt finalizer for the published candidate snapshot."
+                  break
+                fi
+                echo "Finalizer dispatch attempt $attempt/3 returned HTTP $status:"
+                cat /tmp/finalizer-dispatch-response.txt
+                if [ "$attempt" -lt 3 ]; then sleep 2; fi
+              done
+              if [ "$dispatched" != true ]; then
+                echo "Candidate was published, but finalizer dispatch failed after three attempts."
+                exit 1
               fi
-              echo "Finalizer dispatch attempt $attempt/3 returned HTTP $status:"
-              cat /tmp/finalizer-dispatch-response.txt
-              if [ "$attempt" -lt 3 ]; then sleep 2; fi
-            done
-            if [ "$dispatched" != true ]; then
-              echo "Candidate was published, but finalizer dispatch failed after three attempts."
-              exit 1
             fi
           fi
 

@@ -367,6 +367,11 @@ def main() -> None:
 
     if not fetched:
         raise RuntimeError("No usable source snapshots are available; refusing to replace the existing pool")
+    if os.getenv("FULL_SOURCE_REFRESH", "").strip().lower() == "true" and failures:
+        raise RuntimeError(
+            "Full source refresh incomplete; refusing to publish a partial reset. "
+            + "Failed enabled sources: " + ", ".join(sorted(failures))
+        )
 
     # Drop source groups whose configured URL changed but could not be fetched; never reuse an old URL's nodes.
     snapshot_dir.mkdir(parents=True, exist_ok=True)
