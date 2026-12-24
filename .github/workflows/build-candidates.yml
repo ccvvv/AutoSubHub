@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      full_source_refresh:
+        description: "Fetch all enabled sources from scratch; do not restore cached validators, snapshots, pool, probe state, or prior candidate manifest."
+        required: false
+        default: false
+        type: boolean
   repository_dispatch:
     types: [subscription-sources-updated]
   workflow_run:
@@ -75,7 +81,7 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Restore subscription source validator cache
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.full_source_refresh)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
