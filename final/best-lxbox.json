@@ -37,47 +37,441 @@
       "type": "selector",
       "tag": "手动选择",
       "outbounds": [
-        "🇯🇵 日本1"
+        "🇺🇸US_191|5.3MB/s|K001-260618",
+        "🇺🇸US_151|6.7MB/s|K001-260618",
+        "🇺🇸US_105|6.9MB/s|R002-260618",
+        "🇺🇸US_67|4.0MB/s|R002-260618",
+        "🇺🇸US_66|9.6MB/s|R002-260618",
+        "🇺🇸US_203|8.5MB/s|R002-260618",
+        "🇺🇸US_58|5.8MB/s|R002-260618",
+        "🇺🇸US_194|8.3MB/s|R002-260618",
+        "🇺🇸US_26|8.2MB/s|R002-260618",
+        "🇺🇸US_57|9.2MB/s|R002-260618",
+        "🇺🇸US_111|5.7MB/s|R002-260618",
+        "🇺🇸US_188|9.5MB/s|R002-260618",
+        "🇺🇸US_63|7.2MB/s|R002-260618",
+        "🇺🇸US_206|9.2MB/s|R002-260618",
+        "🇺🇸US_61|5.9MB/s|R002-260618",
+        "🇺🇸US_108|8.4MB/s|R002-260618",
+        "🇺🇸US_145|7.4MB/s|R002-260618",
+        "🇩🇪 德国 | DEU 13",
+        "🇺🇸 美国 | USA 6",
+        "🇱🇹 立陶宛 | LTU 2",
+        "🇱🇹 立陶宛 | LTU",
+        "vmess-2215666698",
+        "🇺🇸US_189|9.1MB/s|R002-260618",
+        "🇺🇸US_59|8.0MB/s|R002-260618",
+        "🇺🇸US_190|7.9MB/s|R002-260618",
+        "🇺🇸US_62|7.5MB/s|R002-260618",
+        "🇺🇸US_229|7.1MB/s|R002-260618",
+        "🇺🇸US_106|9.9MB/s|R002-260618",
+        "🇺🇸US_24|7.2MB/s|R002-260618",
+        "🇩🇪 德国 | DEU 12 [5ba1a9]"
       ],
-      "default": "🇯🇵 日本1"
+      "default": "🇺🇸US_191|5.3MB/s|K001-260618"
     },
     {
       "type": "urltest",
       "tag": "自动选择",
       "outbounds": [
-        "🇯🇵 日本1"
+        "🇺🇸US_191|5.3MB/s|K001-260618",
+        "🇺🇸US_151|6.7MB/s|K001-260618",
+        "🇺🇸US_105|6.9MB/s|R002-260618",
+        "🇺🇸US_67|4.0MB/s|R002-260618",
+        "🇺🇸US_66|9.6MB/s|R002-260618",
+        "🇺🇸US_203|8.5MB/s|R002-260618",
+        "🇺🇸US_58|5.8MB/s|R002-260618",
+        "🇺🇸US_194|8.3MB/s|R002-260618",
+        "🇺🇸US_26|8.2MB/s|R002-260618",
+        "🇺🇸US_57|9.2MB/s|R002-260618",
+        "🇺🇸US_111|5.7MB/s|R002-260618",
+        "🇺🇸US_188|9.5MB/s|R002-260618",
+        "🇺🇸US_63|7.2MB/s|R002-260618",
+        "🇺🇸US_206|9.2MB/s|R002-260618",
+        "🇺🇸US_61|5.9MB/s|R002-260618",
+        "🇺🇸US_108|8.4MB/s|R002-260618",
+        "🇺🇸US_145|7.4MB/s|R002-260618",
+        "🇩🇪 德国 | DEU 13",
+        "🇺🇸 美国 | USA 6",
+        "🇱🇹 立陶宛 | LTU 2",
+        "🇱🇹 立陶宛 | LTU",
+        "vmess-2215666698",
+        "🇺🇸US_189|9.1MB/s|R002-260618",
+        "🇺🇸US_59|8.0MB/s|R002-260618",
+        "🇺🇸US_190|7.9MB/s|R002-260618",
+        "🇺🇸US_62|7.5MB/s|R002-260618",
+        "🇺🇸US_229|7.1MB/s|R002-260618",
+        "🇺🇸US_106|9.9MB/s|R002-260618",
+        "🇺🇸US_24|7.2MB/s|R002-260618",
+        "🇩🇪 德国 | DEU 12 [5ba1a9]"
       ],
       "url": "https://www.gstatic.com/generate_204",
       "interval": "3m",
       "tolerance": 80
     },
     {
-      "tag": "🇯🇵 日本1",
-      "server": "45.76.100.165",
+      "tag": "🇺🇸US_191|5.3MB/s|K001-260618",
+      "server": "172.64.68.89",
       "server_port": 443,
-      "type": "vless",
-      "uuid": "53427844-5ef5-4030-abbf-ec359c61e81d",
+      "type": "http",
       "tls": {
         "enabled": true,
-        "server_name": "itunes.apple.com",
-        "insecure": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_151|6.7MB/s|K001-260618",
+      "server": "172.64.69.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_105|6.9MB/s|R002-260618",
+      "server": "138.199.35.195",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_67|4.0MB/s|R002-260618",
+      "server": "138.199.35.207",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_66|9.6MB/s|R002-260618",
+      "server": "138.199.35.219",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_203|8.5MB/s|R002-260618",
+      "server": "138.199.35.198",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.198",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_58|5.8MB/s|R002-260618",
+      "server": "138.199.35.219",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.219",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_194|8.3MB/s|R002-260618",
+      "server": "138.199.35.216",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_26|8.2MB/s|R002-260618",
+      "server": "138.199.35.196",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_57|9.2MB/s|R002-260618",
+      "server": "138.199.35.207",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_111|5.7MB/s|R002-260618",
+      "server": "138.199.35.195",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.195",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_188|9.5MB/s|R002-260618",
+      "server": "138.199.35.202",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.202",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_63|7.2MB/s|R002-260618",
+      "server": "138.199.35.195",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.195",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_206|9.2MB/s|R002-260618",
+      "server": "138.199.35.197",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_61|5.9MB/s|R002-260618",
+      "server": "138.199.35.216",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_108|8.4MB/s|R002-260618",
+      "server": "138.199.35.220",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_145|7.4MB/s|R002-260618",
+      "server": "138.199.35.200",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇩🇪 德国 | DEU 13",
+      "server": "95.177.109.35",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸 美国 | USA 6",
+      "server": "185.215.132.8",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇱🇹 立陶宛 | LTU 2",
+      "server": "84.32.215.27",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "a5d47cbf-5cc7-4054-a4af-9db90eb080f1",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "lt.bvps.cloud",
         "utls": {
           "enabled": true,
-          "fingerprint": "chrome"
+          "fingerprint": "firefox"
         },
         "reality": {
           "enabled": true,
-          "public_key": "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A",
-          "short_id": "9dde1fdb"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws",
-        "headers": {
-          "Host": "itunes.apple.com"
+          "public_key": "U7HBZ8z_lEujP46JoRz5YmA_iKLd4Gx3TP3nG5LV7VQ",
+          "short_id": "8cb4b6e9719e"
         }
       }
+    },
+    {
+      "tag": "🇱🇹 立陶宛 | LTU",
+      "server": "93.115.24.245",
+      "server_port": 443,
+      "type": "vless",
+      "uuid": "de84ebc1-b565-4036-8bdd-5e6e3612a516",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "lt.caminoso.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "jz3Op12vkRb1rBSiTh3Qn8MA2gnTJRZRYGBfd6dL4jE",
+          "short_id": ""
+        }
+      }
+    },
+    {
+      "tag": "vmess-2215666698",
+      "server": "185.215.132.8",
+      "server_port": 1270,
+      "type": "vmess",
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "security": "auto",
+      "alter_id": 0,
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com"
+      }
+    },
+    {
+      "tag": "🇺🇸US_189|9.1MB/s|R002-260618",
+      "server": "138.199.35.205",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_59|8.0MB/s|R002-260618",
+      "server": "138.199.35.212",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_190|7.9MB/s|R002-260618",
+      "server": "138.199.35.206",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_62|7.5MB/s|R002-260618",
+      "server": "138.199.35.196",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.196",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_229|7.1MB/s|R002-260618",
+      "server": "138.199.35.217",
+      "server_port": 9002,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_106|9.9MB/s|R002-260618",
+      "server": "138.199.35.206",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "None",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇺🇸US_24|7.2MB/s|R002-260618",
+      "server": "138.199.35.217",
+      "server_port": 9002,
+      "type": "http",
+      "username": "null",
+      "password": "null",
+      "tls": {
+        "enabled": true,
+        "server_name": "138.199.35.217",
+        "insecure": true
+      }
+    },
+    {
+      "tag": "🇩🇪 德国 | DEU 12 [5ba1a9]",
+      "server": "3.251.96.193",
+      "server_port": 443,
+      "type": "shadowsocks",
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "n8rZ0rlTspRbKPFxPaLJ3om6ZlQGoUT2GPXNT9j1AiA="
     },
     {
       "type": "direct",
