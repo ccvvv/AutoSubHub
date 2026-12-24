@@ -40,7 +40,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         self.assertEqual(len(pool2["proxies"]), 2)
         self.assertEqual(queue2["proxies"], [])
 
-    def test_changed_snapshot_adds_only_nodes_absent_from_its_previous_snapshot(self):
+    def test_changed_snapshot_requeues_all_latest_nodes_from_changed_source(self):
         old = snapshot("source-001", "https://feed.example/a", [
             proxy("old", "old.example")
         ])
@@ -61,7 +61,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         )
         self.assertEqual({p["server"] for p in pool["proxies"]},
                          {"old.example", "new.example"})
-        self.assertEqual([p["server"] for p in queue["proxies"]], ["new.example"])
+         self.assertEqual({p["server"] for p in queue["proxies"]}, {"old.example", "new.example"})
 
     def test_new_nodes_are_deduplicated_across_sources_and_against_current_pool(self):
         old_a = snapshot("source-001", "https://feed.example/a", [
@@ -86,8 +86,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
             current,
         )
         self.assertEqual(len(pool["proxies"]), 2)
-        self.assertEqual(len(queue["proxies"]), 1)
-        self.assertEqual(queue["proxies"][0]["server"], "shared.example")
+        self.assertEqual({p["server"] for p in queue["proxies"]}, {"old.example", "shared.example"})
         self.assertEqual(
             set(queue["nodes"][0]["sources"]),
             {"source-001", "source-002"},
@@ -104,7 +103,7 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
         pool, queue = build_incremental_pool(
             {"source-001": reappeared}, {"source-001": old}, {"proxies": []}
         )
-        self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example"])
+        self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example", "other.example"])
 
     def test_old_failed_probe_record_does_not_block_a_new_snapshot_delta(self):
         # Failed receipt records are not an eligibility blacklist. Once the
@@ -132,8 +131,8 @@ class SnapshotDeltaPoolTests(unittest.TestCase):
             {"proxies": []},
         )
         self.assertIn(node_fingerprint(failed_node), historical_probe_state)
-        self.assertEqual([p["server"] for p in queue["proxies"]], ["returned.example"])
-        self.assertEqual([p["server"] for p in pool["proxies"]], ["returned.example"])
+        self.assertEqual({p["server"] for p in queue["proxies"]}, {"other.example", "returned.example"})
+        self.assertEqual({p["server"] for p in pool["proxies"]}, {"other.example", "returned.example"})
 
     def test_source_url_change_starts_a_new_snapshot_baseline(self):
         old = snapshot("source-001", "https://feed.example/old", [
