@@ -220,6 +220,10 @@ def parse_source(text: str, source_format: str | None = None, proxy_type: str | 
     if removed_controls:
         print(f"Removed {removed_controls} disallowed control characters before parsing")
     yaml_error = None
+    # Some upstream Clash feeds use the non-standard !<str> spelling
+    # where the YAML core string tag should be !!str. Normalize this harmless
+    # tag before safe_load; do not enable arbitrary/custom YAML constructors.
+    text = re.sub(r"!<str>", "!!str", text)
     try:
         data = yaml.safe_load(text)
     except Exception as exc:
@@ -314,6 +318,16 @@ def parse_source(text: str, source_format: str | None = None, proxy_type: str | 
         try:
             node = parse_uri(line)
             if node:
+                # URI parsers may accept an out-of-range numeric port. Reject
+                # it here so one malformed entry cannot invalidate the entire
+                # source snapshot during downstream validation.
+                try:
+                    port = int(node.get("port"))
+                except (TypeError, ValueError):
+                    continue
+                if isinstance(node.get("port"), bool) or not 1 <= port <= 65535:
+                    continue
+                node["port"] = port
                 nodes.append(node)
         except Exception as exc:
             print(f"Skip malformed URI: {type(exc).__name__}")
