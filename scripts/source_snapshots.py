@@ -259,16 +259,17 @@ def build_incremental_pool(
     existing_nodes: list[dict[str, Any]] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Add only per-source snapshot deltas to the current pool.
+    """Merge retained successful nodes with every node from changed sources.
 
-    Fingerprints are used only for set difference and de-duplication:
-    1) compare each source with its own previous snapshot;
-    2) de-duplicate additions across sources;
-    3) de-duplicate additions against the current pool.
+    A source whose fingerprint set changed contributes its complete latest
+    snapshot, allowing previously failed nodes to re-enter. Unchanged sources
+    contribute no new candidates. Full fingerprints de-duplicate changed
+    snapshots against each other and against the current pool.
 
-    No receipt/probe history or official-final subscription is consulted.
-    Nodes removed from a source snapshot do not implicitly delete current-pool
-    entries; only the current pool and newly added snapshot nodes are merged.
+    source_refresh_ids records every fingerprint from changed snapshots,
+    including nodes already in the pool, so legacy failed pool entries can be
+    made eligible again. The returned queue contains only nodes that are new
+    to the current pool and therefore need the cloud-side prefilter.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
     previous_snapshots = previous_snapshots if isinstance(previous_snapshots, dict) else {}
@@ -316,12 +317,22 @@ def build_incremental_pool(
             previous_ids: set[str] = set()
         else:
             previous_ids = {node_fingerprint(item) for item in validate_nodes(previous.get("nodes"))}
-        for proxy in validate_nodes(snapshot.get("nodes")):
+        current_source_nodes = validate_nodes(snapshot.get("nodes"))
+        current_ids = {node_fingerprint(item) for item in current_source_nodes}
+        # A changed source is a fresh testing batch: re-import every node in
+        # its latest snapshot, not only fingerprints absent from the old
+        # snapshot. This lets previously failed nodes re-enter on any source
+        # update. Unchanged snapshots contribute nothing.
+        if current_ids == previous_ids:
+            for proxy in current_source_nodes:
+                fingerprint = node_fingerprint(proxy)
+                current_sources.setdefault(fingerprint, set()).add(source_id)
+                current_source_names.setdefault(fingerprint, set()).add(str(proxy.get("name", "")))
+            continue
+        for proxy in current_source_nodes:
             fingerprint = node_fingerprint(proxy)
             current_sources.setdefault(fingerprint, set()).add(source_id)
             current_source_names.setdefault(fingerprint, set()).add(str(proxy.get("name", "")))
-            if fingerprint in previous_ids:
-                continue
             entry = additions.setdefault(fingerprint, {
                 "proxy": dict(proxy), "sources": [], "source_names": [],
             })
@@ -332,6 +343,7 @@ def build_incremental_pool(
                 entry["source_names"].append(source_name)
 
     added_ids: list[str] = []
+    refreshed_ids: set[str] = set(additions)
     for fingerprint, entry in additions.items():
         if fingerprint in merged:
             existing = merged[fingerprint]
@@ -398,7 +410,8 @@ def build_incremental_pool(
 
     return (
         {"schema_version": 1, "generated_at": now,
-         "proxies": pool_proxies, "nodes": pool_nodes},
+         "proxies": pool_proxies, "nodes": pool_nodes,
+         "source_refresh_ids": sorted(refreshed_ids)},
         {"schema_version": 1, "generated_at": now,
          "proxies": queue_proxies, "nodes": queue_nodes},
     )
