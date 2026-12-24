@@ -103,6 +103,11 @@ def atomic_json(path: Path, value: dict) -> None:
     atomic_bytes(path, (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode())
 
 
+def atomic_json_compact(path: Path, value: dict) -> None:
+    """Write compact JSON for large machine-consumed manifests."""
+    atomic_bytes(path, (json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n").encode())
+
+
 def atomic_yaml(path: Path, value: dict) -> bytes:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
@@ -644,6 +649,15 @@ def main() -> None:
             "Phone candidate count does not match passed-plus-new display count: "
             f"yaml={len(candidate_proxies)}, display={pool_display['display_total']}"
         )
+    # The backend's canonical identity is already carried in node_id. The
+    # fingerprint field is byte-for-byte identical and is optional in the
+    # Android contract, so omit that duplicate from the published manifest.
+    # Keep per-node security metadata: Android displays it in node history and
+    # copies it into phone receipts.
+    candidate_manifest_nodes = [
+        {key: value for key, value in item.items() if key != "fingerprint"}
+        for item in queue_manifest_nodes
+    ]
     candidate_manifest = {
         "schema_version": 1,
         "generated_at": now_iso(),
@@ -651,9 +665,9 @@ def main() -> None:
         "security_summary": security_summary,
         "snapshot_delta": snapshot_delta,
         "pool_display": pool_display,
-        "nodes": queue_manifest_nodes,
+        "nodes": candidate_manifest_nodes,
     }
-    atomic_json(Path("candidates/manifest.json"), candidate_manifest)
+    atomic_json_compact(Path("candidates/manifest.json"), candidate_manifest)
     atomic_json(state_path, state)
 
     os.makedirs("candidates", exist_ok=True)
