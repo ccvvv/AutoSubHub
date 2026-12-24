@@ -32,14 +32,14 @@
   },
   "phone_approved_nodes": 17,
   "convertible_nodes": 17,
-  "url_test_passed_nodes": 7,
-  "url_test_failed_nodes": 10,
-  "cloud_passed_nodes": 4,
-  "cloud_failed_nodes": 13,
+  "url_test_passed_nodes": 9,
+  "url_test_failed_nodes": 8,
+  "cloud_passed_nodes": 2,
+  "cloud_failed_nodes": 15,
   "rate_limited_nodes": 0,
   "conversion_skipped_nodes": 0,
-  "automatic_urltest_candidate_count": 4,
-  "lxbox_compatible_nodes": 3,
+  "automatic_urltest_candidate_count": 2,
+  "lxbox_compatible_nodes": 1,
   "lxbox_excluded_nodes": [
     {
       "name": "🇺🇸US_8|1.2MB/s",
@@ -48,21 +48,6 @@
     }
   ],
   "ranking": [
-    {
-      "name": "美国_加州_09",
-      "tag": "美国_加州_09",
-      "status": "failed",
-      "attempts": 0,
-      "url_test_passed": false,
-      "url_test_response_time_ms": 0.0,
-      "url_test_http_status": 0,
-      "url_test_reason": "curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "downloaded_bytes": 0,
-      "elapsed_seconds": 0,
-      "speed_bps": 0,
-      "reason": "url_test_failed: curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "source_attempts": []
-    },
     {
       "name": "美国_加州_08",
       "tag": "美国_加州_08",
@@ -94,38 +79,8 @@
       "source_attempts": []
     },
     {
-      "name": "美国_加州_03",
-      "tag": "美国_加州_03",
-      "status": "failed",
-      "attempts": 0,
-      "url_test_passed": false,
-      "url_test_response_time_ms": 0.0,
-      "url_test_http_status": 0,
-      "url_test_reason": "curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "downloaded_bytes": 0,
-      "elapsed_seconds": 0,
-      "speed_bps": 0,
-      "reason": "url_test_failed: curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "source_attempts": []
-    },
-    {
-      "name": "🇫🇷 法国 | FRA 3",
-      "tag": "🇫🇷 法国 | FRA 3",
-      "status": "failed",
-      "attempts": 0,
-      "url_test_passed": false,
-      "url_test_response_time_ms": 0.0,
-      "url_test_http_status": 0,
-      "url_test_reason": "curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "downloaded_bytes": 0,
-      "elapsed_seconds": 0,
-      "speed_bps": 0,
-      "reason": "url_test_failed: curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
-      "source_attempts": []
-    },
-    {
-      "name": "美国_加州_05",
-      "tag": "美国_加州_05",
+      "name": "美国_加州_09",
+      "tag": "美国_加州_09",
       "status": "failed",
       "attempts": 0,
       "url_test_passed": false,
@@ -141,6 +96,21 @@
     {
       "name": "美国_加州_12",
       "tag": "美国_加州_12",
+      "status": "failed",
+      "attempts": 0,
+      "url_test_passed": false,
+      "url_test_response_time_ms": 0.0,
+      "url_test_http_status": 0,
+      "url_test_reason": "curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "reason": "url_test_failed: curl: (97) cannot complete SOCKS5 connection to www.gstatic.com. (1)",
+      "source_attempts": []
+    },
+    {
+      "name": "🇫🇷 法国 | FRA 3",
+      "tag": "🇫🇷 法国 | FRA 3",
       "status": "failed",
       "attempts": 0,
       "url_test_passed": false,
@@ -189,11 +159,11 @@
       "status": "passed",
       "attempts": 1,
       "url_test_passed": true,
-      "url_test_response_time_ms": 518.19,
+      "url_test_response_time_ms": 704.51,
       "url_test_http_status": 204,
       "downloaded_bytes": 10485760,
-      "elapsed_seconds": 1.4246,
-      "speed_bps": 7360447.67,
+      "elapsed_seconds": 1.9882,
+      "speed_bps": 5273999.23,
       "http_status": 200,
       "reason": "",
       "source_attempts": [
@@ -204,8 +174,8 @@
           "http_status": 200,
           "downloaded_bytes": 10485760,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 1.4246,
-          "speed_bps": 7360447.67,
+          "elapsed_seconds": 1.9882,
+          "speed_bps": 5273999.23,
           "curl_exit_code": 0,
           "reason": ""
         }
@@ -213,16 +183,16 @@
       "download_source_used": "cloudflare"
     },
     {
-      "name": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-      "tag": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
+      "name": "🇺🇸US_8|1.2MB/s",
+      "tag": "🇺🇸US_8|1.2MB/s",
       "status": "passed",
       "attempts": 1,
       "url_test_passed": true,
-      "url_test_response_time_ms": 523.6,
+      "url_test_response_time_ms": 417.54,
       "url_test_http_status": 204,
       "downloaded_bytes": 10485760,
-      "elapsed_seconds": 1.4309,
-      "speed_bps": 7327954.07,
+      "elapsed_seconds": 4.5937,
+      "speed_bps": 2282656.66,
       "http_status": 200,
       "reason": "",
       "source_attempts": [
@@ -233,54 +203,13 @@
           "http_status": 200,
           "downloaded_bytes": 10485760,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 1.4309,
-          "speed_bps": 7327954.07,
+          "elapsed_seconds": 4.5937,
+          "speed_bps": 2282656.66,
           "curl_exit_code": 0,
           "reason": ""
         }
       ],
       "download_source_used": "cloudflare"
-    },
-    {
-      "name": "🇲🇽 墨西哥 | MEX",
-      "tag": "🇲🇽 墨西哥 | MEX",
-      "status": "passed",
-      "attempts": 1,
-      "url_test_passed": true,
-      "url_test_response_time_ms": 311.4,
-      "url_test_http_status": 204,
-      "downloaded_bytes": 10485760,
-      "elapsed_seconds": 2.0629,
-      "speed_bps": 5083085.58,
-      "http_status": 200,
-      "reason": "",
-      "source_attempts": [
-        {
-          "source": "cloudflare",
-          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
-          "status": "rate_limited",
-          "http_status": 429,
-          "downloaded_bytes": 1,
-          "expected_bytes": 10485760,
-          "elapsed_seconds": 0.2798,
-          "speed_bps": 3.57,
-          "curl_exit_code": 0,
-          "reason": "rate_limited"
-        },
-        {
-          "source": "ovhcloud",
-          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
-          "status": "passed",
-          "http_status": 200,
-          "downloaded_bytes": 10485760,
-          "expected_bytes": 10485760,
-          "elapsed_seconds": 2.0629,
-          "speed_bps": 5083085.58,
-          "curl_exit_code": 0,
-          "reason": ""
-        }
-      ],
-      "download_source_used": "ovhcloud"
     },
     {
       "name": "🇺🇸 美国 | USA 13",
@@ -298,18 +227,18 @@
       "source_attempts": []
     },
     {
-      "name": "🇺🇸US_8|1.2MB/s",
-      "tag": "🇺🇸US_8|1.2MB/s",
-      "status": "passed",
+      "name": "🇲🇽 墨西哥 | MEX",
+      "tag": "🇲🇽 墨西哥 | MEX",
+      "status": "failed",
       "attempts": 1,
       "url_test_passed": true,
-      "url_test_response_time_ms": 308.71,
+      "url_test_response_time_ms": 222.27,
       "url_test_http_status": 204,
-      "downloaded_bytes": 10485760,
-      "elapsed_seconds": 6.1035,
-      "speed_bps": 1717999.2,
-      "http_status": 200,
-      "reason": "",
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "http_status": 503,
+      "reason": "all_download_sources_failed: cloudflare=rate_limited, ovhcloud=timeout",
       "source_attempts": [
         {
           "source": "cloudflare",
@@ -318,25 +247,24 @@
           "http_status": 429,
           "downloaded_bytes": 1,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 0.2071,
-          "speed_bps": 4.83,
+          "elapsed_seconds": 0.2021,
+          "speed_bps": 4.95,
           "curl_exit_code": 0,
           "reason": "rate_limited"
         },
         {
           "source": "ovhcloud",
           "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
-          "status": "passed",
-          "http_status": 200,
-          "downloaded_bytes": 10485760,
+          "status": "timeout",
+          "http_status": 0,
+          "downloaded_bytes": 0,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 6.1035,
-          "speed_bps": 1717999.2,
-          "curl_exit_code": 0,
-          "reason": ""
+          "elapsed_seconds": 10.0029,
+          "speed_bps": 0.0,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Connection timed out after 10002 milliseconds"
         }
-      ],
-      "download_source_used": "ovhcloud"
+      ]
     },
     {
       "name": "🇩🇪 德国 | DEU 4 [d5d7e8]",
@@ -344,7 +272,7 @@
       "status": "failed",
       "attempts": 1,
       "url_test_passed": true,
-      "url_test_response_time_ms": 650.97,
+      "url_test_response_time_ms": 530.92,
       "url_test_http_status": 204,
       "downloaded_bytes": 0,
       "elapsed_seconds": 0,
@@ -359,8 +287,8 @@
           "http_status": 429,
           "downloaded_bytes": 1,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 0.6419,
-          "speed_bps": 1.56,
+          "elapsed_seconds": 0.534,
+          "speed_bps": 1.87,
           "curl_exit_code": 0,
           "reason": "rate_limited"
         },
@@ -369,52 +297,12 @@
           "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
           "status": "timeout",
           "http_status": 200,
-          "downloaded_bytes": 6946816,
+          "downloaded_bytes": 3555274,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 10.0011,
-          "speed_bps": 694604.71,
+          "elapsed_seconds": 10.002,
+          "speed_bps": 355457.16,
           "curl_exit_code": 28,
-          "reason": "curl: (28) Operation timed out after 10001 milliseconds with 6946816 out of 10485760 bytes received"
-        }
-      ]
-    },
-    {
-      "name": "🇩🇪 德国 | DEU 5 [9fea4f]",
-      "tag": "🇩🇪 德国 | DEU 5 [9fea4f]",
-      "status": "failed",
-      "attempts": 1,
-      "url_test_passed": true,
-      "url_test_response_time_ms": 658.5,
-      "url_test_http_status": 204,
-      "downloaded_bytes": 0,
-      "elapsed_seconds": 0,
-      "speed_bps": 0,
-      "http_status": 503,
-      "reason": "all_download_sources_failed: cloudflare=rate_limited, ovhcloud=timeout",
-      "source_attempts": [
-        {
-          "source": "cloudflare",
-          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
-          "status": "rate_limited",
-          "http_status": 429,
-          "downloaded_bytes": 1,
-          "expected_bytes": 10485760,
-          "elapsed_seconds": 0.6367,
-          "speed_bps": 1.57,
-          "curl_exit_code": 0,
-          "reason": "rate_limited"
-        },
-        {
-          "source": "ovhcloud",
-          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
-          "status": "timeout",
-          "http_status": 200,
-          "downloaded_bytes": 2736074,
-          "expected_bytes": 10485760,
-          "elapsed_seconds": 10.0002,
-          "speed_bps": 273601.27,
-          "curl_exit_code": 28,
-          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 2736074 out of 10485760 bytes received"
+          "reason": "curl: (28) Operation timed out after 10001 milliseconds with 3555274 out of 10485760 bytes received"
         }
       ]
     },
@@ -424,7 +312,7 @@
       "status": "failed",
       "attempts": 1,
       "url_test_passed": true,
-      "url_test_response_time_ms": 659.94,
+      "url_test_response_time_ms": 524.91,
       "url_test_http_status": 204,
       "downloaded_bytes": 0,
       "elapsed_seconds": 0,
@@ -439,8 +327,8 @@
           "http_status": 429,
           "downloaded_bytes": 1,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 0.624,
-          "speed_bps": 1.6,
+          "elapsed_seconds": 0.4888,
+          "speed_bps": 2.05,
           "curl_exit_code": 0,
           "reason": "rate_limited"
         },
@@ -449,35 +337,195 @@
           "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
           "status": "timeout",
           "http_status": 200,
-          "downloaded_bytes": 6438894,
+          "downloaded_bytes": 4636582,
           "expected_bytes": 10485760,
-          "elapsed_seconds": 10.0005,
-          "speed_bps": 643856.5,
+          "elapsed_seconds": 10.0019,
+          "speed_bps": 463570.82,
           "curl_exit_code": 28,
-          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 6438894 out of 10485760 bytes received"
+          "reason": "curl: (28) Operation timed out after 10001 milliseconds with 4636582 out of 10485760 bytes received"
+        }
+      ]
+    },
+    {
+      "name": "🇩🇪 德国 | DEU 5 [9fea4f]",
+      "tag": "🇩🇪 德国 | DEU 5 [9fea4f]",
+      "status": "timeout",
+      "attempts": 1,
+      "url_test_passed": true,
+      "url_test_response_time_ms": 500.41,
+      "url_test_http_status": 204,
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "http_status": 503,
+      "reason": "all_download_sources_failed: cloudflare=timeout, ovhcloud=timeout",
+      "source_attempts": [
+        {
+          "source": "cloudflare",
+          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 3757440,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0003,
+          "speed_bps": 375731.3,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 3757440 out of 10485760 bytes received"
+        },
+        {
+          "source": "ovhcloud",
+          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 884700,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0003,
+          "speed_bps": 88467.28,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 884700 out of 10485760 bytes received"
+        }
+      ]
+    },
+    {
+      "name": "end-gfw-kr64-VLESS",
+      "tag": "end-gfw-kr64-VLESS",
+      "status": "timeout",
+      "attempts": 1,
+      "url_test_passed": true,
+      "url_test_response_time_ms": 1332.84,
+      "url_test_http_status": 204,
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "http_status": 503,
+      "reason": "all_download_sources_failed: cloudflare=timeout, ovhcloud=timeout",
+      "source_attempts": [
+        {
+          "source": "cloudflare",
+          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 249991,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0015,
+          "speed_bps": 24995.41,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10001 milliseconds with 249991 out of 10485760 bytes received"
+        },
+        {
+          "source": "ovhcloud",
+          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 196608,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0015,
+          "speed_bps": 19657.92,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10001 milliseconds with 196608 out of 10485760 bytes received"
+        }
+      ]
+    },
+    {
+      "name": "end-gfw-kr64-HY2",
+      "tag": "end-gfw-kr64-HY2",
+      "status": "timeout",
+      "attempts": 1,
+      "url_test_passed": true,
+      "url_test_response_time_ms": 1030.76,
+      "url_test_http_status": 204,
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "http_status": 503,
+      "reason": "all_download_sources_failed: cloudflare=timeout, ovhcloud=timeout",
+      "source_attempts": [
+        {
+          "source": "cloudflare",
+          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 249991,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0025,
+          "speed_bps": 24992.86,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10002 milliseconds with 249991 out of 10485760 bytes received"
+        },
+        {
+          "source": "ovhcloud",
+          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 327644,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0022,
+          "speed_bps": 32757.3,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10002 milliseconds with 327644 out of 10485760 bytes received"
+        }
+      ]
+    },
+    {
+      "name": "end-gfw-kr64-SS",
+      "tag": "end-gfw-kr64-SS",
+      "status": "timeout",
+      "attempts": 1,
+      "url_test_passed": true,
+      "url_test_response_time_ms": 565.06,
+      "url_test_http_status": 204,
+      "downloaded_bytes": 0,
+      "elapsed_seconds": 0,
+      "speed_bps": 0,
+      "http_status": 503,
+      "reason": "all_download_sources_failed: cloudflare=timeout, ovhcloud=timeout",
+      "source_attempts": [
+        {
+          "source": "cloudflare",
+          "url": "https://speed.cloudflare.com/__down?bytes=10485760",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 266366,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0007,
+          "speed_bps": 26634.76,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 266366 out of 10485760 bytes received"
+        },
+        {
+          "source": "ovhcloud",
+          "url": "https://lil1-rbx.speedtest.network.ovh.net/files/10Mb.dat",
+          "status": "timeout",
+          "http_status": 200,
+          "downloaded_bytes": 262072,
+          "expected_bytes": 10485760,
+          "elapsed_seconds": 10.0006,
+          "speed_bps": 26205.61,
+          "curl_exit_code": 28,
+          "reason": "curl: (28) Operation timed out after 10000 milliseconds with 262072 out of 10485760 bytes received"
         }
       ]
     }
   ],
   "conversion_skipped": [],
-  "timeout_nodes": 0,
+  "timeout_nodes": 4,
   "connection_failed_nodes": 0,
   "http_failed_source_attempts": 0,
   "incomplete_download_source_attempts": 0,
-  "source_rate_limited_attempts": 5,
-  "source_timeout_attempts": 3,
+  "source_rate_limited_attempts": 3,
+  "source_timeout_attempts": 11,
   "source_connection_failed_attempts": 0,
-  "fallback_success_nodes": 2,
+  "fallback_success_nodes": 0,
   "download_source_successes": {
     "cloudflare": 2,
-    "ovhcloud": 2
+    "ovhcloud": 0
   },
   "status_counts": {
-    "passed": 4,
+    "passed": 2,
     "rate_limited": 0,
-    "timeout": 0,
+    "timeout": 4,
     "connection_failed": 0,
-    "failed": 13
+    "failed": 11
   },
-  "source_receipt_sha256": "f9919978221d9da1194068a59bf4bb09477edb426007a6a3ad23102116494d4a"
+  "source_receipt_sha256": "ab5a5d85ebfd977279afd44766f71c66256b735db7f56db07356afcb8c1d12c8"
 }

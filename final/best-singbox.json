@@ -39,8 +39,6 @@
       "outbounds": [
         "自动选择",
         "🇯🇵 日本1",
-        "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-        "🇲🇽 墨西哥 | MEX",
         "🇺🇸US_8|1.2MB/s"
       ]
     },
@@ -49,8 +47,6 @@
       "tag": "自动选择",
       "outbounds": [
         "🇯🇵 日本1",
-        "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-        "🇲🇽 墨西哥 | MEX",
         "🇺🇸US_8|1.2MB/s"
       ],
       "url": "https://www.gstatic.com/generate_204",
@@ -83,44 +79,6 @@
         "headers": {
           "Host": "itunes.apple.com"
         }
-      }
-    },
-    {
-      "tag": "🇯🇵 [450.5ms +/-2ms] vless-2121156906",
-      "server": "139.162.91.137",
-      "server_port": 443,
-      "type": "vless",
-      "uuid": "5e6575a1-459c-4077-ac3d-92dea966ad7c",
-      "tls": {
-        "enabled": true,
-        "server_name": "itunes.apple.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw",
-          "short_id": "0c0c806b"
-        }
-      },
-      "transport": {
-        "type": "ws",
-        "path": "/ws"
-      }
-    },
-    {
-      "tag": "🇲🇽 墨西哥 | MEX",
-      "server": "151.242.20.8",
-      "server_port": 1270,
-      "type": "vmess",
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
-      "security": "auto",
-      "alter_id": 0,
-      "tls": {
-        "enabled": true,
-        "server_name": "xmfhlpy.com",
-        "insecure": true
       }
     },
     {
