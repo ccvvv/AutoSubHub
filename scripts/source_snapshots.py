@@ -259,16 +259,17 @@ def build_incremental_pool(
     existing_nodes: list[dict[str, Any]] | None = None,
     generated_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Add only per-source snapshot deltas to the current pool.
+    """Merge retained successful nodes with every node from changed sources.
 
-    Fingerprints are used only for set difference and de-duplication:
-    1) compare each source with its own previous snapshot;
-    2) de-duplicate additions across sources;
-    3) de-duplicate additions against the current pool.
+    A source whose fingerprint set changed contributes its complete latest
+    snapshot, allowing previously failed nodes to re-enter. Unchanged sources
+    contribute no new candidates. Full fingerprints de-duplicate changed
+    snapshots against each other and against the current pool.
 
-    No receipt/probe history or official-final subscription is consulted.
-    Nodes removed from a source snapshot do not implicitly delete current-pool
-    entries; only the current pool and newly added snapshot nodes are merged.
+    source_refresh_ids records every fingerprint from changed snapshots,
+    including nodes already in the pool, so legacy failed pool entries can be
+    made eligible again. The returned queue contains only nodes that are new
+    to the current pool and therefore need the cloud-side prefilter.
     """
     now = generated_at or datetime.now(timezone.utc).isoformat()
     previous_snapshots = previous_snapshots if isinstance(previous_snapshots, dict) else {}
