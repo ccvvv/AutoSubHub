@@ -342,6 +342,7 @@ def build_incremental_pool(
                 entry["source_names"].append(source_name)
 
     added_ids: list[str] = []
+    refreshed_ids: set[str] = set(additions)
     for fingerprint, entry in additions.items():
         if fingerprint in merged:
             existing = merged[fingerprint]
@@ -408,7 +409,8 @@ def build_incremental_pool(
 
     return (
         {"schema_version": 1, "generated_at": now,
-         "proxies": pool_proxies, "nodes": pool_nodes},
+         "proxies": pool_proxies, "nodes": pool_nodes,
+         "source_refresh_ids": sorted(refreshed_ids)},
         {"schema_version": 1, "generated_at": now,
          "proxies": queue_proxies, "nodes": queue_nodes},
     )
