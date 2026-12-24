@@ -644,14 +644,26 @@ def main() -> None:
             "Phone candidate count does not match passed-plus-new display count: "
             f"yaml={len(candidate_proxies)}, display={pool_display['display_total']}"
         )
+    # The phone only needs immutable node IDs and display names to bind
+    # probe results and receipts. Keep its manifest lean: per-node security
+    # and source metadata are published in the pool outputs; fingerprint
+    # duplicates node_id; added_node_ids duplicates the node list.
+    phone_manifest_nodes = [
+        {"name": item["name"], "node_id": item["node_id"]}
+        for item in queue_manifest_nodes
+    ]
+    phone_pool_display = {
+        "passed_count": pool_display["passed_count"],
+        "added_count": pool_display["added_count"],
+        "display_total": pool_display["display_total"],
+    }
     candidate_manifest = {
         "schema_version": 1,
         "generated_at": now_iso(),
         "candidate_sha256": hashlib.sha256(candidate_bytes).hexdigest(),
-        "security_summary": security_summary,
         "snapshot_delta": snapshot_delta,
-        "pool_display": pool_display,
-        "nodes": queue_manifest_nodes,
+        "pool_display": phone_pool_display,
+        "nodes": phone_manifest_nodes,
     }
     atomic_json(Path("candidates/manifest.json"), candidate_manifest)
     atomic_json(state_path, state)
