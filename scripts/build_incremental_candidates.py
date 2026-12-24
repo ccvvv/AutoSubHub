@@ -456,11 +456,12 @@ def main() -> None:
 
     # A node that reappears as a new snapshot delta starts with a fresh lifecycle
     # record. Old receipt fingerprints are not a permanent blacklist.
-    for item in queue["nodes"]:
-        fingerprint = item["fingerprint"]
-        # Successful nodes are deliberately carried into the next queue for
-        # retesting; never reset their passed marker during source refresh.
-        if state_nodes.get(fingerprint, {}).get("status") == "passed":
+    # Every node in a changed source snapshot is eligible for this phone
+    # cycle, including a fingerprint that may still exist in a legacy pool
+    # with a failed lifecycle marker. Existing passed nodes keep their status.
+    current_new_ids = set(pool.get("source_refresh_ids", []))
+    for fingerprint in current_new_ids:
+        if fingerprint in state_nodes and state_nodes[fingerprint].get("status") == "passed":
             continue
         state_nodes[fingerprint] = {
             "status": "pending",
@@ -564,10 +565,7 @@ def main() -> None:
     # Keep only nodes that have passed on the phone, plus surviving additions
     # from this build's source delta. This also cleans legacy pending entries
     # that were retained by earlier full-pool queue builds.
-    current_new_ids = {
-        item["fingerprint"] for item in queue["nodes"]
-        if isinstance(item, dict) and item.get("fingerprint") not in rejected_this_run
-    }
+    current_new_ids.difference_update(rejected_this_run)
     pool = retain_passed_and_new_pool_nodes(pool, state, current_new_ids)
     active_ids = {node_fingerprint(proxy) for proxy in pool["proxies"]}
     state["nodes"] = {
