@@ -12,6 +12,39 @@ class NodeIdentityTests(unittest.TestCase):
         self.assertEqual(node_fingerprint(first), node_fingerprint(renamed))
         self.assertEqual(len(node_fingerprint(first)), 64)
 
+    def test_android_shared_vector_nested_unicode_boolean_null_and_array(self):
+        proxy = {
+            "name": "节点🌐", "type": "vless", "server": "例子.example",
+            "port": 8443, "uuid": "abc-123",
+            "tls": {
+                "enabled": True, "server_name": "xn--fsqu00a.example",
+                "alpn": ["h2", "http/1.1"], "reality": None,
+            },
+            "udp": False, "extra": [1, 2, 3],
+        }
+        self.assertEqual(
+            "a1d680c748b16d61f8ccfb43db48c1720858aa609103f1aca2e105c6eb40fc30",
+            node_fingerprint(proxy),
+        )
+
+    def test_android_shared_vector_python_float_exponent_and_negative_zero(self):
+        scientific = {
+            "name": "float-small", "type": "vmess", "server": "float.example",
+            "port": 443, "ratio": 1e-7, "limit": 1e16,
+        }
+        self.assertEqual(
+            "b98c26ce97df0a6db978e6537b4319da277a350c80e5a5a98158ab9b09d4414b",
+            node_fingerprint(scientific),
+        )
+        fixed = {
+            "name": "float-plain", "type": "vmess", "server": "float.example",
+            "port": 443, "ratio": 1e-4, "negative_zero": -0.0,
+        }
+        self.assertEqual(
+            "84fd1f330bb7da93f5de4bc9dc8429595a6a7e0b899e7eed4c988037d436c8e2",
+            node_fingerprint(fixed),
+        )
+
     def test_phone_validation_requires_full_fingerprint_matching_config(self):
         proxy = {"name": "node-a", "type": "ss", "server": "example.com", "port": 443}
         fingerprint = node_fingerprint(proxy)
