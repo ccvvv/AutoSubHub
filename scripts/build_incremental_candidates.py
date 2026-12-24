@@ -458,6 +458,10 @@ def main() -> None:
     # record. Old receipt fingerprints are not a permanent blacklist.
     for item in queue["nodes"]:
         fingerprint = item["fingerprint"]
+        # Successful nodes are deliberately carried into the next queue for
+        # retesting; never reset their passed marker during source refresh.
+        if state_nodes.get(fingerprint, {}).get("status") == "passed":
+            continue
         state_nodes[fingerprint] = {
             "status": "pending",
             "first_seen_at": now_iso(),
