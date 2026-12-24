@@ -124,5 +124,20 @@ class NodeIdentityTests(unittest.TestCase):
                 validate_candidate_identity({"proxies": [proxy]}, manifest)
 
 
+    def test_android_shared_vector_python_escaping_and_unicode_key_ordering(self):
+        proxy = {
+            "name": "ignored",
+            "type": "ss",
+            "server": "slash/quote\"backslash\\line\nend\tcontrol\u0001",
+            "port": 443,
+            "unicode": "😀",
+            "extra": {"\ue000": "private", "\U00010000": "supplementary"},
+        }
+        self.assertEqual(
+            "e65768d3924493e24edb028c40d24555ec833eadb32b7a53d8188febfd87a639",
+            node_fingerprint(proxy),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
