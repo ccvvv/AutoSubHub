@@ -316,12 +316,22 @@ def build_incremental_pool(
             previous_ids: set[str] = set()
         else:
             previous_ids = {node_fingerprint(item) for item in validate_nodes(previous.get("nodes"))}
-        for proxy in validate_nodes(snapshot.get("nodes")):
+        current_source_nodes = validate_nodes(snapshot.get("nodes"))
+        current_ids = {node_fingerprint(item) for item in current_source_nodes}
+        # A changed source is a fresh testing batch: re-import every node in
+        # its latest snapshot, not only fingerprints absent from the old
+        # snapshot. This lets previously failed nodes re-enter on any source
+        # update. Unchanged snapshots contribute nothing.
+        if current_ids == previous_ids:
+            for proxy in current_source_nodes:
+                fingerprint = node_fingerprint(proxy)
+                current_sources.setdefault(fingerprint, set()).add(source_id)
+                current_source_names.setdefault(fingerprint, set()).add(str(proxy.get("name", "")))
+            continue
+        for proxy in current_source_nodes:
             fingerprint = node_fingerprint(proxy)
             current_sources.setdefault(fingerprint, set()).add(source_id)
             current_source_names.setdefault(fingerprint, set()).add(str(proxy.get("name", "")))
-            if fingerprint in previous_ids:
-                continue
             entry = additions.setdefault(fingerprint, {
                 "proxy": dict(proxy), "sources": [], "source_names": [],
             })
