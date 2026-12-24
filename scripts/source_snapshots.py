@@ -416,6 +416,27 @@ def build_incremental_pool(
          "proxies": queue_proxies, "nodes": queue_nodes},
     )
 
+def build_pool_display(
+    candidate_ids: set[str],
+    state_nodes: dict[str, Any],
+    refreshed_ids: set[str],
+) -> dict[str, Any]:
+    """Count passed nodes plus all surviving nodes refreshed by changed sources."""
+    candidate_ids = set(candidate_ids)
+    passed_ids = {
+        fingerprint for fingerprint, record in state_nodes.items()
+        if isinstance(record, dict) and record.get("status") == "passed"
+        and fingerprint in candidate_ids
+    }
+    added_ids = (set(refreshed_ids) & candidate_ids) - passed_ids
+    return {
+        "passed_count": len(passed_ids),
+        "added_count": len(added_ids),
+        "display_total": len(passed_ids) + len(added_ids),
+        "added_node_ids": sorted(added_ids),
+    }
+
+
 def build_queue_from_pool(
     pool: dict[str, Any],
     previous_state: dict[str, Any] | None = None,

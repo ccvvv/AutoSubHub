@@ -24,7 +24,7 @@ from scripts.source_cache import load_cache, empty_cache, conditional_headers, r
 from scripts.source_snapshots import (
     apply_source_response, build_incremental_pool, build_queue_from_pool,
     node_fingerprint, url_fingerprint, can_retain_previous_snapshot,
-    retain_passed_and_new_pool_nodes,
+    retain_passed_and_new_pool_nodes, build_pool_display,
 )
 from scripts.security_classification import classify_proxy_security, classify_nodes
 from scripts.export_singbox import export_lxbox_candidate
@@ -634,22 +634,11 @@ def main() -> None:
     # nodes. Keep the source-delta IDs so receipt processing can preserve this
     # display meaning when it refreshes the manifest later.
     candidate_ids = {item["fingerprint"] for item in queue_manifest_nodes}
-    passed_ids = {
-        fingerprint for fingerprint, record in state_nodes.items()
-        if isinstance(record, dict) and record.get("status") == "passed"
-        and fingerprint in candidate_ids
-    }
-    source_delta_ids = {
-        item["fingerprint"] for item in queue["nodes"]
-        if isinstance(item, dict) and item.get("fingerprint") in candidate_ids
-    }
-    display_added_ids = source_delta_ids - passed_ids
-    pool_display = {
-        "passed_count": len(passed_ids),
-        "added_count": len(display_added_ids),
-        "display_total": len(passed_ids) + len(display_added_ids),
-        "added_node_ids": sorted(display_added_ids),
-    }
+    # source_refresh_ids includes both genuinely new nodes and nodes already
+    # in the pool that became eligible again because their source changed.
+    # current_new_ids has already had cloud/TCP/Mihomo rejections removed and
+    # the candidate intersection excludes anything filtered from the final pool.
+    pool_display = build_pool_display(candidate_ids, state_nodes, current_new_ids)
     if len(candidate_proxies) != pool_display["display_total"]:
         raise RuntimeError(
             "Phone candidate count does not match passed-plus-new display count: "

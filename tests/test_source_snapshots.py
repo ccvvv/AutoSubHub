@@ -5,7 +5,7 @@ from scripts.source_snapshots import (
     build_queue_from_pool, build_incremental_pool, apply_completed_receipt,
     can_retain_previous_snapshot,
     retain_eligible_pool_nodes, compact_inactive_node_history,
-    retain_passed_and_new_pool_nodes,
+    retain_passed_and_new_pool_nodes, build_pool_display,
 )
 
 
@@ -307,6 +307,38 @@ class SourceSnapshotTests(unittest.TestCase):
             {"passed.example", "new.example"},
         )
         self.assertEqual(len(filtered["nodes"]), 2)
+
+    def test_pool_display_counts_refreshed_existing_nodes_and_deduplicates_passed(self):
+        passed_id = "a" * 64
+        refreshed_existing_id = "b" * 64
+        refreshed_new_id = "c" * 64
+        rejected_id = "d" * 64
+        outside_candidate_id = "e" * 64
+        candidate_ids = {
+            passed_id, refreshed_existing_id, refreshed_new_id, rejected_id,
+        }
+        state_nodes = {
+            passed_id: {"status": "passed"},
+            refreshed_existing_id: {"status": "pending"},
+            refreshed_new_id: {"status": "pending"},
+            rejected_id: {"status": "precheck_failed"},
+            outside_candidate_id: {"status": "passed"},
+        }
+
+        display = build_pool_display(
+            candidate_ids,
+            state_nodes,
+            {passed_id, refreshed_existing_id, refreshed_new_id},
+        )
+
+        self.assertEqual(display["passed_count"], 1)
+        self.assertEqual(display["added_count"], 2)
+        self.assertEqual(display["display_total"], 3)
+        self.assertEqual(
+            display["added_node_ids"],
+            sorted([refreshed_existing_id, refreshed_new_id]),
+        )
+
 
     def test_full_pool_queue_is_larger_than_source_delta(self):
         old_pending = proxy("old-pending", "old-pending.example")
