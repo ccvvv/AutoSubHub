@@ -49,7 +49,7 @@ jobs:
           if [ "${GITHUB_EVENT_NAME}" = "push" ] && { [ "${GITHUB_REF}" = "refs/heads/probe-receipts" ] || [ "${GITHUB_REF}" = "refs/heads/work" ]; }; then
             RECEIPT_REF="${GITHUB_SHA}"
             if [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] && [[ "$PUSH_BEFORE" != 0000000000000000000000000000000000000000 ]]; then
-              if ! git -C published diff --name-only --diff-filter=AM "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/ | grep -q .; then
+              if ! git -C published diff --name-only --diff-filter=AM "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/ .github/workflows/finalize-phone-receipt.yml | grep -q .; then
                 echo "Deletion-only push; nothing to process."
                 echo "has_receipt=false" >> "$GITHUB_OUTPUT"
                 exit 0
@@ -60,14 +60,12 @@ jobs:
           fi
           RECEIPT_GIT_PATH="receipts/latest.json"
           USE_ZIP=false
+          # A pending ZIP is the authoritative single-slot receipt, even when
+          # this workflow is re-triggered by a workflow-file update rather than
+          # by a new ZIP commit. The processed SHA-256 ledger below makes replay safe.
           if git -C published cat-file -e "${RECEIPT_REF}:receipts/bundle.zip" 2>/dev/null; then
-            if [ "${GITHUB_EVENT_NAME}" != "push" ] || \
-               ! [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] || \
-               [ "$PUSH_BEFORE" = 0000000000000000000000000000000000000000 ] || \
-               git -C published diff --name-only "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/bundle.zip | grep -q .; then
-              USE_ZIP=true
-              RECEIPT_GIT_PATH="receipts/bundle.zip"
-            fi
+            USE_ZIP=true
+            RECEIPT_GIT_PATH="receipts/bundle.zip"
           fi
           mkdir -p incoming
           if [ "$USE_ZIP" = true ]; then
