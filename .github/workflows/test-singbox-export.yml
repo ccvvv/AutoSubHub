@@ -11,6 +11,8 @@ on:
       - "tests/test_singbox_export.py"
       - "tests/fixtures/final-singbox-sample.yaml"
       - ".github/workflows/finalize-phone-receipt.yml"
+      - "scripts/finalize_phone_receipt.py"
+      - "tests/test_finalize_phone_receipt.py"
       - ".github/workflows/test-singbox-export.yml"
 
 permissions:
@@ -25,6 +27,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml
+      - name: Validate Network Quality final node ordering
+        run: |
+          python -m py_compile scripts/finalize_phone_receipt.py
+          python -m unittest discover -s tests -p 'test_finalize_phone_receipt.py' -k network_quality_passed_nodes_sorted_by_download_capacity_descending -v
       - run: python -m py_compile scripts/export_singbox.py
       - run: python -m unittest discover -s tests -p 'test_singbox_export.py' -v
       - run: python -m py_compile scripts/cloud_throughput_test.py

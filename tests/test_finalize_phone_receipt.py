@@ -259,6 +259,35 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node"])
 
+    def test_network_quality_passed_nodes_sorted_by_download_capacity_descending(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
+
+        def quality(download_bps):
+            return {
+                "status": "measured", "idle_latency_ms": 35,
+                "download_capacity_bps": download_bps, "upload_capacity_bps": 3000000,
+                "download_rpm": 30, "upload_rpm": 25,
+                "download_capacity_accuracy": "High", "upload_capacity_accuracy": "Medium",
+                "download_rpm_accuracy": "Medium", "upload_rpm_accuracy": "Medium",
+            }
+
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": quality(5000000), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": quality(18000000), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "network_quality_check": quality(30000000), "network_quality_gate": {"status": "failed"}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]], ["slow-node", "fast-node"])
+        groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
+        self.assertEqual(groups["AUTO"], ["slow-node", "fast-node"])
+        self.assertEqual(groups["手动选择"], ["AUTO", "slow-node", "fast-node"])
+
     def test_network_quality_receipt_rejects_missing_or_unmeasured_metrics(self):
         receipt = dict(self.base_receipt)
         receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"

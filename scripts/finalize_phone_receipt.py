@@ -55,6 +55,7 @@ if (len(id_to_name) != len(nodes) or len(set(id_to_name.values())) != len(nodes)
 
 included_ids = set()
 seen = set()
+download_capacity_by_name = {}
 allowed_statuses = {
     "passed", "failed", "temporarily_failed", "service_restricted",
     "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
@@ -111,6 +112,7 @@ for item in results:
         )
         if status == "passed" and measured_ok and gate_ok:
             included_ids.add(node_id)
+            download_capacity_by_name[id_to_name[node_id]] = network_quality["download_capacity_bps"]
     # Current bounded-download receipts explicitly disable the historical
     # speed gate. Require their declared probe to complete; never infer
     # download success from a missing measurement.
@@ -162,6 +164,9 @@ if receipt_count is not None and receipt_count != len(seen):
     raise SystemExit("Receipt tested-node count does not match its results")
 
 final_nodes = [proxy_by_name[id_to_name[nid]] for nid in id_to_name if nid in included_ids]
+# Network Quality receipts carry a measured download capacity for every included node.
+# Python's sort is stable, so equal-speed nodes retain their original candidate order.
+final_nodes.sort(key=lambda node: download_capacity_by_name.get(node["name"], 0), reverse=True)
 if not final_nodes:
     # Never turn a schema mismatch into a successful empty publication. If the
     # phone reports passed Network Quality nodes but none satisfy the backend
