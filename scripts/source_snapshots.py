@@ -543,9 +543,11 @@ def apply_completed_receipt(
         if reported_status in {
             "passed", "failed", "temporarily_failed", "service_restricted",
             "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
+            "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
         }:
-            # A fully validated current receipt is authoritative: only passed
-            # nodes remain in the pool. Preserve the exact reported result below.
+            # A fully validated current receipt is authoritative: only final
+            # "passed" nodes remain in the pool. Preserve intermediate stage
+            # outcomes as reported results, but never treat them as approvals.
             normalized_status = reported_status
         else:
             raise ValueError("Receipt contains an unsupported node status")
@@ -576,12 +578,18 @@ def apply_completed_receipt(
                 continue
         if result_status == "confirmed_dead":
             lifecycle_status = "confirmed_dead"
-        elif result_status == "failed":
+        elif result_status in {
+            "failed", "tcp_passed", "singbox_passed",
+            "application_passed", "streaming_passed",
+        }:
+            # Intermediate stage success is not a final node approval. The
+            # exact stage is retained in "result"/"reported_status" for audit,
+            # while the active lifecycle is marked non-passing.
             lifecycle_status = "temporarily_failed"
         else:
             # Temporary, restricted, incomplete, and slow results stay eligible
             # for another phone probe; final publication still applies its own
-            # explicit high-speed threshold.
+            # explicit quality gate.
             lifecycle_status = result_status
         record.update({
             "status": "passed" if result_status == "passed" else lifecycle_status,
