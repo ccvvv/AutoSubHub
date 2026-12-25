@@ -62,7 +62,7 @@ jobs:
           USE_ZIP=false
           if git -C published cat-file -e "${RECEIPT_REF}:receipts/bundle.zip" 2>/dev/null; then
             if [ "${GITHUB_EVENT_NAME}" != "push" ] || \
-               [ ! "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ] || \
+               ! [[ "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ]] || \
                [ "$PUSH_BEFORE" = 0000000000000000000000000000000000000000 ] || \
                git -C published diff --name-only "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/bundle.zip | grep -q .; then
               USE_ZIP=true
