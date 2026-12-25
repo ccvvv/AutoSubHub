@@ -55,6 +55,12 @@ Source code and releases:
 - [AutoSubHub Android repository](https://github.com/ccvvv/AutoSubHub-Android)
 - [Android Releases](https://github.com/ccvvv/AutoSubHub-Android/releases)
 
+## AI-Assisted Development
+
+AI tools are used to assist with development, code analysis, troubleshooting, documentation, and maintenance.
+
+They help improve development efficiency, support technical analysis, and explore implementation improvements. Architecture decisions, technical choices, review of code changes, and real-world validation remain the responsibility of the project maintainer.
+
 ## Security notice
 
 This repository and its published subscriptions are public. Anyone with a subscription link may be able to read the server addresses and credentials contained in it, and may use or redistribute that information. Do not place personal, paid, or otherwise sensitive credentials in public subscription sources unless you explicitly accept that exposure. Public content may be copied or cached; deleting the original file cannot guarantee that every copy disappears.
