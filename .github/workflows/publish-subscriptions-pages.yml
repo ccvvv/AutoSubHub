@@ -80,7 +80,7 @@ jobs:
           li{{margin:18px 0}}code{{display:block;overflow-wrap:anywhere;color:#666}}</style>
           </head><body><h1>AutoSubHub 订阅</h1>
           <p>手机端可直接复制下列 HTTPS 地址导入客户端。候选订阅仅用于待测；
-          最终订阅和 Best 订阅用于客户端连接。</p><ul>{links}</ul>
+          最终订阅用于客户端连接。</p><ul>{links}</ul>
           <p>订阅由 AutoSubHub 后端自动发布。若客户端未及时更新，可稍后刷新订阅。</p>
           </body></html>"""
           Path("site/index.html").write_text(html, encoding="utf-8")
