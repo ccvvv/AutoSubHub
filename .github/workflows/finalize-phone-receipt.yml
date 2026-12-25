@@ -58,20 +58,40 @@ jobs:
           else
             RECEIPT_REF="origin/probe-receipts"
           fi
-          if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/latest.json" 2>/dev/null; then
-            echo "No pending receipt."
-            echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
-            exit 0
-          fi
-          if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/candidate.yaml" 2>/dev/null || ! git -C published cat-file -e "${RECEIPT_REF}:receipts/manifest.json" 2>/dev/null; then
-            echo "Incomplete receipt bundle; waiting for a complete upload."
-            echo "has_receipt=false" >> "$GITHUB_OUTPUT"
-            exit 0
+          RECEIPT_GIT_PATH="receipts/latest.json"
+          USE_ZIP=false
+          if git -C published cat-file -e "${RECEIPT_REF}:receipts/bundle.zip" 2>/dev/null; then
+            if [ "${GITHUB_EVENT_NAME}" != "push" ] || \
+               [ ! "$PUSH_BEFORE" =~ ^[0-9a-f]{40}$ ] || \
+               [ "$PUSH_BEFORE" = 0000000000000000000000000000000000000000 ] || \
+               git -C published diff --name-only "$PUSH_BEFORE" "$RECEIPT_REF" -- receipts/bundle.zip | grep -q .; then
+              USE_ZIP=true
+              RECEIPT_GIT_PATH="receipts/bundle.zip"
+            fi
           fi
           mkdir -p incoming
-          git -C published show "${RECEIPT_REF}:receipts/latest.json" > incoming/receipt.json
-          git -C published show "${RECEIPT_REF}:receipts/candidate.yaml" > incoming/subscription.yaml
-          git -C published show "${RECEIPT_REF}:receipts/manifest.json" > incoming/manifest.json
+          if [ "$USE_ZIP" = true ]; then
+            echo "Detected ZIP receipt upload; validating and extracting before existing receipt checks."
+            git -C published show "${RECEIPT_REF}:receipts/bundle.zip" > incoming/receipt-bundle.zip
+            python scripts/unpack_phone_receipt_bundle.py incoming/receipt-bundle.zip incoming/unpacked
+            cp incoming/unpacked/receipt.json incoming/receipt.json
+            cp incoming/unpacked/subscription.yaml incoming/subscription.yaml
+            cp incoming/unpacked/manifest.json incoming/manifest.json
+          else
+            if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/latest.json" 2>/dev/null; then
+              echo "No pending receipt."
+              echo "has_receipt=false" >> "${GITHUB_OUTPUT}"
+              exit 0
+            fi
+            if ! git -C published cat-file -e "${RECEIPT_REF}:receipts/candidate.yaml" 2>/dev/null || ! git -C published cat-file -e "${RECEIPT_REF}:receipts/manifest.json" 2>/dev/null; then
+              echo "Incomplete legacy receipt bundle; waiting for a complete upload."
+              echo "has_receipt=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git -C published show "${RECEIPT_REF}:receipts/latest.json" > incoming/receipt.json
+            git -C published show "${RECEIPT_REF}:receipts/candidate.yaml" > incoming/subscription.yaml
+            git -C published show "${RECEIPT_REF}:receipts/manifest.json" > incoming/manifest.json
+          fi
           sha256sum incoming/receipt.json | cut -d' ' -f1 > incoming/receipt.sha256
           receipt_sha="$(cat incoming/receipt.sha256)"
           if git -C published cat-file -e "origin/published-subscriptions:receipts/processed/${receipt_sha}.json" 2>/dev/null; then
@@ -82,7 +102,7 @@ jobs:
             fi
             echo "Explicit processed-receipt reconciliation requested."
           fi
-          RECEIPT_COMMIT="$(git -C published rev-list -n1 "${RECEIPT_REF}" -- receipts/latest.json)"
+          RECEIPT_COMMIT="$(git -C published rev-list -n1 "${RECEIPT_REF}" -- "$RECEIPT_GIT_PATH")"
           echo "receipt_commit=${RECEIPT_COMMIT}" >> "${GITHUB_OUTPUT}"
           echo "has_receipt=true" >> "${GITHUB_OUTPUT}"
 
