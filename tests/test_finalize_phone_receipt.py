@@ -257,7 +257,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node"])
+        self.assertEqual([p["name"] for p in final["proxies"]], ["[1.5 MB/s] fast-node"])
 
     def test_network_quality_passed_nodes_sorted_by_download_capacity_descending(self):
         receipt = dict(self.base_receipt)
@@ -283,10 +283,19 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual([p["name"] for p in final["proxies"]], ["slow-node", "fast-node"])
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["[2.3 MB/s] slow-node", "[0.6 MB/s] fast-node"])
         groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
-        self.assertEqual(groups["AUTO"], ["slow-node", "fast-node"])
-        self.assertEqual(groups["手动选择"], ["AUTO", "slow-node", "fast-node"])
+        self.assertEqual(groups["AUTO"], ["[2.3 MB/s] slow-node", "[0.6 MB/s] fast-node"])
+        self.assertEqual(groups["手动选择"],
+                         ["AUTO", "[2.3 MB/s] slow-node", "[0.6 MB/s] fast-node"])
+        # Display labels must not mutate the candidate identity or connection parameters.
+        original = {p["name"]: p for p in yaml.safe_load(self.candidate.read_text(encoding="utf-8"))["proxies"]}
+        for published in final["proxies"]:
+            original_name = published["name"].split("] ", 1)[1]
+            self.assertEqual({k: v for k, v in published.items() if k != "name"},
+                             {k: v for k, v in original[original_name].items() if k != "name"})
+            self.assertEqual(node_fingerprint(published), self.ids[original_name])
 
     def test_network_quality_receipt_rejects_missing_or_unmeasured_metrics(self):
         receipt = dict(self.base_receipt)
