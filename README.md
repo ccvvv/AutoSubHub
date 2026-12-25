@@ -1,46 +1,64 @@
 # AutoSubHub
 
-AutoSubHub 提供候选节点和手机测速后的最终订阅。订阅使用者通常只需选择下列链接之一，并在客户端导入。
+[简体中文](README.md) | [English](README_EN.md)
 
-## 公开订阅链接
+**基于手机真实网络测试的代理节点管理与订阅发布系统。**
 
-- **候选订阅（尚待手机测速）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/candidate/subscription.yaml
-- **最终订阅（手机验收节点，Clash/Mihomo YAML）**：https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml
+AutoSubHub 将订阅源聚合、手机端真实网络测试、测试回执处理和最终订阅发布连接成一条清晰的工作流。手机负责验证节点在实际设备和网络环境中的表现；云端负责候选数据管理、回执处理、节点排序及订阅生成。
 
-候选订阅仅供待测使用；最终订阅只包含手机回执通过验收的节点。**候选和最终订阅不可混用，也不要把候选列表当作可用节点列表。** V2Ray 文件由同一份最终节点转换而来，不支持的协议可能只在该格式中被跳过。
+## 工作流程
 
-## 使用说明
+```text
+订阅源
+  ↓
+云端收集与整理候选节点
+  ↓
+Android 手机加载候选配置并进行分阶段测试
+  ↓
+SSH 上传手机测试回执
+  ↓
+云端处理回执、更新节点状态并排序
+  ↓
+生成并发布最终订阅
+```
 
-- 在支持相应格式的客户端中导入对应订阅链接。
-- 候选订阅会随候选生成更新；最终订阅由手机测速回执完成验收后更新。
-- 手机测速、回执上传及故障排查说明见 [docs/TERMUX_PROBE.md](docs/TERMUX_PROBE.md)。
+## 项目组成
 
-## 已验证
+- **云端后端**：管理订阅源、候选节点、手机测试回执和最终订阅发布。
+- **Android 客户端**：[AutoSubHub Android](https://github.com/ccvvv/AutoSubHub-Android) 负责在手机真实网络环境中测试候选节点，并通过 SSH 上传回执。
+- **订阅发布**：云端根据手机回执生成面向客户端的最终订阅。
 
-- 手机 App 的测速回执上传及 GitHub 处理流程已实际运行验证；本仓库的最终发布流程以成功验收的手机回执为输入。
-- 验证日期：2026-11-29。
-- 已验证设备型号：请作者补充。
-- Android 版本：请作者补充。
-- Termux 版本/来源：请作者补充。
-- Mihomo 版本及 Android 架构：请作者补充。
+## 公开订阅
 
-上述版本与设备信息未完整记录前，不代表所有 Android 设备均已验证。
+以下链接来自本项目的发布分支：
 
-## 已知限制
+| 类型 | 格式 | 链接 |
+|---|---|---|
+| 候选订阅 | Clash / Mihomo YAML | [subscription.yaml](https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/candidate/subscription.yaml) |
+| 最终订阅 | Clash / Mihomo YAML | [latest.yaml](https://raw.githubusercontent.com/ccvvv/AutoSubHub/published-subscriptions/final/latest.yaml) |
+| 最终订阅 | sing-box JSON | [latest-singbox.json](https://ccvvv.github.io/AutoSubHub/final/latest-singbox.json) |
 
-- Android 厂商的后台限制、电池优化或系统清理可能中止测速/上传；建议按设备情况允许 Termux/App 后台运行并关闭相关电池限制。
-- 网络中断、GitHub 访问受限或认证失败会导致回执上传失败。上传失败时应保留本地回执及配套快照，恢复网络/认证后重试上传，不要因此重复测速。
-- 并发能力、Mihomo 二进制兼容性及后台稳定性因机型、Android 版本和网络环境而异；从较低并发开始逐步验证。
-- 测速结果受测试时段、运营商和目标服务可达性影响，不构成节点长期可用保证。
+**候选订阅与最终订阅用途不同，不可混用。** 候选订阅用于手机测试，不代表其中节点已经可用；最终订阅由手机测试回执验收后生成。
 
-## 安全与隐私
+## 设计原则
 
-本仓库及订阅数据分支均为公开内容。任何人获得订阅链接后，都可能读取其中的服务器地址和节点凭据、使用或转发节点。**公开订阅凭据应视为已公开且具有一次性风险**：不要放入个人、专属或付费凭据；一旦误公开，应尽快撤销/轮换相关凭据。手机回执上传凭据不得提交到仓库或嵌入 APK。
+- **真实设备验证**：节点测试在 Android 手机及其实际网络环境中执行，而不是仅依赖云端连通性结果。
+- **职责分离**：手机负责测试，云端负责数据管理、回执处理、排序和发布。
+- **身份稳定**：节点身份识别与展示名称、测速排序分离，避免仅因名称变化影响节点识别。
+- **流程可追踪**：测试回执、候选快照和发布结果保持明确的数据边界。
+- **保持简单**：只保留完成节点生命周期管理所必需的组件。
 
-## 配套手机 App
+## Android 客户端
 
-手机端候选测速与回执上传工具见 [AutoSubHub Android（NewApp）](https://github.com/ccvvv/AutoSubHub-Android)。App 的安装包与版本信息以其 [Releases 页面](https://github.com/ccvvv/AutoSubHub-Android/releases)为准；订阅数据及候选/最终说明仍以本仓库为准。
+手机端项目及安装包：
 
-## 维护者
+- [AutoSubHub Android 源码](https://github.com/ccvvv/AutoSubHub-Android)
+- [Android Releases](https://github.com/ccvvv/AutoSubHub-Android/releases)
 
-维护者架构、回执处理原则和本地测试方法见 [CONTRIBUTING.md](CONTRIBUTING.md)。Termux 探测细节仍单独保留在 [docs/TERMUX_PROBE.md](docs/TERMUX_PROBE.md)。
+## 安全说明
+
+本仓库及发布订阅为公开内容。任何获得订阅链接的人都可能读取其中的服务器地址和节点凭据，并可能使用或转发这些信息。请勿在公开订阅源中放入个人专属、付费或其他敏感凭据，除非你明确接受公开暴露的风险。公开内容可能被复制或缓存；删除原文件不能保证所有副本同时消失。
+
+## 项目状态
+
+这是一个持续维护中的个人项目。订阅内容会随候选源更新、手机测试回执处理和发布流程运行而变化。测速结果反映测试时段及设备网络环境，不构成节点长期可用性的保证。
