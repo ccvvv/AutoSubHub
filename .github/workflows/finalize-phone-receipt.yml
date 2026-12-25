@@ -115,7 +115,7 @@ jobs:
 
       - name: Export and assess Sing-box final subscription
         id: singbox
-        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_nodes == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
           set -euo pipefail
           python scripts/export_singbox.py incoming/final.yaml incoming/final-singbox.json incoming/final-singbox-report.json
@@ -137,11 +137,11 @@ jobs:
               print("Sing-box conversion is incomplete; the previous published JSON will be preserved.")
           PY
 
-      # Publication and receipt consumption are one logical transaction:
-      # never publish a partial Clash/Sing-box pair or consume a receipt when
-      # no approved nodes were produced.
+      # Publish only non-empty approved output. A completed receipt with zero
+      # approved nodes is still archived and consumed below so failed candidates
+      # do not remain in the pending pool; the existing public subscription is preserved.
       - name: Require non-empty and complete dual-format output
-        if: steps.receipt.outputs.has_receipt == 'true'
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_nodes == 'true'
         run: |
           set -euo pipefail
           python - <<'PY'
@@ -170,7 +170,7 @@ jobs:
           PY
 
       - name: Publish final versions without overwriting concurrent data
-        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_config == 'true'
+        if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_nodes == 'true' && steps.finalize.outputs.has_final_config == 'true'
         run: |
           set -euo pipefail
           cd published
