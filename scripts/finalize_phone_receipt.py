@@ -59,6 +59,9 @@ download_capacity_by_name = {}
 allowed_statuses = {
     "passed", "failed", "temporarily_failed", "service_restricted",
     "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
+    # Valid intermediate states emitted by the Android staged pipeline.
+    # They are accepted for lifecycle accounting but never qualify for publication.
+    "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
 }
 for item in results:
     if not isinstance(item, dict):
