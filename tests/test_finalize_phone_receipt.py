@@ -394,6 +394,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         for status in ("tcp_passed", "singbox_passed", "application_passed", "streaming_passed"):
             with self.subTest(status=status):
                 receipt = dict(self.base_receipt)
+                receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
                 receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
                 for item in receipt["results"]:
                     item["status"] = "failed"
