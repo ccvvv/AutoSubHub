@@ -52,7 +52,7 @@ jobs:
 
           # Publish only client-facing subscription files. Never copy receipts,
           # manifests, source snapshots, pool state, or internal reports.
-          for file in latest-singbox.json best-lxbox.json best-singbox.json; do
+          for file in latest-singbox.json; do
             if [ -s "final/$file" ]; then
               cp "final/$file" "site/final/$file"
             fi
@@ -66,8 +66,6 @@ jobs:
               ("候选订阅（待手机验收，L×Box / sing-box JSON）", "candidate/subscription-lxbox.json"),
               ("最终订阅（Clash / Mihomo）", "final/latest.yaml"),
               ("最终订阅（sing-box）", "final/latest-singbox.json"),
-              ("Best 优选（L×Box）", "final/best-lxbox.json"),
-              ("Best 优选（sing-box）", "final/best-singbox.json"),
           ]
           available = [(name, path) for name, path in files if (Path("site") / path).is_file()]
           links = "\n".join(
@@ -82,7 +80,7 @@ jobs:
           li{{margin:18px 0}}code{{display:block;overflow-wrap:anywhere;color:#666}}</style>
           </head><body><h1>AutoSubHub 订阅</h1>
           <p>手机端可直接复制下列 HTTPS 地址导入客户端。候选订阅仅用于待测；
-          最终订阅和 Best 订阅用于客户端连接。</p><ul>{links}</ul>
+          最终订阅用于客户端连接。</p><ul>{links}</ul>
           <p>订阅由 AutoSubHub 后端自动发布。若客户端未及时更新，可稍后刷新订阅。</p>
           </body></html>"""
           Path("site/index.html").write_text(html, encoding="utf-8")
