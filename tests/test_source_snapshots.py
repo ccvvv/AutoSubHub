@@ -404,6 +404,34 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(completed["nodes"][manifest["nodes"][1]["node_id"]]["status"], "temporarily_failed")
 
 
+    def test_intermediate_phone_stage_statuses_are_consumed_as_non_passed(self):
+        nodes = [proxy(f"stage-{index}", f"stage-{index}.example") for index in range(4)]
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/stages", 200, nodes)
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        statuses = ("tcp_passed", "singbox_passed", "application_passed", "streaming_passed")
+        receipt = {
+            "task_id": "staged-receipt",
+            "results": [
+                {"node_id": item["node_id"], "status": status}
+                for item, status in zip(queue["nodes"], statuses)
+            ],
+        }
+
+        completed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
+
+        for item, reported in zip(queue["nodes"], statuses):
+            record = completed["nodes"][item["node_id"]]
+            self.assertEqual(record["status"], "temporarily_failed")
+            self.assertEqual(record["result"], reported)
+            self.assertEqual(record["reported_status"], reported)
+
+        # Intermediate stage successes are never carried forward as approved nodes.
+        pending, _ = build_queue_from_pool(pool, completed)
+        self.assertEqual({item["node_id"] for item in pending["nodes"]},
+                         {item["node_id"] for item in queue["nodes"]})
+
+
     def test_legacy_failed_nodes_are_removed_from_pool_and_queue(self):
         a, _ = apply_source_response(None, "source-001", "https://feed.example/1",
                                      200, [proxy("a", "a.example"), proxy("b", "b.example")])

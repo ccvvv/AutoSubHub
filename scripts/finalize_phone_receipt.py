@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a phone receipt and build the final subscription from phone-owned lifecycle statuses."""
 import hashlib, json, os, sys, yaml
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -165,6 +166,52 @@ if seen != set(id_to_name):
     raise SystemExit(f"Incomplete receipt: {missing} candidate nodes were not tested")
 if receipt_count is not None and receipt_count != len(seen):
     raise SystemExit("Receipt tested-node count does not match its results")
+
+# Emit a compact diagnostic summary into the Actions log. This makes a
+# zero-pass receipt explainable by stage instead of reporting only an empty
+# final subscription.
+status_counts = Counter(str(item.get("status", "<missing>")) for item in results)
+failure_stage_counts = Counter(
+    str(item.get("failure_stage", "<none>"))
+    for item in results if item.get("status") != "passed"
+)
+print("Phone receipt status counts: " + json.dumps(dict(sorted(status_counts.items())), ensure_ascii=False))
+print("Phone receipt failure-stage counts: " + json.dumps(dict(sorted(failure_stage_counts.items())), ensure_ascii=False))
+
+if is_network_quality_receipt:
+    gate_counts = {}
+    for field in ("application_gate", "streaming_gate", "network_quality_gate"):
+        gate_counts[field] = dict(sorted(Counter(
+            str((item.get(field) or {}).get("status", "<missing>"))
+            if isinstance(item.get(field), dict) else "<missing>"
+            for item in results
+        ).items()))
+    print("Phone receipt stage-gate counts: " + json.dumps(gate_counts, ensure_ascii=False))
+
+    metric_specs = {
+        "idle_latency_ms": lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0,
+        "download_capacity_bps": lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0,
+        "upload_capacity_bps": lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value > 0,
+        "download_rpm": lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0,
+        "upload_rpm": lambda value: isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0,
+    }
+    metric_validity = {}
+    for field, predicate in metric_specs.items():
+        metric_validity[field] = sum(
+            1 for item in results
+            if isinstance(item.get("network_quality_check"), dict)
+            and predicate(item["network_quality_check"].get(field))
+        )
+    for field in (
+        "download_capacity_accuracy", "upload_capacity_accuracy",
+        "download_rpm_accuracy", "upload_rpm_accuracy",
+    ):
+        metric_validity[field] = sum(
+            1 for item in results
+            if isinstance(item.get("network_quality_check"), dict)
+            and item["network_quality_check"].get(field) in {"Low", "Medium", "High"}
+        )
+    print("Network Quality metric valid counts: " + json.dumps(metric_validity, ensure_ascii=False))
 
 final_nodes = [proxy_by_name[id_to_name[nid]] for nid in id_to_name if nid in included_ids]
 # Network Quality receipts carry a measured download capacity for every included node.
