@@ -390,6 +390,19 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertIn("has_final_config=true", output_file.read_text(encoding="utf-8"))
         self.assertIn("has_final_nodes=false", output_file.read_text(encoding="utf-8"))
 
+    def test_intermediate_stage_statuses_are_accepted_but_not_published(self):
+        for status in ("tcp_passed", "singbox_passed", "application_passed", "streaming_passed"):
+            with self.subTest(status=status):
+                receipt = dict(self.base_receipt)
+                receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
+                for item in receipt["results"]:
+                    item["status"] = "failed"
+                receipt["results"][0]["status"] = status
+                result = self.run_validator(receipt)
+                self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+                self.assertEqual(final["proxies"], [])
+
     def test_unknown_phone_status_is_rejected(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
