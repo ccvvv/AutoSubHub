@@ -191,9 +191,21 @@ if not final_nodes:
     print("No phone-approved nodes met the applicable final quality gate; automatic publication is blocked.")
     raise SystemExit(0)
 
-# Publish only nodes that passed the phone lifecycle gate and the applicable final quality gate.
-# Keep original node names and the standard selection groups; do not expose speed categories.
-published_nodes = final_nodes
+# Add measured download speed only to the final published display names.
+# Candidate YAML, receipt names, node IDs, and fingerprints remain untouched.
+# Network Quality download_capacity_bps is bits/second; convert to decimal MB/s.
+published_nodes = []
+for node in final_nodes:
+    published = dict(node)
+    original_name = node["name"]
+    download_bps = download_capacity_by_name.get(original_name)
+    if download_bps is not None:
+        display_tenths = int(download_bps * 10 / 8_000_000 + 0.5)
+        display_speed = f"{display_tenths / 10:.1f}"
+        published["name"] = f"[{display_speed} MB/s] {original_name}"
+    published_nodes.append(published)
+
+# Selection groups reference the display names in the final subscription.
 node_names = [node["name"] for node in published_nodes]
 groups = [
     {"name": "AUTO", "type": "url-test", "proxies": node_names,
