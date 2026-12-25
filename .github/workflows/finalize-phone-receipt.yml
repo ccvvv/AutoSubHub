@@ -280,28 +280,36 @@ jobs:
               f.write(encoded)
           print(f"Archived full phone receipt: {archive_path}")
           PYCODE
-          git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json receipts/processed
+          # Keep the generated archive outside the worktree across retries.
+          mkdir -p ../processed-staging
+          cp -a receipts/processed/. ../processed-staging/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "[skip ci] Consume successfully processed phone receipt"
           pushed=false
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
+            git add candidate/pool.yaml candidate/pool-manifest.json candidate/probe-state.json candidate/subscription.yaml candidate/manifest.json receipts/processed
+            if ! git diff --cached --quiet; then
+              git commit -m "[skip ci] Consume successfully processed phone receipt (attempt ${attempt})"
+            fi
             if git push origin HEAD:published-subscriptions; then
               pushed=true
               break
             fi
+            echo "Concurrent published-subscriptions update detected; recomputing against latest pool (attempt ${attempt}/5)."
             git fetch origin published-subscriptions
-            if ! git rebase origin/published-subscriptions; then
-              git rebase --abort || true
-              echo "Receipt cleanup conflicted with a concurrent update; receipt remains for safe retry."
-              exit 1
-            fi
+            # Reset only this Actions worktree. Rebase of stale pool mutations
+            # would conflict with, or overwrite, newer candidate snapshots.
+            git reset --hard origin/published-subscriptions
+            mkdir -p receipts/processed
+            cp -a ../processed-staging/. receipts/processed/
+            # Re-apply the same receipt to the newest pool so concurrent additions survive.
+            python ../scripts/prune_candidate_pool.py candidate/pool.yaml ../incoming/manifest.json ../incoming/receipt.json ../incoming/subscription.yaml
           done
           if [ "$pushed" != true ]; then
-            echo "Could not consume receipt after three fast-forward retries."
+            echo "Could not consume receipt after five recompute-and-push attempts; original phone receipt remains available."
             exit 1
           fi
-      - name: Notify NodeLife after successful finalization
+            - name: Notify NodeLife after successful finalization
         if: steps.receipt.outputs.has_receipt == 'true' && steps.finalize.outputs.has_final_nodes == 'true'
         uses: actions/github-script@v7
         env:
