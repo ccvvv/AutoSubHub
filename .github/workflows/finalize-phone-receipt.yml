@@ -175,6 +175,13 @@ jobs:
           set -euo pipefail
           cd published
           git checkout -B publish-work origin/published-subscriptions
+          # Replays after a partial failure must not rotate an already-published
+          # identical subscription into previous/older again. Leave publication
+          # history untouched and continue to the receipt-consumption step.
+          if [ -f final/latest.yaml ] && [ -f final/latest-singbox.json ] && cmp -s ../incoming/final.yaml final/latest.yaml && cmp -s ../incoming/final-singbox.json final/latest-singbox.json; then
+            echo "Identical Clash and Sing-box outputs are already published; skipping duplicate version rotation."
+            exit 0
+          fi
           mkdir -p final
           if [ -f final/previous.yaml ]; then cp final/previous.yaml final/older.yaml; fi
           if [ -f final/latest.yaml ]; then cp final/latest.yaml final/previous.yaml; fi
