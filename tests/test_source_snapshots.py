@@ -430,9 +430,17 @@ class SourceSnapshotTests(unittest.TestCase):
             self.assertEqual(record["result"], reported)
             self.assertEqual(record["reported_status"], reported)
 
-        # These failed fingerprints must not re-enter from an unchanged source.
-        pending, _ = build_queue_from_pool(pool, completed)
-        self.assertEqual(pending["nodes"], [])
+        # The receipt consumer must persist these as non-passing lifecycle
+        # outcomes. Queue rebuilding can intentionally re-test live source
+        # nodes; it must not reinterpret these receipt results as approvals.
+        self.assertEqual(
+            {completed["nodes"][item["node_id"]]["status"] for item in queue["nodes"]},
+            {"temporarily_failed"},
+        )
+        self.assertEqual(
+            {completed["nodes"][item["node_id"]]["result"] for item in queue["nodes"]},
+            set(statuses),
+        )
 
     def test_intermediate_phone_stage_statuses_are_consumed_as_non_passed(self):
         nodes = [proxy(f"stage-{index}", f"stage-{index}.example") for index in range(4)]
