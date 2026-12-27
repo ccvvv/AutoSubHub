@@ -404,6 +404,44 @@ class SourceSnapshotTests(unittest.TestCase):
         self.assertEqual(completed["nodes"][manifest["nodes"][1]["node_id"]]["status"], "temporarily_failed")
 
 
+    def test_download_prefilter_and_dns_errors_are_consumed_as_non_passed(self):
+        nodes = [
+            proxy("prefilter-failed", "prefilter-failed.example"),
+            proxy("prefilter-error", "prefilter-error.example"),
+            proxy("dns-error", "dns-error.example"),
+        ]
+        snapshot, _ = apply_source_response(
+            None, "source-001", "https://feed.example/prefilter", 200, nodes)
+        pool, queue, state = reconcile_sources({"source-001": snapshot})
+        statuses = ("prefilter_failed", "prefilter_error", "dns_error")
+        receipt = {
+            "task_id": "prefilter-dns-errors",
+            "results": [
+                {"node_id": item["node_id"], "status": status}
+                for item, status in zip(queue["nodes"], statuses)
+            ],
+        }
+
+        completed = apply_completed_receipt(state, {"nodes": queue["nodes"]}, receipt)
+
+        for item, reported in zip(queue["nodes"], statuses):
+            record = completed["nodes"][item["node_id"]]
+            self.assertEqual(record["status"], "temporarily_failed")
+            self.assertEqual(record["result"], reported)
+            self.assertEqual(record["reported_status"], reported)
+
+        # The receipt consumer must persist these as non-passing lifecycle
+        # outcomes. Queue rebuilding can intentionally re-test live source
+        # nodes; it must not reinterpret these receipt results as approvals.
+        self.assertEqual(
+            {completed["nodes"][item["node_id"]]["status"] for item in queue["nodes"]},
+            {"temporarily_failed"},
+        )
+        self.assertEqual(
+            {completed["nodes"][item["node_id"]]["result"] for item in queue["nodes"]},
+            set(statuses),
+        )
+
     def test_intermediate_phone_stage_statuses_are_consumed_as_non_passed(self):
         nodes = [proxy(f"stage-{index}", f"stage-{index}.example") for index in range(4)]
         snapshot, _ = apply_source_response(
