@@ -120,13 +120,15 @@ for item in results:
                 network_quality.get("upload_capacity_bps") == 0
                 and network_quality.get("upload_test_status") == "未执行（仅下载模式）"
             )
-        else:
+        elif isinstance(network_quality, dict):
             upload_metrics_ok = (
                 positive_number(network_quality.get("upload_capacity_bps"))
                 and nonnegative_number(network_quality.get("upload_rpm"))
                 and network_quality.get("upload_capacity_accuracy") in {"Low", "Medium", "High"}
                 and network_quality.get("upload_rpm_accuracy") in {"Low", "Medium", "High"}
             )
+        else:
+            upload_metrics_ok = False
         measured_ok = download_metrics_ok and upload_metrics_ok
         gate_ok = (
             isinstance(network_quality_gate, dict)
