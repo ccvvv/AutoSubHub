@@ -391,7 +391,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertIn("has_final_nodes=false", output_file.read_text(encoding="utf-8"))
 
     def test_intermediate_stage_statuses_are_accepted_but_not_published(self):
-        for status in ("tcp_passed", "singbox_passed", "application_passed", "streaming_passed"):
+        for status in ("tcp_passed", "singbox_passed", "application_passed", "streaming_passed", "dns_error"):
             with self.subTest(status=status):
                 receipt = dict(self.base_receipt)
                 receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
