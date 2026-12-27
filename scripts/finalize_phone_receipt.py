@@ -101,19 +101,35 @@ for item in results:
         def nonnegative_number(value):
             return isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0
 
-        measured_ok = (
+        # The Android Network Quality runner intentionally uses download-only
+        # mode (skip_upload=true). In that schema, zero upload capacity is
+        # expected and must not invalidate a successful download measurement.
+        # Keep strict upload metric validation for receipts that actually ran
+        # the upload phase.
+        download_metrics_ok = (
             isinstance(network_quality, dict)
             and network_quality.get("status") == "measured"
             and positive_number(network_quality.get("idle_latency_ms"))
             and positive_number(network_quality.get("download_capacity_bps"))
-            and positive_number(network_quality.get("upload_capacity_bps"))
             and nonnegative_number(network_quality.get("download_rpm"))
-            and nonnegative_number(network_quality.get("upload_rpm"))
             and network_quality.get("download_capacity_accuracy") in {"Low", "Medium", "High"}
-            and network_quality.get("upload_capacity_accuracy") in {"Low", "Medium", "High"}
             and network_quality.get("download_rpm_accuracy") in {"Low", "Medium", "High"}
-            and network_quality.get("upload_rpm_accuracy") in {"Low", "Medium", "High"}
         )
+        if isinstance(network_quality, dict) and network_quality.get("skip_upload") is True:
+            upload_metrics_ok = (
+                network_quality.get("upload_capacity_bps") == 0
+                and network_quality.get("upload_test_status") == "未执行（仅下载模式）"
+            )
+        elif isinstance(network_quality, dict):
+            upload_metrics_ok = (
+                positive_number(network_quality.get("upload_capacity_bps"))
+                and nonnegative_number(network_quality.get("upload_rpm"))
+                and network_quality.get("upload_capacity_accuracy") in {"Low", "Medium", "High"}
+                and network_quality.get("upload_rpm_accuracy") in {"Low", "Medium", "High"}
+            )
+        else:
+            upload_metrics_ok = False
+        measured_ok = download_metrics_ok and upload_metrics_ok
         gate_ok = (
             isinstance(network_quality_gate, dict)
             and network_quality_gate.get("status") == "passed"
