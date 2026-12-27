@@ -63,6 +63,8 @@ allowed_statuses = {
     # Valid intermediate states emitted by the Android staged pipeline.
     # They are accepted for lifecycle accounting but never qualify for publication.
     "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
+    # Download prefilter outcomes are not final passes. Preserve them for accounting.
+    "prefilter_passed", "prefilter_failed", "prefilter_error",
 }
 for item in results:
     if not isinstance(item, dict):
