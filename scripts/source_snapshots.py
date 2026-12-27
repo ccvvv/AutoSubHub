@@ -544,6 +544,8 @@ def apply_completed_receipt(
             "passed", "failed", "temporarily_failed", "service_restricted",
             "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
             "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
+            # Raw Android receipt outcomes from the download-prefilter/DNS stages.
+            "prefilter_failed", "prefilter_error", "dns_error",
         }:
             # A fully validated current receipt is authoritative: only final
             # "passed" nodes remain in the pool. Preserve intermediate stage
@@ -581,8 +583,10 @@ def apply_completed_receipt(
         elif result_status in {
             "failed", "tcp_passed", "singbox_passed",
             "application_passed", "streaming_passed",
+            "prefilter_failed", "prefilter_error", "dns_error",
         }:
-            # Intermediate stage success is not a final node approval. The
+            # Intermediate-stage failures are non-passing terminal outcomes for
+            # this exact fingerprint. Preserve the original result for audit. The
             # exact stage is retained in "result"/"reported_status" for audit,
             # while the active lifecycle is marked non-passing.
             lifecycle_status = "temporarily_failed"
