@@ -65,6 +65,8 @@ allowed_statuses = {
     "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
     # Download prefilter outcomes are not final passes. Preserve them for accounting.
     "prefilter_passed", "prefilter_failed", "prefilter_error",
+    # Network Quality DNS preflight failures are terminal test outcomes, not publishable passes.
+    "dns_error",
 }
 for item in results:
     if not isinstance(item, dict):
