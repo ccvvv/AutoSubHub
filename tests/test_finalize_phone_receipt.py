@@ -385,6 +385,35 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
                              {k: v for k, v in original[original_name].items() if k != "name"})
             self.assertEqual(node_fingerprint(published), self.ids[original_name])
 
+    def test_network_quality_display_and_sort_prefer_last_two_seconds_mean(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"
+
+        def quality(mean_bps, steady_bps):
+            return {
+                "status": "measured", "idle_latency_ms": 35,
+                "download_capacity_bps": mean_bps,
+                "download_capacity_last_2s_bps": steady_bps,
+                "upload_capacity_bps": 3000000,
+                "download_rpm": 30, "upload_rpm": 25,
+                "download_capacity_accuracy": "High", "upload_capacity_accuracy": "Medium",
+                "download_rpm_accuracy": "Medium", "upload_rpm_accuracy": "Medium",
+            }
+
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": quality(18000000, 3000000), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "passed",
+             "network_quality_check": quality(5000000, 25000000), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["failed-node"], "status": "failed",
+             "network_quality_check": quality(30000000, 40000000), "network_quality_gate": {"status": "failed"}},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]],
+                         ["[3.1 MB/s] slow-node", "[0.4 MB/s] fast-node"])
+
     def test_network_quality_receipt_rejects_missing_or_unmeasured_metrics(self):
         receipt = dict(self.base_receipt)
         receipt["network_quality_engine"] = "sing-box-1.14.7-tools-networkquality"

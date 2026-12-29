@@ -137,7 +137,14 @@ for item in results:
         )
         if status == "passed" and measured_ok and gate_ok:
             included_ids.add(node_id)
-            download_capacity_by_name[id_to_name[node_id]] = network_quality["download_capacity_bps"]
+            # Keep download_capacity_bps as the required measured metric for
+            # receipt validation, but use the phone's steady last-two-second
+            # mean for display labels and ranking when available. Older
+            # receipts remain compatible through the mean-capacity fallback.
+            display_speed_bps = network_quality.get("download_capacity_last_2s_bps")
+            if not positive_number(display_speed_bps):
+                display_speed_bps = network_quality["download_capacity_bps"]
+            download_capacity_by_name[id_to_name[node_id]] = display_speed_bps
     # Current bounded-download receipts explicitly disable the historical
     # speed gate. Require their declared probe to complete; never infer
     # download success from a missing measurement.
@@ -259,7 +266,7 @@ if not final_nodes:
 
 # Add measured download speed only to the final published display names.
 # Candidate YAML, receipt names, node IDs, and fingerprints remain untouched.
-# Network Quality download_capacity_bps is bits/second; convert to decimal MB/s.
+# Selected Network Quality display speed is bits/second; convert to decimal MB/s.
 published_nodes = []
 for node in final_nodes:
     published = dict(node)
