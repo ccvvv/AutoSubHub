@@ -1,0 +1,36 @@
+name: Verify node identity parity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/node_identity.py"
+      - "tests/test_node_identity.py"
+      - "build.py"
+      - "scripts/build_incremental_candidates.py"
+      - ".github/workflows/test-node-identity.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/node_identity.py"
+      - "tests/test_node_identity.py"
+      - "build.py"
+      - "scripts/build_incremental_candidates.py"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend test dependencies
+        run: python -m pip install "PyYAML>=6.0,<7" "requests>=2.31,<3"
+      - name: Compile identity and candidate modules
+        run: python -m py_compile scripts/node_identity.py build.py scripts/build_incremental_candidates.py
+      - name: Run canonical identity and cross-platform vectors
+        run: python -m unittest discover -s tests -p 'test_node_identity.py' -v
