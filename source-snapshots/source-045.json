@@ -1,53 +1,27 @@
 {
-  "checked_at": "2026-12-28T22:25:14.101470+00:00",
-  "etag": "W/\"b1a4363380db5499e97923f93a041fee935cd754243a50576e791995d5d57a18\"",
-  "fetched_at": "2026-12-28T22:25:14.101470+00:00",
+  "checked_at": "2026-12-29T07:02:02.917425+00:00",
+  "etag": "W/\"9468e6b05d46d83cdbb69ce9de361c474dcccd899cd383646630a41587ef3659\"",
+  "fetched_at": "2026-12-29T07:02:02.917425+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "美国 加州",
-      "port": 1270,
-      "server": "64.204.147.134",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
       "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "爱沙尼亚+V2CROSS.COM",
+      "name": "瑞典+V2CROSS.COM",
+      "network": "ws",
       "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "217d9020b82aa769"
-      },
-      "server": "196.196.148.187",
-      "servername": "33999at.de22.hopnode.icu",
+      "server": "joyfuller-altruists.quick-cdn.net",
+      "servername": "joyfuller-altruists.quick-cdn.net",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "芬兰+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "35743ad235e9b7aa"
-      },
-      "server": "164.5.225.111",
-      "servername": "6eceedt.tr2.safetunn.shop",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "45e66283-51ea-4184-8104-bef27b73b989"
+      "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
+      "ws-opts": {
+        "headers": {
+          "Host": "joyfuller-altruists.quick-cdn.net"
+        },
+        "path": "/ws"
+      }
     },
     {
       "alpn": [
@@ -71,124 +45,169 @@
       }
     },
     {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "firefox",
+      "name": "塞舌尔+V2CROSS.COM",
+      "port": 443,
+      "server": "196.240.5.36",
+      "servername": "3617be38.ferrin.uk",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "3617be38-4e8f-4f46-bbc1-4e262c562653"
+    },
+    {
       "client-fingerprint": "chrome",
+      "name": "瑞典+V2CROSS.COM",
+      "network": "ws",
+      "port": 443,
+      "server": "joyfuller-altruists.quick-cdn.net",
+      "servername": "joyfuller-altruists.quick-cdn.net",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
+      "ws-opts": {
+        "headers": {
+          "Host": "joyfuller-altruists.quick-cdn.net"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "random",
       "flow": "xtls-rprx-vision",
-      "name": "伊朗+V2CROSS.COM",
+      "name": "西班牙+V2CROSS.COM",
+      "port": 52014,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "d4b7e8c1a9f2b3e5"
+      },
+      "server": "149.7.16.241",
+      "servername": "cloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "美国+纽约Fastly节点",
+      "network": "ws",
+      "port": 443,
+      "server": "151.101.21.242",
+      "servername": "imaginary-warren.video-streams.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
+      "ws-opts": {
+        "headers": {
+          "Host": "imaginary-warren.video-streams.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "grpc-opts": {
+        "grpc-service-name": "pl11grpc1212aa410b"
+      },
+      "name": "美国+加利福尼亚",
+      "network": "grpc",
+      "port": 36443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "e0209def94ae5fa0"
+      },
+      "server": "64.188.91.137",
+      "servername": "plpl4354.skiki.pro",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f9f26b6f-f237-46f6-9eab-fc348c913f4f"
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "美国+CloudFlare节点",
+      "network": "ws",
+      "port": 443,
+      "server": "tool.toolfable.com",
+      "servername": "tool.toolfable.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9015df98-bede-40a9-a3ea-bd7b9973b48d",
+      "ws-opts": {
+        "headers": {
+          "Host": "tool.toolfable.com"
+        },
+        "path": "/70079ed6b1a3"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "巴西+V2CROSS.COM",
+      "port": 2053,
+      "server": "179.253.95.172",
+      "servername": "streamlive.portal-guard.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f1e1ac72-7611-4438-acd3-e33454773620"
+    },
+    {
+      "name": "美国+亚利桑那州凤凰城Oracle云计算数据中心",
+      "network": "ws",
+      "port": 52709,
+      "server": "129.146.20.52",
+      "type": "vless",
+      "udp": true,
+      "uuid": "53f28446-c866-4e3a-ba8e-be9e888d90a8",
+      "ws-opts": {
+        "headers": {
+          "Host": "129.146.20.52"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "h2",
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "美国+V2CROSS.COM",
       "port": 8443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "2213b3d6"
-      },
-      "server": "31.58.46.81",
-      "servername": "lsm.lv",
+      "server": "132.243.65.220",
+      "servername": "ee3.relayhub.icu",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "61256f14-a0a7-5bbe-864d-af285fb94799"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "南非+V2CROSS.COM",
-      "port": 9443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "5df35bd583ca9bb0"
-      },
-      "server": "45.194.66.124",
-      "servername": "sirnichki.online",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "a5073f2f-980e-4692-9228-2a9b9612641a"
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "瑞典+V2CROSS.COM",
-      "network": "ws",
-      "port": 443,
-      "server": "piracy-android.video-streams.org",
-      "servername": "piracy-android.video-streams.org",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
-      "ws-opts": {
-        "headers": {
-          "Host": "piracy-android.video-streams.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "client-fingerprint": "ios",
-      "name": "美国+Xerox",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "7b2b1a14a6e0630d"
-      },
-      "server": "13.141.36.136",
-      "servername": "fc82dfx.nl8.h1clayd.click",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
+      "uuid": "7f2d908f-9773-42fd-be7d-7c7ccc6682d7"
     },
     {
       "client-fingerprint": "chrome",
       "name": "瑞典+V2CROSS.COM",
       "network": "ws",
       "port": 443,
-      "server": "anecdotal-part.video-streams.org",
-      "servername": "anecdotal-part.video-streams.org",
+      "server": "joyfuller-altruists.quick-cdn.net",
+      "servername": "joyfuller-altruists.quick-cdn.net",
       "tls": true,
       "type": "vless",
       "udp": true,
       "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
       "ws-opts": {
         "headers": {
-          "Host": "anecdotal-part.video-streams.org"
+          "Host": "joyfuller-altruists.quick-cdn.net"
         },
         "path": "/ws"
       }
-    },
-    {
-      "client-fingerprint": "chrome",
-      "name": "瑞典+V2CROSS.COM",
-      "network": "ws",
-      "port": 443,
-      "server": "guessable-turnpikes.cdn-content.com",
-      "servername": "guessable-turnpikes.cdn-content.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "d2285863-72f2-4ba5-8046-21f5066877ab",
-      "ws-opts": {
-        "headers": {
-          "Host": "guessable-turnpikes.cdn-content.com"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "client-fingerprint": "firefox",
-      "flow": "xtls-rprx-vision",
-      "name": "芬兰+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "35743ad235e9b7aa"
-      },
-      "server": "164.5.225.111",
-      "servername": "6eceedt.tr2.safetunn.shop",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "45e66283-51ea-4184-8104-bef27b73b989"
     }
   ],
   "schema_version": 1,
