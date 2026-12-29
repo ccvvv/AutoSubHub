@@ -259,6 +259,50 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]], ["[1.5 MB/s] fast-node"])
 
+    def test_network_quality_full_receipt_accepts_skipped_idle_latency(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
+        quality = {
+            "status": "measured", "idle_latency_ms": 0, "idle_latency_skipped": True,
+            "download_capacity_bps": 16000000, "download_capacity_accuracy": "High",
+            "download_rpm": 31, "download_rpm_accuracy": "High",
+            "upload_capacity_bps": 4000000, "upload_capacity_accuracy": "Medium",
+            "upload_rpm": 24, "upload_rpm_accuracy": "Medium",
+            "skip_upload": False,
+        }
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": dict(quality), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "failed"},
+            {"node_id": self.ids["failed-node"], "status": "failed"},
+        ]
+        result = self.run_validator(receipt)
+        self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+        final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
+        self.assertEqual([p["name"] for p in final["proxies"]], ["[2.0 MB/s] fast-node"])
+
+    def test_network_quality_full_receipt_still_rejects_missing_upload_metrics(self):
+        receipt = dict(self.base_receipt)
+        receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
+        quality = {
+            "status": "measured", "idle_latency_ms": 0, "idle_latency_skipped": True,
+            "download_capacity_bps": 16000000, "download_capacity_accuracy": "High",
+            "download_rpm": 31, "download_rpm_accuracy": "High",
+            "upload_capacity_bps": 0, "upload_capacity_accuracy": "Low",
+            "upload_rpm": 0, "upload_rpm_accuracy": "Low",
+            "skip_upload": False,
+        }
+        receipt["results"] = [
+            {"node_id": self.ids["fast-node"], "status": "passed",
+             "network_quality_check": dict(quality), "network_quality_gate": {"status": "passed"}},
+            {"node_id": self.ids["slow-node"], "status": "failed"},
+            {"node_id": self.ids["failed-node"], "status": "failed"},
+        ]
+        result = self.run_validator(receipt)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("refusing to publish an empty subscription", result.stderr + result.stdout)
+        self.assertFalse(self.output.exists())
+
     def test_network_quality_download_only_receipt_accepts_zero_upload_metrics(self):
         receipt = dict(self.base_receipt)
         receipt["network_quality_engine"] = "sing-box-1.14.11-tools-networkquality"
