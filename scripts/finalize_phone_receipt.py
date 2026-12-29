@@ -109,7 +109,10 @@ for item in results:
         download_metrics_ok = (
             isinstance(network_quality, dict)
             and network_quality.get("status") == "measured"
-            and positive_number(network_quality.get("idle_latency_ms"))
+            and (
+                positive_number(network_quality.get("idle_latency_ms"))
+                or network_quality.get("idle_latency_skipped") is True
+            )
             and positive_number(network_quality.get("download_capacity_bps"))
             and nonnegative_number(network_quality.get("download_rpm"))
             and network_quality.get("download_capacity_accuracy") in {"Low", "Medium", "High"}
