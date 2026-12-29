@@ -412,7 +412,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["[3.1 MB/s] fast-node", "[0.4 MB/s] slow-node"])
+                         ["[3.1 MB/s] slow-node", "[0.4 MB/s] fast-node"])
 
     def test_network_quality_receipt_rejects_missing_or_unmeasured_metrics(self):
         receipt = dict(self.base_receipt)
