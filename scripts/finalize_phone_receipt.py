@@ -7,8 +7,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scripts.node_identity import validate_candidate_identity
 
-HIGH_SPEED_BPS = int(os.getenv("HIGH_SPEED_BPS", "500000"))
-MIN_DOWNLOAD_SPEED_BPS = HIGH_SPEED_BPS
 candidate_path = sys.argv[1]
 manifest_path = sys.argv[2]
 receipt_path = sys.argv[3]
@@ -174,14 +172,9 @@ for item in results:
         if status == "passed" and download_ok:
             included_ids.add(node_id)
     else:
-        # Backward compatibility: receipts created before the explicit
-        # 128 KiB/no-speed policy retain the historical measured-speed gate.
-        high_speed = (
-            isinstance(speed, (int, float)) and not isinstance(speed, bool)
-            and speed >= MIN_DOWNLOAD_SPEED_BPS
-            and item.get("speed_category") != "rejected"
-        )
-        if status == "passed" and high_speed:
+        # The phone is the authority for legacy receipt lifecycle status.
+        # Do not apply a second backend download-speed threshold.
+        if status == "passed":
             included_ids.add(node_id)
 
 if seen != set(id_to_name):
