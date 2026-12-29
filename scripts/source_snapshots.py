@@ -545,7 +545,7 @@ def apply_completed_receipt(
             "test_error", "insufficient_data", "confirmed_dead", "speed_rejected",
             "tcp_passed", "singbox_passed", "application_passed", "streaming_passed",
             # Raw Android receipt outcomes from the download-prefilter/DNS stages.
-            "prefilter_failed", "prefilter_error", "dns_error",
+            "prefilter_passed", "prefilter_failed", "prefilter_error", "dns_error",
         }:
             # A fully validated current receipt is authoritative: only final
             # "passed" nodes remain in the pool. Preserve intermediate stage
