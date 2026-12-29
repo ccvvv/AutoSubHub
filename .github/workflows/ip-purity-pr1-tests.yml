@@ -1,0 +1,25 @@
+name: IP purity PR1 tests
+
+on:
+  push:
+    branches:
+      - feature/ip-purity-pr1
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install "requests>=2.31,<3"
+      - name: Run IP purity unit tests
+        run: python -m unittest tests.test_ip_purity -v
