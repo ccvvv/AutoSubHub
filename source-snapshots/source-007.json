@@ -1,13 +1,36 @@
 {
-  "checked_at": "2026-12-29T08:31:15.068780+00:00",
-  "etag": "W/\"ef9d8a9879c9bd4263ba57aef5fb77420687e15a5209d5de7b89033f61f67bc0\"",
-  "fetched_at": "2026-12-29T08:31:15.068780+00:00",
+  "checked_at": "2026-12-29T11:12:25.534816+00:00",
+  "etag": "W/\"fcee06ea9616c9165063568352cc2760903c0a37e3c212e00a9cce0b071a2f45\"",
+  "fetched_at": "2026-12-29T11:12:25.534816+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
       "client-fingerprint": "chrome",
-      "name": "🇯🇵 [538.8ms +/-11ms] vless-2183559418",
+      "name": "🇺🇸 [318.4ms +/-3ms] vless-2245634551",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "iAXj0LmuJ05ItYqh_TMhR8Neydo9yb1gP2LyPds1EBU",
+        "short-id": "9ff1b261",
+        "support-x25519mlkem768": true
+      },
+      "server": "172.233.137.94",
+      "servername": "itunes.apple.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "12977668-4261-42cb-b781-46cfa7f91689",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇯🇵 [506.6ms +/-1ms] vless-2183559418",
       "network": "ws",
       "port": 443,
       "reality-opts": {
@@ -30,25 +53,102 @@
     },
     {
       "client-fingerprint": "chrome",
-      "name": "🇺🇸 [427.3ms +/-243ms] vless-2245634551",
+      "name": "🇺🇸 [379.4ms +/-14ms] 4Nika-267c44b99b",
       "network": "ws",
       "port": 443,
       "reality-opts": {
-        "public-key": "iAXj0LmuJ05ItYqh_TMhR8Neydo9yb1gP2LyPds1EBU",
-        "short-id": "9ff1b261",
+        "public-key": "rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8",
+        "short-id": "4bf84b30",
         "support-x25519mlkem768": true
       },
-      "server": "172.233.137.94",
+      "server": "172.235.51.71",
       "servername": "itunes.apple.com",
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "12977668-4261-42cb-b781-46cfa7f91689",
+      "uuid": "3c17ead6-201a-4fba-8246-6327b911a1be",
       "ws-opts": {
         "headers": {
           "Host": "itunes.apple.com"
         },
         "path": "/ws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "🇯🇵 [483.1ms +/-2ms] vless-2069911775",
+      "network": "ws",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "k0o_QkU2gSE5m1a6tWbkkZ-Z28GTj30UHW8cHWCulzU",
+        "short-id": "db1a5f5e",
+        "support-x25519mlkem768": true
+      },
+      "server": "139.162.91.182",
+      "servername": "itunes.apple.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "b4ec7f6b-b41e-4018-9f76-19204e138db9",
+      "ws-opts": {
+        "headers": {
+          "Host": "itunes.apple.com"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "name": "[330.0ms +/-7ms] US_speednode_0179",
+      "port": 443,
+      "server": "172.64.68.89",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[315.2ms +/-3ms] US_speednode_0170",
+      "port": 443,
+      "server": "172.64.69.89",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "name": "[483.6ms +/-2ms] 🇺🇸US_36|1.9MB/s|R002-260618",
+      "port": 9443,
+      "server": "149.102.227.91",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "http"
+    },
+    {
+      "client-fingerprint": "android",
+      "grpc-opts": {
+        "grpc-service-name": "buratino"
+      },
+      "name": "[784.4ms +/-2ms] 4Nika-9ded6a2faa",
+      "network": "grpc",
+      "port": 455,
+      "server": "91.220.109.3",
+      "servername": "s4.24buratino.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "ba034b42-0ccb-4bbe-a89d-52c9e1460675"
+    },
+    {
+      "name": "[625.4ms +/-90ms] 🇸🇬 新加坡3|@ripaojiedian",
+      "network": "ws",
+      "port": 20499,
+      "server": "129.150.32.12",
+      "type": "vless",
+      "udp": true,
+      "uuid": "6e1af121-e1a6-4970-8c03-541c89b02d95",
+      "ws-opts": {
+        "headers": {
+          "Host": "129.150.32.12"
+        },
+        "path": "/"
       }
     }
   ],
