@@ -38,21 +38,39 @@
       "tag": "手动选择",
       "outbounds": [
         "自动选择",
-        "[2.3 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907"
+        "[7.3 MB/s] 🇺🇸US_141|8.1MB/s|K001-260618 [b2de528b4ce5]",
+        "[3.8 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907",
+        "[2.0 MB/s] 美国_加州_20",
+        "[2.0 MB/s] 🇫🇷 法国 | FRA",
+        "[1.8 MB/s] [Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_7b949e55"
       ]
     },
     {
       "type": "urltest",
       "tag": "自动选择",
       "outbounds": [
-        "[2.3 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907"
+        "[7.3 MB/s] 🇺🇸US_141|8.1MB/s|K001-260618 [b2de528b4ce5]",
+        "[3.8 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907",
+        "[2.0 MB/s] 美国_加州_20",
+        "[2.0 MB/s] 🇫🇷 法国 | FRA",
+        "[1.8 MB/s] [Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_7b949e55"
       ],
       "url": "https://cp.cloudflare.com/generate_204",
       "interval": "3m",
       "tolerance": 80
     },
     {
-      "tag": "[2.3 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907",
+      "tag": "[7.3 MB/s] 🇺🇸US_141|8.1MB/s|K001-260618 [b2de528b4ce5]",
+      "server": "172.64.68.89",
+      "server_port": 443,
+      "type": "http",
+      "tls": {
+        "enabled": true,
+        "insecure": true
+      }
+    },
+    {
+      "tag": "[3.8 MB/s] [Hysteria] C🟠🇫🇷hos[🤖💬🔮🧩]_dokng.com_99929907",
       "server": "195.154.44.227",
       "server_port": 55668,
       "type": "hysteria",
@@ -62,6 +80,44 @@
       },
       "up_mbps": 20,
       "down_mbps": 20
+    },
+    {
+      "tag": "[2.0 MB/s] 美国_加州_20",
+      "server": "204.202.24.20",
+      "server_port": 35678,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 100,
+      "down_mbps": 100,
+      "network": "udp"
+    },
+    {
+      "tag": "[2.0 MB/s] 🇫🇷 法国 | FRA",
+      "server": "163.172.117.163",
+      "server_port": 36699,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55,
+      "network": "udp"
+    },
+    {
+      "tag": "[1.8 MB/s] [Hysteria] D🔴🇺🇸hos[🤖💬🔮📺]_dokng.com_7b949e55",
+      "server": "38.6.222.132",
+      "server_port": 11008,
+      "type": "hysteria",
+      "auth_str": "dongtaiwang.com",
+      "tls": {
+        "enabled": true
+      },
+      "up_mbps": 11,
+      "down_mbps": 55
     },
     {
       "type": "direct",
