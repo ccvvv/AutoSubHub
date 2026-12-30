@@ -61,20 +61,20 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
             cwd=ROOT, text=True, capture_output=True,
         )
 
-    def test_publishes_only_high_speed_passed_nodes_and_emits_valid_config(self):
+    def test_publishes_all_phone_passed_nodes_and_emits_valid_config(self):
         result = self.run_validator()
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
         self.assertEqual([p["name"] for p in final["proxies"]],
-                         ["fast-node"])
+                         ["fast-node", "slow-node"])
         groups = {g["name"]: g["proxies"] for g in final["proxy-groups"]}
-        self.assertEqual(groups["AUTO"], ["fast-node"])
+        self.assertEqual(groups["AUTO"], ["fast-node", "slow-node"])
         self.assertNotIn("普通节点", groups)
         self.assertNotIn("高速节点", groups)
         self.assertEqual(final["mixed-port"], 7890)
         self.assertIn("AUTO", groups)
         self.assertIn("手动选择", groups)
-        self.assertEqual(groups["手动选择"], ["AUTO", "fast-node"])
+        self.assertEqual(groups["手动选择"], ["AUTO", "fast-node", "slow-node"])
         self.assertEqual(final["rules"], ["MATCH,手动选择"])
         self.assertTrue(MIHOMO.exists(), f"Mihomo binary not found: {MIHOMO}")
         checked = subprocess.run([str(MIHOMO), "-t", "-f", str(self.output)], cwd=ROOT, text=True, capture_output=True)
@@ -88,7 +88,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
     def test_partial_download_does_not_override_phone_node_status(self):
         receipt = dict(self.base_receipt)
@@ -97,7 +97,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
     def test_untrusted_download_url_does_not_affect_phone_status_decision(self):
         receipt = dict(self.base_receipt)
@@ -106,7 +106,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
     def test_incomplete_receipt_is_rejected(self):
         receipt = dict(self.base_receipt)
@@ -143,7 +143,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
     def test_all_application_checks_failed_do_not_exclude_node(self):
         receipt = dict(self.base_receipt)
@@ -154,7 +154,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
 
     def test_128k_receipt_without_speed_publishes_completed_downloads(self):
@@ -444,7 +444,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertIn("Network Quality receipt contains passed nodes", result.stderr + result.stdout)
         self.assertFalse(self.output.exists())
 
-    def test_passed_node_below_minimum_download_speed_is_excluded(self):
+    def test_legacy_passed_node_is_not_filtered_by_backend_speed(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
         receipt["results"][0]["download_speed_bps"] = 199999
@@ -452,10 +452,10 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(final["proxies"], [])
+        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node", "slow-node"])
 
 
-    def test_retryable_node_with_explicit_rejected_speed_is_excluded(self):
+    def test_retryable_node_is_excluded_by_phone_status_not_speed(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [dict(item) for item in self.base_receipt["results"]]
         receipt["results"][0]["status"] = "temporarily_failed"
@@ -464,7 +464,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(final["proxies"], [])
+        self.assertEqual([p["name"] for p in final["proxies"]], ["slow-node"])
 
     def test_passed_node_at_500kbps_high_speed_threshold_is_kept(self):
         receipt = dict(self.base_receipt)
@@ -474,7 +474,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         result = self.run_validator(receipt)
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(len(final["proxies"]), 1)
+        self.assertEqual(len(final["proxies"]), 2)
 
     def test_only_confirmed_dead_status_excludes_node(self):
         receipt = dict(self.base_receipt)
@@ -530,7 +530,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertIn("Unsupported phone node status", result.stderr + result.stdout)
         self.assertFalse(self.output.exists())
 
-    def test_legacy_failed_receipt_does_not_keep_unmeasured_nodes(self):
+    def test_legacy_failed_nodes_are_excluded_but_passed_nodes_are_kept(self):
         receipt = dict(self.base_receipt)
         receipt["results"] = [
             {"node_id": self.ids["fast-node"], "status": "passed", "download_speed_bps": 199999,
@@ -544,7 +544,7 @@ class FinalizePhoneReceiptTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
         self.assertTrue(self.output.exists())
         final = yaml.safe_load(self.output.read_text(encoding="utf-8"))
-        self.assertEqual(final["proxies"], [])
+        self.assertEqual([p["name"] for p in final["proxies"]], ["fast-node"])
 
 
 if __name__ == "__main__":
