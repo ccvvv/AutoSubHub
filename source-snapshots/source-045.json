@@ -1,75 +1,18 @@
 {
-  "checked_at": "2026-12-31T12:20:15.255437+00:00",
-  "etag": "W/\"ff5016a4c23067640e32a35d352bc262c53e7571293070e8cc2854de20de1dca\"",
-  "fetched_at": "2026-12-31T12:20:15.255437+00:00",
+  "checked_at": "2026-12-31T14:35:59.981559+00:00",
+  "etag": "W/\"f6d3396354bf0a808828dcb51c909d04ec5e0cd9a5ec5f8ab4bf002d3acc2e8c\"",
+  "fetched_at": "2026-12-31T14:35:59.981559+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
-      "client-fingerprint": "chrome",
-      "name": "西班牙+V2CROSS.COM",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "e71194d1"
-      },
-      "server": "62.83.199.138",
-      "servername": "www.microsoft.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "8add9237-2e97-4c64-9939-7603350940e5"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "美国+纽约(Prudential)",
-      "port": 8443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "8f3c6e2a1b5d4f09"
-      },
-      "server": "48.102.35.157",
-      "servername": "tradingview.com",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "1d1eda2e-0bd7-4478-877b-1c5425c6c4dd"
-    },
-    {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "法国+AMEN网络",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "7c41e6ab7c162a95"
-      },
-      "server": "85.10.147.85",
-      "servername": "vk.ru",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "159f66ab-622a-4760-9b41-3e4b6be8736f"
-    },
-    {
-      "client-fingerprint": "firefox",
-      "grpc-opts": {
-        "grpc-service-name": "5b79e8a94241"
-      },
-      "name": "以色列+V2CROSS.COM",
-      "network": "grpc",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "",
-        "short-id": "50a749f0eccb628c"
-      },
-      "server": "79.182.39.16",
-      "servername": "15b171g.nl7.h1clayd.click",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839"
+      "cipher": "aes-256-gcm",
+      "name": "美国+加州",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "port": 19999,
+      "server": "64.204.147.189",
+      "type": "ss",
+      "udp": true
     },
     {
       "client-fingerprint": "firefox",
@@ -98,6 +41,46 @@
       "server": "38.91.101.118",
       "type": "ss",
       "udp": true
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "美国+V2CROSS.COM",
+      "port": 10443,
+      "reality-opts": {
+        "public-key": "",
+        "short-id": "5df35bd583ca9bb0"
+      },
+      "server": "135.126.114.57",
+      "servername": "sirnichki.online",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a5073f2f-980e-4692-9228-2a9b9612641a"
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "英国+桑德兰大学",
+      "port": 443,
+      "server": "es1.efv.me",
+      "servername": "es1.efv.me",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "a44e64bc-72fb-41e6-97ac-54ab1b97d7b9"
+    },
+    {
+      "alpn": [
+        "h2"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "法国+OVH",
+      "port": 8443,
+      "server": "drdrqex.omegagr.online",
+      "servername": "drdrqex.omegagr.online",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "2a7a9fe2-6cb0-4b64-9700-e8bcc557a88e"
     }
   ],
   "schema_version": 1,
