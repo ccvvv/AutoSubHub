@@ -1,9 +1,9 @@
 {
-  "checked_at": "2026-12-30T16:59:11.449836+00:00",
-  "etag": "W/\"b62786fe641db76cfc468d8ca61021e06026f024b2964e30e88b826b3908f15d\"",
-  "fetched_at": "2026-12-30T06:18:39.201525+00:00",
+  "checked_at": "2026-12-31T00:44:22.466818+00:00",
+  "etag": "W/\"22a89b959fe862034a26557cf2405b2602cc333471600dfb43da919dd83825f9\"",
+  "fetched_at": "2026-12-31T00:44:22.466818+00:00",
   "last_modified": null,
-  "last_status": 304,
+  "last_status": 200,
   "nodes": [
     {
       "client-fingerprint": "chrome",
@@ -181,24 +181,6 @@
       }
     },
     {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇭🇰 香港|@ripaojiedian",
-      "password": 428873705822,
-      "port": 30341,
-      "server": "34.150.88.71",
-      "type": "ss",
-      "udp": true
-    },
-    {
-      "cipher": "chacha20-ietf-poly1305",
-      "name": "🇸🇬 新加坡|@ripaojiedian",
-      "password": 428873705822,
-      "port": 30341,
-      "server": "172.104.52.204",
-      "type": "ss",
-      "udp": true
-    },
-    {
       "client-fingerprint": "chrome",
       "name": "🇯🇵 日本3|@ripaojiedian",
       "network": "ws",
@@ -249,25 +231,6 @@
       }
     },
     {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "🇯🇵 日本6|@ripaojiedian",
-      "network": "tcp",
-      "port": 443,
-      "reality-opts": {
-        "public-key": "bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y",
-        "short-id": "8cba9f8699227340"
-      },
-      "server": "107.148.1.50",
-      "servername": "www.17173.com",
-      "skip-cert-verify": true,
-      "tfo": false,
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "d9ea0c5c-87d9-4975-84de-fd999eacd4c3"
-    },
-    {
       "cipher": "chacha20-ietf-poly1305",
       "name": "🇩🇪 德国|@ripaojiedian",
       "password": "gAw6IR1oWX52SIqv3kQJPl3pOWcBI-Z20F3YpXYsADo",
@@ -302,9 +265,21 @@
       }
     },
     {
+      "name": "🇩🇪 德国2|@ripaojiedian",
+      "network": "tcp",
+      "port": 2080,
+      "server": "2a01:4f8:1c1b:1635::1",
+      "skip-cert-verify": true,
+      "tfo": false,
+      "tls": false,
+      "type": "vless",
+      "udp": true,
+      "uuid": "e2532983-7b0e-4210-d4a3-0c1984648fec"
+    },
+    {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
-      "name": "🇭🇰 香港2|@ripaojiedian",
+      "name": "🇭🇰 香港|@ripaojiedian",
       "network": "tcp",
       "port": 443,
       "reality-opts": {
@@ -318,26 +293,70 @@
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "940fe5ca-aabe-476b-8670-1eb50ceb325e"
+      "uuid": "f64f5c6c-33bc-4009-b6de-981407bc2289"
     },
     {
-      "client-fingerprint": "chrome",
-      "flow": "xtls-rprx-vision",
-      "name": "🇰🇷 韩国|@ripaojiedian",
-      "network": "tcp",
+      "client-fingerprint": "firefox",
+      "name": "🇭🇰 香港2|@ripaojiedian",
+      "network": "ws",
       "port": 443,
-      "reality-opts": {
-        "public-key": "e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU",
-        "short-id": "bd4d01addd9e9d51"
-      },
-      "server": "107.149.126.51",
-      "servername": "www.17173.com",
+      "server": "104.17.182.135",
+      "servername": "firefly04.pages.dev",
       "skip-cert-verify": true,
       "tfo": false,
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "e13ff430-227d-4a6b-b890-20a0851699b9"
+      "uuid": "3ff2178b-ac5f-481c-b579-4552afc79399",
+      "ws-opts": {
+        "headers": {
+          "Host": "firefly04.pages.dev"
+        },
+        "path": "/FireflyIsTrue",
+        "v2ray-http-upgrade": false
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇰🇷 韩国2|@ripaojiedian",
+      "network": "ws",
+      "port": 37020,
+      "server": "124.57.36.207",
+      "servername": "firefly-free-nodes.pages.dev",
+      "skip-cert-verify": true,
+      "tfo": false,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d9863405-25e6-4359-8fe4-2d7856c3fb1c",
+      "ws-opts": {
+        "headers": {
+          "Host": "firefly-free-nodes.pages.dev"
+        },
+        "path": "/",
+        "v2ray-http-upgrade": false
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇰🇷 韩国|@ripaojiedian",
+      "network": "ws",
+      "port": 58337,
+      "server": "152.67.211.114",
+      "servername": "firefly-free-nodes-91k.pages.dev",
+      "skip-cert-verify": true,
+      "tfo": false,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "92ab1244-9730-48d4-a899-2eb0619bd04f",
+      "ws-opts": {
+        "headers": {
+          "Host": "firefly-free-nodes-91k.pages.dev"
+        },
+        "path": "/",
+        "v2ray-http-upgrade": false
+      }
     },
     {
       "client-fingerprint": "chrome",
@@ -356,12 +375,49 @@
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "f7a7f0a5-b321-4572-9e76-12d733d294fc"
+      "uuid": "2cccbfc5-d9d6-42e9-9174-ed8854bef1be"
+    },
+    {
+      "name": "🇹🇼 台湾2|@ripaojiedian",
+      "network": "ws",
+      "password": "a8a9664f-4d98-49bd-8c61-be1d2af257e1",
+      "port": 443,
+      "server": "zephyr-tw1.bpca2026.top",
+      "skip-cert-verify": true,
+      "sni": "zephyr-tw1.bpca2026.top",
+      "type": "trojan",
+      "udp": true,
+      "ws-opts": {
+        "headers": {
+          "Host": "zephyr-tw1.bpca2026.top"
+        },
+        "path": "/images"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "🇺🇸 美国4|@ripaojiedian",
+      "network": "ws",
+      "port": 443,
+      "server": "guanwang.awsno.com",
+      "servername": "guanwang.awsno.com",
+      "skip-cert-verify": true,
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "6a89a215-22bf-4bd7-9642-b95b2e09583a",
+      "ws-opts": {
+        "headers": {
+          "Host": "guanwang.awsno.com"
+        },
+        "path": "/hls/cctv5phd.m3u8"
+      }
     },
     {
       "client-fingerprint": "chrome",
       "flow": "xtls-rprx-vision",
-      "name": "🇸🇬 新加坡2|@ripaojiedian",
+      "name": "🇸🇬 新加坡|@ripaojiedian",
       "network": "tcp",
       "port": 443,
       "reality-opts": {
@@ -375,7 +431,49 @@
       "tls": true,
       "type": "vless",
       "udp": true,
-      "uuid": "176717a3-604f-4ff4-85f6-f01c6a6442b1"
+      "uuid": "8f296f33-0652-42ac-aaa3-a44966f3b782"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇺🇸 美国5|@ripaojiedian",
+      "network": "ws",
+      "port": 443,
+      "server": "47.77.185.194",
+      "servername": "firefly-free-nodes-91k.pages.dev",
+      "skip-cert-verify": true,
+      "tfo": false,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "92ab1244-9730-48d4-a899-2eb0619bd04f",
+      "ws-opts": {
+        "headers": {
+          "Host": "firefly-free-nodes-91k.pages.dev"
+        },
+        "path": "/",
+        "v2ray-http-upgrade": false
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "🇯🇵 日本6|@ripaojiedian",
+      "network": "ws",
+      "port": 15039,
+      "server": "152.69.201.51",
+      "servername": "firefly-free-nodes.pages.dev",
+      "skip-cert-verify": true,
+      "tfo": false,
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "d9863405-25e6-4359-8fe4-2d7856c3fb1c",
+      "ws-opts": {
+        "headers": {
+          "Host": "firefly-free-nodes.pages.dev"
+        },
+        "path": "/",
+        "v2ray-http-upgrade": false
+      }
     }
   ],
   "schema_version": 1,

@@ -1,22 +1,64 @@
 {
-  "checked_at": "2026-12-30T16:59:11.571468+00:00",
-  "etag": "W/\"6adce95b2d76f4e0f7e343e59abdf849f6e3c340881666cf874dcae0532e1268\"",
-  "fetched_at": "2026-12-30T16:59:11.571468+00:00",
+  "checked_at": "2026-12-31T00:44:22.089586+00:00",
+  "etag": "W/\"c817c45143515238104e5cb44aa8cbf3c60a96c608ca5236d30137415ede3a4e\"",
+  "fetched_at": "2026-12-31T00:44:22.089586+00:00",
   "last_modified": null,
   "last_status": 200,
   "nodes": [
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 001 | 🇩🇪 Germany | 🌐 | [BL]",
+      "name": "Igareck Node 001 | 🇨🇳 China， Youyilu | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "lay-prairie-corporation-lines.trycloudflare.com",
+      "server": "188.114.99.0",
+      "servername": "tjc.ensf.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "9983627b-bb13-483d-b789-05024496a239",
+      "ws-opts": {
+        "headers": {
+          "Host": "tjc.ensf.top"
+        },
+        "path": "/api/v1/tjc_payment_intent"
+      }
+    },
+    {
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 002 | 🇩🇪 Germany | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.16.230.132",
       "servername": "lay-prairie-corporation-lines.trycloudflare.com",
       "tls": true,
       "type": "vless",
       "udp": true,
       "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
       "ws-opts": {
+        "headers": {
+          "Host": "lay-prairie-corporation-lines.trycloudflare.com"
+        },
+        "path": "/AXiiovrXQp"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 003 | 🇩🇪 Germany | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.16.230.132",
+      "servername": "lay-prairie-corporation-lines.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
+      "ws-opts": {
+        "headers": {
+          "Host": "lay-prairie-corporation-lines.trycloudflare.com"
+        },
         "path": "/AXiiovrXQp"
       }
     },
@@ -25,48 +67,6 @@
         "http/1.1"
       ],
       "client-fingerprint": "android",
-      "name": "Igareck Node 002 | 🇩🇪 Germany | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "13.33.53.42",
-      "servername": "wet.edgesim.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "81c00a21-0f6f-4de0-949c-2a119f7f1635",
-      "ws-opts": {
-        "headers": {
-          "Host": "wet.edgesim.site"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 003 | 🇩🇪 Germany | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "13.33.53.42",
-      "servername": "wet.edgesim.site",
-      "tls": true,
-      "type": "vless",
-      "udp": true,
-      "uuid": "81c00a21-0f6f-4de0-949c-2a119f7f1635",
-      "ws-opts": {
-        "headers": {
-          "Host": "wet.edgesim.site"
-        },
-        "path": "/"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "client-fingerprint": "firefox",
       "name": "Igareck Node 004 | 🇩🇪 Germany | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
@@ -91,7 +91,7 @@
       "name": "Igareck Node 005 | 🇩🇪 Germany | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "13.33.53.44",
+      "server": "13.33.53.42",
       "servername": "wet.edgesim.site",
       "tls": true,
       "type": "vless",
@@ -112,7 +112,7 @@
       "name": "Igareck Node 006 | 🇩🇪 Germany | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "13.33.53.44",
+      "server": "13.33.53.42",
       "servername": "wet.edgesim.site",
       "tls": true,
       "type": "vless",
@@ -280,7 +280,7 @@
       "name": "Igareck Node 014 | 🇩🇪 Germany | 🌐 | [BL]",
       "network": "ws",
       "port": 2083,
-      "server": "192.144.19.51",
+      "server": "192.144.19.236",
       "servername": "Ovhgermany.faZeleXtremEisreaL.coM",
       "tls": true,
       "type": "vless",
@@ -301,7 +301,7 @@
       "name": "Igareck Node 015 | 🇩🇪 Germany | 🌐 | [BL]",
       "network": "ws",
       "port": 2083,
-      "server": "194.156.26.13",
+      "server": "192.144.19.35",
       "servername": "Ovhgermany.faZeleXtremEisreaL.coM",
       "tls": true,
       "type": "vless",
@@ -316,10 +316,210 @@
     },
     {
       "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 016 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.97.6",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 017 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.97.6",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "name": "Igareck Node 018 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.97.6",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 019 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.97.6",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 020 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.97.6",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "name": "Igareck Node 021 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 022 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "qq",
+      "name": "Igareck Node 023 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 024 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 025 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "safari",
+      "name": "Igareck Node 026 | 🇩🇪 Germany， Falkenstein | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "188.114.99.137",
+      "servername": "site.check-looks.space",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "ws-opts": {
+        "headers": {
+          "Host": "site.check-looks.space"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
         "h3"
       ],
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 016 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
+      "name": "Igareck Node 027 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.21.46.87",
@@ -339,8 +539,152 @@
       "alpn": [
         "http/1.1"
       ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 028 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.46.87",
+      "servername": "lunex.zonexbest.xyz",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "ws-opts": {
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        },
+        "path": "/Lunex"
+      }
+    },
+    {
+      "name": "Igareck Node 029 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.46.87",
+      "servername": "lunex.zonexbest.xyz",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "ws-opts": {
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        },
+        "path": "/Lunex"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 030 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.217.117.24",
+      "servername": "play.google.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "800a232e-97a0-4025-a3ab-afe7636ccacb",
+      "ws-opts": {
+        "headers": {
+          "Host": "tm-google-cloud-260151848748.europe-west3.run.app"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
       "client-fingerprint": "firefox",
-      "name": "Igareck Node 017 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "name": "Igareck Node 031 | 🇩🇪 Germany， Frankfurt am Main | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.217.117.24",
+      "servername": "play.google.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "800a232e-97a0-4025-a3ab-afe7636ccacb",
+      "ws-opts": {
+        "headers": {
+          "Host": "tm-google-cloud-260151848748.europe-west3.run.app"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 032 | 🇩🇪 Germany， Nuremberg (West) | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "lay-prairie-corporation-lines.trycloudflare.com",
+      "servername": "lay-prairie-corporation-lines.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
+      "ws-opts": {
+        "path": "/AXiiovrXQp"
+      }
+    },
+    {
+      "name": "Igareck Node 033 | 🇩🇪 Germany， Nuremberg (West) | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "lay-prairie-corporation-lines.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
+      "ws-opts": {
+        "path": "/AXiiovrXQp"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 034 | 🇩🇪 Germany， Nuremberg (West) | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "lay-prairie-corporation-lines.trycloudflare.com",
+      "servername": "lay-prairie-corporation-lines.trycloudflare.com",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
+      "ws-opts": {
+        "headers": {
+          "Host": "lay-prairie-corporation-lines.trycloudflare.com"
+        },
+        "path": "/AXiiovrXQp"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 035 | 🇯🇵 Japan， Inzai (Otsuka) | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.0.87",
+      "servername": "jp3.yohototo.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "ws-opts": {
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        },
+        "path": "/tyxyws"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 036 | 🇱🇺 Luxembourg， Bissen | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.67.159.162",
@@ -357,8 +701,29 @@
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "client-fingerprint": "firefox",
-      "name": "Igareck Node 018 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "name": "Igareck Node 037 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.67.159.162",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 038 | 🇱🇺 Luxembourg， Bissen | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
@@ -375,10 +740,106 @@
       }
     },
     {
-      "name": "Igareck Node 019 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 039 | 🇱🇺 Luxembourg， Bissen | [BL]",
       "network": "ws",
       "port": 443,
       "server": "188.114.98.0",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 040 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "name": "Igareck Node 041 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.98.0",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 042 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.99.0",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 043 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.99.0",
+      "servername": "abibas.nl.eu.org",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "ws-opts": {
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        },
+        "path": "/l33tLhx0SFASG4l9FERJ1g"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 044 | 🇱🇺 Luxembourg， Bissen | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.99.137",
       "servername": "abibas.nl.eu.org",
       "tls": true,
       "type": "vless",
@@ -394,7 +855,41 @@
     {
       "client-fingerprint": "firefox",
       "flow": "xtls-rprx-vision",
-      "name": "Igareck Node 020 | 🇵🇱 Poland， Warsaw | [BL]",
+      "name": "Igareck Node 045 | 🇵🇱 Poland， Warsaw | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA",
+        "short-id": "58b281371fb21d07"
+      },
+      "server": "plcdn-a1.msemse.ru",
+      "servername": "plcdn-a1.msemse.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a"
+    },
+    {
+      "client-fingerprint": "random",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 046 | 🇵🇱 Poland， Warsaw | [BL]",
+      "network": "tcp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "0pHfu_qLUW9ZwWoc-XD86zA3eunem5_xCptVmBs3lTA",
+        "short-id": "58b281371fb21d07"
+      },
+      "server": "plcdn-a1.msemse.ru",
+      "servername": "plcdn-a1.msemse.ru",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a"
+    },
+    {
+      "client-fingerprint": "firefox",
+      "flow": "xtls-rprx-vision",
+      "name": "Igareck Node 047 | 🇵🇱 Poland， Warsaw | [BL]",
       "network": "tcp",
       "port": 443,
       "reality-opts": {
@@ -410,7 +905,62 @@
     },
     {
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 021 | 🇺🇸 United States | 🌐 | [BL]",
+      "name": "Igareck Node 048 | 🇸🇬 Singapore， Singapore (Outram) | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2096,
+      "server": "news.zoom.us",
+      "servername": "specialforces.asia",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "ws-opts": {
+        "headers": {
+          "Host": "specialforces.asia"
+        },
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 049 | 🇳🇱 The Netherlands， Amsterdam | [BL]",
+      "network": "xhttp",
+      "port": 443,
+      "reality-opts": {
+        "public-key": "QrNs0ew7snHqLfpVXS9RAhlRzgAzzGZK9fXmDcx9xHI"
+      },
+      "server": "r8.pythonmakemigreat.wiki",
+      "servername": "cdn.study.golangwikito.cfd",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "f8d52ece-fad4-478d-875d-df6eed3befa7",
+      "xhttp-opts": {
+        "mode": "packet-up",
+        "path": "/"
+      }
+    },
+    {
+      "client-fingerprint": "edge",
+      "name": "Igareck Node 050 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "172.67.136.139",
+      "servername": "cf.meiqiu816.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cf9b375b-0eff-4762-b312-1ed73c051940",
+      "ws-opts": {
+        "headers": {
+          "Host": "cf.meiqiu816.top"
+        },
+        "path": "/cfws"
+      }
+    },
+    {
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 051 | 🇺🇸 United States | 🌐 | [BL]",
       "network": "ws",
       "port": 2083,
       "server": "cf.meiqiu816.top",
@@ -427,11 +977,62 @@
       }
     },
     {
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 052 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "cf.meiqiu816.top",
+      "servername": "cf.meiqiu816.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cf9b375b-0eff-4762-b312-1ed73c051940",
+      "ws-opts": {
+        "headers": {
+          "Host": "cf.meiqiu816.top"
+        },
+        "path": "/cfws"
+      }
+    },
+    {
+      "client-fingerprint": "ios",
+      "name": "Igareck Node 053 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "cf.meiqiu816.top",
+      "servername": "cf.meiqiu816.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cf9b375b-0eff-4762-b312-1ed73c051940",
+      "ws-opts": {
+        "path": "/cfws"
+      }
+    },
+    {
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 022 | 🇺🇸 United States， Kingsgate | [BL]",
+      "name": "Igareck Node 054 | 🇺🇸 United States | 🌐 | [BL]",
+      "network": "ws",
+      "port": 2083,
+      "server": "cf.meiqiu816.top",
+      "servername": "cf.meiqiu816.top",
+      "tls": true,
+      "type": "vless",
+      "udp": true,
+      "uuid": "cf9b375b-0eff-4762-b312-1ed73c051940",
+      "ws-opts": {
+        "headers": {
+          "Host": "cf.meiqiu816.top"
+        },
+        "path": "/cfws"
+      }
+    },
+    {
+      "client-fingerprint": "firefox",
+      "name": "Igareck Node 055 | 🇺🇸 United States， Las Vegas | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "195.200.28.174",
+      "server": "92.113.151.201",
       "servername": "shazam.wbciran.com",
       "tls": true,
       "type": "vless",
@@ -441,74 +1042,13 @@
         "headers": {
           "Host": "shazam.wbciran.com"
         },
-        "path": "/u7HtaBd"
+        "path": "/usiHjIz"
       }
     },
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 023",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 024",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 025",
-      "network": "ws",
-      "port": 443,
-      "server": "104.27.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 026",
+      "name": "Igareck Node 056",
       "network": "ws",
       "port": 443,
       "server": "172.66.0.1",
@@ -527,26 +1067,7 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 027",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 028",
+      "name": "Igareck Node 057",
       "network": "ws",
       "port": 443,
       "server": "cf.877771.xyz",
@@ -564,59 +1085,7 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 029",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 030",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 031 | 🇮🇱 Israel， Tel Aviv | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "51.84.234.174",
-      "servername": "me-zzy.glnyhlgc.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0a3515f1-a578-4a45-bd0f-5c6d9762a7c3",
-      "ws-opts": {
-        "path": "/7788/secret"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 032 | 🇮🇹 Italy， Milan | [BL]",
+      "name": "Igareck Node 058 | 🇮🇹 Italy， Milan | [BL]",
       "port": 11371,
       "server": "202.50.253.78",
       "servername": "xmfhlpy.com",
@@ -628,7 +1097,7 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 033 | 🇮🇹 Italy， Milan | [BL]",
+      "name": "Igareck Node 059 | 🇮🇹 Italy， Milan | [BL]",
       "port": 11371,
       "server": "202.50.253.78",
       "servername": "xmfhlpy.com",
@@ -636,432 +1105,6 @@
       "type": "vmess",
       "udp": true,
       "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 034 | 🇮🇹 Italy， Milan | [BL]",
-      "port": 11371,
-      "server": "202.50.253.87",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 035 | 🇮🇹 Italy， Milan | [BL]",
-      "port": 11371,
-      "server": "202.50.253.87",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 036 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.80.180",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 037 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.090227.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 038 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.152.183",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 039 | 🇺🇸 United States， Chicago | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.152.183",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 040 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "www.npmjs.com",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 041 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "www.npmjs.com",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 042 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.16.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 043 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 044 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 045 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 046 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.136.198",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 047 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.135.117",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 048 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.17.135.117",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 049 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.24.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 050 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.26.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 051 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.26.0.1",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 052 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.27.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alpn": [
-        "http/1.1"
-      ],
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 053 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.27.0.1",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 054 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.7.133",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 055 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.7.133",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 056 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.7.133",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 057 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.80.180",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
     },
     {
       "alpn": [
@@ -1069,7 +1112,7 @@
       ],
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 058 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 060 | 🇺🇸 United States， Chicago | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.64.229.21",
@@ -1085,45 +1128,10 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 059 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 061 | 🇺🇸 United States， Chicago | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.64.229.21",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 060 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 061 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
+      "server": "188.114.99.137",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1143,7 +1151,7 @@
       "name": "Igareck Node 062 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.66.0.1",
+      "server": "www.npmjs.com",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1154,12 +1162,34 @@
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "alterId": 0,
       "cipher": "auto",
       "name": "Igareck Node 063 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.66.0.1",
+      "server": "104.16.0.1",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 064 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.16.0.1",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1175,26 +1205,10 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 064 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.203.67",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
       "name": "Igareck Node 065 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.66.203.67",
+      "server": "104.17.0.1",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1213,13 +1227,16 @@
       "name": "Igareck Node 066 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.67.152.183",
+      "server": "104.17.136.198",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
       "udp": true,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
         "path": "/ws?ed=2048"
       }
     },
@@ -1229,8 +1246,7 @@
       "name": "Igareck Node 067 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.67.152.183",
-      "servername": "vmess.lbw666.dpdns.org",
+      "server": "104.17.136.198",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1243,12 +1259,17 @@
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "alterId": 0,
       "cipher": "auto",
+      "client-fingerprint": "chrome",
       "name": "Igareck Node 068 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.67.156.116",
+      "server": "104.17.136.198",
+      "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1266,239 +1287,7 @@
       "name": "Igareck Node 069 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.67.187.145",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 070 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.96.3",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 071 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "188.114.99.137",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 072 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.090227.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 073 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.090227.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "chrome",
-      "name": "Igareck Node 074 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.0sm.com",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 075 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.0sm.com",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 076 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "client-fingerprint": "random",
-      "name": "Igareck Node 077 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 078 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 079 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.203.67",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 080 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.66.203.67",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 081 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.27.0.1",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 082 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "104.21.7.133",
+      "server": "104.17.135.117",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1518,7 +1307,7 @@
       "alterId": 0,
       "cipher": "auto",
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 083 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 070 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "104.24.0.1",
@@ -1528,9 +1317,6 @@
       "udp": true,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
         "path": "/ws"
       }
     },
@@ -1541,10 +1327,10 @@
       "alterId": 0,
       "cipher": "auto",
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 084 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 071 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.26.0.1",
+      "server": "104.27.0.1",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1560,10 +1346,26 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 085 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 072 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.17.136.198",
+      "server": "104.21.7.133",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 073 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.7.133",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1578,10 +1380,26 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 086 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 074 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.17.136.198",
+      "server": "104.21.80.180",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 075 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.80.180",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1596,32 +1414,26 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 087 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 076 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.17.136.198",
+      "server": "172.64.229.21",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
       "udp": true,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
         "path": "/ws"
       }
     },
     {
-      "alpn": [
-        "http/1.1"
-      ],
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 088 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 077 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.16.0.1",
+      "server": "172.64.229.21",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1641,10 +1453,10 @@
       "alterId": 0,
       "cipher": "auto",
       "client-fingerprint": "chrome",
-      "name": "Igareck Node 089 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 078 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.16.0.1",
+      "server": "172.64.229.21",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1660,134 +1472,8 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 090 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.187.145",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 091 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.156.116",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 092 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.156.116",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 093 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.67.156.116",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 094 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 095 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 096 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "172.64.229.21",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
-        "path": "/ws"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 097 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 079 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.66.0.1",
@@ -1806,10 +1492,338 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 098 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "name": "Igareck Node 080 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.0.1",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 081 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
       "server": "172.66.203.67",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 082 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.67.156.116",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 083 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.67.187.145",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 084 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.96.3",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 085 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.99.137",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 086 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.090227.xyz",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 087 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.090227.xyz",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 088 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.090227.xyz",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 089 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.0sm.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 090 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.0sm.com",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 091 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.877771.xyz",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 092 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.64.229.21",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 093 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.203.67",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 094 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.27.0.1",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 095 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.7.133",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 096 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.21.80.180",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alpn": [
+        "http/1.1"
+      ],
+      "alterId": 0,
+      "cipher": "auto",
+      "client-fingerprint": "chrome",
+      "name": "Igareck Node 097 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.26.0.1",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 098 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "104.17.136.198",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1827,7 +1841,7 @@
       "name": "Igareck Node 099 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "172.66.203.67",
+      "server": "104.17.136.198",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1836,16 +1850,20 @@
         "headers": {
           "Host": "vmess.lbw666.dpdns.org"
         },
-        "path": "/ws"
+        "path": "/ws?ed=2048"
       }
     },
     {
+      "alpn": [
+        "http/1.1"
+      ],
       "alterId": 0,
       "cipher": "auto",
+      "client-fingerprint": "chrome",
       "name": "Igareck Node 100 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "188.114.96.3",
+      "server": "104.16.0.1",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1855,7 +1873,7 @@
         "headers": {
           "Host": "vmess.lbw666.dpdns.org"
         },
-        "path": "/ws"
+        "path": "/ws?ed=2048"
       }
     },
     {
@@ -1864,7 +1882,26 @@
       "name": "Igareck Node 101 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "188.114.99.137",
+      "server": "172.67.187.145",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws?ed=2048"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 102 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.67.156.116",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1880,27 +1917,10 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 102 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
-      "network": "ws",
-      "port": 443,
-      "server": "cf.877771.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
-      "ws-opts": {
-        "path": "/ws?ed=2048"
-      }
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
       "name": "Igareck Node 103 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "cf.877771.xyz",
-      "servername": "vmess.lbw666.dpdns.org",
+      "server": "172.67.156.116",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1918,7 +1938,7 @@
       "name": "Igareck Node 104 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "cf.0sm.com",
+      "server": "172.67.152.183",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1937,8 +1957,7 @@
       "name": "Igareck Node 105 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "cf.0sm.com",
-      "servername": "vmess.lbw666.dpdns.org",
+      "server": "172.67.152.183",
       "tls": true,
       "type": "vmess",
       "udp": true,
@@ -1947,7 +1966,7 @@
         "headers": {
           "Host": "vmess.lbw666.dpdns.org"
         },
-        "path": "/ws"
+        "path": "/ws?ed=2048"
       }
     },
     {
@@ -1956,7 +1975,7 @@
       "name": "Igareck Node 106 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "cf.0sm.com",
+      "server": "172.67.152.183",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -1966,7 +1985,7 @@
         "headers": {
           "Host": "vmess.lbw666.dpdns.org"
         },
-        "path": "/ws"
+        "path": "/ws?ed=2048"
       }
     },
     {
@@ -1975,15 +1994,13 @@
       "name": "Igareck Node 107 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "cf.090227.xyz",
+      "server": "172.64.229.21",
+      "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
       "udp": true,
       "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
       "ws-opts": {
-        "headers": {
-          "Host": "vmess.lbw666.dpdns.org"
-        },
         "path": "/ws"
       }
     },
@@ -1993,7 +2010,7 @@
       "name": "Igareck Node 108 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "104.21.80.180",
+      "server": "172.64.229.21",
       "servername": "vmess.lbw666.dpdns.org",
       "tls": true,
       "type": "vmess",
@@ -2009,42 +2026,204 @@
     {
       "alterId": 0,
       "cipher": "auto",
-      "name": "Igareck Node 109 | 🇺🇸 United States， Seattle | [BL]",
-      "port": 1270,
-      "server": "173.232.201.35",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 110 | 🇺🇸 United States， Seattle | [BL]",
-      "port": 1270,
-      "server": "173.232.201.35",
-      "servername": "xmfhlpy.com",
-      "tls": true,
-      "type": "vmess",
-      "udp": true,
-      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
-    },
-    {
-      "alterId": 0,
-      "cipher": "auto",
-      "name": "Igareck Node 111 | 🌐 Anycast-IP | 🇭🇰 | [BL]",
+      "name": "Igareck Node 109 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
       "network": "ws",
       "port": 443,
-      "server": "threaded-load-baptist-alot.trycloudflare.com",
-      "servername": "threaded-load-baptist-alot.trycloudflare.com",
+      "server": "172.64.229.21",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 110 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.0.1",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 111 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.203.67",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 112 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.203.67",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 113 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "172.66.203.67",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 114 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "188.114.96.3",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 115 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.877771.xyz",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 116 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.0sm.com",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 117 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.0sm.com",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 118 | 🇺🇸 United States， Chicago | 🌐 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "cf.0sm.com",
+      "servername": "vmess.lbw666.dpdns.org",
+      "tls": true,
+      "type": "vmess",
+      "udp": true,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "ws-opts": {
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        },
+        "path": "/ws"
+      }
+    },
+    {
+      "alterId": 0,
+      "cipher": "auto",
+      "name": "Igareck Node 119 | 🌐 Anycast-IP | 🇨🇱 🇭🇰 | [BL]",
+      "network": "ws",
+      "port": 443,
+      "server": "copies-prevent-corporate-matt.trycloudflare.com",
+      "servername": "copies-prevent-corporate-matt.trycloudflare.com",
       "tls": true,
       "type": "vmess",
       "udp": true,
       "uuid": "2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea",
       "ws-opts": {
         "headers": {
-          "Host": "threaded-load-baptist-alot.trycloudflare.com"
+          "Host": "copies-prevent-corporate-matt.trycloudflare.com"
         },
         "path": "/2a4d24bf-367a-4951-bfe6-50c7a0bdb5ea-vm"
       }
